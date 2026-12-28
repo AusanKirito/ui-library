@@ -63,7 +63,7 @@
 
 | 来源 | 数量 | 协议 |
 |---|---:|---|
-| 自创（self-made） | 79 | 见[素材来源与开源协议](#素材来源与开源协议) |
+| 自创（self-made） | 79 | MIT（根目录 [LICENSE](LICENSE)） |
 | Pixeliro DesignKit | 29 | MIT |
 | HyperUI | 19 | MIT |
 | Lucide | 17 | ISC |
@@ -91,6 +91,7 @@
 ```text
 .
 ├── README.md                  本说明
+├── LICENSE                    MIT 协议（适用于本项目原创内容）
 ├── index.json                 总索引：全部素材的元数据（机器可读，调用入口）
 ├── 00-tokens/
 │   ├── tokens.json            设计令牌（v0.1.1）
@@ -334,8 +335,8 @@ https://raw.githubusercontent.com/AusanKirito/ui-library/main/index.json
 | `source` | 来源名称；自创为 `self-made` |
 | `source_url` | 来源文件链接（固定到具体提交）；自创为空 |
 | `source_site` | 来源站点；自创为空 |
-| `license` | 协议：`MIT`、`ISC`、`Apache-2.0`；自创记为 `Private (self-made)` |
-| `license_url` | 上游协议链接；自创为空 |
+| `license` | 协议：`MIT`、`ISC`、`Apache-2.0`；自创素材为 `MIT` |
+| `license_url` | 协议原文链接；自创素材指向本仓库根目录 `LICENSE` |
 | `collected_at` | 入库日期 |
 | `checks` | 质检结果，如 `transparent_background`、`no_opaque_bg_rect`、`currentColor`，部分条目还有 `tokens_only`、`no_semi_transparency`、`png_alpha_binary`、`states`、`themes` |
 | `notes` | 说明，包括相对上游做过的修改 |
@@ -455,14 +456,15 @@ https://raw.githubusercontent.com/AusanKirito/ui-library/main/<file>
 | HyperUI | <https://www.hyperui.dev> | 组件 15 · 模板 4 | 19 | MIT | [HyperUI.LICENSE.txt](_meta/licenses/HyperUI.LICENSE.txt) |
 | Stack Vectors (hugocxl) | <https://github.com/hugocxl/stack/tree/main/vectors> | 插画 | 9 | MIT | [Stack-Vectors-hugocxl.LICENSE.txt](_meta/licenses/Stack-Vectors-hugocxl.LICENSE.txt) |
 | Codex Design UI Templates (Wallet) | <https://codexdesign.io/templates> | 模板 | 4 | MIT | [Codex-Design-UI-Templates-Wallet.LICENSE.txt](_meta/licenses/Codex-Design-UI-Templates-Wallet.LICENSE.txt) |
-| 自创（self-made） | — | 图标 60 · 组件 10 · 插画 9 | 79 | 元数据记为 `Private (self-made)` | — |
+| 自创（self-made） | — | 图标 60 · 组件 10 · 插画 9 | 79 | MIT | [LICENSE](LICENSE) |
 
 说明：
 
 - 开源素材的 `source_url` 固定到上游的具体提交，便于追溯原始文件。
 - 部分收集素材为适配本库规范做过修改（如统一描边、圆角、去掉底色、补充 HTML 外壳），修改内容记录在对应条目的 `notes` 中。
 - 使用开源素材时请遵守其原始协议：MIT 和 ISC 要求在副本中保留版权声明和许可声明；Apache-2.0 另有保留声明和标注修改等要求，详见对应 LICENSE 原文。
-- 自创素材（`source: "self-made"`）由本项目原创。仓库目前没有根目录 LICENSE 文件，自创素材的使用授权以仓库所有者的说明为准。
+- 本项目原创内容，包括自创素材（`source: "self-made"`）、设计令牌（`00-tokens/tokens.json`、`00-tokens/tokens.css`）、组合展示页（`05-showcase/`）和本地脚本（`_tools/`），均采用 [MIT License](LICENSE)（Copyright (c) 2026 AusanKirito）。
+- 从第三方收集的素材仍遵循其原始开源协议，记录在 `index.json`、`_meta/<素材名>.json` 和 [`_meta/licenses/`](_meta/licenses/) 中；根目录 `LICENSE` 不改变这些素材的协议。`00-tokens/vendor/` 中的上游样式同样遵循其来源项目的协议。
 - 部分组件和模板引用了 Unsplash 图片外链或第三方 CDN，这些外部资源不在本库内，使用时请遵守其各自的条款。
 
 ## 本地工具与维护

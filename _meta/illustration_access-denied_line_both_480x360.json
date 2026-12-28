@@ -10,7 +10,7 @@
   "color": "currentColor",
   "source": "self-made",
   "source_url": "",
-  "license": "Private (self-made)",
+  "license": "MIT",
   "tags": [
     "无权限",
     "禁止访问",
@@ -23,7 +23,7 @@
   "file": "03-illustrations/error-state/illustration_access-denied_line_both_480x360.svg",
   "size": "480x360",
   "format": "svg",
-  "license_url": "",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
   "source_site": "",
   "collected_at": "2026-12-10",
   "checks": {

@@ -11,7 +11,7 @@
   "color": "currentColor",
   "source": "self-made",
   "source_url": "",
-  "license": "Private (self-made)",
+  "license": "MIT",
   "tags": [
     "加载中",
     "请稍候",
@@ -23,7 +23,7 @@
   "file": "03-illustrations/loading-state/illustration_loading-data_line_both_480x360.svg",
   "size": "480x360",
   "format": "svg",
-  "license_url": "",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
   "source_site": "",
   "collected_at": "2026-12-10",
   "checks": {

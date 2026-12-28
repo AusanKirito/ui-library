@@ -10,7 +10,7 @@
   "color": "currentColor",
   "source": "self-made",
   "source_url": "",
-  "license": "Private (self-made)",
+  "license": "MIT",
   "tags": [
     "导航",
     "方向",
@@ -20,7 +20,7 @@
   "file": "01-icons/line/icon_navigation_line_both_24.svg",
   "size": "24",
   "format": "svg",
-  "license_url": "",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
   "source_site": "",
   "collected_at": "2026-12-08",
   "grid": "24x24",
