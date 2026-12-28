@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>nav stepper-horizontal (app 360x64)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:24px;font-family:var(--ui-font)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+
+.st-grid{display:grid;grid-template-columns:repeat(2,360px);gap:24px}
+.st-block{display:grid;gap:8px}
+.st-bar{width:360px;min-height:64px;padding:10px 12px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);display:grid;grid-template-columns:repeat(4,1fr);align-items:start;position:relative}
+.st-step{display:flex;flex-direction:column;align-items:center;gap:6px;background:transparent;border:0;padding:0;cursor:pointer;font-family:var(--ui-font);position:relative;z-index:1}
+.st-step:focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px;border-radius:var(--ui-radius-sm)}
+.st-step::before{content:"";position:absolute;top:12px;left:-50%;width:100%;height:2px;background:var(--ui-border);z-index:-1}
+.st-step:first-child::before{display:none}
+.st-step.is-done::before,.st-step.is-active::before{background:var(--ui-primary)}
+.st-dot{width:24px;height:24px;border-radius:var(--ui-radius-full);display:inline-flex;align-items:center;justify-content:center;font:700 12px/16px var(--ui-font);background:var(--ui-surface);color:var(--ui-text-3);border:1.5px solid var(--ui-border);transition:background-color .15s,border-color .15s,color .15s}
+.st-step.is-done .st-dot{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.st-step.is-active .st-dot{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-primary)}
+.st-lbl{font:500 11px/14px var(--ui-font);color:var(--ui-text-3);white-space:nowrap}
+.st-step.is-done .st-lbl{color:var(--ui-text-2)}
+.st-step.is-active .st-lbl{font-weight:700;color:var(--ui-primary)}
+.st-step:hover .st-dot,.st-step.is-hover .st-dot{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.st-step.is-done:hover .st-dot,.st-step.is-done.is-hover .st-dot{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.st-step:active .st-dot,.st-step.is-press .st-dot{background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.st-step.is-done:active .st-dot,.st-step.is-done.is-press .st-dot{background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary)}
+.st-bar.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border)}
+.st-step:disabled{cursor:not-allowed}
+.st-step:disabled::before{background:var(--ui-disabled-border)}
+.st-step:disabled .st-dot{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.st-step:disabled .st-lbl{color:var(--ui-disabled-fg)}
+
+</style></head>
+<body>
+<!-- 自创 App 4步横向步骤条（360x64）：纯透明 body，只用 --ui-* 令牌，无半透明阴影，亮暗两版与四态完整 -->
+<div class="board">
+<section class="theme">
+<div class="ttl">Light 亮色</div>
+<div class="st-grid">
+<div class="st-block"><span class="cap">Default 默认</span><nav class="st-bar" aria-label="表单步骤">
+  <button type="button" class="st-step is-done"><span class="st-dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span><span class="st-lbl">基本信息</span></button>
+  <button type="button" class="st-step is-active" aria-current="step"><span class="st-dot">2</span><span class="st-lbl">身份核验</span></button>
+  <button type="button" class="st-step"><span class="st-dot">3</span><span class="st-lbl">补充资料</span></button>
+  <button type="button" class="st-step"><span class="st-dot">4</span><span class="st-lbl">提交确认</span></button>
+</nav></div>
+<div class="st-block"><span class="cap">Hover 悬停</span><nav class="st-bar" aria-label="表单步骤">
+  <button type="button" class="st-step is-done is-hover"><span class="st-dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span><span class="st-lbl">基本信息</span></button>
+  <button type="button" class="st-step is-active is-hover" aria-current="step"><span class="st-dot">2</span><span class="st-lbl">身份核验</span></button>
+  <button type="button" class="st-step is-hover"><span class="st-dot">3</span><span class="st-lbl">补充资料</span></button>
+  <button type="button" class="st-step is-hover"><span class="st-dot">4</span><span class="st-lbl">提交确认</span></button>
+</nav></div>
+<div class="st-block"><span class="cap">Pressed 按下</span><nav class="st-bar" aria-label="表单步骤">
+  <button type="button" class="st-step is-done is-press"><span class="st-dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span><span class="st-lbl">基本信息</span></button>
+  <button type="button" class="st-step is-active is-press" aria-current="step"><span class="st-dot">2</span><span class="st-lbl">身份核验</span></button>
+  <button type="button" class="st-step is-press"><span class="st-dot">3</span><span class="st-lbl">补充资料</span></button>
+  <button type="button" class="st-step is-press"><span class="st-dot">4</span><span class="st-lbl">提交确认</span></button>
+</nav></div>
+<div class="st-block"><span class="cap">Disabled 禁用</span><nav class="st-bar is-disabled" aria-label="表单步骤">
+  <button type="button" class="st-step is-done" disabled><span class="st-dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span><span class="st-lbl">基本信息</span></button>
+  <button type="button" class="st-step is-active" aria-current="step" disabled><span class="st-dot">2</span><span class="st-lbl">身份核验</span></button>
+  <button type="button" class="st-step" disabled><span class="st-dot">3</span><span class="st-lbl">补充资料</span></button>
+  <button type="button" class="st-step" disabled><span class="st-dot">4</span><span class="st-lbl">提交确认</span></button>
+</nav></div>
+</div>
+</section>
+<section class="theme dark">
+<div class="ttl">Dark 暗色</div>
+<div class="st-grid">
+<div class="st-block"><span class="cap">Default 默认</span><nav class="st-bar" aria-label="表单步骤">
+  <button type="button" class="st-step is-done"><span class="st-dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span><span class="st-lbl">基本信息</span></button>
+  <button type="button" class="st-step is-active" aria-current="step"><span class="st-dot">2</span><span class="st-lbl">身份核验</span></button>
+  <button type="button" class="st-step"><span class="st-dot">3</span><span class="st-lbl">补充资料</span></button>
+  <button type="button" class="st-step"><span class="st-dot">4</span><span class="st-lbl">提交确认</span></button>
+</nav></div>
+<div class="st-block"><span class="cap">Hover 悬停</span><nav class="st-bar" aria-label="表单步骤">
+  <button type="button" class="st-step is-done is-hover"><span class="st-dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span><span class="st-lbl">基本信息</span></button>
+  <button type="button" class="st-step is-active is-hover" aria-current="step"><span class="st-dot">2</span><span class="st-lbl">身份核验</span></button>
+  <button type="button" class="st-step is-hover"><span class="st-dot">3</span><span class="st-lbl">补充资料</span></button>
+  <button type="button" class="st-step is-hover"><span class="st-dot">4</span><span class="st-lbl">提交确认</span></button>
+</nav></div>
+<div class="st-block"><span class="cap">Pressed 按下</span><nav class="st-bar" aria-label="表单步骤">
+  <button type="button" class="st-step is-done is-press"><span class="st-dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span><span class="st-lbl">基本信息</span></button>
+  <button type="button" class="st-step is-active is-press" aria-current="step"><span class="st-dot">2</span><span class="st-lbl">身份核验</span></button>
+  <button type="button" class="st-step is-press"><span class="st-dot">3</span><span class="st-lbl">补充资料</span></button>
+  <button type="button" class="st-step is-press"><span class="st-dot">4</span><span class="st-lbl">提交确认</span></button>
+</nav></div>
+<div class="st-block"><span class="cap">Disabled 禁用</span><nav class="st-bar is-disabled" aria-label="表单步骤">
+  <button type="button" class="st-step is-done" disabled><span class="st-dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span><span class="st-lbl">基本信息</span></button>
+  <button type="button" class="st-step is-active" aria-current="step" disabled><span class="st-dot">2</span><span class="st-lbl">身份核验</span></button>
+  <button type="button" class="st-step" disabled><span class="st-dot">3</span><span class="st-lbl">补充资料</span></button>
+  <button type="button" class="st-step" disabled><span class="st-dot">4</span><span class="st-lbl">提交确认</span></button>
+</nav></div>
+</div>
+</section>
+</div>
+</body></html>

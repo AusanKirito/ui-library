@@ -1,0 +1,38 @@
+{
+  "name": "icon_scan-face_line_both_24",
+  "type": "icon",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "通用",
+    "表单",
+    "金融",
+    "医疗"
+  ],
+  "color": "currentColor",
+  "source": "Lucide",
+  "source_url": "https://github.com/lucide-icons/lucide/blob/89204a69c8cfa63369fdf300cd89540144ec69be/icons/scan-face.svg",
+  "license": "ISC",
+  "tags": [
+    "人脸识别",
+    "人脸核验",
+    "生物识别",
+    "实名认证",
+    "face scan",
+    "biometric",
+    "verification"
+  ],
+  "file": "01-icons/line/icon_scan-face_line_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "license_url": "https://github.com/lucide-icons/lucide/blob/89204a69c8cfa63369fdf300cd89540144ec69be/LICENSE",
+  "source_site": "https://lucide.dev",
+  "collected_at": "2026-12-28",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true
+  },
+  "notes": "2026-12-28 collect 第二轮：补缺口 P1（App 表单流程：身份验证 / 安全校验）。描边由上游 2px 统一为 1.5px，其余保持上游；上游文件名 scan-face.svg。",
+  "stroke_width": 1.5
+}

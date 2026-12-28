@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440, initial-scale=1">
+<title>慧约 HealthPass · 预约与认证表单流程（1440px）</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;width:1440px;background:var(--ui-surface);color:var(--ui-text);font-family:var(--ui-font);-webkit-font-smoothing:antialiased}
+.ic{display:block;flex-shrink:0}
+
+/* Top Navbar */
+.nav{height:64px;background:var(--ui-bg);border-bottom:1px solid var(--ui-border);padding:0 48px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{width:34px;height:34px;border-radius:var(--ui-radius-sm);background:var(--ui-primary);color:var(--ui-on-primary);display:flex;align-items:center;justify-content:center}
+.brand-name{font-size:17px;font-weight:700;color:var(--ui-text)}
+.brand-tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--kit-secondary-fg)}
+.nav-links{display:flex;align-items:center;gap:28px;font-size:14px;font-weight:500;color:var(--ui-text-2)}
+.nav-links .on{color:var(--ui-primary);font-weight:700}
+.nav-right{display:flex;align-items:center;gap:10px}
+.icon-btn{width:36px;height:36px;border-radius:var(--ui-radius-full);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2);display:flex;align-items:center;justify-content:center}
+.avatar{width:36px;height:36px;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);border:1px solid var(--ui-border);color:var(--kit-secondary-fg);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+/* Main Wrapper */
+.wrap{max-width:1344px;margin:0 auto;padding:28px 48px 40px;display:flex;flex-direction:column;gap:22px}
+
+/* Header Progress + Stepper Card */
+.hero-bar{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);padding:20px 28px;display:grid;grid-template-columns:340px 1fr;gap:32px;align-items:center}
+.hero-ttl{font-size:20px;font-weight:700;line-height:28px;color:var(--ui-text)}
+.hero-sub{font-size:13px;color:var(--ui-text-3);margin-top:4px;line-height:18px}
+.prog-box{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.prog-meta{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--ui-text-2)}
+.prog-pct{color:var(--ui-primary)}
+.prog-track{width:100%;height:8px;border-radius:var(--ui-radius-full);background:var(--kit-surface-2);overflow:hidden}
+.prog-fill{width:75%;height:100%;border-radius:var(--ui-radius-full);background:var(--ui-primary)}
+
+.stepper{display:grid;grid-template-columns:repeat(4,1fr);position:relative;align-items:start}
+.st-step{display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;z-index:1}
+.st-step::before{content:"";position:absolute;top:15px;left:-50%;width:100%;height:2px;background:var(--ui-border);z-index:-1}
+.st-step:first-child::before{display:none}
+.st-step.done::before,.st-step.active::before{background:var(--ui-primary)}
+.st-dot{width:30px;height:30px;border-radius:var(--ui-radius-full);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;border:1.5px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-3)}
+.st-step.done .st-dot{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.st-step.active .st-dot{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-primary)}
+.st-ttl{font-size:13px;font-weight:600;color:var(--ui-text-3)}
+.st-step.done .st-ttl{color:var(--ui-text)}
+.st-step.active .st-ttl{color:var(--ui-primary);font-weight:700}
+.st-desc{font-size:11px;color:var(--ui-text-3)}
+
+/* 2-Column Grid */
+.grid{display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:start}
+.col{display:flex;flex-direction:column;gap:20px}
+
+.card{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);padding:24px;display:flex;flex-direction:column;gap:18px}
+.card-hd{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--ui-border)}
+.card-ttl{font-size:16px;font-weight:700;color:var(--ui-text);display:flex;align-items:center;gap:8px}
+.card-ttl .ic{color:var(--ui-primary)}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:var(--ui-radius-full);font-size:12px;font-weight:600;background:var(--ui-primary-soft);color:var(--kit-secondary-fg)}
+.pill-ok{background:var(--ui-surface);border:1px solid var(--ui-success);color:var(--ui-success)}
+
+/* Form Elements */
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field-lbl{font-size:13px;font-weight:600;color:var(--ui-text-2);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}
+.req{color:var(--ui-danger);margin-left:2px}
+.seg{display:inline-grid;grid-template-columns:repeat(3,1fr);width:360px;background:var(--kit-surface-2);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);padding:3px;gap:3px}
+.seg-item{height:32px;border-radius:var(--ui-radius-sm);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:var(--ui-text-2)}
+.seg-item.on{background:var(--ui-bg);border:1px solid var(--ui-border);color:var(--ui-primary);font-weight:700}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:34px;padding:0 14px;border-radius:var(--ui-radius-full);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2);font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary);font-weight:600}
+
+.inp-box{height:44px;padding:0 12px;border-radius:var(--ui-radius-sm);border:1.5px solid var(--ui-border);background:var(--ui-bg);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:var(--ui-text)}
+.inp-box.ok{border-color:var(--ui-success)}
+.inp-box.err{border-color:var(--ui-danger)}
+.inp-lead{display:flex;align-items:center;gap:8px}
+.ic-ok{color:var(--ui-success)}
+.ic-err{color:var(--ui-danger)}
+.ic-pri{color:var(--ui-primary)}
+.ic-muted{color:var(--ui-text-3)}
+.inp-hint{font-size:12px;margin-top:6px;display:flex;align-items:center;gap:5px}
+.inp-hint.ok{color:var(--ui-success)}
+.inp-hint.err{color:var(--ui-danger)}
+.inp-hint.muted{color:var(--ui-text-3)}
+
+.upload-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:stretch}
+.upload-box{border:1.5px dashed var(--ui-border);border-radius:var(--ui-radius-md);background:var(--ui-surface);padding:18px 16px;display:flex;align-items:center;gap:14px}
+.upload-ic{width:42px;height:42px;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--ui-primary);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.upload-ttl{font-size:13px;font-weight:700;color:var(--ui-text)}
+.upload-sub{font-size:12px;color:var(--ui-text-3);margin-top:2px}
+.file-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:var(--ui-radius-md);border:1px solid var(--ui-border);background:var(--ui-bg)}
+.file-l{display:flex;align-items:center;gap:10px;min-width:0}
+.file-name{font-size:13px;font-weight:600;color:var(--ui-text)}
+.file-sz{font-size:11px;color:var(--ui-text-3);margin-top:2px}
+.file-del{width:26px;height:26px;border-radius:var(--ui-radius-full);background:var(--kit-surface-2);color:var(--ui-text-3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+.form-foot{padding-top:16px;border-top:1px solid var(--ui-border);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.agree-row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ui-text-2)}
+.chk-on{width:18px;height:18px;border-radius:4px;background:var(--ui-primary);color:var(--ui-on-primary);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.link-txt{color:var(--ui-primary);font-weight:600}
+.btn-group{display:flex;align-items:center;gap:10px}
+.btn{height:42px;padding:0 20px;border-radius:var(--ui-radius-sm);font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent}
+.btn-sec{background:var(--ui-bg);border-color:var(--ui-border);color:var(--ui-text)}
+.btn-pri{background:var(--ui-primary);color:var(--ui-on-primary)}
+
+/* Right Rail Cards */
+.rail-card{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);padding:20px;display:flex;flex-direction:column;gap:12px}
+.rail-card.highlight{border:1.5px solid var(--ui-primary)}
+.rail-hd{display:flex;align-items:center;justify-content:space-between}
+.rail-ttl{font-size:15px;font-weight:700;color:var(--ui-text);display:flex;align-items:center;gap:6px}
+.rail-ttl .ic{color:var(--ui-primary)}
+.illus-box{display:flex;justify-content:center;padding:4px 0;color:var(--ui-text-2)}
+.rail-desc{font-size:12px;line-height:18px;color:var(--ui-text-3);text-align:center}
+.order-bar{padding:10px 12px;border-radius:var(--ui-radius-sm);background:var(--ui-surface);border:1px solid var(--ui-border);display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.order-id{font-weight:700;color:var(--ui-text)}
+.copy-btn{display:inline-flex;align-items:center;gap:4px;color:var(--ui-primary);font-weight:600}
+.sec-list{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:var(--ui-radius-sm);background:var(--ui-surface);border:1px solid var(--ui-border)}
+.sec-item{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ui-text-2)}
+.sec-item .ic{color:var(--ui-success)}
+.empty-btn{height:36px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-surface);color:var(--ui-text-2);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="brand">
+    <div class="brand-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="18" height="18" class="ic" aria-hidden="true">
+  <path fill-rule="evenodd" d="M12 2.25 4.25 5.35v6.15c0 5.15 3.3 8.9 7.75 10.25 4.45-1.35 7.75-5.1 7.75-10.25V5.35L12 2.25Zm3.85 6.8a.9.9 0 0 1 0 1.27l-4.4 4.4a.9.9 0 0 1-1.27 0l-2.03-2.03a.9.9 0 1 1 1.27-1.27l1.4 1.39 3.76-3.76a.9.9 0 0 1 1.27 0Z"/>
+</svg></div>
+    <span class="brand-name">慧约 HealthPass</span>
+    <span class="brand-tag">预约与实名核验</span>
+  </div>
+  <nav class="nav-links">
+    <span>首页总览</span>
+    <span class="on">在线预约表单</span>
+    <span>我的预约</span>
+    <span>报告查询</span>
+  </nav>
+  <div class="nav-right">
+    <div class="icon-btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18" class="ic" aria-hidden="true">
+  <circle cx="12" cy="12" r="9"/>
+  <path d="M9.5 9.25a2.6 2.6 0 0 1 5.05.85c0 1.65-2.55 2.15-2.55 3.4"/>
+  <path d="M12 16.5h.01"/>
+</svg></div>
+    <div class="icon-btn"><svg
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ width="18" height="18" class="ic" aria-hidden="true">
+  <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+  <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
+</svg></div>
+    <div class="avatar">林</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Progress + Stepper Header -->
+  <section class="hero-bar">
+    <div>
+      <div class="hero-ttl">预约登记与实名核验流程</div>
+      <div class="hero-sub">请完善就诊科室、时段与实名证件信息，提交后即时锁号</div>
+      <div class="prog-box">
+        <div class="prog-meta"><span>当前表单完成度</span><span class="prog-pct">75% · 第 3 / 4 步</span></div>
+        <div class="prog-track"><div class="prog-fill"></div></div>
+      </div>
+    </div>
+    <div class="stepper">
+      <div class="st-step done">
+        <div class="st-dot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15" class="ic" aria-hidden="true">
+  <path d="M4.5 12.5 9.5 17.5 19.5 6.5"/>
+</svg></div>
+        <div class="st-ttl">1. 基本信息</div>
+        <div class="st-desc">已完成</div>
+      </div>
+      <div class="st-step done">
+        <div class="st-dot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15" class="ic" aria-hidden="true">
+  <path d="M4.5 12.5 9.5 17.5 19.5 6.5"/>
+</svg></div>
+        <div class="st-ttl">2. 预约详情</div>
+        <div class="st-desc">口腔中心 · 12-30</div>
+      </div>
+      <div class="st-step active">
+        <div class="st-dot">3</div>
+        <div class="st-ttl">3. 安全核验</div>
+        <div class="st-desc">正在填写</div>
+      </div>
+      <div class="st-step">
+        <div class="st-dot">4</div>
+        <div class="st-ttl">4. 提交结果</div>
+        <div class="st-desc">等待确认</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <!-- Left Column: Main Form -->
+    <div class="col">
+      <section class="card">
+        <div class="card-hd">
+          <div class="card-ttl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18" class="ic" aria-hidden="true">
+  <path d="M3 6h3M10 6h11M3 12h11M18 12h3M3 18h5M12 18h9"/>
+  <circle cx="8" cy="6" r="2"/>
+  <circle cx="16" cy="12" r="2"/>
+  <circle cx="10" cy="18" r="2"/>
+</svg>预约服务与时间选择</div>
+          <span class="pill">步骤 2–3 联动</span>
+        </div>
+
+        <div class="row-2" style="align-items:end">
+          <div>
+            <div class="field-lbl"><span>服务通道<span class="req">*</span></span></div>
+            <div class="seg">
+              <div class="seg-item on">门诊预约</div>
+              <div class="seg-item">专项体检</div>
+              <div class="seg-item">复诊通道</div>
+            </div>
+          </div>
+          <div>
+            <div class="field-lbl"><span>预约日期与时段<span class="req">*</span></span><span style="font-size:12px;color:var(--ui-success);font-weight:600">余号 4</span></div>
+            <div class="inp-box">
+              <div class="inp-lead">
+                <span class="ic-pri"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" width="16" height="16" class="ic" aria-hidden="true">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z"/>
+</svg></span>
+                <span style="font-weight:600">2026-12-30（周三） 09:30–10:00</span>
+              </div>
+              <span class="ic-muted"><svg
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ width="16" height="16" class="ic" aria-hidden="true">
+  <path d="m9 18 6-6-6-6" />
+</svg></span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="field-lbl"><span>选择就诊科室<span class="req">*</span></span><span style="color:var(--ui-text-3);font-weight:500">支持多科室筛选切换</span></div>
+          <div class="chips">
+            <span class="chip on"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="14" height="14" class="ic" aria-hidden="true">
+  <path d="M4.5 12.5 9.5 17.5 19.5 6.5"/>
+</svg>口腔中心</span>
+            <span class="chip">眼科门诊</span>
+            <span class="chip">心血管科</span>
+            <span class="chip">体检中心</span>
+            <span class="chip">康复理疗</span>
+            <span class="chip">耳鼻喉科</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-hd">
+          <div class="card-ttl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="18" height="18" class="ic" aria-hidden="true">
+  <path fill-rule="evenodd" d="M12 2.25 4.25 5.35v6.15c0 5.15 3.3 8.9 7.75 10.25 4.45-1.35 7.75-5.1 7.75-10.25V5.35L12 2.25Zm3.85 6.8a.9.9 0 0 1 0 1.27l-4.4 4.4a.9.9 0 0 1-1.27 0l-2.03-2.03a.9.9 0 1 1 1.27-1.27l1.4 1.39 3.76-3.76a.9.9 0 0 1 1.27 0Z"/>
+</svg>实名核验与证明附件</div>
+          <span class="pill pill-ok">端到端加密</span>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <div class="field-lbl"><span>联系手机号<span class="req">*</span></span></div>
+            <div class="inp-box ok">
+              <span>138 0013 8000</span>
+              <span class="ic-ok"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="18" height="18" class="ic" aria-hidden="true">
+  <path fill-rule="evenodd" d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19Zm4.15 6.35a.9.9 0 0 1 0 1.27l-4.7 4.7a.9.9 0 0 1-1.27 0l-2.33-2.33a.9.9 0 1 1 1.27-1.27l1.7 1.69 4.06-4.06a.9.9 0 0 1 1.27 0Z"/>
+</svg></span>
+            </div>
+            <div class="inp-hint ok"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="14" height="14" class="ic" aria-hidden="true">
+  <path d="M4.5 12.5 9.5 17.5 19.5 6.5"/>
+</svg>手机号已完成短信归属校验</div>
+          </div>
+
+          <div>
+            <div class="field-lbl"><span>身份证件号<span class="req">*</span></span></div>
+            <div class="inp-box err">
+              <span>3101041995081234</span>
+              <span class="ic-err"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18" class="ic" aria-hidden="true">
+  <path d="M10.29 3.86 2.82 17a2 2 0 0 0 1.71 3h14.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/>
+  <path d="M12 9v4"/>
+  <path d="M12 16.5h.01"/>
+</svg></span>
+            </div>
+            <div class="inp-hint err"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="14" height="14" class="ic" aria-hidden="true">
+  <circle cx="12" cy="12" r="9"/>
+  <path d="M12 16v-4"/>
+  <path d="M12 8h.01"/>
+</svg>证件号长度不足 18 位，请核对后重试</div>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <div class="field-lbl"><span>查询核验口令<span class="req">*</span></span><span style="color:var(--ui-text-3);font-weight:500">6–16 位字母数字</span></div>
+            <div class="inp-box">
+              <div class="inp-lead">
+                <span class="ic-muted"><svg
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ width="16" height="16" class="ic" aria-hidden="true">
+  <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+</svg></span>
+                <span>••••••••••</span>
+              </div>
+              <span class="ic-muted"><svg
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ width="18" height="18" class="ic" aria-hidden="true">
+  <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49" />
+  <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />
+  <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" />
+  <path d="m2 2 20 20" />
+</svg></span>
+            </div>
+            <div class="inp-hint muted"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="13" height="13" class="ic" aria-hidden="true">
+  <circle cx="12" cy="12" r="9"/>
+  <path d="M12 16v-4"/>
+  <path d="M12 8h.01"/>
+</svg>用于后续自助查询报告与修改预约</div>
+          </div>
+
+          <div>
+            <div class="field-lbl"><span>就诊人姓名<span class="req">*</span></span></div>
+            <div class="inp-box">
+              <div class="inp-lead">
+                <span class="ic-muted"><svg
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ width="16" height="16" class="ic" aria-hidden="true">
+  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+  <circle cx="12" cy="7" r="4" />
+</svg></span>
+                <span>林知遥</span>
+              </div>
+              <span class="ic-ok"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16" class="ic" aria-hidden="true">
+  <path d="M4.5 12.5 9.5 17.5 19.5 6.5"/>
+</svg></span>
+            </div>
+            <div class="inp-hint muted"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="13" height="13" class="ic" aria-hidden="true">
+  <circle cx="12" cy="12" r="9"/>
+  <path d="M12 7v5l3.5 2"/>
+</svg>与医保实名档案一致</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="field-lbl"><span>过往病历 / 检查单附件</span><span style="color:var(--ui-text-3);font-weight:500">选填 · JPG/PNG/PDF ≤ 10MB</span></div>
+          <div class="upload-grid">
+            <div class="upload-box">
+              <div class="upload-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20" class="ic" aria-hidden="true">
+  <path d="M12 3v12"/>
+  <path d="m7 8 5-5 5 5"/>
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+</svg></div>
+              <div>
+                <div class="upload-ttl">拖拽文件到此处，或点击选择</div>
+                <div class="upload-sub">最多上传 3 份，系统将自动进行隐私脱敏检测</div>
+              </div>
+            </div>
+            <div class="file-row">
+              <div class="file-l">
+                <span class="ic-pri"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18" class="ic" aria-hidden="true">
+  <path d="m20.44 11.05-8.49 8.49a5.5 5.5 0 0 1-7.78-7.78l8.49-8.49a3.5 3.5 0 0 1 4.95 4.95l-8.49 8.49a1.5 1.5 0 0 1-2.12-2.12l7.78-7.78"/>
+</svg></span>
+                <div>
+                  <div class="file-name">2026年度口腔全景片报告.pdf</div>
+                  <div class="file-sz">2.4 MB · 已通过脱敏校验</div>
+                </div>
+              </div>
+              <div class="file-del"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="14" height="14" class="ic" aria-hidden="true">
+  <path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/>
+</svg></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-foot">
+          <div class="agree-row">
+            <div class="chk-on"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="12" height="12" class="ic" aria-hidden="true">
+  <path d="M4.5 12.5 9.5 17.5 19.5 6.5"/>
+</svg></div>
+            <span>我已阅读并同意 <span class="link-txt">《预约服务须知》</span> 与 <span class="link-txt">《个人健康信息保护政策》</span></span>
+          </div>
+          <div class="btn-group">
+            <div class="btn btn-sec"><svg
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+ width="15" height="15" class="ic" aria-hidden="true">
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg>上一步</div>
+            <div class="btn btn-pri"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16" class="ic" aria-hidden="true">
+  <path d="M12 2.5 4.5 5.5v6c0 5.05 3.2 8.72 7.5 10 4.3-1.28 7.5-4.95 7.5-10v-6L12 2.5Z"/>
+  <path d="m9 12 2 2 4-4"/>
+</svg>确认并提交预约</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Right Rail: 3 New Illustrations + Status States -->
+    <aside class="col">
+      <section class="rail-card">
+        <div class="rail-hd">
+          <div class="rail-ttl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="16" height="16" class="ic" aria-hidden="true">
+  <path fill-rule="evenodd" d="M5.5 10.5h13A2.5 2.5 0 0 1 21 13v6a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 19v-6a2.5 2.5 0 0 1 2.5-2.5Zm6.5 3.1a1.6 1.6 0 0 0-.85 2.95v1.35a.85.85 0 0 0 1.7 0v-1.35A1.6 1.6 0 0 0 12 13.6Z"/>
+  <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5"/>
+</svg>安全核验保障</div>
+          <span class="pill">步骤 3 说明</span>
+        </div>
+        <div class="illus-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="illus" style="width:210px;max-width:100%;height:auto;display:block">
+  <title>Security verification</title>
+  <desc>A central security shield containing a padlock, connected by dashed lines to a verification code card on the left and a verified user identity card on the right.</desc>
+  <path d="M64 308H416M104 320h44M332 320h44"/>
+  <path d="M240 84l64 24v56c0 46-27 84-64 102-37-18-64-56-64-102v-56l64-24z"/>
+  <rect x="216" y="160" width="48" height="40" rx="8"/>
+  <path d="M226 160v-14a14 14 0 0 1 28 0v14"/>
+  <circle cx="240" cy="176" r="3" fill="currentColor" stroke="none"/>
+  <path d="M240 179v9"/>
+  <rect x="68" y="138" width="94" height="88" rx="12"/>
+  <path d="M84 156h42"/>
+  <rect x="80" y="170" width="20" height="26" rx="8"/>
+  <rect x="105" y="170" width="20" height="26" rx="8"/>
+  <rect x="130" y="170" width="20" height="26" rx="8"/>
+  <circle cx="90" cy="183" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="115" cy="183" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="140" cy="183" r="2.5" fill="currentColor" stroke="none"/>
+  <path d="M84 210h62"/>
+  <path d="M162 182h14" stroke-dasharray="3 4"/>
+  <rect x="318" y="130" width="94" height="106" rx="12"/>
+  <circle cx="365" cy="160" r="14"/>
+  <path d="M345 186a20 20 0 0 1 40 0"/>
+  <path d="M336 204h58M346 216h38"/>
+  <path d="M304 182h14" stroke-dasharray="3 4"/>
+  <circle cx="388" cy="88" r="18"/>
+  <path d="M380 88l5 5 11-11"/>
+  <path d="M96 86v12M90 92h12"/>
+  <path d="M174 68v12M168 74h12"/>
+  <path d="M326 68v12M320 74h12"/>
+  <path d="M428 164v12M422 170h12"/>
+  <circle cx="52" cy="242" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="144" cy="108" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="426" cy="250" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="240" cy="58" r="3" fill="currentColor" stroke="none"/>
+</svg></div>
+        <div class="sec-list">
+          <div class="sec-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="15" height="15" class="ic" aria-hidden="true">
+  <path fill-rule="evenodd" d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19Zm4.15 6.35a.9.9 0 0 1 0 1.27l-4.7 4.7a.9.9 0 0 1-1.27 0l-2.33-2.33a.9.9 0 1 1 1.27-1.27l1.7 1.69 4.06-4.06a.9.9 0 0 1 1.27 0Z"/>
+</svg><span>实名证件仅作一次性挂号核验</span></div>
+          <div class="sec-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="15" height="15" class="ic" aria-hidden="true">
+  <path fill-rule="evenodd" d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19Zm4.15 6.35a.9.9 0 0 1 0 1.27l-4.7 4.7a.9.9 0 0 1-1.27 0l-2.33-2.33a.9.9 0 1 1 1.27-1.27l1.7 1.69 4.06-4.06a.9.9 0 0 1 1.27 0Z"/>
+</svg><span>上传病历自动水印与脱敏处理</span></div>
+        </div>
+      </section>
+
+      <section class="rail-card highlight">
+        <div class="rail-hd">
+          <div class="rail-ttl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="16" height="16" class="ic" aria-hidden="true">
+  <path fill-rule="evenodd" d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19Zm4.15 6.35a.9.9 0 0 1 0 1.27l-4.7 4.7a.9.9 0 0 1-1.27 0l-2.33-2.33a.9.9 0 1 1 1.27-1.27l1.7 1.69 4.06-4.06a.9.9 0 0 1 1.27 0Z"/>
+</svg>步骤 4 终态预览</div>
+          <span class="pill">审核中</span>
+        </div>
+        <div class="illus-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="illus" style="width:196px;max-width:100%;height:auto;display:block">
+  <title>Form submitted</title>
+  <desc>A mobile form card with three completed checklist rows and a primary button, paired with a circular success checkmark badge and an under-review clock status card.</desc>
+  <path d="M48 232H312M76 242h32M252 242h32"/>
+  <rect x="74" y="58" width="122" height="162" rx="16"/>
+  <path d="M121 72h28"/>
+  <circle cx="98" cy="100" r="7"/>
+  <path d="M95 100l2 2 4-4"/>
+  <path d="M114 97h62M114 105h42"/>
+  <circle cx="98" cy="130" r="7"/>
+  <path d="M95 130l2 2 4-4"/>
+  <path d="M114 127h56M114 135h46"/>
+  <circle cx="98" cy="160" r="7"/>
+  <path d="M95 160l2 2 4-4"/>
+  <path d="M114 157h52M114 165h36"/>
+  <rect x="92" y="184" width="86" height="22" rx="8"/>
+  <path d="M118 195h34"/>
+  <circle cx="256" cy="94" r="28"/>
+  <path d="M244 94l8 8 16-17"/>
+  <path d="M256 54v6M296 94h-6M216 94h6"/>
+  <rect x="214" y="144" width="86" height="76" rx="12"/>
+  <circle cx="236" cy="170" r="10"/>
+  <path d="M236 165v5l3 2"/>
+  <path d="M254 166h32M254 174h22"/>
+  <rect x="226" y="194" width="62" height="12" rx="8"/>
+  <path d="M234 200h28"/>
+  <circle cx="272" cy="200" r="2.5" fill="currentColor" stroke="none"/>
+  <path d="M50 86v12M44 92h12"/>
+  <path d="M312 66v12M306 72h12"/>
+  <path d="M210 48v10M205 53h10"/>
+  <circle cx="48" cy="178" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="316" cy="166" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="206" cy="128" r="3" fill="currentColor" stroke="none"/>
+</svg></div>
+        <div class="rail-desc">预约提交后预计 5 分钟内完成号源锁定，并发送短信回执。</div>
+        <div class="order-bar">
+          <span style="color:var(--ui-text-3)">预约单号</span>
+          <span class="order-id">HP-20261230-0842</span>
+          <span class="copy-btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="14" height="14" class="ic" aria-hidden="true">
+  <rect x="9" y="9" width="12" height="12" rx="2"/>
+  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+</svg>复制</span>
+        </div>
+      </section>
+
+      <section class="rail-card">
+        <div class="rail-hd">
+          <div class="rail-ttl"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" width="16" height="16" class="ic" aria-hidden="true">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z"/>
+</svg>历史预约记录</div>
+          <span style="font-size:12px;color:var(--ui-text-3)">0 条</span>
+        </div>
+        <div class="illus-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="illus" style="width:190px;max-width:100%;height:auto;display:block">
+  <title>Empty appointments</title>
+  <desc>A desk calendar with date slots including one dashed empty slot with a plus icon, flanked by a reservation ticket stub on the left and a floating clock badge on the right.</desc>
+  <path d="M64 308H416M104 320h44M332 320h44"/>
+  <rect x="164" y="102" width="160" height="186" rx="16"/>
+  <path d="M206 86v16M282 86v16"/>
+  <circle cx="206" cy="120" r="4"/>
+  <circle cx="282" cy="120" r="4"/>
+  <path d="M226 120h36"/>
+  <path d="M164 138H324"/>
+  <rect x="184" y="154" width="32" height="32" rx="8"/>
+  <path d="M194 170h12"/>
+  <rect x="228" y="154" width="32" height="32" rx="8"/>
+  <path d="M238 170h12"/>
+  <rect x="272" y="154" width="32" height="32" rx="8"/>
+  <path d="M282 170h12"/>
+  <rect x="184" y="200" width="32" height="32" rx="8"/>
+  <path d="M194 216h12"/>
+  <rect x="228" y="200" width="32" height="32" rx="8" stroke-dasharray="4 4"/>
+  <path d="M244 210v12M238 216h12"/>
+  <rect x="272" y="200" width="32" height="32" rx="8"/>
+  <path d="M282 216h12"/>
+  <path d="M204 256h80M220 268h48"/>
+  <rect x="70" y="164" width="76" height="58" rx="12"/>
+  <path d="M120 172v42" stroke-dasharray="3 4"/>
+  <path d="M84 186h26M84 198h18"/>
+  <circle cx="133" cy="193" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="372" cy="124" r="26"/>
+  <path d="M372 110v14l9 6"/>
+  <path d="M372 104v2M372 142v2M352 124h2M390 124h2"/>
+  <rect x="344" y="186" width="66" height="36" rx="12"/>
+  <circle cx="360" cy="204" r="5"/>
+  <path d="M372 200h26M372 208h18"/>
+  <path d="M96 96v12M90 102h12"/>
+  <path d="M156 66v10M151 71h10"/>
+  <path d="M332 66v12M326 72h12"/>
+  <path d="M424 166v12M418 172h12"/>
+  <circle cx="58" cy="244" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="134" cy="134" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="418" cy="252" r="3" fill="currentColor" stroke="none"/>
+</svg></div>
+        <div class="rail-desc">当前暂无历史预约记录，完成本次表单提交后将自动归档至此处。</div>
+        <div class="empty-btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="14" height="14" class="ic" aria-hidden="true">
+  <circle cx="12" cy="12" r="9"/>
+  <path d="M12 16v-4"/>
+  <path d="M12 8h.01"/>
+</svg>查看预约规则与改签说明</div>
+      </section>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>badge filter-chips (app 360x40)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:24px;font-family:var(--ui-font)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+
+.fc-grid{display:grid;grid-template-columns:repeat(2,360px);gap:24px}
+.fc-block{display:grid;gap:8px}
+.fc-row{width:360px;min-height:40px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fc-chip{height:34px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;border-radius:var(--ui-radius-full);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2);font:500 13px/18px var(--ui-font);cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.fc-chip:focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}
+.fc-chip:hover,.fc-chip.is-hover{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.fc-chip:active,.fc-chip.is-press{background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.fc-chip.is-selected{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.fc-chip.is-selected:hover,.fc-chip.is-selected.is-hover{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.fc-chip.is-selected:active,.fc-chip.is-selected.is-press{background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary)}
+.fc-chip:disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+
+</style></head>
+<body>
+<!-- 自创 App 筛选胶囊组（360x40，选中主色/未选描边）：只用 --ui-* 令牌，纯透明 body，亮暗两版与四态完整 -->
+<div class="board">
+<section class="theme">
+<div class="ttl">Light 亮色</div>
+<div class="fc-grid">
+<div class="fc-block"><span class="cap">Default 默认</span><div class="fc-row" role="group" aria-label="筛选标签">
+  <button type="button" class="fc-chip is-selected" aria-pressed="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span>全部</span></button>
+  <button type="button" class="fc-chip" aria-pressed="false"><span>门诊预约</span></button>
+  <button type="button" class="fc-chip" aria-pressed="false"><span>餐饮订座</span></button>
+  <button type="button" class="fc-chip" aria-pressed="false"><span>出行接送</span></button>
+</div></div>
+<div class="fc-block"><span class="cap">Hover 悬停</span><div class="fc-row" role="group" aria-label="筛选标签">
+  <button type="button" class="fc-chip is-selected is-hover" aria-pressed="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span>全部</span></button>
+  <button type="button" class="fc-chip is-hover" aria-pressed="false"><span>门诊预约</span></button>
+  <button type="button" class="fc-chip is-hover" aria-pressed="false"><span>餐饮订座</span></button>
+  <button type="button" class="fc-chip is-hover" aria-pressed="false"><span>出行接送</span></button>
+</div></div>
+<div class="fc-block"><span class="cap">Pressed 按下</span><div class="fc-row" role="group" aria-label="筛选标签">
+  <button type="button" class="fc-chip is-selected is-press" aria-pressed="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span>全部</span></button>
+  <button type="button" class="fc-chip is-press" aria-pressed="false"><span>门诊预约</span></button>
+  <button type="button" class="fc-chip is-press" aria-pressed="false"><span>餐饮订座</span></button>
+  <button type="button" class="fc-chip is-press" aria-pressed="false"><span>出行接送</span></button>
+</div></div>
+<div class="fc-block"><span class="cap">Disabled 禁用</span><div class="fc-row" role="group" aria-label="筛选标签">
+  <button type="button" class="fc-chip is-selected" aria-pressed="true" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span>全部</span></button>
+  <button type="button" class="fc-chip" aria-pressed="false" disabled><span>门诊预约</span></button>
+  <button type="button" class="fc-chip" aria-pressed="false" disabled><span>餐饮订座</span></button>
+  <button type="button" class="fc-chip" aria-pressed="false" disabled><span>出行接送</span></button>
+</div></div>
+</div>
+</section>
+<section class="theme dark">
+<div class="ttl">Dark 暗色</div>
+<div class="fc-grid">
+<div class="fc-block"><span class="cap">Default 默认</span><div class="fc-row" role="group" aria-label="筛选标签">
+  <button type="button" class="fc-chip is-selected" aria-pressed="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span>全部</span></button>
+  <button type="button" class="fc-chip" aria-pressed="false"><span>门诊预约</span></button>
+  <button type="button" class="fc-chip" aria-pressed="false"><span>餐饮订座</span></button>
+  <button type="button" class="fc-chip" aria-pressed="false"><span>出行接送</span></button>
+</div></div>
+<div class="fc-block"><span class="cap">Hover 悬停</span><div class="fc-row" role="group" aria-label="筛选标签">
+  <button type="button" class="fc-chip is-selected is-hover" aria-pressed="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span>全部</span></button>
+  <button type="button" class="fc-chip is-hover" aria-pressed="false"><span>门诊预约</span></button>
+  <button type="button" class="fc-chip is-hover" aria-pressed="false"><span>餐饮订座</span></button>
+  <button type="button" class="fc-chip is-hover" aria-pressed="false"><span>出行接送</span></button>
+</div></div>
+<div class="fc-block"><span class="cap">Pressed 按下</span><div class="fc-row" role="group" aria-label="筛选标签">
+  <button type="button" class="fc-chip is-selected is-press" aria-pressed="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span>全部</span></button>
+  <button type="button" class="fc-chip is-press" aria-pressed="false"><span>门诊预约</span></button>
+  <button type="button" class="fc-chip is-press" aria-pressed="false"><span>餐饮订座</span></button>
+  <button type="button" class="fc-chip is-press" aria-pressed="false"><span>出行接送</span></button>
+</div></div>
+<div class="fc-block"><span class="cap">Disabled 禁用</span><div class="fc-row" role="group" aria-label="筛选标签">
+  <button type="button" class="fc-chip is-selected" aria-pressed="true" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span>全部</span></button>
+  <button type="button" class="fc-chip" aria-pressed="false" disabled><span>门诊预约</span></button>
+  <button type="button" class="fc-chip" aria-pressed="false" disabled><span>餐饮订座</span></button>
+  <button type="button" class="fc-chip" aria-pressed="false" disabled><span>出行接送</span></button>
+</div></div>
+</div>
+</section>
+</div>
+</body></html>

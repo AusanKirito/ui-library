@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="360" height="270" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Form submitted</title>
+  <desc>A mobile form card with three completed checklist rows and a primary button, paired with a circular success checkmark badge and an under-review clock status card.</desc>
+  <path d="M48 232H312M76 242h32M252 242h32"/>
+  <rect x="74" y="58" width="122" height="162" rx="16"/>
+  <path d="M121 72h28"/>
+  <circle cx="98" cy="100" r="7"/>
+  <path d="M95 100l2 2 4-4"/>
+  <path d="M114 97h62M114 105h42"/>
+  <circle cx="98" cy="130" r="7"/>
+  <path d="M95 130l2 2 4-4"/>
+  <path d="M114 127h56M114 135h46"/>
+  <circle cx="98" cy="160" r="7"/>
+  <path d="M95 160l2 2 4-4"/>
+  <path d="M114 157h52M114 165h36"/>
+  <rect x="92" y="184" width="86" height="22" rx="8"/>
+  <path d="M118 195h34"/>
+  <circle cx="256" cy="94" r="28"/>
+  <path d="M244 94l8 8 16-17"/>
+  <path d="M256 54v6M296 94h-6M216 94h6"/>
+  <rect x="214" y="144" width="86" height="76" rx="12"/>
+  <circle cx="236" cy="170" r="10"/>
+  <path d="M236 165v5l3 2"/>
+  <path d="M254 166h32M254 174h22"/>
+  <rect x="226" y="194" width="62" height="12" rx="8"/>
+  <path d="M234 200h28"/>
+  <circle cx="272" cy="200" r="2.5" fill="currentColor" stroke="none"/>
+  <path d="M50 86v12M44 92h12"/>
+  <path d="M312 66v12M306 72h12"/>
+  <path d="M210 48v10M205 53h10"/>
+  <circle cx="48" cy="178" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="316" cy="166" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="206" cy="128" r="3" fill="currentColor" stroke="none"/>
+</svg>

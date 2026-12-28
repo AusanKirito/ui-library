@@ -1,0 +1,110 @@
+{
+  "current_stage": "components",
+  "last_completed_stage": "icons",
+  "last_run_at": "2026-12-28T23:33:08+0800",
+  "cycle_order": [
+    "collect",
+    "icons",
+    "components",
+    "illustrations",
+    "showcase"
+  ],
+  "last_github_push_date": null,
+  "history": [
+    {
+      "stage": "icons",
+      "completed_at": "2026-12-28T16:00:16+0800",
+      "added_count": 20,
+      "total_assets": 188,
+      "preview": "_previews/sheet_selfmade-icons_2026-12-28.png"
+    },
+    {
+      "stage": "components",
+      "completed_at": "2026-12-28T17:27:02+0800",
+      "added_count": 5,
+      "total_assets": 193,
+      "previews": [
+        "_previews/sheet_selfmade-components_2026-12-28_light.png",
+        "_previews/sheet_selfmade-components_2026-12-28_dark.png"
+      ],
+      "items": [
+        "nav_stepper-horizontal_modern_app_360x64",
+        "input_date-picker_modern_app_360x56",
+        "input_validation-states_modern_app_360x140",
+        "badge_filter-chips_modern_app_360x40",
+        "progress_linear_modern_web_auto"
+      ]
+    },
+    {
+      "stage": "illustrations",
+      "completed_at": "2026-12-28T19:03:25+0800",
+      "added_count": 3,
+      "total_assets": 196,
+      "preview": "_previews/sheet_selfmade-illustrations_2026-12-28.png",
+      "items": [
+        "illustration_form-submitted_line_app_360x270",
+        "illustration_security-verify_line_both_480x360",
+        "illustration_empty-appointment_line_both_480x360"
+      ]
+    },
+    {
+      "stage": "showcase",
+      "completed_at": "2026-12-28T20:28:50+0800",
+      "showcase_type": "App 表单流程",
+      "dir": "05-showcase/2026-12-28/",
+      "qa_checked": 38,
+      "qa_issues_fixed": 0,
+      "total_assets": 196,
+      "previews": [
+        "05-showcase/2026-12-28/form_app_390.png",
+        "05-showcase/2026-12-28/form_web_1440.png"
+      ]
+    },
+    {
+      "stage": "collect",
+      "completed_at": "2026-12-28T22:02:55+0800",
+      "added_count": 8,
+      "total_assets": 204,
+      "preview": "_previews/sheet_collect_2026-12-28_r2.png",
+      "items": [
+        "input_otp-code_modern_app_360x56",
+        "input_password-toggle_modern_app_360x56",
+        "icon_phone_line_both_24",
+        "icon_id-card_line_both_24",
+        "icon_scan-face_line_both_24",
+        "icon_calendar-check_line_both_24",
+        "icon_timer_line_both_24",
+        "icon_file-check_line_both_24"
+      ]
+    },
+    {
+      "stage": "icons",
+      "completed_at": "2026-12-28T23:33:08+0800",
+      "added_count": 20,
+      "total_assets": 224,
+      "preview": "_previews/sheet_selfmade-icons_2026-12-28_r2.png",
+      "items": [
+        "icon_microphone_line_both_24",
+        "icon_video_line_both_24",
+        "icon_music_line_both_24",
+        "icon_headphones_line_both_24",
+        "icon_car_line_both_24",
+        "icon_plane_line_both_24",
+        "icon_phone_fill_both_24",
+        "icon_id-card_fill_both_24",
+        "icon_scan-face_fill_both_24",
+        "icon_calendar-check_fill_both_24",
+        "icon_timer_fill_both_24",
+        "icon_file-check_fill_both_24",
+        "icon_microphone_fill_both_24",
+        "icon_video_fill_both_24",
+        "icon_music_fill_both_24",
+        "icon_headphones_fill_both_24",
+        "icon_car_fill_both_24",
+        "icon_plane_fill_both_24",
+        "icon_coffee_fill_both_24",
+        "icon_medical-cross_fill_both_24"
+      ]
+    }
+  ]
+}

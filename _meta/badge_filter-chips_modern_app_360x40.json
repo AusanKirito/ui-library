@@ -1,0 +1,51 @@
+{
+  "name": "badge_filter-chips_modern_app_360x40",
+  "type": "badge",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "通用",
+    "表单",
+    "医疗",
+    "餐饮",
+    "出行"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "筛选胶囊",
+    "标签选择",
+    "filter-chips",
+    "chips",
+    "badge",
+    "app"
+  ],
+  "file": "02-components/feedback/badge_filter-chips_modern_app_360x40.html",
+  "size": "360x40",
+  "format": "html",
+  "collected_at": "2026-12-28",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/badge_filter-chips_modern_app_360x40.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-28 轮转 components）；补缺口 P1-4：App 360px 宽筛选胶囊组（选中主色/未选描边），覆盖门诊预约/餐饮订座/出行接送低覆盖场景，四态与亮暗双版完整，body 纯透明，只用 --ui-* 变量。"
+}

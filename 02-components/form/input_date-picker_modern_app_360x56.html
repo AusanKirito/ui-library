@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>input date-picker (app 360x56)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:24px;font-family:var(--ui-font)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+
+.dp-grid{display:grid;grid-template-columns:repeat(2,360px);gap:24px}
+.dp-block{display:grid;gap:8px}
+.dp-field{width:360px;display:grid;gap:6px}
+.dp-label{font:500 12px/16px var(--ui-font);color:var(--ui-text-2)}
+.dp-btn{width:360px;height:56px;padding:0 14px;display:flex;align-items:center;gap:10px;background:var(--ui-bg);border:1.5px solid var(--ui-border);border-radius:var(--ui-radius-md);color:var(--ui-text);font:400 14px/20px var(--ui-font);text-align:left;cursor:pointer;transition:background-color .15s,border-color .15s}
+.dp-btn:focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}
+.dp-ico{display:inline-flex;color:var(--ui-text-3);flex:none}
+.dp-val{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dp-val.is-placeholder{color:var(--ui-text-3)}
+.dp-caret{display:inline-flex;color:var(--ui-text-3);flex:none}
+.dp-btn:hover,.dp-btn.is-hover{background:var(--ui-hover-bg);border-color:var(--ui-primary)}
+.dp-btn:hover .dp-ico,.dp-btn.is-hover .dp-ico{color:var(--ui-primary)}
+.dp-btn:active,.dp-btn.is-press{background:var(--ui-press-bg);border-color:var(--ui-primary-press)}
+.dp-btn:active .dp-ico,.dp-btn.is-press .dp-ico{color:var(--ui-primary-press)}
+.dp-btn.is-error{border-color:var(--ui-danger)}
+.dp-btn.is-error .dp-ico{color:var(--ui-danger)}
+.dp-hint{display:flex;align-items:center;gap:4px;font:400 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.dp-hint.is-error{color:var(--ui-danger)}
+.dp-btn:disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.dp-btn:disabled .dp-ico,.dp-btn:disabled .dp-caret,.dp-btn:disabled .dp-val{color:var(--ui-disabled-fg)}
+
+</style></head>
+<body>
+<!-- 自创 App 日期/时间输入触发器（360x56）：含日历图标、占位/已选/错误校验态，只用 --ui-* 令牌，纯透明 body，亮暗两版与四态完整 -->
+<div class="board">
+<section class="theme">
+<div class="ttl">Light 亮色</div>
+<div class="dp-grid">
+
+<div class="dp-block"><span class="cap">Default 默认（占位态）</span><div class="dp-field">
+  <span class="dp-label">预约日期</span>
+  <button type="button" class="dp-btn">
+    <span class="dp-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+    <span class="dp-val is-placeholder">请选择预约日期与时段</span>
+    <span class="dp-caret"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+  </button>
+  <span class="dp-hint">支持未来 30 天内预约</span>
+</div></div>
+
+<div class="dp-block"><span class="cap">Hover 悬停（已选态）</span><div class="dp-field">
+  <span class="dp-label">预约日期</span>
+  <button type="button" class="dp-btn is-hover">
+    <span class="dp-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+    <span class="dp-val">2026-12-30  14:00 - 15:00</span>
+    <span class="dp-caret"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+  </button>
+  <span class="dp-hint">已选工作日下午时段</span>
+</div></div>
+
+<div class="dp-block"><span class="cap">Pressed 按下（含错误校验示例）</span><div class="dp-field">
+  <span class="dp-label">预约日期</span>
+  <button type="button" class="dp-btn is-press is-error">
+    <span class="dp-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+    <span class="dp-val">2026-12-20（已过期）</span>
+    <span class="dp-caret"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+  </button>
+  <span class="dp-hint is-error"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>请选择今天或之后的日期</span>
+</div></div>
+
+<div class="dp-block"><span class="cap">Disabled 禁用</span><div class="dp-field">
+  <span class="dp-label">预约日期</span>
+  <button type="button" class="dp-btn" disabled>
+    <span class="dp-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+    <span class="dp-val">2026-12-30  14:00 - 15:00</span>
+    <span class="dp-caret"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+  </button>
+  <span class="dp-hint">当前步骤暂不可修改日期</span>
+</div></div>
+</div>
+</section>
+<section class="theme dark">
+<div class="ttl">Dark 暗色</div>
+<div class="dp-grid">
+
+<div class="dp-block"><span class="cap">Default 默认（占位态）</span><div class="dp-field">
+  <span class="dp-label">预约日期</span>
+  <button type="button" class="dp-btn">
+    <span class="dp-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+    <span class="dp-val is-placeholder">请选择预约日期与时段</span>
+    <span class="dp-caret"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+  </button>
+  <span class="dp-hint">支持未来 30 天内预约</span>
+</div></div>
+
+<div class="dp-block"><span class="cap">Hover 悬停（已选态）</span><div class="dp-field">
+  <span class="dp-label">预约日期</span>
+  <button type="button" class="dp-btn is-hover">
+    <span class="dp-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+    <span class="dp-val">2026-12-30  14:00 - 15:00</span>
+    <span class="dp-caret"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+  </button>
+  <span class="dp-hint">已选工作日下午时段</span>
+</div></div>
+
+<div class="dp-block"><span class="cap">Pressed 按下（含错误校验示例）</span><div class="dp-field">
+  <span class="dp-label">预约日期</span>
+  <button type="button" class="dp-btn is-press is-error">
+    <span class="dp-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+    <span class="dp-val">2026-12-20（已过期）</span>
+    <span class="dp-caret"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+  </button>
+  <span class="dp-hint is-error"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>请选择今天或之后的日期</span>
+</div></div>
+
+<div class="dp-block"><span class="cap">Disabled 禁用</span><div class="dp-field">
+  <span class="dp-label">预约日期</span>
+  <button type="button" class="dp-btn" disabled>
+    <span class="dp-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+    <span class="dp-val">2026-12-30  14:00 - 15:00</span>
+    <span class="dp-caret"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+  </button>
+  <span class="dp-hint">当前步骤暂不可修改日期</span>
+</div></div>
+</div>
+</section>
+</div>
+</body></html>

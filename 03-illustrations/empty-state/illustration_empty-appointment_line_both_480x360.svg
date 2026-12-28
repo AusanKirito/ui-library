@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Empty appointments</title>
+  <desc>A desk calendar with date slots including one dashed empty slot with a plus icon, flanked by a reservation ticket stub on the left and a floating clock badge on the right.</desc>
+  <path d="M64 308H416M104 320h44M332 320h44"/>
+  <rect x="164" y="102" width="160" height="186" rx="16"/>
+  <path d="M206 86v16M282 86v16"/>
+  <circle cx="206" cy="120" r="4"/>
+  <circle cx="282" cy="120" r="4"/>
+  <path d="M226 120h36"/>
+  <path d="M164 138H324"/>
+  <rect x="184" y="154" width="32" height="32" rx="8"/>
+  <path d="M194 170h12"/>
+  <rect x="228" y="154" width="32" height="32" rx="8"/>
+  <path d="M238 170h12"/>
+  <rect x="272" y="154" width="32" height="32" rx="8"/>
+  <path d="M282 170h12"/>
+  <rect x="184" y="200" width="32" height="32" rx="8"/>
+  <path d="M194 216h12"/>
+  <rect x="228" y="200" width="32" height="32" rx="8" stroke-dasharray="4 4"/>
+  <path d="M244 210v12M238 216h12"/>
+  <rect x="272" y="200" width="32" height="32" rx="8"/>
+  <path d="M282 216h12"/>
+  <path d="M204 256h80M220 268h48"/>
+  <rect x="70" y="164" width="76" height="58" rx="12"/>
+  <path d="M120 172v42" stroke-dasharray="3 4"/>
+  <path d="M84 186h26M84 198h18"/>
+  <circle cx="133" cy="193" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="372" cy="124" r="26"/>
+  <path d="M372 110v14l9 6"/>
+  <path d="M372 104v2M372 142v2M352 124h2M390 124h2"/>
+  <rect x="344" y="186" width="66" height="36" rx="12"/>
+  <circle cx="360" cy="204" r="5"/>
+  <path d="M372 200h26M372 208h18"/>
+  <path d="M96 96v12M90 102h12"/>
+  <path d="M156 66v10M151 71h10"/>
+  <path d="M332 66v12M326 72h12"/>
+  <path d="M424 166v12M418 172h12"/>
+  <circle cx="58" cy="244" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="134" cy="134" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="418" cy="252" r="3" fill="currentColor" stroke="none"/>
+</svg>

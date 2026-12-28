@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Security verification</title>
+  <desc>A central security shield containing a padlock, connected by dashed lines to a verification code card on the left and a verified user identity card on the right.</desc>
+  <path d="M64 308H416M104 320h44M332 320h44"/>
+  <path d="M240 84l64 24v56c0 46-27 84-64 102-37-18-64-56-64-102v-56l64-24z"/>
+  <rect x="216" y="160" width="48" height="40" rx="8"/>
+  <path d="M226 160v-14a14 14 0 0 1 28 0v14"/>
+  <circle cx="240" cy="176" r="3" fill="currentColor" stroke="none"/>
+  <path d="M240 179v9"/>
+  <rect x="68" y="138" width="94" height="88" rx="12"/>
+  <path d="M84 156h42"/>
+  <rect x="80" y="170" width="20" height="26" rx="8"/>
+  <rect x="105" y="170" width="20" height="26" rx="8"/>
+  <rect x="130" y="170" width="20" height="26" rx="8"/>
+  <circle cx="90" cy="183" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="115" cy="183" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="140" cy="183" r="2.5" fill="currentColor" stroke="none"/>
+  <path d="M84 210h62"/>
+  <path d="M162 182h14" stroke-dasharray="3 4"/>
+  <rect x="318" y="130" width="94" height="106" rx="12"/>
+  <circle cx="365" cy="160" r="14"/>
+  <path d="M345 186a20 20 0 0 1 40 0"/>
+  <path d="M336 204h58M346 216h38"/>
+  <path d="M304 182h14" stroke-dasharray="3 4"/>
+  <circle cx="388" cy="88" r="18"/>
+  <path d="M380 88l5 5 11-11"/>
+  <path d="M96 86v12M90 92h12"/>
+  <path d="M174 68v12M168 74h12"/>
+  <path d="M326 68v12M320 74h12"/>
+  <path d="M428 164v12M422 170h12"/>
+  <circle cx="52" cy="242" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="144" cy="108" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="426" cy="250" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="240" cy="58" r="3" fill="currentColor" stroke="none"/>
+</svg>

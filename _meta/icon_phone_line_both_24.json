@@ -1,0 +1,37 @@
+{
+  "name": "icon_phone_line_both_24",
+  "type": "icon",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "通用",
+    "表单",
+    "医疗"
+  ],
+  "color": "currentColor",
+  "source": "Lucide",
+  "source_url": "https://github.com/lucide-icons/lucide/blob/89204a69c8cfa63369fdf300cd89540144ec69be/icons/phone.svg",
+  "license": "ISC",
+  "tags": [
+    "电话",
+    "手机号",
+    "联系方式",
+    "验证码",
+    "phone",
+    "tel",
+    "contact"
+  ],
+  "file": "01-icons/line/icon_phone_line_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "license_url": "https://github.com/lucide-icons/lucide/blob/89204a69c8cfa63369fdf300cd89540144ec69be/LICENSE",
+  "source_site": "https://lucide.dev",
+  "collected_at": "2026-12-28",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true
+  },
+  "notes": "2026-12-28 collect 第二轮：补缺口 P1（App 表单流程：手机号 / 联系电话字段、短信验证码场景）。描边由上游 2px 统一为 1.5px，其余保持上游；上游文件名 phone.svg。",
+  "stroke_width": 1.5
+}

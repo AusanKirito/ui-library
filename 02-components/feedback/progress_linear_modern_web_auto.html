@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>progress linear (web auto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:24px;font-family:var(--ui-font)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+
+.pg-grid{display:grid;grid-template-columns:repeat(2,420px);gap:24px}
+.pg-block{display:grid;gap:8px}
+.pg-card{width:420px;padding:16px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);display:grid;gap:14px;cursor:pointer;transition:background-color .15s,border-color .15s}
+.pg-card:hover,.pg-card.is-hover{background:var(--ui-hover-bg);border-color:var(--ui-primary)}
+.pg-card:active,.pg-card.is-press{background:var(--ui-press-bg);border-color:var(--ui-primary-press)}
+.pg-card.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);cursor:not-allowed}
+.pg-row{display:grid;gap:6px}
+.pg-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font:500 13px/18px var(--ui-font);color:var(--ui-text)}
+.pg-pct{font:700 12px/16px var(--ui-font);color:var(--ui-text-2);font-variant-numeric:tabular-nums}
+.pg-pct.is-ok{color:var(--ui-success)}
+.pg-pct.is-err{color:var(--ui-danger)}
+.pg-track{width:100%;height:8px;border-radius:var(--ui-radius-full);background:var(--ui-surface);border:1px solid var(--ui-border);overflow:hidden}
+.pg-fill{height:100%;border-radius:var(--ui-radius-full);background:var(--ui-primary)}
+.pg-fill.is-ok{background:var(--ui-success)}
+.pg-fill.is-err{background:var(--ui-danger)}
+.pg-card.is-disabled .pg-head,.pg-card.is-disabled .pg-pct{color:var(--ui-disabled-fg)}
+.pg-card.is-disabled .pg-track{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border)}
+.pg-card.is-disabled .pg-fill{background:var(--ui-disabled-fg)}
+
+</style></head>
+<body>
+<!-- 自创 Web 线性进度条组（带百分比与进行中/成功/错误三态）：只用 --ui-* 令牌，纯透明 body，无半透明阴影，亮暗两版与四态完整 -->
+<div class="board">
+<section class="theme">
+<div class="ttl">Light 亮色</div>
+<div class="pg-grid">
+<div class="pg-block"><span class="cap">Default 默认</span><div class="pg-card" role="group" aria-label="上传与任务进度">
+  <div class="pg-row">
+    <div class="pg-head"><span>资料上传中（进行中）</span><span class="pg-pct">68%</span></div>
+    <div class="pg-track" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"><div class="pg-fill" style="width:68%"></div></div>
+  </div>
+  <div class="pg-row">
+    <div class="pg-head"><span>身份核验已完成（成功）</span><span class="pg-pct is-ok">100%</span></div>
+    <div class="pg-track" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><div class="pg-fill is-ok" style="width:100%"></div></div>
+  </div>
+  <div class="pg-row">
+    <div class="pg-head"><span>附件解析失败（错误）</span><span class="pg-pct is-err">42%</span></div>
+    <div class="pg-track" role="progressbar" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100"><div class="pg-fill is-err" style="width:42%"></div></div>
+  </div>
+</div></div>
+<div class="pg-block"><span class="cap">Hover 悬停</span><div class="pg-card is-hover" role="group" aria-label="上传与任务进度">
+  <div class="pg-row">
+    <div class="pg-head"><span>资料上传中（进行中）</span><span class="pg-pct">68%</span></div>
+    <div class="pg-track" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"><div class="pg-fill" style="width:68%"></div></div>
+  </div>
+  <div class="pg-row">
+    <div class="pg-head"><span>身份核验已完成（成功）</span><span class="pg-pct is-ok">100%</span></div>
+    <div class="pg-track" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><div class="pg-fill is-ok" style="width:100%"></div></div>
+  </div>
+  <div class="pg-row">
+    <div class="pg-head"><span>附件解析失败（错误）</span><span class="pg-pct is-err">42%</span></div>
+    <div class="pg-track" role="progressbar" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100"><div class="pg-fill is-err" style="width:42%"></div></div>
+  </div>
+</div></div>
+<div class="pg-block"><span class="cap">Pressed 按下</span><div class="pg-card is-press" role="group" aria-label="上传与任务进度">
+  <div class="pg-row">
+    <div class="pg-head"><span>资料上传中（进行中）</span><span class="pg-pct">68%</span></div>
+    <div class="pg-track" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"><div class="pg-fill" style="width:68%"></div></div>
+  </div>
+  <div class="pg-row">
+    <div class="pg-head"><span>身份核验已完成（成功）</span><span class="pg-pct is-ok">100%</span></div>
+    <div class="pg-track" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><div class="pg-fill is-ok" style="width:100%"></div></div>
+  </div>
+  <div class="pg-row">
+    <div class="pg-head"><span>附件解析失败（错误）</span><span class="pg-pct is-err">42%</span></div>
+    <div class="pg-track" role="progressbar" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100"><div class="pg-fill is-err" style="width:42%"></div></div>
+  </div>
+</div></div>
+<div class="pg-block"><span class="cap">Disabled 禁用</span><div class="pg-card is-disabled" role="group" aria-label="上传与任务进度">
+  <div class="pg-row">
+    <div class="pg-head"><span>资料上传中（进行中）</span><span class="pg-pct">68%</span></div>
+    <div class="pg-track" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"><div class="pg-fill" style="width:68%"></div></div>
+  </div>
+  <div class="pg-row">
+    <div class="pg-head"><span>身份核验已完成（成功）</span><span class="pg-pct is-ok">100%</span></div>
+    <div class="pg-track" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><div class="pg-fill is-ok" style="width:100%"></div></div>
+  </div>
+  <div class="pg-row">
+    <div class="pg-head"><span>附件解析失败（错误）</span><span class="pg-pct is-err">42%</span></div>
+    <div class="pg-track" role="progressbar" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100"><div class="pg-fill is-err" style="width:42%"></div></div>
+  </div>
+</div></div>
+</div>
+</section>
+<section class="theme dark">
+<div class="ttl">Dark 暗色</div>
+<div class="pg-grid">
+<div class="pg-block"><span class="cap">Default 默认</span><div class="pg-card" role="group" aria-label="上传与任务进度">
+  <div class="pg-row">
+    <div class="pg-head"><span>资料上传中（进行中）</span><span class="pg-pct">68%</span></div>
+    <div class="pg-track" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"><div class="pg-fill" style="width:68%"></div></div>
+  </div>
+  <div class="pg-row">
+    <div class="pg-head"><span>身份核验已完成（成功）</span><span class="pg-pct is-ok">100%</span></div>
+    <div class="pg-track" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><div class="pg-fill is-ok" style="width:100%"></div></div>
+  </div>
+  <div class="pg-row">
+    <div class="pg-head"><span>附件解析失败（错误）</span><span class="pg-pct is-err">42%</span></div>
+    <div class="pg-track" role="progressbar" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100"><div class="pg-fill is-err" style="width:42%"></div></div>
+  </div>
+</div></div>
+<div class="pg-block"><span class="cap">Hover 悬停</span><div class="pg-card is-hover" role="group" aria-label="上传与任务进度">
+  <div class="pg-row">
+    <div class="pg-head"><span>资料上传中（进行中）</span><span class="pg-pct">68%</span></div>
+    <div class="pg-track" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"><div class="pg-fill" style="width:68%"></div></div>
+  </div>
+  <div class="pg-row">
+    <div class="pg-head"><span>身份核验已完成（成功）</span><span class="pg-pct is-ok">100%</span></div>
+    <div class="pg-track" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><div class="pg-fill is-ok" style="width:100%"></div></div>
+  </div>
+  <div class="pg-row">
+    <div class="pg-head"><span>附件解析失败（错误）</span><span class="pg-pct is-err">42%</span></div>
+    <div class="pg-track" role="progressbar" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100"><div class="pg-fill is-err" style="width:42%"></div></div>
+  </div>
+</div></div>
+<div class="pg-block"><span class="cap">Pressed 按下</span><div class="pg-card is-press" role="group" aria-label="上传与任务进度">
+  <div class="pg-row">
+    <div class="pg-head"><span>资料上传中（进行中）</span><span class="pg-pct">68%</span></div>
+    <div class="pg-track" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"><div class="pg-fill" style="width:68%"></div></div>
+  </div>
+  <div class="pg-row">
+    <div class="pg-head"><span>身份核验已完成（成功）</span><span class="pg-pct is-ok">100%</span></div>
+    <div class="pg-track" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><div class="pg-fill is-ok" style="width:100%"></div></div>
+  </div>
+  <div class="pg-row">
+    <div class="pg-head"><span>附件解析失败（错误）</span><span class="pg-pct is-err">42%</span></div>
+    <div class="pg-track" role="progressbar" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100"><div class="pg-fill is-err" style="width:42%"></div></div>
+  </div>
+</div></div>
+<div class="pg-block"><span class="cap">Disabled 禁用</span><div class="pg-card is-disabled" role="group" aria-label="上传与任务进度">
+  <div class="pg-row">
+    <div class="pg-head"><span>资料上传中（进行中）</span><span class="pg-pct">68%</span></div>
+    <div class="pg-track" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"><div class="pg-fill" style="width:68%"></div></div>
+  </div>
+  <div class="pg-row">
+    <div class="pg-head"><span>身份核验已完成（成功）</span><span class="pg-pct is-ok">100%</span></div>
+    <div class="pg-track" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><div class="pg-fill is-ok" style="width:100%"></div></div>
+  </div>
+  <div class="pg-row">
+    <div class="pg-head"><span>附件解析失败（错误）</span><span class="pg-pct is-err">42%</span></div>
+    <div class="pg-track" role="progressbar" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100"><div class="pg-fill is-err" style="width:42%"></div></div>
+  </div>
+</div></div>
+</div>
+</section>
+</div>
+</body></html>
