@@ -1,0 +1,39 @@
+{
+  "name": "nav_segmented-control_modern_app_320x36",
+  "type": "nav",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "通用",
+    "表单",
+    "导航",
+    "工具"
+  ],
+  "color": "design-tokens (CSS variables / Tailwind classes)",
+  "source": "Pixeliro DesignKit",
+  "source_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/components/app-mobile/navigation/segmented-control.html",
+  "license": "MIT",
+  "license_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/LICENSE",
+  "source_site": "https://github.com/pixeliro-sys/designkit-source-for-ai",
+  "tags": [
+    "分段控件",
+    "筛选切换",
+    "单选切换",
+    "App",
+    "segmented",
+    "tabs",
+    "filter",
+    "toggle"
+  ],
+  "file": "02-components/navigation/nav_segmented-control_modern_app_320x36.html",
+  "size": "320x36",
+  "format": "html",
+  "collected_at": "2026-12-28",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": null,
+    "no_semi_transparency": true
+  },
+  "notes": "2026-12-28 周一收集：补缺口 P1（App 分段控件 / 分类单选切换）。已包最小 HTML 外壳并引用 00-tokens/tokens.css，body 无背景色；移除上游半透明 box-shadow rgba 改用 1px 实线令牌边框；外圆角 12px、内圆角 8px 均符合令牌；回退色值统一为令牌值。"
+}

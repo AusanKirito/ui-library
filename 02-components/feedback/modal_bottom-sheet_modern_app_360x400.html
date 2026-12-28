@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>modal bottom-sheet</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css"></head>
+<body style="margin:0;padding:16px"><div style="width:360px;max-width:100%">
+<!--
+  @name: Bottom Sheet — Standard
+  @category: surfaces
+  @kit: app-mobile
+  @width: 360
+  @height: 400
+  @tags: bottom-sheet, sheet, modal, drawer, surface
+-->
+<div data-component="Bottom Sheet — Standard" style="width:100%;height:400px;background:var(--kit-bg, #FFFFFF);border-radius:var(--ui-radius-lg, 16px) var(--ui-radius-lg, 16px) 0 0;box-shadow:0 -4px 12px rgba(15,23,43,.08);font-family:var(--kit-font, system-ui, -apple-system, sans-serif);display:flex;flex-direction:column;box-sizing:border-box">
+  <div style="display:flex;justify-content:center;padding:12px 0 8px">
+    <div style="width:32px;height:4px;border-radius:var(--ui-radius-full, 9999px);background:var(--ui-border, #CAD5E2)"></div>
+  </div>
+  <div style="padding:0 24px 8px">
+    <div style="font-size:var(--kit-text-lg, 18px);font-weight:400;color:var(--kit-text, #0F172B)">Sheet Title</div>
+  </div>
+  <div style="flex:1;padding:0 24px;overflow-y:auto">
+    <div style="display:flex;align-items:center;gap:16px;height:56px;cursor:pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:var(--kit-text-2, #314158)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span style="font-size:var(--kit-text-md, 16px);color:var(--kit-text, #0F172B)">Share</span></div>
+    <div style="display:flex;align-items:center;gap:16px;height:56px;cursor:pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:var(--kit-text-2, #314158)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span style="font-size:var(--kit-text-md, 16px);color:var(--kit-text, #0F172B)">Download</span></div>
+    <div style="display:flex;align-items:center;gap:16px;height:56px;cursor:pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:var(--kit-text-2, #314158)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span style="font-size:var(--kit-text-md, 16px);color:var(--kit-text, #0F172B)">Copy link</span></div>
+    <div style="height:1px;background:var(--kit-border, #CAD5E2);margin:4px 0"></div>
+    <div style="display:flex;align-items:center;gap:16px;height:56px;cursor:pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:var(--ui-danger, #E7000B)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span style="font-size:var(--kit-text-md, 16px);color:var(--ui-danger, #E7000B)">Delete</span></div>
+  </div>
+</div>
+</div></body></html>

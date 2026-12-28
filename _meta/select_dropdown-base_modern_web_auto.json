@@ -1,0 +1,49 @@
+{
+  "name": "select_dropdown-base_modern_web_auto",
+  "type": "select",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "通用",
+    "表单",
+    "后台管理"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "Private (self-made)",
+  "license_url": "",
+  "source_site": "",
+  "tags": [
+    "下拉选择",
+    "选择器",
+    "下拉菜单",
+    "select",
+    "dropdown",
+    "listbox"
+  ],
+  "file": "02-components/form/select_dropdown-base_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2026-12-16",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/select_dropdown-base_modern_web_auto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-16 周三）；补缺口 P0-5：Web 下拉选择。触发器四态 + 菜单（弹层圆角 16px、1px 边框，不用阴影）选项默认/悬停/按下/选中/禁用；按下/展开用实色 3px primary-soft 外圈；附可点击交互示例（小段 JS）。 亮/暗两版（.dark 类切换），body 无背景；图标 currentColor、描边 1.5px round。"
+}

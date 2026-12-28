@@ -1,0 +1,33 @@
+{
+  "name": "checkbox_base_modern_web_auto",
+  "type": "checkbox",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "通用",
+    "后台管理"
+  ],
+  "color": "design-tokens (CSS variables / Tailwind classes)",
+  "source": "HyperUI",
+  "source_url": "https://github.com/markmead/hyperui/blob/01d8d6d95a86c2a854d1cec2818bdfd5890b2380/public/examples/application/checkboxes/1.html",
+  "license": "MIT",
+  "license_url": "https://github.com/markmead/hyperui/blob/01d8d6d95a86c2a854d1cec2818bdfd5890b2380/LICENSE",
+  "source_site": "https://www.hyperui.dev",
+  "tags": [
+    "复选框",
+    "多选",
+    "勾选",
+    "checkbox",
+    "form"
+  ],
+  "file": "02-components/form/checkbox_base_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2026-12-07",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": null
+  },
+  "notes": "样式依赖 Tailwind v4，引用 00-tokens/vendor/hyperui-tailwind.css（相对路径）；去掉了预览用的 component.js 和 <html> 上的 dark 类。 已修改：加入 <style> input[type=checkbox]{accent-color:#4F39F6}，让原生复选框选中色对齐令牌 primary（编译 CSS 里没有 accent-indigo-600 类）。"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "card_outlined_modern_app_360x200",
+  "type": "card",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "通用",
+    "电商"
+  ],
+  "color": "design-tokens (CSS variables / Tailwind classes)",
+  "source": "Pixeliro DesignKit",
+  "source_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/components/app-mobile/cards/card-outlined.html",
+  "license": "MIT",
+  "tags": [
+    "卡片",
+    "描边卡片",
+    "card",
+    "outlined"
+  ],
+  "file": "02-components/card/card_outlined_modern_app_360x200.html",
+  "size": "360x200",
+  "format": "html",
+  "license_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/LICENSE",
+  "source_site": "https://github.com/pixeliro-sys/designkit-source-for-ai",
+  "collected_at": "2026-12-07",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": null
+  },
+  "notes": "已修改：包了一层最小 HTML 外壳并引用 00-tokens/tokens.css（--kit-* 变量）以便直接预览。卡片里的占位图来自 placehold.jp 外链，使用前请替换。；2026-12-11 质检：去掉 body 白色底板；回退色值/圆角统一为令牌值"
+}

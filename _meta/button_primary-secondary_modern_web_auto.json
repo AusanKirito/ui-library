@@ -1,0 +1,50 @@
+{
+  "name": "button_primary-secondary_modern_web_auto",
+  "type": "button",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "通用",
+    "后台管理",
+    "营销"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "Private (self-made)",
+  "license_url": "",
+  "source_site": "",
+  "tags": [
+    "按钮",
+    "主按钮",
+    "次按钮",
+    "令牌按钮",
+    "button",
+    "primary",
+    "secondary"
+  ],
+  "file": "02-components/button/button_primary-secondary_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2026-12-16",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/button_primary-secondary_modern_web_auto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-16 周三）；补缺口 P0-3：令牌合规的 Web 主/次按钮（替代 HyperUI Tailwind 版）。高 40px、圆角 8px、14px/500；按下色 #312C85（亮）/#432DD7（暗），禁用为实色 disabled-bg/fg，不用透明度。 亮/暗两版（.dark 类切换），body 无背景；图标 currentColor、描边 1.5px round。"
+}

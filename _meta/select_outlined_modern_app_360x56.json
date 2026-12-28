@@ -1,0 +1,35 @@
+{
+  "name": "select_outlined_modern_app_360x56",
+  "type": "select",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "通用",
+    "表单"
+  ],
+  "color": "design-tokens (CSS variables / Tailwind classes)",
+  "source": "Pixeliro DesignKit",
+  "source_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/components/app-mobile/inputs/select.html",
+  "license": "MIT",
+  "license_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/LICENSE",
+  "source_site": "https://github.com/pixeliro-sys/designkit-source-for-ai",
+  "tags": [
+    "下拉选择",
+    "选择器",
+    "下拉框",
+    "select",
+    "dropdown",
+    "form"
+  ],
+  "file": "02-components/form/select_outlined_modern_app_360x56.html",
+  "size": "360x56",
+  "format": "html",
+  "collected_at": "2026-12-14",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": null,
+    "no_semi_transparency": true
+  },
+  "notes": "已修改：包了一层最小 HTML 外壳并引用 00-tokens/tokens.css（--kit-* / --ui-* 变量），body 无背景色；回退色值/圆角统一为令牌值。补缺口 P0-4（select_dropdown）。圆角 4px 改为令牌 radius-sm 8px；回退色统一为令牌值；箭头描边 1.5px。浮动标签带 --kit-bg 小底块用于遮住边框（组件自身，非页面背景）。"
+}

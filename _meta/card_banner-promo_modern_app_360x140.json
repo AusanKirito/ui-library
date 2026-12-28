@@ -1,0 +1,50 @@
+{
+  "name": "card_banner-promo_modern_app_360x140",
+  "type": "card",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "营销",
+    "电商",
+    "教育"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "Private (self-made)",
+  "license_url": "",
+  "source_site": "",
+  "tags": [
+    "横幅卡片",
+    "营销横幅",
+    "App首页",
+    "banner",
+    "promo",
+    "card",
+    "app"
+  ],
+  "file": "02-components/card/card_banner-promo_modern_app_360x140.html",
+  "size": "360x140",
+  "format": "html",
+  "collected_at": "2026-12-23",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/card_banner-promo_modern_app_360x140.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-23 周三）；补缺口 P0-5：App 首页营销横幅卡片（360×140），配合周五 App 首页展示页，圆角 12px/8px/9999px。 亮/暗两版（.dark 类切换），body 无背景；图标 currentColor、描边 1.5px round。"
+}

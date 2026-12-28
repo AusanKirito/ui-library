@@ -1,0 +1,49 @@
+{
+  "name": "alert_inline-warning_modern_web_auto",
+  "type": "alert",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "后台管理",
+    "通用",
+    "工具"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "Private (self-made)",
+  "license_url": "",
+  "source_site": "",
+  "tags": [
+    "警告条",
+    "行内提示",
+    "反馈",
+    "warning",
+    "alert",
+    "inline"
+  ],
+  "file": "02-components/feedback/alert_inline-warning_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2026-12-23",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/alert_inline-warning_modern_web_auto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-23 周三）；补缺口 P0-4：Web 行内警告条（--ui-warning #E17100），补齐成功/错误/警告反馈三态，无半透明底色。 亮/暗两版（.dark 类切换），body 无背景；图标 currentColor、描边 1.5px round。"
+}

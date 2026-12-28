@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>radio group (web)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+/* 规格板布局：body 无背景（透明）；状态说明文字用 neutral-500，亮暗底都可读 */
+body{margin:0;padding:24px;font-family:var(--ui-font)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.grid{display:grid;grid-template-columns:112px repeat(4,max-content);gap:16px 32px;align-items:center}
+.cap{font:500 12px/16px var(--ui-font);color:#62748E}
+.ttl{font:700 14px/20px var(--ui-font);color:#62748E}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0}
+
+.rd{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:40px;font:400 14px/20px var(--ui-font);color:var(--ui-text);cursor:pointer;user-select:none}
+.dot{width:20px;height:20px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--ui-border);border-radius:var(--ui-radius-full);background:var(--ui-bg);transition:border-color .15s,background-color .15s}
+.dot::after{content:"";width:10px;height:10px;border-radius:var(--ui-radius-full);background:var(--ui-primary);display:none}
+.rd:hover .dot,.rd.is-hover .dot{border-color:var(--ui-primary)}
+.rd:active .dot,.rd.is-press .dot{border-color:var(--ui-primary);background:var(--ui-primary-soft)}
+.rd input:checked+.dot{border-color:var(--ui-primary)}
+.rd input:checked+.dot::after{display:block}
+.rd:hover input:checked+.dot,.rd.is-hover input:checked+.dot{border-color:var(--ui-primary-hover)}
+.rd:hover input:checked+.dot::after,.rd.is-hover input:checked+.dot::after{background:var(--ui-primary-hover)}
+.rd:active input:checked+.dot,.rd.is-press input:checked+.dot{border-color:var(--ui-primary-press)}
+.rd:active input:checked+.dot::after,.rd.is-press input:checked+.dot::after{background:var(--ui-primary-press)}
+.rd input:focus-visible+.dot{outline:2px solid var(--ui-focus);outline-offset:2px}
+.rd:has(input:disabled){color:var(--ui-disabled-fg);cursor:not-allowed}
+.rd input:disabled+.dot,.rd:hover input:disabled+.dot{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border)}
+.rd input:disabled+.dot::after{background:var(--ui-disabled-fg)}
+.group{border:0;margin:0;padding:0;display:grid;gap:0}
+.group legend{padding:0;margin-bottom:4px;font:500 14px/20px var(--ui-font);color:var(--ui-text)}
+.hint{font:400 12px/16px var(--ui-font);color:var(--ui-text-3);margin-left:28px;margin-top:-8px;margin-bottom:4px}
+
+</style></head>
+<body>
+<!-- Web 单选组：fieldset+legend 原生语义；圆点 20px（radius-full），选中内点 10px；状态 :hover/:active/:disabled -->
+<div class="board">
+<section class="theme">
+<div class="ttl">Light 亮色</div>
+<fieldset class="group"><legend>Billing cycle 计费周期</legend>
+<label class="rd"><input class="sr" type="radio" name="g0" checked><span class="dot" aria-hidden="true"></span>Monthly</label>
+<label class="rd"><input class="sr" type="radio" name="g0"><span class="dot" aria-hidden="true"></span>Yearly</label><div class="hint">Save 20% with annual billing</div>
+<label class="rd"><input class="sr" type="radio" name="g0" disabled><span class="dot" aria-hidden="true"></span>Lifetime (coming soon)</label>
+</fieldset>
+<div class="grid"><span></span><span class="cap">Default 默认</span><span class="cap">Hover 悬停</span><span class="cap">Pressed 按下</span><span class="cap">Disabled 禁用</span>
+<span class="cap">Unselected 未选</span>
+<label class="rd"><input class="sr" type="radio" name="s0"><span class="dot" aria-hidden="true"></span>Monthly</label>
+<label class="rd is-hover"><input class="sr" type="radio" name="s1"><span class="dot" aria-hidden="true"></span>Monthly</label>
+<label class="rd is-press"><input class="sr" type="radio" name="s2"><span class="dot" aria-hidden="true"></span>Monthly</label>
+<label class="rd"><input class="sr" type="radio" name="s3" disabled><span class="dot" aria-hidden="true"></span>Monthly</label>
+<span class="cap">Selected 选中</span>
+<label class="rd"><input class="sr" type="radio" name="s4" checked><span class="dot" aria-hidden="true"></span>Monthly</label>
+<label class="rd is-hover"><input class="sr" type="radio" name="s5" checked><span class="dot" aria-hidden="true"></span>Monthly</label>
+<label class="rd is-press"><input class="sr" type="radio" name="s6" checked><span class="dot" aria-hidden="true"></span>Monthly</label>
+<label class="rd"><input class="sr" type="radio" name="s7" checked disabled><span class="dot" aria-hidden="true"></span>Monthly</label>
+</div>
+</section>
+<section class="theme dark">
+<div class="ttl">Dark 暗色</div>
+<fieldset class="group"><legend>Billing cycle 计费周期</legend>
+<label class="rd"><input class="sr" type="radio" name="g1" checked><span class="dot" aria-hidden="true"></span>Monthly</label>
+<label class="rd"><input class="sr" type="radio" name="g1"><span class="dot" aria-hidden="true"></span>Yearly</label><div class="hint">Save 20% with annual billing</div>
+<label class="rd"><input class="sr" type="radio" name="g1" disabled><span class="dot" aria-hidden="true"></span>Lifetime (coming soon)</label>
+</fieldset>
+<div class="grid"><span></span><span class="cap">Default 默认</span><span class="cap">Hover 悬停</span><span class="cap">Pressed 按下</span><span class="cap">Disabled 禁用</span>
+<span class="cap">Unselected 未选</span>
+<label class="rd"><input class="sr" type="radio" name="s8"><span class="dot" aria-hidden="true"></span>Monthly</label>
+<label class="rd is-hover"><input class="sr" type="radio" name="s9"><span class="dot" aria-hidden="true"></span>Monthly</label>
+<label class="rd is-press"><input class="sr" type="radio" name="s10"><span class="dot" aria-hidden="true"></span>Monthly</label>
+<label class="rd"><input class="sr" type="radio" name="s11" disabled><span class="dot" aria-hidden="true"></span>Monthly</label>
+<span class="cap">Selected 选中</span>
+<label class="rd"><input class="sr" type="radio" name="s12" checked><span class="dot" aria-hidden="true"></span>Monthly</label>
+<label class="rd is-hover"><input class="sr" type="radio" name="s13" checked><span class="dot" aria-hidden="true"></span>Monthly</label>
+<label class="rd is-press"><input class="sr" type="radio" name="s14" checked><span class="dot" aria-hidden="true"></span>Monthly</label>
+<label class="rd"><input class="sr" type="radio" name="s15" checked disabled><span class="dot" aria-hidden="true"></span>Monthly</label>
+</div>
+</section>
+</div>
+</body></html>

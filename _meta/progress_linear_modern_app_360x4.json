@@ -1,0 +1,37 @@
+{
+  "name": "progress_linear_modern_app_360x4",
+  "type": "progress",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "通用",
+    "表单",
+    "教育"
+  ],
+  "color": "design-tokens (CSS variables / Tailwind classes)",
+  "source": "Pixeliro DesignKit",
+  "source_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/components/app-mobile/feedback/progress-linear.html",
+  "license": "MIT",
+  "license_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/LICENSE",
+  "source_site": "https://github.com/pixeliro-sys/designkit-source-for-ai",
+  "tags": [
+    "进度条",
+    "线性进度",
+    "加载",
+    "表单进度",
+    "progress",
+    "linear",
+    "bar"
+  ],
+  "file": "02-components/feedback/progress_linear_modern_app_360x4.html",
+  "size": "360x4",
+  "format": "html",
+  "collected_at": "2026-12-28",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": null,
+    "no_semi_transparency": true
+  },
+  "notes": "2026-12-28 周一收集：补缺口 P0（App 线性进度条）。已包最小 HTML 外壳并引用 00-tokens/tokens.css，body 无背景色；主色回退值统一为 #4F39F6，圆角统一为 --kit-radius-full，亮暗双态由 tokens.css 自动适配。"
+}

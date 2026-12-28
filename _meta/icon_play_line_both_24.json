@@ -1,0 +1,37 @@
+{
+  "name": "icon_play_line_both_24",
+  "type": "icon",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "媒体"
+  ],
+  "color": "currentColor",
+  "source": "self-made",
+  "source_url": "",
+  "license": "Private (self-made)",
+  "tags": [
+    "播放",
+    "视频",
+    "音乐",
+    "play",
+    "media"
+  ],
+  "file": "01-icons/line/icon_play_line_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "license_url": "",
+  "source_site": "",
+  "collected_at": "2026-12-15",
+  "grid": "24x24",
+  "padding": "2px",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparent": true,
+    "tokens_only": true
+  },
+  "notes": "自创（2026-12-15 周二）；24 网格、内边距 2px；线性描边 1.5px（icon-default 令牌），round 端点/拐角",
+  "stroke_width": 1.5
+}

@@ -1,0 +1,33 @@
+{
+  "name": "card_product-basic_modern_web_auto",
+  "type": "card",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "电商"
+  ],
+  "color": "design-tokens (CSS variables / Tailwind classes)",
+  "source": "HyperUI",
+  "source_url": "https://github.com/markmead/hyperui/blob/01d8d6d95a86c2a854d1cec2818bdfd5890b2380/public/examples/marketing/product-cards/1.html",
+  "license": "MIT",
+  "license_url": "https://github.com/markmead/hyperui/blob/01d8d6d95a86c2a854d1cec2818bdfd5890b2380/LICENSE",
+  "source_site": "https://www.hyperui.dev",
+  "tags": [
+    "卡片",
+    "商品卡片",
+    "商品",
+    "电商",
+    "card",
+    "product"
+  ],
+  "file": "02-components/card/card_product-basic_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2026-12-07",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": null
+  },
+  "notes": "样式依赖 Tailwind v4，引用 00-tokens/vendor/hyperui-tailwind.css（相对路径）；去掉了预览用的 component.js 和 <html> 上的 dark 类。 圆角 rounded-xl=12px、焦点色 indigo-600 与令牌一致。商品图来自 images.unsplash.com 外链，使用前请替换。"
+}

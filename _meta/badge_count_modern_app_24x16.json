@@ -1,0 +1,36 @@
+{
+  "name": "badge_count_modern_app_24x16",
+  "type": "badge",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "通用",
+    "社交",
+    "电商"
+  ],
+  "color": "design-tokens (CSS variables / Tailwind classes)",
+  "source": "Pixeliro DesignKit",
+  "source_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/components/app-mobile/badges/badge-count.html",
+  "license": "MIT",
+  "license_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/LICENSE",
+  "source_site": "https://github.com/pixeliro-sys/designkit-source-for-ai",
+  "tags": [
+    "徽标",
+    "角标",
+    "未读数",
+    "通知数字",
+    "badge",
+    "count",
+    "notification"
+  ],
+  "file": "02-components/feedback/badge_count_modern_app_24x16.html",
+  "size": "24x16",
+  "format": "html",
+  "collected_at": "2026-12-07",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": null
+  },
+  "notes": "已修改：包了一层最小 HTML 外壳并引用 00-tokens/tokens.css；--kit-danger 改为 --ui-danger，回退色 #EF4444 改为令牌 danger #E7000B；页面背景保持透明。；2026-12-11 质检：去掉 body 白色底板；回退色值/圆角统一为令牌值"
+}

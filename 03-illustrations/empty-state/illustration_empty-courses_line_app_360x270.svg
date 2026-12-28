@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="360" height="270" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>No courses yet</title>
+  <desc>An open textbook with an empty dashed course slot on the right page, a floating graduation cap above left and a floating video lesson card above right.</desc>
+  <path d="M48 232H312M76 242h32M252 242h32"/>
+  <path d="M180 124c-20-8-56-8-78 0v82c22-8 58-8 78 0Z"/>
+  <path d="M180 124c20-8 56-8 78 0v82c-22-8-58-8-78 0Z"/>
+  <path d="M94 132v82c26-8 64-8 86 0 22-8 60-8 86 0v-82"/>
+  <path d="M118 148h44M118 164h36M118 180h28"/>
+  <path d="M226 119v17l-6-4-6 4v-17"/>
+  <rect x="196" y="142" width="46" height="44" rx="8" stroke-dasharray="5 5"/>
+  <path d="M219 158v12M213 164h12"/>
+  <path d="M136 50l42 16-42 16-42-16Z"/>
+  <path d="M110 73v17c0 6 52 6 52 0V73M94 66v20"/>
+  <circle cx="94" cy="90" r="3" fill="currentColor" stroke="none"/>
+  <rect x="218" y="54" width="78" height="48" rx="12"/>
+  <path d="M252 70l14 8-14 8Z"/>
+  <path d="M68 102v12M62 108h12"/>
+  <path d="M306 140v12M300 146h12"/>
+  <path d="M196 38v12M190 44h12"/>
+  <circle cx="64" cy="178" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="304" cy="196" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="84" cy="54" r="3" fill="currentColor" stroke="none"/>
+</svg>

@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flowly 财务后台 · Web 1440</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--ui-font);color:var(--ui-text);background:var(--ui-surface);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font-family:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 16px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-primary);font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer}
+.btn-sm{height:34px;padding:0 12px;font-size:13px}
+.btn-primary{background:var(--ui-primary);color:var(--ui-on-primary)}
+.btn-secondary{background:var(--ui-bg);color:var(--ui-text-2);border-color:var(--ui-border)}
+.btn-danger{background:var(--ui-danger);border-color:var(--ui-danger);color:var(--ui-on-primary)}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:var(--ui-radius-full);font-size:12px;font-weight:500;line-height:18px;white-space:nowrap}
+.badge-success{background:var(--ui-surface);color:var(--ui-success);border:1px solid var(--ui-success)}
+.badge-warning{background:var(--ui-surface);color:var(--ui-warning);border:1px solid var(--ui-warning)}
+.badge-danger{background:var(--ui-surface);color:var(--ui-danger);border:1px solid var(--ui-danger)}
+.badge-primary{background:var(--ui-primary-soft);color:var(--ui-primary)}
+.count-badge{position:absolute;top:-4px;right:-6px;min-width:18px;height:16px;padding:0 4px;border-radius:var(--ui-radius-full);background:var(--ui-danger);color:var(--ui-on-primary);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.card{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);padding:20px}
+.chk{width:18px;height:18px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-bg);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.chk.checked{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.chk.indet{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.radio-dot{width:18px;height:18px;border-radius:var(--ui-radius-full);border:1.5px solid var(--ui-border);background:var(--ui-bg);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.radio-dot.on{border-color:var(--ui-primary);border-width:5px}
+.art{width:100%;max-width:240px;height:auto;display:block;color:var(--ui-text-2);margin:0 auto}
+.avatars{display:flex;align-items:center}
+.av{width:32px;height:32px;border-radius:var(--ui-radius-full);border:2px solid var(--ui-bg);background:var(--ui-primary-soft);color:var(--ui-primary);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-left:-8px}
+.av:first-child{margin-left:0}
+.av.more{background:var(--kit-surface-2);color:var(--ui-text-2)}
+.page-nav{display:inline-flex;align-items:center;gap:4px}
+.pg{min-width:32px;height:32px;padding:0 8px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2);font-size:13px;font-weight:500;display:inline-flex;align-items:center;justify-content:center}
+.pg.on{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.pg.ghost{border-color:transparent;background:transparent;color:var(--ui-text-3)}
+
+.shell{display:grid;grid-template-columns:240px 1fr;min-height:100vh;width:1440px}
+.side{background:var(--ui-bg);border-right:1px solid var(--ui-border);padding:20px 16px;display:flex;flex-direction:column;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px;font-weight:700;font-size:18px;color:var(--ui-text)}
+.brand-ic{width:34px;height:34px;border-radius:var(--ui-radius-sm);background:var(--ui-primary);color:var(--ui-on-primary);display:flex;align-items:center;justify-content:center}
+.nav-group-title{font-size:11px;font-weight:600;color:var(--ui-text-3);text-transform:uppercase;letter-spacing:.06em;padding:0 10px;margin:4px 0 6px}
+.nav-list{display:flex;flex-direction:column;gap:2px}
+.nav-item{display:flex;align-items:center;gap:10px;height:38px;padding:0 10px;border-radius:var(--ui-radius-sm);font-size:14px;font-weight:500;color:var(--ui-text-2)}
+.nav-item.active{background:var(--ui-primary-soft);color:var(--ui-primary);font-weight:600}
+.nav-item .pill{margin-left:auto;padding:1px 7px;border-radius:var(--ui-radius-full);background:var(--ui-surface);border:1px solid var(--ui-border);font-size:11px;color:var(--ui-text-3)}
+.side-status{margin-top:auto;padding:14px;border-radius:var(--ui-radius-md);background:var(--ui-surface);border:1px solid var(--ui-border)}
+.side-status-row{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ui-text)}
+.side-status p{margin:6px 0 0;font-size:12px;color:var(--ui-text-3);line-height:1.5}
+.main{display:flex;flex-direction:column;min-width:0}
+.topbar{height:64px;background:var(--ui-bg);border-bottom:1px solid var(--ui-border);padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.crumbs{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ui-text-3)}
+.crumbs strong{color:var(--ui-text);font-weight:600}
+.top-right{display:flex;align-items:center;gap:16px}
+.search-box{display:flex;align-items:center;gap:8px;width:260px;height:38px;padding:0 12px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-surface);color:var(--ui-text-3);font-size:13px}
+.icon-btn{position:relative;width:36px;height:36px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2);display:flex;align-items:center;justify-content:center}
+.content{padding:24px 28px 32px;display:flex;flex-direction:column;gap:20px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.page-head h1{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em}
+.page-head p{margin:4px 0 0;font-size:13px;color:var(--ui-text-3)}
+.head-actions{display:flex;gap:10px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.kpi-top{display:flex;align-items:center;justify-content:space-between}
+.kpi-label{font-size:13px;color:var(--ui-text-3);font-weight:500}
+.kpi-ic{width:36px;height:36px;border-radius:var(--ui-radius-sm);background:var(--ui-primary-soft);color:var(--ui-primary);display:flex;align-items:center;justify-content:center}
+.kpi-val{font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--ui-text)}
+.kpi-foot{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--ui-text-3)}
+.up{color:var(--ui-success);font-weight:600}.down{color:var(--ui-danger);font-weight:600}
+.filter-bar{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.filter-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.input-f{height:38px;width:220px;padding:0 12px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text-3);font-size:13px;display:flex;align-items:center;gap:8px}
+.select-f{height:38px;min-width:156px;padding:0 12px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text);font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.radio-group{display:flex;align-items:center;gap:14px;padding:0 8px}
+.radio-item{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ui-text-2)}
+.chk-item{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ui-text-2)}
+.table-card{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);overflow:hidden}
+.table-head{padding:16px 20px;border-bottom:1px solid var(--ui-border);display:flex;align-items:center;justify-content:space-between}
+.table-head h2{margin:0;font-size:15px;font-weight:700}
+.table-meta{font-size:12px;color:var(--ui-text-3)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:11px 16px;background:var(--ui-surface);color:var(--ui-text-3);font-weight:600;font-size:12px;border-bottom:1px solid var(--ui-border)}
+td{padding:13px 16px;border-bottom:1px solid var(--ui-border);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.mono{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:12px;color:var(--ui-text-2)}
+.sub{font-size:12px;color:var(--ui-text-3);margin-top:2px}
+.num{font-weight:600;font-variant-numeric:tabular-nums}
+.muted{color:var(--ui-text-3);font-size:12px}
+.act{text-align:right}
+.link{color:var(--ui-primary);font-weight:500}.link-danger{color:var(--ui-danger);font-weight:500}
+.table-foot{padding:14px 20px;border-top:1px solid var(--ui-border);display:flex;align-items:center;justify-content:space-between;background:var(--ui-bg);font-size:13px;color:var(--ui-text-3)}
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:16px}
+.state-card{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.state-card h3{margin:0;font-size:15px;font-weight:700}
+.state-card p{margin:4px 0 0;font-size:13px;color:var(--ui-text-3);line-height:1.6}
+.modal-stage{background:var(--ui-surface);border:1px dashed var(--ui-border);border-radius:var(--ui-radius-md);padding:16px;display:flex;flex-direction:column;gap:10px}
+.modal-stage-label{font-size:11px;font-weight:600;color:var(--ui-text-3);letter-spacing:.04em}
+.modal-box{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);padding:20px;box-shadow:0 4px 12px rgba(15,23,43,.08);display:flex;flex-direction:column;gap:14px}
+.modal-top{display:flex;align-items:flex-start;gap:12px}
+.modal-ic{width:38px;height:38px;border-radius:var(--ui-radius-full);background:var(--ui-surface);border:1px solid var(--ui-danger);color:var(--ui-danger);display:flex;align-items:center;justify-content:center;flex:none}
+.modal-box h4{margin:0;font-size:15px;font-weight:700}
+.modal-box p{margin:4px 0 0;font-size:13px;color:var(--ui-text-3);line-height:1.55}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;padding-top:4px}
+</style></head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><span class="brand-ic"><svg width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path fill-rule="evenodd" d="M3 7.5A2.5 2.5 0 0 1 5.5 5h11A1.5 1.5 0 0 1 18 6.5V8h.5a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5Z M16.5 13.25a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 1 0 0-2.5Z"/>
+</svg>
+</span><span>Flowly Admin</span></div>
+    <div>
+      <div class="nav-group-title">核心工作台</div>
+      <nav class="nav-list">
+        <a class="nav-item active" href="#"><svg width="18" height="18" aria-hidden="true"   xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z"/>
+  <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z"/>
+</svg>
+<span>财务总览</span></a>
+        <a class="nav-item" href="#"><svg width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 48 48"><g fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 17h38l-4.2 26H9.2zm30 0c0-6.627-4.925-12-11-12s-11 5.373-11 12"/><circle cx="17" cy="26" r="2" fill="currentColor"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M18 33s2 3 6 3s6-3 6-3"/><circle cx="31" cy="26" r="2" fill="currentColor"/></g></svg>
+<span>订阅订单</span><span class="pill">38</span></a>
+        <a class="nav-item" href="#"><!--
+category: E-commerce
+tags: [wallet, money, payment, purse, finance, cash, billfold, bricks]
+version: "1.2"
+unicode: "eb75"
+-->
+<svg width="18" height="18" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  
+  
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1 -1 1h-12a2 2 0 0 1 -2 -2v-12" />
+  <path d="M20 12v4h-4a2 2 0 0 1 0 -4h4" />
+</svg>
+<span>资金结算</span></a>
+        <a class="nav-item" href="#"><svg width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 8a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2a2 2 0 0 0 0 4v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2a2 2 0 0 0 0-4V8Z"/>
+  <path d="M14.5 7v2M14.5 11v2M14.5 15v2"/>
+</svg>
+<span>优惠券与返佣</span></a>
+        <a class="nav-item" href="#"><svg width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z"/>
+</svg>
+<span>账期排程</span></a>
+      </nav>
+    </div>
+    <div>
+      <div class="nav-group-title">系统与配置</div>
+      <nav class="nav-list">
+        <a class="nav-item" href="#"><svg width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/>
+  <path d="M14 3v5h5M9 13h6M9 17h4"/>
+</svg>
+<span>对账单归档</span></a>
+        <a class="nav-item" href="#"><svg width="18" height="18" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  
+  
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+  <circle cx="12" cy="7" r="4" />
+</svg>
+<span>成员与权限</span></a>
+        <a class="nav-item" href="#"><svg width="18" height="18" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  
+  
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+  <rect x="2" y="4" width="20" height="16" rx="2" />
+</svg>
+<span>邮件通知模板</span></a>
+        <a class="nav-item" href="#"><svg width="18" height="18" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  
+  
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+  <circle cx="12" cy="12" r="3" />
+</svg>
+<span>基础设置</span></a>
+      </nav>
+    </div>
+    <div class="side-status">
+      <div class="side-status-row"><span style="color:var(--ui-primary);display:flex"><svg width="16" height="16" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M6.5 4.9v14.2a1 1 0 0 0 1.52.85l11.6-7.1a1 1 0 0 0 0-1.7L8.02 4.05A1 1 0 0 0 6.5 4.9Z"/>
+</svg>
+</span><span>自动对账任务运行中</span></div>
+      <p>下次银行流水拉取：今日 16:00（UTC+8）</p>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="crumbs"><span>工作台</span><span>/</span><span>财务管理</span><span>/</span><strong>结算与订单</strong></div>
+      <div class="top-right">
+        <div class="search-box"><svg width="16" height="16" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  
+  
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+<span>搜索结算单号、商户名称…</span></div>
+        <div class="icon-btn"><svg width="18" height="18" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  
+  
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+  <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
+</svg>
+<span class="count-badge">3</span></div>
+        <div class="avatars" aria-label="在线管理员">
+          <span class="av">林</span><span class="av">陈</span><span class="av">周</span><span class="av more">+3</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>结算与订阅后台</h1>
+          <p>2026 年 12 月账期 · 实时同步各支付渠道结算明细</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-secondary"><svg width="16" height="16" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/>
+  <path d="M14 3v5h5M9 13h6M9 17h4"/>
+</svg>
+导出对账单</button>
+          <button class="btn btn-primary"><svg width="16" height="16" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path fill-rule="evenodd" d="M3 7.5A2.5 2.5 0 0 1 5.5 5h11A1.5 1.5 0 0 1 18 6.5V8h.5a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5Z M16.5 13.25a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 1 0 0-2.5Z"/>
+</svg>
+发起批量结算</button>
+        </div>
+      </div>
+
+      <section class="kpi-grid">
+        <article class="kpi">
+          <div class="kpi-top"><span class="kpi-label">本月结算总额</span><span class="kpi-ic"><svg width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path fill-rule="evenodd" d="M3 7.5A2.5 2.5 0 0 1 5.5 5h11A1.5 1.5 0 0 1 18 6.5V8h.5a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5Z M16.5 13.25a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 1 0 0-2.5Z"/>
+</svg>
+</span></div>
+          <div class="kpi-val">¥1,284,600</div>
+          <div class="kpi-foot"><span class="up">+12.4% 较上月</span><span>共 416 笔</span></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><span class="kpi-label">待审核订单</span><span class="kpi-ic"><svg width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path fill-rule="evenodd" d="M5.2 8h13.6l1 11.4a1.5 1.5 0 0 1-1.5 1.6H5.7a1.5 1.5 0 0 1-1.5-1.6Z M8.5 10.1a.9.9 0 1 0 0 1.8.9.9 0 1 0 0-1.8Z M15.5 10.1a.9.9 0 1 0 0 1.8.9.9 0 1 0 0-1.8Z"/>
+  <path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M8.5 8V7a3.5 3.5 0 0 1 7 0v1"/>
+</svg>
+</span></div>
+          <div class="kpi-val">38</div>
+          <div class="kpi-foot"><span class="up">+4.2% 今日新增</span><span>需 18:00 前处理</span></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><span class="kpi-label">结算成功率</span><span class="kpi-ic"><svg width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path fill-rule="evenodd" d="M3 8a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2a2 2 0 0 0 0 4v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2a2 2 0 0 0 0-4V8Z M13.75 8.75h1.5v2h-1.5Z M13.75 13.25h1.5v2h-1.5Z"/>
+</svg>
+</span></div>
+          <div class="kpi-val">99.4%</div>
+          <div class="kpi-foot"><span class="up">+0.6% 稳定性提升</span><span>自动重试已开启</span></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-top"><span class="kpi-label">异常挂起金额</span><span class="kpi-ic"><svg width="18" height="18" aria-hidden="true"   xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path fill-rule="evenodd" d="M5.25 9a6.75 6.75 0 0 1 13.5 0v.75c0 2.123.8 4.057 2.118 5.52a.75.75 0 0 1-.297 1.206c-1.544.57-3.16.99-4.831 1.243a3.75 3.75 0 1 1-7.48 0 24.585 24.585 0 0 1-4.831-1.244.75.75 0 0 1-.298-1.205A8.217 8.217 0 0 0 5.25 9.75V9Zm4.502 8.9a2.25 2.25 0 1 0 4.496 0 25.057 25.057 0 0 1-4.496 0Z" clip-rule="evenodd"/>
+</svg>
+</span></div>
+          <div class="kpi-val">¥18,420</div>
+          <div class="kpi-foot"><span class="down">1 笔待人工核验</span><span>风控拦截</span></div>
+        </article>
+      </section>
+
+      <section class="filter-bar">
+        <div class="filter-left">
+          <div class="input-f"><svg width="16" height="16" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  
+  
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+<span>输入商户名或单号</span></div>
+          <div class="select-f"><span>状态：全部状态</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
+          <div class="select-f"><span>渠道：全部渠道</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
+          <div class="radio-group" role="radiogroup" aria-label="时间范围">
+            <span class="radio-item"><span class="radio-dot on"></span>近 7 天</span>
+            <span class="radio-item"><span class="radio-dot"></span>近 30 天</span>
+            <span class="radio-item"><span class="radio-dot"></span>本季度</span>
+          </div>
+          <span class="chk-item"><span class="chk"></span>仅看异常挂起</span>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-secondary btn-sm">重置</button>
+          <button class="btn btn-primary btn-sm">应用筛选</button>
+        </div>
+      </section>
+
+      <section class="table-card">
+        <div class="table-head">
+          <h2>最近结算明细</h2>
+          <span class="table-meta">已勾选 2 项 · 共 128 条记录</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:44px"><span class="chk indet"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></th>
+              <th>结算单号</th>
+              <th>商户与方案</th>
+              <th>结算金额</th>
+              <th>状态</th>
+              <th>创建时间</th>
+              <th style="text-align:right">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+        <tr>
+          <td><span class="chk checked"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+          <td class="mono">FL-20261218-098</td>
+          <td><strong>星辰云科技</strong><div class="sub">企业订阅 · 年付</div></td>
+          <td class="num">¥48,000.00</td>
+          <td><span class="badge badge-success">已结算</span></td>
+          <td class="muted">2026-12-18 13:42</td>
+          <td class="act"><a class="link" href="#">详情</a></td>
+        </tr>
+        <tr>
+          <td><span class="chk"></span></td>
+          <td class="mono">FL-20261218-097</td>
+          <td><strong>青禾数字设计</strong><div class="sub">团队版 · 月付</div></td>
+          <td class="num">¥12,600.00</td>
+          <td><span class="badge badge-success">已结算</span></td>
+          <td class="muted">2026-12-18 12:18</td>
+          <td class="act"><a class="link" href="#">详情</a></td>
+        </tr>
+        <tr>
+          <td><span class="chk"></span></td>
+          <td class="mono">FL-20261218-096</td>
+          <td><strong>远航跨境物流</strong><div class="sub">API 额度充值</div></td>
+          <td class="num">¥86,400.00</td>
+          <td><span class="badge badge-warning">待审核</span></td>
+          <td class="muted">2026-12-18 11:05</td>
+          <td class="act"><a class="link" href="#">详情</a></td>
+        </tr>
+        <tr>
+          <td><span class="chk checked"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+          <td class="mono">FL-20261218-095</td>
+          <td><strong>云帆在线教育</strong><div class="sub">企业订阅 · 季付</div></td>
+          <td class="num">¥32,500.00</td>
+          <td><span class="badge badge-success">已结算</span></td>
+          <td class="muted">2026-12-18 09:50</td>
+          <td class="act"><a class="link" href="#">详情</a></td>
+        </tr>
+        <tr>
+          <td><span class="chk"></span></td>
+          <td class="mono">FL-20261218-094</td>
+          <td><strong>极光零售集团</strong><div class="sub">渠道返佣结算</div></td>
+          <td class="num">¥18,420.00</td>
+          <td><span class="badge badge-danger">异常挂起</span></td>
+          <td class="muted">2026-12-17 19:24</td>
+          <td class="act"><a class="link-danger" href="#">撤销</a></td>
+        </tr>
+        <tr>
+          <td><span class="chk"></span></td>
+          <td class="mono">FL-20261218-093</td>
+          <td><strong>明湖医疗数据</strong><div class="sub">团队版 · 年付</div></td>
+          <td class="num">¥24,800.00</td>
+          <td><span class="badge badge-success">已结算</span></td>
+          <td class="muted">2026-12-17 17:11</td>
+          <td class="act"><a class="link" href="#">详情</a></td>
+        </tr></tbody>
+        </table>
+        <div class="table-foot">
+          <span>显示第 1–6 条，共 128 条</span>
+          <div class="page-nav">
+            <span class="pg">&lt;</span><span class="pg on">1</span><span class="pg">2</span><span class="pg">3</span><span class="pg ghost">…</span><span class="pg">12</span><span class="pg">&gt;</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="state-card">
+          <div>
+            <span class="badge badge-primary">同步队列</span>
+            <h3 style="margin-top:8px">银行对账单上传中</h3>
+            <p>正在校验 12 月第 3 周 248 条流水，预计剩余 25 秒。</p>
+          </div>
+          <svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Uploading</title>
+  <desc>A cloud with an upward arrow and a progress bar, with a document and an image file floating up beside it.</desc>
+  <path d="M80 292H400M110 304h40M330 304h40"/>
+  <path d="M170 200H310a40 40 0 0 0 0-80a56 56 0 0 0-104-16a42 42 0 0 0-36 96Z"/>
+  <path d="M240 184V132M220 152l20-20 20 20"/>
+  <rect x="170" y="228" width="140" height="16" rx="8"/>
+  <rect x="170" y="228" width="88" height="16" rx="8" fill="currentColor" stroke="none"/>
+  <rect x="88" y="118" width="48" height="60" rx="8"/>
+  <path d="M100 138H124M100 150H124M100 162H114"/>
+  <path d="M112 190v16M112 220v4" stroke-dasharray="4 8"/>
+  <rect x="344" y="96" width="48" height="60" rx="8"/>
+  <circle cx="358" cy="112" r="5"/>
+  <path d="M352 146l12-14 8 8 6-6 8 12"/>
+  <path d="M368 168v16M368 198v4" stroke-dasharray="4 8"/>
+  <path d="M400 226v12M394 232h12"/>
+  <path d="M150 68v12M144 74h12"/>
+  <circle cx="84" cy="232" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="300" cy="72" r="3" fill="currentColor" stroke="none"/>
+</svg>
+
+        </article>
+        <article class="state-card">
+          <div>
+            <span class="badge badge-success">自动结算</span>
+            <h3 style="margin-top:8px">今日批次打款完成</h3>
+            <p>142 笔企业订阅结算已全部入账，回执已归档。</p>
+          </div>
+          <svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Payment success</title>
+  <desc>A phone showing a confirmed payment with a check badge, a bank card on the left and coins on the right.</desc>
+  <path d="M80 292H400M110 304h40M330 304h40"/>
+  <rect x="170" y="48" width="140" height="232" rx="16"/>
+  <path d="M222 64h36"/>
+  <circle cx="240" cy="128" r="34"/>
+  <path d="M224 128l11 11 21-22"/>
+  <path d="M206 186H274M218 204H262"/>
+  <rect x="194" y="232" width="92" height="28" rx="8"/>
+  <rect x="62" y="190" width="96" height="62" rx="8"/>
+  <path d="M62 208H158M76 234h20M126 234h18"/>
+  <circle cx="356" cy="250" r="22"/>
+  <circle cx="356" cy="250" r="12"/>
+  <circle cx="388" cy="208" r="14"/>
+  <path d="M124 126v12M118 132h12"/>
+  <path d="M352 106v12M346 112h12"/>
+  <circle cx="404" cy="156" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="96" cy="160" r="3" fill="currentColor" stroke="none"/>
+</svg>
+
+        </article>
+        <div class="modal-stage">
+          <span class="modal-stage-label">危险操作确认弹窗（组件状态预览）</span>
+          <div class="modal-box" role="dialog" aria-label="确认撤销结算">
+            <div class="modal-top">
+              <span class="modal-ic"><svg width="18" height="18" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  
+  
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+  <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
+</svg>
+</span>
+              <div>
+                <h4>确认撤销结算单 #FL-20261218-094？</h4>
+                <p>该笔订单（极光零售集团 · ¥18,420.00）当前处于异常挂起状态。撤销后资金将退回待审核池，此操作不可恢复。</p>
+              </div>
+            </div>
+            <div class="modal-actions">
+              <button class="btn btn-secondary btn-sm">取消</button>
+              <button class="btn btn-danger btn-sm">确认撤销</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</body></html>

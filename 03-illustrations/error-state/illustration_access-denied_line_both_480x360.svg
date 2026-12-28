@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Access denied</title>
+  <desc>A browser window with a padlock inside and a no-entry badge beside it.</desc>
+  <path d="M80 292H400M110 304h40M330 304h40"/>
+  <rect x="110" y="70" width="210" height="190" rx="16"/>
+  <path d="M110 104H320"/>
+  <circle cx="132" cy="87" r="4" fill="currentColor" stroke="none"/>
+  <circle cx="148" cy="87" r="4" fill="currentColor" stroke="none"/>
+  <circle cx="164" cy="87" r="4" fill="currentColor" stroke="none"/>
+  <path d="M191 168v-16a24 24 0 0 1 48 0v16"/>
+  <rect x="175" y="168" width="80" height="60" rx="12"/>
+  <circle cx="215" cy="192" r="6"/>
+  <path d="M215 198v12"/>
+  <circle cx="362" cy="226" r="28"/>
+  <path d="M342 246 382 206"/>
+  <path d="M372 114v12M366 120h12"/>
+  <path d="M84 144v12M78 150h12"/>
+  <circle cx="394" cy="164" r="3" fill="currentColor" stroke="none"/>
+</svg>

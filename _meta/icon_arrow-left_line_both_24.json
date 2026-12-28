@@ -1,0 +1,36 @@
+{
+  "name": "icon_arrow-left_line_both_24",
+  "type": "icon",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "通用",
+    "导航",
+    "表单"
+  ],
+  "color": "currentColor",
+  "source": "Lucide",
+  "source_url": "https://github.com/lucide-icons/lucide/blob/800d7ece06c5849706e449a2de95437cdc769bf8/icons/arrow-left.svg",
+  "license": "ISC",
+  "tags": [
+    "返回",
+    "左箭头",
+    "上一步",
+    "arrow-left",
+    "back",
+    "previous"
+  ],
+  "file": "01-icons/line/icon_arrow-left_line_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "license_url": "https://github.com/lucide-icons/lucide/blob/800d7ece06c5849706e449a2de95437cdc769bf8/LICENSE",
+  "source_site": "https://lucide.dev",
+  "collected_at": "2026-12-28",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true
+  },
+  "notes": "2026-12-28 周一收集：补缺口 P0（表单高频操作图标：返回/上一步）。描边由上游 2px 统一为 1.5px，其余保持上游；上游文件名 arrow-left.svg。",
+  "stroke_width": 1.5
+}

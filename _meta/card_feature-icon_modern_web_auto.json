@@ -1,0 +1,38 @@
+{
+  "name": "card_feature-icon_modern_web_auto",
+  "type": "card",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "营销",
+    "通用",
+    "内容"
+  ],
+  "color": "design-tokens (CSS variables / Tailwind classes)",
+  "source": "Pixeliro DesignKit",
+  "source_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/components/web/cards/card-feature.html",
+  "license": "MIT",
+  "license_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/LICENSE",
+  "source_site": "https://github.com/pixeliro-sys/designkit-source-for-ai",
+  "tags": [
+    "功能卡片",
+    "特性",
+    "图标卡片",
+    "功能宫格",
+    "feature card",
+    "feature",
+    "icon card",
+    "landing"
+  ],
+  "file": "02-components/card/card_feature-icon_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2026-12-21",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": null,
+    "no_semi_transparency": true
+  },
+  "notes": "已修改：包了一层最小 HTML 外壳并引用 00-tokens/tokens.css（--kit-* / --ui-* 变量），body 无背景色；回退色值/圆角统一为令牌值。补缺口 P1（功能卡片 card_feature-icon）。图标底座 + 标题 + 描述。图标底座半透明 rgba(99,102,241,0.08) 改为实色令牌 primary-soft #E0E7FF（不用半透明）；主色回退改为令牌 primary；图标描边 2px 改 1.5px；字重 600 改 500。卡片自身 --kit-bg 表面为组件本体，body 无背景。"
+}

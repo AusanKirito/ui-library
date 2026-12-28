@@ -1,0 +1,37 @@
+{
+  "name": "icon_gift_fill_both_24",
+  "type": "icon",
+  "style": "fill",
+  "platform": "both",
+  "scene": [
+    "营销",
+    "电商"
+  ],
+  "color": "currentColor",
+  "source": "self-made",
+  "source_url": "",
+  "license": "Private (self-made)",
+  "tags": [
+    "礼物",
+    "奖励",
+    "gift",
+    "reward",
+    "solid"
+  ],
+  "file": "01-icons/fill/icon_gift_fill_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "license_url": "",
+  "source_site": "",
+  "collected_at": "2026-12-15",
+  "grid": "24x24",
+  "padding": "2px",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparent": true,
+    "tokens_only": true
+  },
+  "notes": "自创（2026-12-15 周二）；24 网格、内边距 2px；实心 fill=currentColor（局部细节用 1.5–2px currentColor 描边），与同名 line 图标配对"
+}

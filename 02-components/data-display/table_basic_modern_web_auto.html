@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>table basic</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css"></head>
+<body style="margin:0;padding:16px"><div style="width:800px;max-width:100%">
+<style>
+/* 暗色模式（.dark 类切换）：上游无暗色版，按 00-tokens 暗色令牌补充 */
+.dark [data-component] { background: var(--ui-surface) !important; border-color: var(--ui-border) !important; }
+.dark [data-component] > div { border-color: var(--ui-border) !important; }
+.dark [data-component] > div:first-child { background: var(--ui-bg) !important; }
+.dark [data-component] [style*="color:var(--kit-text, #0F172B)"] { color: var(--ui-text) !important; }
+.dark [data-component] [style*="color:var(--kit-text-2, #314158)"] { color: var(--ui-text-2) !important; }
+.dark [data-component] [style*="18px;height:18px"] { border-color: var(--ui-text-3) !important; }
+.dark [data-component] [style*="border:1px solid var(--kit-border"] { color: var(--ui-text-2) !important; }
+</style>
+<!--
+  @name: Data Table — with Status Badges
+  @kit: web
+  @width: 800
+  @height: 320
+  @tags: table, data, grid, rows, status, admin, dashboard
+-->
+<div data-component="Data Table — with Status Badges" style="width:100%;background:var(--kit-bg, #FFFFFF);border:1px solid var(--kit-border, #CAD5E2);border-radius:var(--kit-radius-md, 12px);overflow:hidden;font-family:var(--kit-font, Inter, system-ui, sans-serif)">
+  <div style="display:flex;background:var(--kit-surface, #F8FAFC);border-bottom:1px solid var(--kit-border, #CAD5E2);padding:0 20px;height:44px;align-items:center;font-size:12px;font-weight:var(--kit-font-medium, 500);color:var(--kit-text-2, #314158);text-transform:uppercase;letter-spacing:0.5px">
+    <div style="width:40px"><div style="width:18px;height:18px;border:1px solid var(--kit-border, #CAD5E2);border-radius:4px"></div></div>
+    <div style="flex:2">Customer</div><div style="flex:1">Status</div><div style="flex:1;text-align:right">Amount</div><div style="width:60px"></div>
+  </div>
+  <div style="display:flex;padding:0 20px;height:56px;align-items:center;font-size:14px;border-bottom:1px solid var(--kit-border, #CAD5E2)">
+    <div style="width:40px"><div style="width:18px;height:18px;border:1px solid var(--kit-border, #CAD5E2);border-radius:4px"></div></div>
+    <div style="flex:2;display:flex;align-items:center;gap:10px"><div style="width:32px;height:32px;border-radius:var(--ui-radius-full, 9999px);background:var(--ui-primary-soft, #E0E7FF);color:var(--ui-primary, #4F39F6);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:var(--kit-font-medium, 500)">SC</div><div><div style="font-weight:500;color:var(--kit-text, #0F172B)">Sarah Chen</div><div style="font-size:12px;color:var(--kit-text-3, #62748E)">sarah@acme.com</div></div></div>
+    <div style="flex:1"><span style="background:var(--kit-surface-2, #F1F5F9);color:var(--kit-success, #00A63E);padding:3px 10px;border-radius:var(--ui-radius-full, 9999px);font-size:12px;font-weight:500">Paid</span></div>
+    <div style="flex:1;text-align:right;font-weight:500;color:var(--kit-text, #0F172B)">$230.00</div>
+    <div style="width:60px;display:flex;justify-content:flex-end"><div style="cursor:pointer;color:var(--kit-text-3, #62748E)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></div></div>
+  </div>
+  <div style="display:flex;padding:0 20px;height:56px;align-items:center;font-size:14px;border-bottom:1px solid var(--kit-border, #CAD5E2)">
+    <div style="width:40px"><div style="width:18px;height:18px;border:1px solid var(--kit-border, #CAD5E2);border-radius:4px"></div></div>
+    <div style="flex:2;display:flex;align-items:center;gap:10px"><div style="width:32px;height:32px;border-radius:var(--ui-radius-full, 9999px);background:var(--ui-primary-soft, #E0E7FF);color:var(--ui-primary, #4F39F6);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:var(--kit-font-medium, 500)">JW</div><div><div style="font-weight:500;color:var(--kit-text, #0F172B)">James Wilson</div><div style="font-size:12px;color:var(--kit-text-3, #62748E)">james@corp.io</div></div></div>
+    <div style="flex:1"><span style="background:var(--kit-surface-2, #F1F5F9);color:var(--kit-warning, #E17100);padding:3px 10px;border-radius:var(--ui-radius-full, 9999px);font-size:12px;font-weight:500">Pending</span></div>
+    <div style="flex:1;text-align:right;font-weight:500;color:var(--kit-text, #0F172B)">$180.50</div>
+    <div style="width:60px;display:flex;justify-content:flex-end"><div style="cursor:pointer;color:var(--kit-text-3, #62748E)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></div></div>
+  </div>
+  <div style="display:flex;padding:0 20px;height:56px;align-items:center;font-size:14px;border-bottom:1px solid var(--kit-border, #CAD5E2)">
+    <div style="width:40px"><div style="width:18px;height:18px;border:1px solid var(--kit-border, #CAD5E2);border-radius:4px"></div></div>
+    <div style="flex:2;display:flex;align-items:center;gap:10px"><div style="width:32px;height:32px;border-radius:var(--ui-radius-full, 9999px);background:var(--ui-primary-soft, #E0E7FF);color:var(--ui-primary, #4F39F6);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:var(--kit-font-medium, 500)">EB</div><div><div style="font-weight:500;color:var(--kit-text, #0F172B)">Emma Brown</div><div style="font-size:12px;color:var(--kit-text-3, #62748E)">emma@startup.co</div></div></div>
+    <div style="flex:1"><span style="background:var(--kit-surface-2, #F1F5F9);color:var(--kit-danger, #E7000B);padding:3px 10px;border-radius:var(--ui-radius-full, 9999px);font-size:12px;font-weight:500">Failed</span></div>
+    <div style="flex:1;text-align:right;font-weight:500;color:var(--kit-text, #0F172B)">$420.00</div>
+    <div style="width:60px;display:flex;justify-content:flex-end"><div style="cursor:pointer;color:var(--kit-text-3, #62748E)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></div></div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 20px;font-size:13px;color:var(--kit-text-3, #62748E)">
+    <span>Showing 1-3 of 42 results</span>
+    <div style="display:flex;gap:4px">
+      <div style="padding:6px 12px;border:1px solid var(--kit-border, #CAD5E2);border-radius:var(--kit-radius-sm, 8px);cursor:pointer;color:var(--kit-text-2, #314158);font-size:13px">Previous</div>
+      <div style="padding:6px 12px;border:1px solid var(--kit-border, #CAD5E2);border-radius:var(--kit-radius-sm, 8px);cursor:pointer;color:var(--kit-text-2, #314158);font-size:13px">Next</div>
+    </div>
+  </div>
+</div>
+</div></body></html>

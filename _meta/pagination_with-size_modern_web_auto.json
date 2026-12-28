@@ -1,0 +1,50 @@
+{
+  "name": "pagination_with-size_modern_web_auto",
+  "type": "pagination",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "后台管理",
+    "通用",
+    "工具"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "Private (self-made)",
+  "license_url": "",
+  "source_site": "",
+  "tags": [
+    "分页",
+    "每页条数",
+    "总数统计",
+    "后台导航",
+    "pagination",
+    "page-size",
+    "admin"
+  ],
+  "file": "02-components/navigation/pagination_with-size_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2026-12-23",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/pagination_with-size_modern_web_auto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-23 周三）；补缺口 P0-3：Web 后台完整分页条（总数统计 + 每页条数选择器 + 页码翻页）。 亮/暗两版（.dark 类切换），body 无背景；图标 currentColor、描边 1.5px round。"
+}

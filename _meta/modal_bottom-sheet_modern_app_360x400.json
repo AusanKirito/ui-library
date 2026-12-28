@@ -1,0 +1,38 @@
+{
+  "name": "modal_bottom-sheet_modern_app_360x400",
+  "type": "modal",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "通用",
+    "社交",
+    "工具"
+  ],
+  "color": "design-tokens (CSS variables / Tailwind classes)",
+  "source": "Pixeliro DesignKit",
+  "source_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/components/app-mobile/surfaces/bottom-sheet.html",
+  "license": "MIT",
+  "license_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/LICENSE",
+  "source_site": "https://github.com/pixeliro-sys/designkit-source-for-ai",
+  "tags": [
+    "底部弹层",
+    "底部抽屉",
+    "操作面板",
+    "分享",
+    "bottom sheet",
+    "modal",
+    "drawer",
+    "action sheet"
+  ],
+  "file": "02-components/feedback/modal_bottom-sheet_modern_app_360x400.html",
+  "size": "360x400",
+  "format": "html",
+  "collected_at": "2026-12-14",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": null,
+    "no_semi_transparency": true
+  },
+  "notes": "已修改：包了一层最小 HTML 外壳并引用 00-tokens/tokens.css（--kit-* / --ui-* 变量），body 无背景色；回退色值/圆角统一为令牌值。补缺口 P0-3（App 版 modal_bottom-sheet）。顶部圆角 28px 改为令牌 radius-lg 16px（只在顶部）；阴影改为令牌 md 色；删除色 #EF4444 改为令牌 danger；图标 stroke 属性里的 CSS 变量改为 currentColor，描边 1.5px round。"
+}

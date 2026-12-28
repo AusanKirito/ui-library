@@ -1,0 +1,49 @@
+{
+  "name": "checkbox_states_modern_both_auto",
+  "type": "checkbox",
+  "style": "modern",
+  "platform": "both",
+  "scene": [
+    "通用",
+    "表单",
+    "后台管理"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "Private (self-made)",
+  "license_url": "",
+  "source_site": "",
+  "tags": [
+    "复选框",
+    "多选",
+    "半选",
+    "checkbox",
+    "indeterminate",
+    "form"
+  ],
+  "file": "02-components/form/checkbox_states_modern_both_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2026-12-16",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/checkbox_states_modern_both_auto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-16 周三）；补缺口 P0-5：复选框 未选/选中/半选 × 四态；方框 20px，圆角暂用 8px（radius-sm，未新增 4px 令牌）；行高 40px 兼顾 App 触控；半选用 input.indeterminate。 亮/暗两版（.dark 类切换），body 无背景；图标 currentColor、描边 1.5px round。"
+}

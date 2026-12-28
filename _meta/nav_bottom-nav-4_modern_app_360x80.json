@@ -1,0 +1,32 @@
+{
+  "name": "nav_bottom-nav-4_modern_app_360x80",
+  "type": "nav",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "通用",
+    "工具"
+  ],
+  "color": "design-tokens (CSS variables / Tailwind classes)",
+  "source": "Pixeliro DesignKit",
+  "source_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/components/app-mobile/navbars/bottom-nav-4.html",
+  "license": "MIT",
+  "tags": [
+    "底部标签栏",
+    "导航",
+    "tab bar",
+    "bottom navigation"
+  ],
+  "file": "02-components/navigation/nav_bottom-nav-4_modern_app_360x80.html",
+  "size": "360x80",
+  "format": "html",
+  "license_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/LICENSE",
+  "source_site": "https://github.com/pixeliro-sys/designkit-source-for-ai",
+  "collected_at": "2026-12-07",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": null
+  },
+  "notes": "已修改：包了一层最小 HTML 外壳并引用 00-tokens/tokens.css（--kit-* 变量）以便直接预览。；2026-12-11 质检：去掉 body 白色底板；回退色值/圆角统一为令牌值"
+}

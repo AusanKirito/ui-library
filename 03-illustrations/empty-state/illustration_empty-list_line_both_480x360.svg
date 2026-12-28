@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Empty list</title>
+  <desc>A clipboard with empty dashed rows and an add button beside it.</desc>
+  <path d="M80 292H400M110 304h40M330 304h40"/>
+  <path d="M210 70H186a16 16 0 0 0-16 16V244a16 16 0 0 0 16 16H294a16 16 0 0 0 16-16V86a16 16 0 0 0-16-16H270"/>
+  <rect x="210" y="56" width="60" height="28" rx="8"/>
+  <circle cx="198" cy="122" r="8"/>
+  <path d="M220 122H286" stroke-dasharray="6 8"/>
+  <circle cx="198" cy="162" r="8"/>
+  <path d="M220 162H276" stroke-dasharray="6 8"/>
+  <circle cx="198" cy="202" r="8"/>
+  <path d="M220 202H264" stroke-dasharray="6 8"/>
+  <circle cx="344" cy="232" r="22"/>
+  <path d="M344 222v20M334 232h20"/>
+  <path d="M130 104v12M124 110h12"/>
+  <path d="M358 90v12M352 96h12"/>
+  <circle cx="122" cy="200" r="3" fill="currentColor" stroke="none"/>
+</svg>

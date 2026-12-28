@@ -1,0 +1,48 @@
+{
+  "name": "illustration_hero-finance_line_web_960x600",
+  "type": "illustration",
+  "style": "line",
+  "platform": "web",
+  "scene": [
+    "金融",
+    "营销",
+    "后台管理"
+  ],
+  "color": "currentColor",
+  "source": "self-made",
+  "source_url": "",
+  "license": "Private (self-made)",
+  "license_url": "",
+  "source_site": "",
+  "tags": [
+    "主视觉",
+    "落地页头图",
+    "金融看板",
+    "理财",
+    "记账",
+    "hero",
+    "finance dashboard",
+    "landing",
+    "fintech"
+  ],
+  "file": "03-illustrations/hero/illustration_hero-finance_line_web_960x600.svg",
+  "size": "960x600",
+  "format": "svg",
+  "collected_at": "2026-12-17",
+  "stroke_width": 2,
+  "png": [
+    "03-illustrations/hero/png/illustration_hero-finance_line_web_960x600.png",
+    "03-illustrations/hero/png/illustration_hero-finance_line_web_960x600@2x.png",
+    "03-illustrations/hero/png/illustration_hero-finance_line_web_960x600@3x.png"
+  ],
+  "preview": "_previews/illustration_hero-finance_line_web_960x600.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "png_alpha_binary": true
+  },
+  "notes": "自创（2026-12-17 周四）手写 SVG；描边 2px（icon-strong 令牌）currentColor，round 端点/拐角，圆角 8/12/16 取自 radius 令牌；无底板、无半透明、无颜色字面量，亮暗主题靠父元素 color 切换。PNG 1x/2x/3x 透明底，currentColor 烘焙为 #314158（neutral-700），抗锯齿边缘按 50% 阈值二值化，Alpha 只有 0 或 255。"
+}

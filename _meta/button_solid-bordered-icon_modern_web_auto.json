@@ -1,0 +1,33 @@
+{
+  "name": "button_solid-bordered-icon_modern_web_auto",
+  "type": "button",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "通用",
+    "营销"
+  ],
+  "color": "design-tokens (CSS variables / Tailwind classes)",
+  "source": "HyperUI",
+  "source_url": "https://github.com/markmead/hyperui/blob/01d8d6d95a86c2a854d1cec2818bdfd5890b2380/public/examples/marketing/buttons/2.html",
+  "license": "MIT",
+  "tags": [
+    "按钮",
+    "带图标按钮",
+    "button",
+    "icon button",
+    "cta"
+  ],
+  "file": "02-components/button/button_solid-bordered-icon_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "license_url": "https://github.com/markmead/hyperui/blob/01d8d6d95a86c2a854d1cec2818bdfd5890b2380/LICENSE",
+  "source_site": "https://www.hyperui.dev",
+  "collected_at": "2026-12-07",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": null
+  },
+  "notes": "已修改：圆角 rounded-full 改为 rounded-lg（8px）以对齐设计令牌；样式依赖 Tailwind v4，已把 HyperUI 编译好的 CSS 放到 00-tokens/vendor/ 并改为相对路径；去掉了预览用的 component.js。"
+}

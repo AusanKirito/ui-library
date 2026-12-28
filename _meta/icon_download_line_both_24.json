@@ -1,0 +1,34 @@
+{
+  "name": "icon_download_line_both_24",
+  "type": "icon",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "后台管理",
+    "工具",
+    "通用"
+  ],
+  "color": "currentColor",
+  "source": "Lucide",
+  "source_url": "https://github.com/lucide-icons/lucide/blob/800d7ece06c5849706e449a2de95437cdc769bf8/icons/download.svg",
+  "license": "ISC",
+  "tags": [
+    "下载",
+    "导出",
+    "download",
+    "export"
+  ],
+  "file": "01-icons/line/icon_download_line_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "license_url": "https://github.com/lucide-icons/lucide/blob/800d7ece06c5849706e449a2de95437cdc769bf8/LICENSE",
+  "source_site": "https://lucide.dev",
+  "collected_at": "2026-12-21",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true
+  },
+  "notes": "2026-12-21 周一收集：补缺口 P0（后台高频操作图标）。描边由上游 2px 统一为 1.5px，其余保持上游；上游文件名 download.svg。",
+  "stroke_width": 1.5
+}

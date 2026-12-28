@@ -1,0 +1,37 @@
+{
+  "name": "textarea_base_modern_web_auto",
+  "type": "textarea",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "通用",
+    "表单",
+    "后台管理"
+  ],
+  "color": "design-tokens (CSS variables / Tailwind classes)",
+  "source": "Pixeliro DesignKit",
+  "source_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/components/web/inputs/textarea.html",
+  "license": "MIT",
+  "license_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/LICENSE",
+  "source_site": "https://github.com/pixeliro-sys/designkit-source-for-ai",
+  "tags": [
+    "多行输入",
+    "文本域",
+    "备注",
+    "表单",
+    "textarea",
+    "multiline",
+    "form"
+  ],
+  "file": "02-components/form/textarea_base_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2026-12-21",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": null,
+    "no_semi_transparency": true
+  },
+  "notes": "已修改：包了一层最小 HTML 外壳并引用 00-tokens/tokens.css（--kit-* / --ui-* 变量），body 无背景色；回退色值/圆角统一为令牌值。补缺口 P0（Web 表单：textarea）。顶部标签 + 占位文字的多行输入框。圆角变量统一为 radius-sm 8px；非令牌回退色统一为令牌值。与已有 App 版 textarea_outlined 区分（Web、顶部标签）。"
+}

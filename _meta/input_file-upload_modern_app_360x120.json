@@ -1,0 +1,38 @@
+{
+  "name": "input_file-upload_modern_app_360x120",
+  "type": "input",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "通用",
+    "表单",
+    "工具"
+  ],
+  "color": "design-tokens (CSS variables / Tailwind classes)",
+  "source": "Pixeliro DesignKit",
+  "source_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/components/app-mobile/inputs/file-upload.html",
+  "license": "MIT",
+  "license_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/LICENSE",
+  "source_site": "https://github.com/pixeliro-sys/designkit-source-for-ai",
+  "tags": [
+    "文件上传",
+    "拖拽上传",
+    "图片上传",
+    "表单",
+    "upload",
+    "dropzone",
+    "file",
+    "form"
+  ],
+  "file": "02-components/form/input_file-upload_modern_app_360x120.html",
+  "size": "360x120",
+  "format": "html",
+  "collected_at": "2026-12-28",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": null,
+    "no_semi_transparency": true
+  },
+  "notes": "2026-12-28 周一收集：补缺口 P0（App 文件/图片上传区）。已包最小 HTML 外壳并引用 00-tokens/tokens.css，body 无背景色；回退色值统一为令牌值，内嵌上传图标描边由 2px 统一为 1.5px。"
+}

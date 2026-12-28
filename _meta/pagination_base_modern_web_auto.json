@@ -1,0 +1,39 @@
+{
+  "name": "pagination_base_modern_web_auto",
+  "type": "pagination",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "后台管理",
+    "电商",
+    "通用"
+  ],
+  "color": "design-tokens (CSS variables / Tailwind classes)",
+  "source": "Pixeliro DesignKit",
+  "source_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/components/web/navigation/pagination.html",
+  "license": "MIT",
+  "license_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/LICENSE",
+  "source_site": "https://github.com/pixeliro-sys/designkit-source-for-ai",
+  "tags": [
+    "分页",
+    "分页器",
+    "页码",
+    "上一页",
+    "下一页",
+    "pagination",
+    "pager",
+    "page numbers",
+    "web"
+  ],
+  "file": "02-components/navigation/pagination_base_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2026-12-21",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": null,
+    "no_semi_transparency": true
+  },
+  "notes": "已修改：包了一层最小 HTML 外壳并引用 00-tokens/tokens.css（--kit-* / --ui-* 变量），body 无背景色；回退色值/圆角统一为令牌值。补缺口 P0（Web 后台三件套之 pagination_base）。Prev + 页码 1–5 + 省略号 + 24 + Next，当前页 3 为主色实心。主色回退 #6366F1 改为令牌 primary；当前页文字 #FFFFFF 改为 --ui-on-primary；箭头描边 2px 改 1.5px round；圆角变量统一为 radius-sm；字重 600 改 500；给当前页加 aria-current=\"page\"。不含“每页条数选择/总数”，留待周三自创补充。补充 .dark 暗色规则。"
+}

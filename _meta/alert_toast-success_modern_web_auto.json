@@ -1,0 +1,36 @@
+{
+  "name": "alert_toast-success_modern_web_auto",
+  "type": "alert",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "通用",
+    "后台管理",
+    "金融"
+  ],
+  "color": "design-tokens (CSS variables / Tailwind classes)",
+  "source": "HyperUI",
+  "source_url": "https://github.com/markmead/hyperui/blob/01d8d6d95a86c2a854d1cec2818bdfd5890b2380/public/examples/application/toasts/1.html",
+  "license": "MIT",
+  "license_url": "https://github.com/markmead/hyperui/blob/01d8d6d95a86c2a854d1cec2818bdfd5890b2380/LICENSE",
+  "source_site": "https://www.hyperui.dev",
+  "tags": [
+    "提示",
+    "轻提示",
+    "成功提示",
+    "通知条",
+    "alert",
+    "toast",
+    "success"
+  ],
+  "file": "02-components/feedback/alert_toast-success_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2026-12-07",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": null
+  },
+  "notes": "样式依赖 Tailwind v4，引用 00-tokens/vendor/hyperui-tailwind.css（相对路径）；去掉了预览用的 component.js 和 <html> 上的 dark 类。 成功色 green-600=#00A63E 与令牌 success 一致，图标为 currentColor 描边 1.5px，未改色。卡片有 shadow-xl 阴影（阴影非背景）。"
+}

@@ -1,0 +1,41 @@
+{
+  "name": "table_basic_modern_web_auto",
+  "type": "table",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "后台管理",
+    "金融",
+    "通用"
+  ],
+  "color": "design-tokens (CSS variables / Tailwind classes)",
+  "source": "Pixeliro DesignKit",
+  "source_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/components/web/tables/data-table.html",
+  "license": "MIT",
+  "license_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/LICENSE",
+  "source_site": "https://github.com/pixeliro-sys/designkit-source-for-ai",
+  "tags": [
+    "表格",
+    "数据表格",
+    "勾选",
+    "状态徽标",
+    "操作列",
+    "后台",
+    "table",
+    "data table",
+    "selectable",
+    "status badge",
+    "admin"
+  ],
+  "file": "02-components/data-display/table_basic_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2026-12-21",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": null,
+    "no_semi_transparency": true
+  },
+  "notes": "已修改：包了一层最小 HTML 外壳并引用 00-tokens/tokens.css（--kit-* / --ui-* 变量），body 无背景色；回退色值/圆角统一为令牌值。补缺口 P0（Web 后台三件套之 table_basic）。含表头、行勾选框、客户头像、状态徽标（Paid/Pending/Failed）、金额、更多操作列与底部翻页。头像非令牌色 #6366F1/#EC4899/#10B981 改为 primary-soft 底 + primary 字；状态徽标底色 success/warning/danger-bg（非令牌浅色）改为 kit-surface-2，文字改为令牌 success/warning/danger；非令牌回退色（#E2E8F0/#475569/#94A3B8/#0F172A/#CBD5E1）统一为令牌值；分页按钮 6px 圆角改 8px；徽标圆角改 full；字重 600 改 500。勾选框保留上游 4px 圆角（令牌尚无 radius-xs，见缺口 P0）。表格自身 --kit-bg 表面为组件本体，body 无背景。补充 .dark 暗色规则。"
+}

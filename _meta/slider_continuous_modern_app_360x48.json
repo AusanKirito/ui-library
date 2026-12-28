@@ -1,0 +1,36 @@
+{
+  "name": "slider_continuous_modern_app_360x48",
+  "type": "slider",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "通用",
+    "工具",
+    "媒体"
+  ],
+  "color": "design-tokens (CSS variables / Tailwind classes)",
+  "source": "Pixeliro DesignKit",
+  "source_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/components/app-mobile/sliders/slider-continuous.html",
+  "license": "MIT",
+  "license_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/LICENSE",
+  "source_site": "https://github.com/pixeliro-sys/designkit-source-for-ai",
+  "tags": [
+    "滑块",
+    "滑动条",
+    "音量",
+    "进度",
+    "slider",
+    "range"
+  ],
+  "file": "02-components/form/slider_continuous_modern_app_360x48.html",
+  "size": "360x48",
+  "format": "html",
+  "collected_at": "2026-12-14",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": null,
+    "no_semi_transparency": true
+  },
+  "notes": "已修改：包了一层最小 HTML 外壳并引用 00-tokens/tokens.css（--kit-* / --ui-* 变量），body 无背景色；回退色值/圆角统一为令牌值。补缺口 P0-4（slider）。轨道色 surface-3 改为令牌 border #CAD5E2；阴影改为令牌 shadow-sm；轨道/拇指用 radius-full。"
+}

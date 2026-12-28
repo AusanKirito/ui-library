@@ -1,0 +1,39 @@
+{
+  "name": "input_date-picker_modern_web_auto",
+  "type": "input",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "通用",
+    "表单",
+    "后台管理"
+  ],
+  "color": "design-tokens (CSS variables / Tailwind classes)",
+  "source": "Pixeliro DesignKit",
+  "source_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/components/web/inputs/date-input.html",
+  "license": "MIT",
+  "license_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/LICENSE",
+  "source_site": "https://github.com/pixeliro-sys/designkit-source-for-ai",
+  "tags": [
+    "日期选择",
+    "日期输入",
+    "日历触发器",
+    "表单",
+    "date",
+    "calendar",
+    "picker",
+    "input",
+    "form"
+  ],
+  "file": "02-components/form/input_date-picker_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2026-12-28",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": null,
+    "no_semi_transparency": true
+  },
+  "notes": "2026-12-28 周一收集：补缺口 P1（Web 日期输入触发器）。已包最小 HTML 外壳并引用 00-tokens/tokens.css，body 无背景色；回退色值与圆角统一为令牌值，内嵌图标描边由 2px 统一为 1.5px。"
+}

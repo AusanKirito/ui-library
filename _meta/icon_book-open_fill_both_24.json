@@ -1,0 +1,40 @@
+{
+  "name": "icon_book-open_fill_both_24",
+  "type": "icon",
+  "style": "fill",
+  "platform": "both",
+  "scene": [
+    "教育",
+    "内容"
+  ],
+  "color": "currentColor",
+  "source": "self-made",
+  "source_url": "",
+  "license": "Private (self-made)",
+  "tags": [
+    "书籍",
+    "课程",
+    "阅读",
+    "book",
+    "course",
+    "read",
+    "education",
+    "solid"
+  ],
+  "file": "01-icons/fill/icon_book-open_fill_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "license_url": "",
+  "source_site": "",
+  "collected_at": "2026-12-22",
+  "grid": "24x24",
+  "padding": "2px",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparent": true,
+    "tokens_only": true
+  },
+  "notes": "自创（2026-12-22 周二）；24 网格、内边距 2px；实心 fill=currentColor，与同名 line 图标配对；补稀缺教育场景与 fill 风格"
+}

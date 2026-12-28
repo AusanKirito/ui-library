@@ -1,0 +1,33 @@
+{
+  "name": "template_storefront_modern_web_1440",
+  "type": "template",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "电商"
+  ],
+  "color": "design-tokens (CSS variables / Tailwind classes)",
+  "source": "HyperUI",
+  "source_url": "https://github.com/markmead/hyperui/blob/01d8d6d95a86c2a854d1cec2818bdfd5890b2380/public/examples/templates/storefront/1.html",
+  "license": "MIT",
+  "tags": [
+    "商城首页",
+    "商品列表",
+    "电商",
+    "storefront",
+    "e-commerce",
+    "product list"
+  ],
+  "file": "04-templates/template_storefront_modern_web_1440.html",
+  "size": "1440",
+  "format": "html",
+  "license_url": "https://github.com/markmead/hyperui/blob/01d8d6d95a86c2a854d1cec2818bdfd5890b2380/LICENSE",
+  "source_site": "https://www.hyperui.dev",
+  "collected_at": "2026-12-07",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": null
+  },
+  "notes": "整页模板，依赖 Tailwind v4（已本地化 CSS）。页面内图片为 Unsplash 外链，使用前请替换；仪表盘图表依赖 jsDelivr 上的 chart.js。去掉了预览用的 component.js。"
+}

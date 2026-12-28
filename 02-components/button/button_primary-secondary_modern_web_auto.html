@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>button primary-secondary (web)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+/* 规格板布局：body 无背景（透明）；状态说明文字用 neutral-500，亮暗底都可读 */
+body{margin:0;padding:24px;font-family:var(--ui-font)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.grid{display:grid;grid-template-columns:112px repeat(4,max-content);gap:16px 32px;align-items:center}
+.cap{font:500 12px/16px var(--ui-font);color:#62748E}
+.ttl{font:700 14px/20px var(--ui-font);color:#62748E}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border:1px solid transparent;border-radius:var(--ui-radius-sm);font:500 14px/20px var(--ui-font);cursor:pointer;white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
+.btn:focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}
+.btn-primary{background:var(--ui-primary);color:var(--ui-on-primary);border-color:var(--ui-primary)}
+.btn-primary:hover,.btn-primary.is-hover{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover)}
+.btn-primary:active,.btn-primary.is-press{background:var(--ui-primary-press);border-color:var(--ui-primary-press)}
+.btn-secondary{background:var(--ui-bg);color:var(--ui-text);border-color:var(--ui-border)}
+.btn-secondary:hover,.btn-secondary.is-hover{background:var(--ui-hover-bg)}
+.btn-secondary:active,.btn-secondary.is-press{background:var(--ui-press-bg);border-color:var(--ui-text-3)}
+.btn:disabled,.btn:disabled:hover,.btn:disabled:active{background:var(--ui-disabled-bg);color:var(--ui-disabled-fg);border-color:var(--ui-disabled-bg);cursor:not-allowed}
+.btn-secondary:disabled,.btn-secondary:disabled:hover{border-color:var(--ui-disabled-border)}
+
+</style></head>
+<body>
+<!-- 令牌合规 Web 主/次按钮：只用 --ui-*；类名 .btn .btn-primary/.btn-secondary；状态 :hover/:active/:disabled（.is-hover/.is-press 仅用于规格展示） -->
+<div class="board">
+<section class="theme">
+<div class="ttl">Light 亮色</div>
+<div class="grid"><span></span><span class="cap">Default 默认</span><span class="cap">Hover 悬停</span><span class="cap">Pressed 按下</span><span class="cap">Disabled 禁用</span>
+<span class="cap">Primary 主按钮</span>
+<button class="btn btn-primary">Continue <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<button class="btn btn-primary is-hover">Continue <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<button class="btn btn-primary is-press">Continue <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<button class="btn btn-primary" disabled>Continue <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<span class="cap">Secondary 次按钮</span>
+<button class="btn btn-secondary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Add item</button>
+<button class="btn btn-secondary is-hover"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Add item</button>
+<button class="btn btn-secondary is-press"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Add item</button>
+<button class="btn btn-secondary" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Add item</button>
+</div>
+</section>
+<section class="theme dark">
+<div class="ttl">Dark 暗色</div>
+<div class="grid"><span></span><span class="cap">Default 默认</span><span class="cap">Hover 悬停</span><span class="cap">Pressed 按下</span><span class="cap">Disabled 禁用</span>
+<span class="cap">Primary 主按钮</span>
+<button class="btn btn-primary">Continue <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<button class="btn btn-primary is-hover">Continue <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<button class="btn btn-primary is-press">Continue <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<button class="btn btn-primary" disabled>Continue <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<span class="cap">Secondary 次按钮</span>
+<button class="btn btn-secondary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Add item</button>
+<button class="btn btn-secondary is-hover"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Add item</button>
+<button class="btn btn-secondary is-press"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Add item</button>
+<button class="btn btn-secondary" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Add item</button>
+</div>
+</section>
+</div>
+</body></html>

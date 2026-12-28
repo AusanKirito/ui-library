@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>Flowly Learn · App 首页（390px）</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;width:390px;background:var(--ui-surface);color:var(--ui-text);font-family:var(--ui-font);-webkit-font-smoothing:antialiased}
+.ic{display:block;flex-shrink:0}
+.app-shell{display:flex;flex-direction:column;min-height:100vh}
+
+.top-bar{background:var(--ui-bg);border-bottom:1px solid var(--ui-border);padding:14px 16px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.user-row{display:flex;align-items:center;gap:10px}
+.avatar{position:relative;width:40px;height:40px;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);border:1px solid var(--ui-border);color:var(--kit-secondary-fg);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.avatar-dot{position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:var(--ui-radius-full);background:var(--ui-success);border:2px solid var(--ui-bg)}
+.greet-sub{font-size:12px;color:var(--ui-text-3);line-height:16px}
+.greet-name{font-size:16px;font-weight:700;color:var(--ui-text);line-height:22px}
+.top-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{position:relative;width:36px;height:36px;border-radius:var(--ui-radius-full);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2);display:flex;align-items:center;justify-content:center}
+.badge-count{position:absolute;top:-3px;right:-3px;min-width:18px;height:16px;padding:0 5px;border-radius:var(--ui-radius-full);background:var(--ui-danger);color:var(--ui-on-primary);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+.main{padding:16px 15px 20px;display:flex;flex-direction:column;gap:16px}
+
+.search-bar{height:48px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-full);padding:0 16px;display:flex;align-items:center;gap:10px;color:var(--ui-text-3);font-size:14px}
+.search-bar .placeholder{flex:1}
+.search-filter{width:30px;height:30px;border-radius:var(--ui-radius-full);background:var(--ui-surface);color:var(--ui-text-2);display:flex;align-items:center;justify-content:center}
+
+.hero-card{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);overflow:hidden}
+.hero-illus-wrap{background:var(--ui-primary-soft);padding:12px 12px 4px;display:flex;justify-content:center;color:var(--ui-text)}
+.hero-illus-wrap svg.illus-hero{width:100%;max-width:300px;height:auto;display:block}
+.hero-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px}
+.pill-tag{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;padding:3px 10px;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);font-size:12px;font-weight:500}
+.hero-title{margin:0;font-size:18px;font-weight:700;line-height:25px;color:var(--ui-text)}
+.hero-desc{margin:0;font-size:13px;line-height:20px;color:var(--ui-text-2)}
+.hero-actions{display:flex;gap:10px;margin-top:2px}
+.btn-primary{flex:1;height:40px;border-radius:var(--ui-radius-sm);background:var(--ui-primary);color:var(--ui-on-primary);border:none;font-size:14px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.btn-secondary{height:40px;padding:0 14px;border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text);border:1px solid var(--ui-border);font-size:14px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+
+.promo-card{background:var(--ui-bg);border:1px solid var(--ui-border);border-left:4px solid var(--ui-primary);border-radius:var(--ui-radius-md);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.promo-info{display:flex;flex-direction:column;gap:4px}
+.promo-kicker{font-size:11px;font-weight:700;color:var(--ui-primary);letter-spacing:.3px}
+.promo-title{font-size:15px;font-weight:700;color:var(--ui-text);line-height:20px}
+.promo-sub{font-size:12px;color:var(--ui-text-3);line-height:17px}
+.promo-icon-box{width:48px;height:48px;border-radius:var(--ui-radius-md);background:var(--ui-primary-soft);color:var(--ui-primary);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+.warn-alert{background:var(--ui-bg);border:1px solid var(--ui-border);border-left:4px solid var(--ui-warning);border-radius:var(--ui-radius-sm);padding:12px 14px;display:flex;align-items:flex-start;gap:10px}
+.warn-ic{color:var(--ui-warning);margin-top:1px}
+.warn-text{flex:1;font-size:13px;line-height:18px;color:var(--ui-text-2)}
+.warn-text strong{color:var(--ui-text);font-weight:700}
+
+.sec-head{display:flex;align-items:center;justify-content:space-between}
+.sec-title{margin:0;font-size:15px;font-weight:700;color:var(--ui-text)}
+.sec-link{font-size:12px;font-weight:500;color:var(--ui-primary)}
+
+.fg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.fg-tile{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);padding:14px;display:flex;flex-direction:column;gap:8px}
+.fg-icon{width:36px;height:36px;border-radius:var(--ui-radius-sm);background:var(--ui-primary-soft);color:var(--ui-primary);display:flex;align-items:center;justify-content:center}
+.fg-name{font-size:14px;font-weight:700;color:var(--ui-text)}
+.fg-meta{font-size:12px;color:var(--ui-text-3)}
+
+.list-card{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);overflow:hidden}
+.list-item{padding:12px 14px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--ui-border)}
+.list-item:last-child{border-bottom:none}
+.list-lead{width:40px;height:40px;border-radius:var(--ui-radius-sm);background:var(--ui-surface);border:1px solid var(--ui-border);color:var(--ui-primary);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.list-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.list-title{font-size:14px;font-weight:600;color:var(--ui-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list-sub{font-size:12px;color:var(--ui-text-3);display:flex;align-items:center;gap:6px}
+.badge-sm{padding:2px 8px;border-radius:var(--ui-radius-full);font-size:11px;font-weight:500;background:var(--ui-primary-soft);color:var(--kit-secondary-fg);flex-shrink:0}
+.badge-ok{background:var(--ui-surface);color:var(--ui-success);border:1px solid var(--ui-border)}
+
+.empty-card{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);padding:18px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ui-text)}
+.empty-card svg.illus-empty{width:190px;height:auto;display:block}
+.empty-title{font-size:14px;font-weight:700;color:var(--ui-text)}
+.empty-desc{font-size:12px;color:var(--ui-text-3);line-height:18px;max-width:260px}
+
+.bottom-nav{background:var(--ui-bg);border-top:1px solid var(--ui-border);height:72px;padding:8px 8px 12px;display:grid;grid-template-columns:repeat(4,1fr);align-items:center}
+.bn-tab{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--ui-text-3)}
+.bn-tab.active{color:var(--ui-primary);font-weight:700}
+.bn-pill{width:48px;height:28px;border-radius:var(--ui-radius-full);display:flex;align-items:center;justify-content:center}
+.bn-tab.active .bn-pill{background:var(--ui-primary-soft);color:var(--ui-primary)}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="top-bar">
+    <div class="user-row">
+      <div class="avatar">JF<span class="avatar-dot"></span></div>
+      <div>
+        <div class="greet-sub">周五下午好 · 连续学习 12 天</div>
+        <div class="greet-name">Flowly Learn</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="icon-btn"><svg class="ic" width="16" height="16"
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" />
+</svg></div>
+      <div class="icon-btn"><svg class="ic" width="20" height="20"
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+  <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
+</svg><span class="badge-count">3</span></div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="search-bar">
+      <svg class="ic" width="18" height="18"
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+      <span class="placeholder">搜索课程、练习题或设计规范...</span>
+      <div class="search-filter"><svg class="ic" width="16" height="16"
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2 5h20" />
+  <path d="M6 12h12" />
+  <path d="M9 19h6" />
+</svg></div>
+    </div>
+
+    <section class="hero-card">
+      <div class="hero-illus-wrap"><svg class="illus-hero" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 300" width="390" height="300" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Mobile app homepage hero</title>
+  <desc>A mobile hero scene: a centered smartphone with a promo trend banner, feature grid tiles and CTA button, surrounded by floating notification, wallet, analytics and bookmark cards.</desc>
+  <path d="M44 268H346M76 278h36M278 278h36"/>
+  <rect x="133" y="34" width="124" height="224" rx="16"/>
+  <path d="M179 48h32"/>
+  <circle cx="153" cy="68" r="8"/>
+  <path d="M169 65h36M169 73h24"/>
+  <circle cx="239" cy="68" r="3" fill="currentColor" stroke="none"/>
+  <rect x="145" y="88" width="100" height="54" rx="12"/>
+  <path d="M157 128l14-14 12 8 18-18M218 106h16M218 116h12"/>
+  <circle cx="201" cy="104" r="3" fill="currentColor" stroke="none"/>
+  <rect x="145" y="152" width="46" height="36" rx="8"/>
+  <path d="M155 166h12M155 176h24"/>
+  <rect x="199" y="152" width="46" height="36" rx="8"/>
+  <path d="M209 166h12M209 176h24"/>
+  <rect x="145" y="198" width="100" height="24" rx="8"/>
+  <path d="M175 210h40M175 244h40"/>
+  <rect x="34" y="64" width="82" height="50" rx="12"/>
+  <circle cx="54" cy="89" r="10"/>
+  <path d="M49 89l3.5 3.5L60 85.5M72 84h32M72 94h22"/>
+  <rect x="44" y="164" width="74" height="52" rx="12"/>
+  <path d="M44 180H118M56 196h16M92 196h14"/>
+  <circle cx="308" cy="76" r="20"/>
+  <path d="M300 84l16-16M305 68h11v11"/>
+  <rect x="272" y="124" width="84" height="68" rx="12"/>
+  <path d="M284 140h34M288 178v-14M304 178v-24M320 178v-18M336 178v-30"/>
+  <circle cx="300" cy="226" r="16"/>
+  <path d="M294 218h12v16l-6-4-6 4Z"/>
+  <path d="M98 32v12M92 38h12"/>
+  <path d="M346 96v12M340 102h12"/>
+  <path d="M38 134v12M32 140h12"/>
+  <circle cx="116" cy="138" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="276" cy="46" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="344" cy="224" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="64" cy="240" r="3" fill="currentColor" stroke="none"/>
+</svg></div>
+      <div class="hero-body">
+        <span class="pill-tag"><svg class="ic" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M11.57 3.7a1 1 0 0 1 .86 0l9.5 4.5a1 1 0 0 1 0 1.8l-9.5 4.5a1 1 0 0 1-.86 0l-9.5-4.5a1 1 0 0 1 0-1.8l9.5-4.5Z"/>
+  <path d="M6 12.6v3.2c0 1.75 2.7 3.2 6 3.2s6-1.45 6-3.2v-3.2l-5.14 2.43a2 2 0 0 1-1.72 0L6 12.6Z"/>
+  <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M21 9.5v5.5"/>
+</svg> 今日主线课程</span>
+        <h1 class="hero-title">现代前端设计系统实战</h1>
+        <p class="hero-desc">第 4 章：设计令牌与亮暗色主题切换 · 剩余 18 分钟</p>
+        <div class="hero-actions">
+          <button class="btn-primary"><svg class="ic" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M6.5 4.9v14.2a1 1 0 0 0 1.52.85l11.6-7.1a1 1 0 0 0 0-1.7L8.02 4.05A1 1 0 0 0 6.5 4.9Z"/>
+</svg> 继续学习</button>
+          <button class="btn-secondary"><svg class="ic" width="16" height="16" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z"/>
+</svg> 收藏</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="promo-card">
+      <div class="promo-info">
+        <span class="promo-kicker">WINTER SPRINT · 2026</span>
+        <div class="promo-title">年终 UI 组件实战训练营</div>
+        <div class="promo-sub">完成 5 门必修课即可解锁专属认证徽章</div>
+      </div>
+      <div class="promo-icon-box"><svg class="ic" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path fill-rule="evenodd" d="M12 3a6 6 0 1 0 0 12 6 6 0 0 0 0-12Zm0 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/>
+  <path d="M7.6 15.1 6.5 21a.75.75 0 0 0 1.08.8L12 19.6l4.42 2.2a.75.75 0 0 0 1.08-.8l-1.1-5.9A7.4 7.4 0 0 1 12 16.5a7.4 7.4 0 0 1-4.4-1.4Z"/>
+</svg></div>
+    </section>
+
+    <section class="warn-alert">
+      <span class="warn-ic"><svg class="ic" width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M10.29 3.86 2.82 17a2 2 0 0 0 1.71 3h14.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/>
+  <path d="M12 9v4"/>
+  <path d="M12 16.5h.01"/>
+</svg></span>
+      <div class="warn-text"><strong>作业截止提醒：</strong>《无障碍色彩对比度自检》将在今晚 22:00 截止提交。</div>
+    </section>
+
+    <div class="sec-head">
+      <h2 class="sec-title">学习入口</h2>
+      <span class="sec-link">全部 4 项</span>
+    </div>
+    <section class="fg-grid">
+      <div class="fg-tile">
+        <div class="fg-icon"><svg class="ic" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M11.25 6.1C9.8 4.85 7.7 4.5 3.25 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c4.45 0 6.55.35 8 1.6V6.1Z"/>
+  <path d="M12.75 6.1v14c1.45-1.25 3.55-1.6 8-1.6a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-4.45 0-6.55.35-8 1.6Z"/>
+</svg></div>
+        <div class="fg-name">我的课程</div>
+        <div class="fg-meta">6 门进行中</div>
+      </div>
+      <div class="fg-tile">
+        <div class="fg-icon"><svg class="ic" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M11.57 3.7a1 1 0 0 1 .86 0l9.5 4.5a1 1 0 0 1 0 1.8l-9.5 4.5a1 1 0 0 1-.86 0l-9.5-4.5a1 1 0 0 1 0-1.8l9.5-4.5Z"/>
+  <path d="M6 12.6v3.2c0 1.75 2.7 3.2 6 3.2s6-1.45 6-3.2v-3.2l-5.14 2.43a2 2 0 0 1-1.72 0L6 12.6Z"/>
+  <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M21 9.5v5.5"/>
+</svg></div>
+        <div class="fg-name">专题路径</div>
+        <div class="fg-meta">3 条进阶路线</div>
+      </div>
+      <div class="fg-tile">
+        <div class="fg-icon"><svg class="ic" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path fill-rule="evenodd" d="M12 3a6 6 0 1 0 0 12 6 6 0 0 0 0-12Zm0 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/>
+  <path d="M7.6 15.1 6.5 21a.75.75 0 0 0 1.08.8L12 19.6l4.42 2.2a.75.75 0 0 0 1.08-.8l-1.1-5.9A7.4 7.4 0 0 1 12 16.5a7.4 7.4 0 0 1-4.4-1.4Z"/>
+</svg></div>
+        <div class="fg-name">成就徽章</div>
+        <div class="fg-meta">已获 14 枚</div>
+      </div>
+      <div class="fg-tile">
+        <div class="fg-icon"><svg class="ic" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M14.75 3.25V7.5a.75.75 0 0 0 .75.75h4.25l-5-5Z"/>
+  <path fill-rule="evenodd" d="M7 3h6.25v4.5a2.25 2.25 0 0 0 2.25 2.25H20V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm1.75 9.25a.75.75 0 0 0 0 1.5h6.5a.75.75 0 0 0 0-1.5h-6.5Zm0 3.75a.75.75 0 0 0 0 1.5h4.5a.75.75 0 0 0 0-1.5h-4.5Z"/>
+</svg></div>
+        <div class="fg-name">课程笔记</div>
+        <div class="fg-meta">28 篇摘要</div>
+      </div>
+    </section>
+
+    <div class="sec-head">
+      <h2 class="sec-title">最近学习</h2>
+      <span class="sec-link">查看全部</span>
+    </div>
+    <section class="list-card">
+      <div class="list-item">
+        <div class="list-lead"><svg class="ic" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M12 6.5C10.5 5 8.2 4.5 3 4.5v13c5.2 0 7.5.5 9 2 1.5-1.5 3.8-2 9-2v-13c-5.2 0-7.5.5-9 2Z"/>
+  <path d="M12 6.5v13"/>
+</svg></div>
+        <div class="list-mid">
+          <div class="list-title">CSS 变量与多端主题架构</div>
+          <div class="list-sub">已完成 75% · 第 6/8 节</div>
+        </div>
+        <span class="badge-sm">进行中</span>
+      </div>
+      <div class="list-item">
+        <div class="list-lead"><svg class="ic" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/>
+  <path d="M14 3v5h5M9 13h6M9 17h4"/>
+</svg></div>
+        <div class="list-mid">
+          <div class="list-title">SVG 图标网格与描边一致性</div>
+          <div class="list-sub">已完成 100% · 含随堂测验</div>
+        </div>
+        <span class="badge-sm badge-ok">已结课</span>
+      </div>
+      <div class="list-item">
+        <div class="list-lead"><svg class="ic" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M12 4.5 2.5 9l9.5 4.5L21.5 9 12 4.5Z"/>
+  <path d="M6.5 11v4.5c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3V11M21.5 9v5"/>
+</svg></div>
+        <div class="list-mid">
+          <div class="list-title">移动端表单交互与反馈模式</div>
+          <div class="list-sub">已完成 30% · 第 2/7 节</div>
+        </div>
+        <span class="badge-sm">进行中</span>
+      </div>
+    </section>
+
+    <div class="sec-head">
+      <h2 class="sec-title">离线缓存课程</h2>
+      <span class="sec-link">管理空间</span>
+    </div>
+    <section class="empty-card">
+      <svg class="illus-empty" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="360" height="270" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>No courses yet</title>
+  <desc>An open textbook with an empty dashed course slot on the right page, a floating graduation cap above left and a floating video lesson card above right.</desc>
+  <path d="M48 232H312M76 242h32M252 242h32"/>
+  <path d="M180 124c-20-8-56-8-78 0v82c22-8 58-8 78 0Z"/>
+  <path d="M180 124c20-8 56-8 78 0v82c-22-8-58-8-78 0Z"/>
+  <path d="M94 132v82c26-8 64-8 86 0 22-8 60-8 86 0v-82"/>
+  <path d="M118 148h44M118 164h36M118 180h28"/>
+  <path d="M226 119v17l-6-4-6 4v-17"/>
+  <rect x="196" y="142" width="46" height="44" rx="8" stroke-dasharray="5 5"/>
+  <path d="M219 158v12M213 164h12"/>
+  <path d="M136 50l42 16-42 16-42-16Z"/>
+  <path d="M110 73v17c0 6 52 6 52 0V73M94 66v20"/>
+  <circle cx="94" cy="90" r="3" fill="currentColor" stroke="none"/>
+  <rect x="218" y="54" width="78" height="48" rx="12"/>
+  <path d="M252 70l14 8-14 8Z"/>
+  <path d="M68 102v12M62 108h12"/>
+  <path d="M306 140v12M300 146h12"/>
+  <path d="M196 38v12M190 44h12"/>
+  <circle cx="64" cy="178" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="304" cy="196" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="84" cy="54" r="3" fill="currentColor" stroke="none"/>
+</svg>
+      <div class="empty-title">暂无离线缓存的课程</div>
+      <div class="empty-desc">将常看章节缓存到本地后，通勤途中无网络也能随时学习。</div>
+      <button class="btn-secondary" style="margin-top:4px;height:36px;font-size:13px"><svg class="ic" width="16" height="16"
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="M12 5v14" />
+</svg> 浏览可缓存课程</button>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <div class="bn-tab active"><div class="bn-pill"><svg class="ic" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon">
+  <path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z"/>
+  <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z"/>
+</svg></div><span>首页</span></div>
+    <div class="bn-tab"><div class="bn-pill"><svg class="ic" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M12 6.5C10.5 5 8.2 4.5 3 4.5v13c5.2 0 7.5.5 9 2 1.5-1.5 3.8-2 9-2v-13c-5.2 0-7.5.5-9 2Z"/>
+  <path d="M12 6.5v13"/>
+</svg></div><span>课程</span></div>
+    <div class="bn-tab"><div class="bn-pill"><svg class="ic" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <circle cx="12" cy="9" r="5.5"/>
+  <path d="M8.5 13.5 7 21l5-2.5L17 21l-1.5-7.5"/>
+</svg></div><span>成就</span></div>
+    <div class="bn-tab"><div class="bn-pill"><svg class="ic" width="20" height="20"
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+  <circle cx="12" cy="7" r="4" />
+</svg></div><span>我的</span></div>
+  </nav>
+</div>
+</body>
+</html>

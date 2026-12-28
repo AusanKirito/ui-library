@@ -1,0 +1,32 @@
+{
+  "name": "input_search-bar_modern_app_360x48",
+  "type": "input",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "通用",
+    "电商"
+  ],
+  "color": "design-tokens (CSS variables / Tailwind classes)",
+  "source": "Pixeliro DesignKit",
+  "source_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/components/app-mobile/inputs/search-bar.html",
+  "license": "MIT",
+  "tags": [
+    "搜索框",
+    "搜索栏",
+    "search bar",
+    "input"
+  ],
+  "file": "02-components/form/input_search-bar_modern_app_360x48.html",
+  "size": "360x48",
+  "format": "html",
+  "license_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/LICENSE",
+  "source_site": "https://github.com/pixeliro-sys/designkit-source-for-ai",
+  "collected_at": "2026-12-07",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": null
+  },
+  "notes": "已修改：包了一层最小 HTML 外壳并引用 00-tokens/tokens.css（--kit-* 变量）以便直接预览。；2026-12-11 质检：去掉 body 白色底板；回退色值/圆角统一为令牌值"
+}

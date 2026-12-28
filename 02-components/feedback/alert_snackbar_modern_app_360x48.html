@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>alert snackbar</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>.dark [data-component="Snackbar"]{background:var(--ui-surface)!important;border:1px solid var(--ui-border)}.dark [data-component="Snackbar"] .sb-msg{color:var(--ui-text)!important}.dark [data-component="Snackbar"] .sb-action{color:var(--ui-primary)!important}</style></head>
+<body style="margin:0;padding:16px"><div style="width:360px;max-width:100%">
+<!--
+  @name: Snackbar
+  @category: feedback
+  @kit: app-mobile
+  @width: 360
+  @height: 48
+  @tags: snackbar, toast, notification, message
+-->
+<div data-component="Snackbar" style="display:flex;align-items:center;width:100%;min-height:48px;background:var(--kit-text, #0F172B);border-radius:var(--kit-radius-sm, 8px);padding:0 8px 0 16px;box-sizing:border-box;font-family:var(--kit-font, system-ui, -apple-system, sans-serif);gap:8px">
+  <div class="sb-msg" style="flex:1;font-size:var(--kit-text-sm, 14px);color:var(--ui-on-primary, #FFFFFF)">Message sent successfully</div>
+  <div class="sb-action" style="font-size:var(--kit-text-sm, 14px);font-weight:var(--kit-font-medium, 500);color:var(--ui-primary-soft, #E0E7FF);padding:8px;cursor:pointer">Undo</div>
+  <div style="color:var(--kit-text-3, #62748E);padding:8px;cursor:pointer;display:flex;align-items:center">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </div>
+</div>
+</div></body></html>

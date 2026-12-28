@@ -1,0 +1,34 @@
+{
+  "name": "icon_shopping-bag_line_both_24",
+  "type": "icon",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "电商"
+  ],
+  "color": "currentColor",
+  "source": "IconPark (Iconify)",
+  "source_url": "https://icon-sets.iconify.design/icon-park-outline/shopping-bag/",
+  "license": "Apache-2.0",
+  "tags": [
+    "购物袋",
+    "购买",
+    "商城",
+    "shopping bag",
+    "buy",
+    "store"
+  ],
+  "file": "01-icons/line/icon_shopping-bag_line_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "license_url": "https://github.com/bytedance/IconPark/blob/master/LICENSE",
+  "source_site": "https://iconpark.oceanengine.com",
+  "collected_at": "2026-12-07",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true
+  },
+  "notes": "通过 Iconify API 获取 IconPark Outline；协议见 Iconify 集合信息（Apache-2.0）。；2026-12-11 质检：描边统一为 1.5px（48 网格内 3px，等效 1.5px）",
+  "stroke_width": 1.5
+}

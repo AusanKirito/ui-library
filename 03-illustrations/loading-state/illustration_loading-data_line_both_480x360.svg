@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Loading data</title>
+  <desc>A monitor with a spinner and skeleton lines while content loads.</desc>
+  <path d="M80 292H400M110 304h40M330 304h40"/>
+  <rect x="140" y="80" width="200" height="150" rx="16"/>
+  <path d="M240 230v30M200 260h80"/>
+  <path d="M240 112a26 26 0 1 1-26 26"/>
+  <circle cx="221.6" cy="119.6" r="3" fill="currentColor" stroke="none"/>
+  <path d="M180 188H300M180 206H264"/>
+  <circle cx="370" cy="155" r="4" fill="currentColor" stroke="none"/>
+  <circle cx="386" cy="155" r="4" fill="currentColor" stroke="none"/>
+  <circle cx="402" cy="155" r="4" fill="currentColor" stroke="none"/>
+  <path d="M104 122v12M98 128h12"/>
+  <path d="M376 98v12M370 104h12"/>
+</svg>

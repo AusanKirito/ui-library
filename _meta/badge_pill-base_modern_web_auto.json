@@ -1,0 +1,34 @@
+{
+  "name": "badge_pill-base_modern_web_auto",
+  "type": "badge",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "通用",
+    "后台管理"
+  ],
+  "color": "design-tokens (CSS variables / Tailwind classes)",
+  "source": "HyperUI",
+  "source_url": "https://github.com/markmead/hyperui/blob/01d8d6d95a86c2a854d1cec2818bdfd5890b2380/public/examples/application/badges/1.html",
+  "license": "MIT",
+  "license_url": "https://github.com/markmead/hyperui/blob/01d8d6d95a86c2a854d1cec2818bdfd5890b2380/LICENSE",
+  "source_site": "https://www.hyperui.dev",
+  "tags": [
+    "徽标",
+    "标签",
+    "状态标签",
+    "badge",
+    "pill",
+    "tag"
+  ],
+  "file": "02-components/feedback/badge_pill-base_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2026-12-07",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": null
+  },
+  "notes": "样式依赖 Tailwind v4，引用 00-tokens/vendor/hyperui-tailwind.css（相对路径）；去掉了预览用的 component.js 和 <html> 上的 dark 类。 已修改颜色：purple-100/purple-700/purple-500 改为 indigo-100(#E0E7FF=primary-soft)/indigo-700/indigo-600(#4F39F6=primary)。"
+}

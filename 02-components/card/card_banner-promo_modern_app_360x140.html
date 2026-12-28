@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>card banner-promo (app 360x140)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+/* 规格板布局：body 无背景（透明）；状态说明文字用 neutral-500，亮暗底都可读 */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:24px;font-family:var(--ui-font)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:#62748E}
+.cap{font:500 12px/16px var(--ui-font);color:#62748E}
+
+.bn-grid{display:grid;grid-template-columns:repeat(2,360px);gap:20px 24px}
+.bn-item{display:grid;gap:8px}
+.bn-card{width:360px;height:140px;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--ui-bg);border:1px solid var(--ui-border);border-left:4px solid var(--ui-primary);border-radius:var(--ui-radius-md);text-align:left;cursor:pointer;transition:background-color .15s,border-color .15s}
+.bn-card:focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}
+.bn-card:hover,.bn-card.is-hover{background:var(--ui-hover-bg);border-color:var(--ui-primary)}
+.bn-card:active,.bn-card.is-press{background:var(--ui-press-bg);border-color:var(--ui-primary-press)}
+.bn-card:disabled,.bn-card.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);border-left-color:var(--ui-disabled-fg);cursor:not-allowed}
+.bn-main{flex:1 1 auto;min-width:0;display:grid;gap:6px;align-content:center}
+.bn-badge{display:inline-flex;align-items:center;gap:4px;width:max-content;padding:2px 8px;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);font:700 11px/16px var(--ui-font);letter-spacing:.02em}
+.bn-title{font:700 16px/22px var(--ui-font);color:var(--ui-text)}
+.bn-desc{font:400 12px/18px var(--ui-font);color:var(--ui-text-2)}
+.bn-side{flex:0 0 auto;display:grid;justify-items:end;gap:10px}
+.bn-icon{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--ui-radius-sm);background:var(--ui-primary-soft);color:var(--ui-primary)}
+.bn-cta{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px;border-radius:var(--ui-radius-sm);background:var(--ui-primary);color:var(--ui-on-primary);font:500 12px/16px var(--ui-font);white-space:nowrap}
+.bn-card:hover .bn-cta,.bn-card.is-hover .bn-cta{background:var(--ui-primary-hover)}
+.bn-card:active .bn-cta,.bn-card.is-press .bn-cta{background:var(--ui-primary-press)}
+.bn-card:disabled .bn-badge,.bn-card.is-disabled .bn-badge,.bn-card:disabled .bn-icon,.bn-card.is-disabled .bn-icon{background:var(--ui-disabled-bg);border:1px solid var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.bn-card:disabled .bn-title,.bn-card.is-disabled .bn-title,.bn-card:disabled .bn-desc,.bn-card.is-disabled .bn-desc{color:var(--ui-disabled-fg)}
+.bn-card:disabled .bn-cta,.bn-card.is-disabled .bn-cta{background:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+</style></head>
+<body>
+<!-- 令牌合规 App 首页营销横幅卡片（360×140）：只用 --ui-*，圆角 12px/8px/9999px，无半透明，亮暗两版与四态完整 -->
+<div class="board">
+<section class="theme">
+<div class="ttl">Light 亮色</div>
+<div class="bn-grid">
+<div class="bn-item">
+  <span class="cap">Default 默认</span>
+  <button class="bn-card">
+    <div class="bn-main">
+      <span class="bn-badge">NEW 限时活动</span>
+      <div class="bn-title">年度会员直降 30%</div>
+      <div class="bn-desc">解锁全套课程与离线同步权益</div>
+    </div>
+    <div class="bn-side">
+      <span class="bn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg></span>
+      <span class="bn-cta">立即开通 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </button>
+</div>
+<div class="bn-item">
+  <span class="cap">Hover 悬停</span>
+  <button class="bn-card is-hover">
+    <div class="bn-main">
+      <span class="bn-badge">NEW 限时活动</span>
+      <div class="bn-title">年度会员直降 30%</div>
+      <div class="bn-desc">解锁全套课程与离线同步权益</div>
+    </div>
+    <div class="bn-side">
+      <span class="bn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg></span>
+      <span class="bn-cta">立即开通 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </button>
+</div>
+<div class="bn-item">
+  <span class="cap">Pressed 按下</span>
+  <button class="bn-card is-press">
+    <div class="bn-main">
+      <span class="bn-badge">NEW 限时活动</span>
+      <div class="bn-title">年度会员直降 30%</div>
+      <div class="bn-desc">解锁全套课程与离线同步权益</div>
+    </div>
+    <div class="bn-side">
+      <span class="bn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg></span>
+      <span class="bn-cta">立即开通 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </button>
+</div>
+<div class="bn-item">
+  <span class="cap">Disabled 禁用</span>
+  <button class="bn-card is-disabled" disabled>
+    <div class="bn-main">
+      <span class="bn-badge">NEW 限时活动</span>
+      <div class="bn-title">年度会员直降 30%</div>
+      <div class="bn-desc">解锁全套课程与离线同步权益</div>
+    </div>
+    <div class="bn-side">
+      <span class="bn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg></span>
+      <span class="bn-cta">立即开通 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </button>
+</div>
+</div>
+</section>
+<section class="theme dark">
+<div class="ttl">Dark 暗色</div>
+<div class="bn-grid">
+<div class="bn-item">
+  <span class="cap">Default 默认</span>
+  <button class="bn-card">
+    <div class="bn-main">
+      <span class="bn-badge">NEW 限时活动</span>
+      <div class="bn-title">年度会员直降 30%</div>
+      <div class="bn-desc">解锁全套课程与离线同步权益</div>
+    </div>
+    <div class="bn-side">
+      <span class="bn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg></span>
+      <span class="bn-cta">立即开通 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </button>
+</div>
+<div class="bn-item">
+  <span class="cap">Hover 悬停</span>
+  <button class="bn-card is-hover">
+    <div class="bn-main">
+      <span class="bn-badge">NEW 限时活动</span>
+      <div class="bn-title">年度会员直降 30%</div>
+      <div class="bn-desc">解锁全套课程与离线同步权益</div>
+    </div>
+    <div class="bn-side">
+      <span class="bn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg></span>
+      <span class="bn-cta">立即开通 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </button>
+</div>
+<div class="bn-item">
+  <span class="cap">Pressed 按下</span>
+  <button class="bn-card is-press">
+    <div class="bn-main">
+      <span class="bn-badge">NEW 限时活动</span>
+      <div class="bn-title">年度会员直降 30%</div>
+      <div class="bn-desc">解锁全套课程与离线同步权益</div>
+    </div>
+    <div class="bn-side">
+      <span class="bn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg></span>
+      <span class="bn-cta">立即开通 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </button>
+</div>
+<div class="bn-item">
+  <span class="cap">Disabled 禁用</span>
+  <button class="bn-card is-disabled" disabled>
+    <div class="bn-main">
+      <span class="bn-badge">NEW 限时活动</span>
+      <div class="bn-title">年度会员直降 30%</div>
+      <div class="bn-desc">解锁全套课程与离线同步权益</div>
+    </div>
+    <div class="bn-side">
+      <span class="bn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg></span>
+      <span class="bn-cta">立即开通 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </button>
+</div>
+</div>
+</section>
+</div>
+</body></html>

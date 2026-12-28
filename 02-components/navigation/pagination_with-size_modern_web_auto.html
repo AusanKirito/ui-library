@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>pagination with-size (web)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+/* 规格板布局：body 无背景（透明）；状态说明文字用 neutral-500，亮暗底都可读 */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:24px;font-family:var(--ui-font)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:#62748E}
+.cap{font:500 12px/16px var(--ui-font);color:#62748E}
+
+.pg-list{display:grid;gap:16px}
+.pg-row{display:grid;grid-template-columns:116px max-content;gap:20px;align-items:center}
+.pg-bar{display:inline-flex;align-items:center;gap:16px;padding:10px 16px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);color:var(--ui-text-2);font:400 14px/20px var(--ui-font)}
+.pg-total{font:500 14px/20px var(--ui-font);color:var(--ui-text-2);white-space:nowrap}
+.pg-total strong{font-weight:700;color:var(--ui-text)}
+.pg-size{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-surface);color:var(--ui-text);font:500 13px/18px var(--ui-font);cursor:pointer;white-space:nowrap}
+.pg-size:hover,.pg-size.is-hover{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.pg-size:active,.pg-size.is-press{background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text)}
+.pg-size:disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.pg-nav{display:inline-flex;align-items:center;gap:4px}
+.pg-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:32px;height:32px;padding:0 8px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text-2);font:500 14px/20px var(--ui-font);cursor:pointer}
+.pg-btn:focus-visible,.pg-size:focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}
+.pg-btn:hover,.pg-btn.is-hover{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.pg-btn:active,.pg-btn.is-press{background:var(--ui-press-bg);border-color:var(--ui-text-3);color:var(--ui-text)}
+.pg-btn.is-active{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.pg-btn.is-active:hover,.pg-btn.is-active.is-hover{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.pg-btn.is-active:active,.pg-btn.is-active.is-press{background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary)}
+.pg-btn:disabled,.pg-btn:disabled:hover,.pg-btn:disabled:active{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.pg-dots{display:inline-flex;align-items:center;justify-content:center;width:24px;height:32px;color:var(--ui-text-3);font:500 14px/20px var(--ui-font)}
+.pg-bar.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border)}
+.pg-bar.is-disabled .pg-total,.pg-bar.is-disabled .pg-total strong,.pg-bar.is-disabled .pg-dots{color:var(--ui-disabled-fg)}
+</style></head>
+<body>
+<!-- 令牌合规 Web 分页完整版（含总数 + 每页条数选择 + 页码导航）：只用 --ui-*，亮暗两版与四态完整 -->
+<div class="board">
+<section class="theme">
+<div class="ttl">Light 亮色</div>
+<div class="pg-list">
+<div class="pg-row"><span class="cap">Default 默认</span><div class="pg-bar" role="navigation" aria-label="分页导航">
+  <span class="pg-total">共 <strong>128</strong> 条</span>
+  <button class="pg-size" aria-label="每页条数">20 条/页 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div class="pg-nav">
+    <button class="pg-btn" aria-label="上一页"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg> 上一页</button>
+    <button class="pg-btn">1</button>
+    <button class="pg-btn is-active" aria-current="page">2</button>
+    <button class="pg-btn">3</button>
+    <span class="pg-dots">…</span>
+    <button class="pg-btn">7</button>
+    <button class="pg-btn" aria-label="下一页">下一页 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+</div></div>
+<div class="pg-row"><span class="cap">Hover 悬停</span><div class="pg-bar" role="navigation" aria-label="分页导航">
+  <span class="pg-total">共 <strong>128</strong> 条</span>
+  <button class="pg-size is-hover" aria-label="每页条数">20 条/页 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div class="pg-nav">
+    <button class="pg-btn" aria-label="上一页"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg> 上一页</button>
+    <button class="pg-btn">1</button>
+    <button class="pg-btn is-active is-hover" aria-current="page">2</button>
+    <button class="pg-btn is-hover">3</button>
+    <span class="pg-dots">…</span>
+    <button class="pg-btn">7</button>
+    <button class="pg-btn is-hover" aria-label="下一页">下一页 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+</div></div>
+<div class="pg-row"><span class="cap">Pressed 按下</span><div class="pg-bar" role="navigation" aria-label="分页导航">
+  <span class="pg-total">共 <strong>128</strong> 条</span>
+  <button class="pg-size is-press" aria-label="每页条数">20 条/页 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div class="pg-nav">
+    <button class="pg-btn" aria-label="上一页"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg> 上一页</button>
+    <button class="pg-btn">1</button>
+    <button class="pg-btn is-active is-press" aria-current="page">2</button>
+    <button class="pg-btn is-press">3</button>
+    <span class="pg-dots">…</span>
+    <button class="pg-btn">7</button>
+    <button class="pg-btn is-press" aria-label="下一页">下一页 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+</div></div>
+<div class="pg-row"><span class="cap">Disabled 禁用</span><div class="pg-bar is-disabled" role="navigation" aria-label="分页导航">
+  <span class="pg-total">共 <strong>128</strong> 条</span>
+  <button class="pg-size" disabled aria-label="每页条数">20 条/页 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div class="pg-nav">
+    <button class="pg-btn" disabled aria-label="上一页"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg> 上一页</button>
+    <button class="pg-btn" disabled>1</button>
+    <button class="pg-btn is-active" disabled aria-current="page">2</button>
+    <button class="pg-btn" disabled>3</button>
+    <span class="pg-dots">…</span>
+    <button class="pg-btn" disabled>7</button>
+    <button class="pg-btn" disabled aria-label="下一页">下一页 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+</div></div>
+</div>
+</section>
+<section class="theme dark">
+<div class="ttl">Dark 暗色</div>
+<div class="pg-list">
+<div class="pg-row"><span class="cap">Default 默认</span><div class="pg-bar" role="navigation" aria-label="分页导航">
+  <span class="pg-total">共 <strong>128</strong> 条</span>
+  <button class="pg-size" aria-label="每页条数">20 条/页 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div class="pg-nav">
+    <button class="pg-btn" aria-label="上一页"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg> 上一页</button>
+    <button class="pg-btn">1</button>
+    <button class="pg-btn is-active" aria-current="page">2</button>
+    <button class="pg-btn">3</button>
+    <span class="pg-dots">…</span>
+    <button class="pg-btn">7</button>
+    <button class="pg-btn" aria-label="下一页">下一页 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+</div></div>
+<div class="pg-row"><span class="cap">Hover 悬停</span><div class="pg-bar" role="navigation" aria-label="分页导航">
+  <span class="pg-total">共 <strong>128</strong> 条</span>
+  <button class="pg-size is-hover" aria-label="每页条数">20 条/页 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div class="pg-nav">
+    <button class="pg-btn" aria-label="上一页"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg> 上一页</button>
+    <button class="pg-btn">1</button>
+    <button class="pg-btn is-active is-hover" aria-current="page">2</button>
+    <button class="pg-btn is-hover">3</button>
+    <span class="pg-dots">…</span>
+    <button class="pg-btn">7</button>
+    <button class="pg-btn is-hover" aria-label="下一页">下一页 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+</div></div>
+<div class="pg-row"><span class="cap">Pressed 按下</span><div class="pg-bar" role="navigation" aria-label="分页导航">
+  <span class="pg-total">共 <strong>128</strong> 条</span>
+  <button class="pg-size is-press" aria-label="每页条数">20 条/页 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div class="pg-nav">
+    <button class="pg-btn" aria-label="上一页"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg> 上一页</button>
+    <button class="pg-btn">1</button>
+    <button class="pg-btn is-active is-press" aria-current="page">2</button>
+    <button class="pg-btn is-press">3</button>
+    <span class="pg-dots">…</span>
+    <button class="pg-btn">7</button>
+    <button class="pg-btn is-press" aria-label="下一页">下一页 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+</div></div>
+<div class="pg-row"><span class="cap">Disabled 禁用</span><div class="pg-bar is-disabled" role="navigation" aria-label="分页导航">
+  <span class="pg-total">共 <strong>128</strong> 条</span>
+  <button class="pg-size" disabled aria-label="每页条数">20 条/页 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div class="pg-nav">
+    <button class="pg-btn" disabled aria-label="上一页"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg> 上一页</button>
+    <button class="pg-btn" disabled>1</button>
+    <button class="pg-btn is-active" disabled aria-current="page">2</button>
+    <button class="pg-btn" disabled>3</button>
+    <span class="pg-dots">…</span>
+    <button class="pg-btn" disabled>7</button>
+    <button class="pg-btn" disabled aria-label="下一页">下一页 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+</div></div>
+</div>
+</section>
+</div>
+</body></html>

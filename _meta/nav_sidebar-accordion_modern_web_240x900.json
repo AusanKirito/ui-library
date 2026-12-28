@@ -1,0 +1,33 @@
+{
+  "name": "nav_sidebar-accordion_modern_web_240x900",
+  "type": "nav",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "后台管理"
+  ],
+  "color": "design-tokens (CSS variables / Tailwind classes)",
+  "source": "HyperUI",
+  "source_url": "https://github.com/markmead/hyperui/blob/01d8d6d95a86c2a854d1cec2818bdfd5890b2380/public/examples/application/side-menu/1.html",
+  "license": "MIT",
+  "tags": [
+    "侧边栏",
+    "导航菜单",
+    "手风琴",
+    "sidebar",
+    "side menu",
+    "accordion"
+  ],
+  "file": "02-components/navigation/nav_sidebar-accordion_modern_web_240x900.html",
+  "size": "240x900",
+  "format": "html",
+  "license_url": "https://github.com/markmead/hyperui/blob/01d8d6d95a86c2a854d1cec2818bdfd5890b2380/LICENSE",
+  "source_site": "https://www.hyperui.dev",
+  "collected_at": "2026-12-07",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": null
+  },
+  "notes": "样式依赖 Tailwind v4，已把 HyperUI 编译好的 CSS 放到 00-tokens/vendor/ 并改为相对路径；去掉了预览用的 component.js。"
+}

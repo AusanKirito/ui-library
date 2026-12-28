@@ -1,0 +1,33 @@
+{
+  "name": "template_wallet-overview_modern_app_390x844",
+  "type": "template",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "金融"
+  ],
+  "color": "design-tokens (CSS variables / Tailwind classes)",
+  "source": "Codex Design UI Templates (Wallet)",
+  "source_url": "https://github.com/ummydev/ui-templates/blob/8967d2aa054ecae3061df0227e3d261b65b2ea25/apps/budgeting/screens/01-overview.html",
+  "license": "MIT",
+  "tags": [
+    "首页",
+    "资产总览",
+    "记账",
+    "overview",
+    "balance",
+    "budgeting"
+  ],
+  "file": "04-templates/template_wallet-overview_modern_app_390x844.html",
+  "size": "390x844",
+  "format": "html",
+  "license_url": "https://github.com/ummydev/ui-templates/blob/8967d2aa054ecae3061df0227e3d261b65b2ea25/LICENSE",
+  "source_site": "https://codexdesign.io/templates",
+  "collected_at": "2026-12-07",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": null
+  },
+  "notes": "App 整屏 390×844（Wallet 设计系统，绿色基调，与令牌的靛蓝主色不同，入库后需改色）。依赖 jsDelivr 的 Tailwind 浏览器版与 Google Fonts；tokens 已本地化。"
+}

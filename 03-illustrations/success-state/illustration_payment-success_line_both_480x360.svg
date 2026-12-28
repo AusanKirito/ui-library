@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Payment success</title>
+  <desc>A phone showing a confirmed payment with a check badge, a bank card on the left and coins on the right.</desc>
+  <path d="M80 292H400M110 304h40M330 304h40"/>
+  <rect x="170" y="48" width="140" height="232" rx="16"/>
+  <path d="M222 64h36"/>
+  <circle cx="240" cy="128" r="34"/>
+  <path d="M224 128l11 11 21-22"/>
+  <path d="M206 186H274M218 204H262"/>
+  <rect x="194" y="232" width="92" height="28" rx="8"/>
+  <rect x="62" y="190" width="96" height="62" rx="8"/>
+  <path d="M62 208H158M76 234h20M126 234h18"/>
+  <circle cx="356" cy="250" r="22"/>
+  <circle cx="356" cy="250" r="12"/>
+  <circle cx="388" cy="208" r="14"/>
+  <path d="M124 126v12M118 132h12"/>
+  <path d="M352 106v12M346 112h12"/>
+  <circle cx="404" cy="156" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="96" cy="160" r="3" fill="currentColor" stroke="none"/>
+</svg>

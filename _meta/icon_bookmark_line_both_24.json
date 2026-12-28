@@ -1,0 +1,34 @@
+{
+  "name": "icon_bookmark_line_both_24",
+  "type": "icon",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "通用",
+    "社交"
+  ],
+  "color": "currentColor",
+  "source": "Heroicons",
+  "source_url": "https://github.com/tailwindlabs/heroicons/blob/616b7a4dbbf3d011760af8066262cd5c6b3868f3/optimized/24/outline/bookmark.svg",
+  "license": "MIT",
+  "tags": [
+    "书签",
+    "收藏",
+    "保存",
+    "bookmark",
+    "save"
+  ],
+  "file": "01-icons/line/icon_bookmark_line_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "license_url": "https://github.com/tailwindlabs/heroicons/blob/616b7a4dbbf3d011760af8066262cd5c6b3868f3/LICENSE",
+  "source_site": "https://heroicons.com",
+  "collected_at": "2026-12-07",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true
+  },
+  "notes": "",
+  "stroke_width": 1.5
+}

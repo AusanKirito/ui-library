@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Uploading</title>
+  <desc>A cloud with an upward arrow and a progress bar, with a document and an image file floating up beside it.</desc>
+  <path d="M80 292H400M110 304h40M330 304h40"/>
+  <path d="M170 200H310a40 40 0 0 0 0-80a56 56 0 0 0-104-16a42 42 0 0 0-36 96Z"/>
+  <path d="M240 184V132M220 152l20-20 20 20"/>
+  <rect x="170" y="228" width="140" height="16" rx="8"/>
+  <rect x="170" y="228" width="88" height="16" rx="8" fill="currentColor" stroke="none"/>
+  <rect x="88" y="118" width="48" height="60" rx="8"/>
+  <path d="M100 138H124M100 150H124M100 162H114"/>
+  <path d="M112 190v16M112 220v4" stroke-dasharray="4 8"/>
+  <rect x="344" y="96" width="48" height="60" rx="8"/>
+  <circle cx="358" cy="112" r="5"/>
+  <path d="M352 146l12-14 8 8 6-6 8 12"/>
+  <path d="M368 168v16M368 198v4" stroke-dasharray="4 8"/>
+  <path d="M400 226v12M394 232h12"/>
+  <path d="M150 68v12M144 74h12"/>
+  <circle cx="84" cy="232" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="300" cy="72" r="3" fill="currentColor" stroke="none"/>
+</svg>

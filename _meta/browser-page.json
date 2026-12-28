@@ -1,0 +1,12 @@
+{
+  "title": "UI 素材库 · 浏览",
+  "canvas_id": "72e196dd-2154-408e-8c2a-8abaaa59365c",
+  "url": "https://cursor.com/canvas/store-77b87111-2b9b-495c-96b6-3316984368b7/72e196dd-2154-408e-8c2a-8abaaa59365c",
+  "updated": "2026-12-07",
+  "data_as_of_index_generated": "2026-12-08",
+  "asset_limit_per_page": 20,
+  "uploaded_assets": "9 个插画 + 8 个模板（单张）+ 3 张组件拼图（sheet-controls / sheet-cards-feedback / sheet-inputs-nav）；图标用内嵌 SVG（不占名额）",
+  "stale_placeholder_canvas": "dda61fc7-342e-4455-a0a7-3ac9bfda357b（已改成“作废”提示页，可在应用里删除）",
+  "layout": "Lucide 式：顶部搜索栏 + 左侧分类/筛选 + 中间方块网格 + 右侧定制器与详情；概览/设计令牌/质量与缺口在顶部标签里",
+  "icons": "内联 SVG（拆成 path/circle/rect，不占图片名额）"
+}

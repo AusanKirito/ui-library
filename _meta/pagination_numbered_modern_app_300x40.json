@@ -1,0 +1,36 @@
+{
+  "name": "pagination_numbered_modern_app_300x40",
+  "type": "pagination",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "通用",
+    "后台管理",
+    "电商"
+  ],
+  "color": "design-tokens (CSS variables / Tailwind classes)",
+  "source": "Pixeliro DesignKit",
+  "source_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/components/app-mobile/patterns/pagination.html",
+  "license": "MIT",
+  "license_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/LICENSE",
+  "source_site": "https://github.com/pixeliro-sys/designkit-source-for-ai",
+  "tags": [
+    "分页",
+    "页码",
+    "翻页",
+    "pagination",
+    "pager",
+    "navigation"
+  ],
+  "file": "02-components/navigation/pagination_numbered_modern_app_300x40.html",
+  "size": "300x40",
+  "format": "html",
+  "collected_at": "2026-12-14",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": null,
+    "no_semi_transparency": true
+  },
+  "notes": "已修改：包了一层最小 HTML 外壳并引用 00-tokens/tokens.css（--kit-* / --ui-* 变量），body 无背景色；回退色值/圆角统一为令牌值。补缺口 P2-11（pagination，优先）。#FFFFFF 改为 --ui-on-primary；8px 圆角改用 radius-sm 变量；箭头描边 1.5px round。"
+}

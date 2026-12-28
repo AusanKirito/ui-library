@@ -1,0 +1,40 @@
+{
+  "name": "illustration_no-search-results_line_both_480x360",
+  "type": "illustration",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "通用",
+    "电商"
+  ],
+  "color": "currentColor",
+  "source": "Stack Vectors (hugocxl)",
+  "source_url": "https://github.com/hugocxl/stack/blob/2603a702ac8f86be35bf109185f4dcc01f1d383e/vectors/figures/no-search-results.svg",
+  "license": "MIT",
+  "tags": [
+    "空状态",
+    "无搜索结果",
+    "搜索",
+    "empty state",
+    "no results",
+    "search"
+  ],
+  "file": "03-illustrations/empty-state/illustration_no-search-results_line_both_480x360.svg",
+  "size": "480x360",
+  "format": "svg",
+  "license_url": "https://github.com/hugocxl/stack/blob/2603a702ac8f86be35bf109185f4dcc01f1d383e/vectors/LICENSE",
+  "source_site": "https://github.com/hugocxl/stack/tree/main/vectors",
+  "collected_at": "2026-12-07",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true
+  },
+  "notes": "线性插画，描边为 currentColor（根节点 color 属性只提供默认灰色）；部分描边用了 stroke-opacity 做层次，背景完全透明。；2026-12-11 质检：补出 PNG 1x/2x/3x（透明底，currentColor 烘焙为 #314158），位于同目录 png/；根节点默认 color 由 #8792a2 改为令牌 #62748E",
+  "stroke_width": 1.05,
+  "png": [
+    "03-illustrations/empty-state/png/illustration_no-search-results_line_both_480x360.png",
+    "03-illustrations/empty-state/png/illustration_no-search-results_line_both_480x360@2x.png",
+    "03-illustrations/empty-state/png/illustration_no-search-results_line_both_480x360@3x.png"
+  ]
+}

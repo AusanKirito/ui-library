@@ -1,0 +1,35 @@
+{
+  "name": "icon_wallet_line_both_24",
+  "type": "icon",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "金融",
+    "电商"
+  ],
+  "color": "currentColor",
+  "source": "Tabler Icons",
+  "source_url": "https://github.com/tabler/tabler-icons/blob/61253b1946364dd4bb187b423eb43ff5b52ed8fd/icons/outline/wallet.svg",
+  "license": "MIT",
+  "tags": [
+    "钱包",
+    "支付",
+    "资金",
+    "wallet",
+    "payment",
+    "money"
+  ],
+  "file": "01-icons/line/icon_wallet_line_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "license_url": "https://github.com/tabler/tabler-icons/blob/61253b1946364dd4bb187b423eb43ff5b52ed8fd/LICENSE",
+  "source_site": "https://tabler.io/icons",
+  "collected_at": "2026-12-07",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true
+  },
+  "notes": "2026-12-11 质检：描边统一为 1.5px（上游为 2px）",
+  "stroke_width": 1.5
+}

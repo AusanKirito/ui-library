@@ -1,0 +1,36 @@
+{
+  "name": "alert_snackbar_modern_app_360x48",
+  "type": "alert",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "通用",
+    "社交",
+    "工具"
+  ],
+  "color": "design-tokens (CSS variables / Tailwind classes)",
+  "source": "Pixeliro DesignKit",
+  "source_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/components/app-mobile/feedback/snackbar.html",
+  "license": "MIT",
+  "license_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/LICENSE",
+  "source_site": "https://github.com/pixeliro-sys/designkit-source-for-ai",
+  "tags": [
+    "轻提示",
+    "消息条",
+    "撤销",
+    "snackbar",
+    "toast",
+    "alert"
+  ],
+  "file": "02-components/feedback/alert_snackbar_modern_app_360x48.html",
+  "size": "360x48",
+  "format": "html",
+  "collected_at": "2026-12-14",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": null,
+    "no_semi_transparency": true
+  },
+  "notes": "已修改：包了一层最小 HTML 外壳并引用 00-tokens/tokens.css（--kit-* / --ui-* 变量），body 无背景色；回退色值/圆角统一为令牌值。补缺口 P0-3（App 版 toast）。圆角 4px 改为 8px；关闭图标 opacity 0.7 改为实色 text-3（不用半透明）；主色回退改为令牌 primary。「Undo」文字色改为 primary-soft #E0E7FF，深色底上对比度更够。"
+}

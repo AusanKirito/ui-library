@@ -1,0 +1,48 @@
+{
+  "name": "illustration_empty-courses_line_app_360x270",
+  "type": "illustration",
+  "style": "line",
+  "platform": "app",
+  "scene": [
+    "教育",
+    "内容",
+    "通用"
+  ],
+  "color": "currentColor",
+  "source": "self-made",
+  "source_url": "",
+  "license": "Private (self-made)",
+  "license_url": "",
+  "source_site": "",
+  "tags": [
+    "空状态",
+    "暂无课程",
+    "学习",
+    "在线教育",
+    "书本",
+    "empty state",
+    "no courses",
+    "education",
+    "learning"
+  ],
+  "file": "03-illustrations/empty-state/illustration_empty-courses_line_app_360x270.svg",
+  "size": "360x270",
+  "format": "svg",
+  "collected_at": "2026-12-24",
+  "stroke_width": 2,
+  "png": [
+    "03-illustrations/empty-state/png/illustration_empty-courses_line_app_360x270.png",
+    "03-illustrations/empty-state/png/illustration_empty-courses_line_app_360x270@2x.png",
+    "03-illustrations/empty-state/png/illustration_empty-courses_line_app_360x270@3x.png"
+  ],
+  "preview": "_previews/illustration_empty-courses_line_app_360x270.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "png_alpha_binary": true
+  },
+  "notes": "自创（2026-12-24 周四）手写 SVG；描边 2px（icon-strong 令牌）currentColor，round 端点/拐角，圆角 8/12/16 取自 radius 令牌；无底板、无半透明、无颜色字面量，亮暗主题靠父元素 color 切换。PNG 1x/2x/3x 透明底，currentColor 烘焙为 #314158（neutral-700），抗锯齿边缘按 50% 阈值二值化，Alpha 只有 0 或 255。"
+}
