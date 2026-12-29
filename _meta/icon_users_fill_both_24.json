@@ -1,0 +1,37 @@
+{
+  "name": "icon_users_fill_both_24",
+  "type": "icon",
+  "style": "fill",
+  "platform": "both",
+  "scene": [
+    "社交",
+    "后台管理"
+  ],
+  "color": "currentColor",
+  "source": "Heroicons",
+  "source_url": "https://github.com/tailwindlabs/heroicons/blob/616b7a4dbbf3d011760af8066262cd5c6b3868f3/src/24/solid/users.svg",
+  "license": "MIT",
+  "license_url": "https://github.com/tailwindlabs/heroicons/blob/616b7a4dbbf3d011760af8066262cd5c6b3868f3/LICENSE",
+  "source_site": "https://heroicons.com",
+  "tags": [
+    "用户组",
+    "好友",
+    "团队",
+    "成员",
+    "users",
+    "friends",
+    "team",
+    "solid"
+  ],
+  "file": "01-icons/fill/icon_users_fill_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "collected_at": "2026-12-29",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true
+  },
+  "notes": "2026-12-29 collect r3：补缺口 P1 高频 users 图标 fill 配对。填充统一为 currentColor，保留上游路径；上游文件：src/24/solid/users.svg。 为满足 24 网格四周 2px 留白，使用居中 0.9 缩放保留上游路径。"
+}

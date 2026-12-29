@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>card coupon (app 360xauto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>/* shared-base */
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+svg{flex:none;display:block;background:transparent}
+button,input,select{margin:0;font-family:var(--ui-font)}
+h3,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+[hidden]{display:none!important}
+.adm-grid{display:grid;grid-template-columns:repeat(2,360px);gap:24px;align-items:stretch}
+.adm-block{display:flex;flex-direction:column;gap:8px;min-width:0}
+.adm{width:360px;max-width:100%;min-width:0;flex:1;display:flex;flex-direction:column;gap:16px;padding:16px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);color:var(--ui-text);font:400 14px/20px var(--ui-font)}
+.adm *{box-sizing:border-box}
+.adm-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.adm h3{font:700 16px/24px var(--ui-font);color:var(--ui-text)}
+.adm-sub{font:400 12px/16px var(--ui-font);color:var(--ui-text-3);margin-top:4px}
+.adm-badge{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:2px 8px;border:1px solid transparent;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--ui-text);font:500 12px/16px var(--ui-font)}
+.adm-ctl{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);color:var(--ui-text-2);font:500 14px/20px var(--ui-font);cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.adm-btn{min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px;white-space:nowrap}
+.adm-primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.adm-ctl[aria-pressed="true"].adm-selected{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl:hover:not(:disabled),.adm.is-hover .adm-ctl.is-target:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl:active:not(:disabled),.adm.is-press .adm-ctl.is-target:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-text);outline:var(--ui-stroke) solid var(--ui-primary);outline-offset:-1px}
+.adm:not(.is-disabled) .adm-primary:hover:not(:disabled),.adm.is-hover .adm-primary.is-target:not(:disabled){background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.adm:not(.is-disabled) .adm-primary:active:not(:disabled),.adm.is-press .adm-primary.is-target:not(:disabled){background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary);outline-color:var(--ui-primary)}
+.dark .adm:not(.is-disabled) .adm-ctl.adm-primary{color:var(--ui-bg)}
+.dark .adm.is-hover .adm-ctl.adm-primary.is-target,.dark .adm.is-press .adm-ctl.adm-primary.is-target,.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled){color:var(--ui-on-primary)}
+.dark .adm:not(.is-disabled) .rp-check[aria-checked="true"]:not(:disabled) .rp-box{color:var(--ui-bg)}
+.adm input::placeholder{color:var(--ui-text-3);opacity:1}
+.adm-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--ui-border);color:var(--ui-text-2);font:400 12px/16px var(--ui-font)}
+.adm-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.adm-dot{display:inline-block;width:8px;height:8px;border-radius:var(--ui-radius-full);flex:none;background:var(--ui-primary)}
+.adm table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);overflow:hidden}
+.adm th,.adm td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--ui-border);font:400 14px/20px var(--ui-font)}
+.adm th{background:var(--ui-surface);color:var(--ui-text-2);font-weight:500;font-size:12px;padding:6px 8px;white-space:nowrap}
+.adm tr:last-child td{border-bottom:0}
+.adm .adm-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.adm .adm-center{text-align:center}
+ul{list-style:none;margin:0;padding:0}
+.adm button{border:0;padding:0;background:transparent;color:inherit;cursor:pointer}
+.adm button.adm-ctl{background:var(--ui-bg);border:1px solid var(--ui-border);color:var(--ui-text-2)}
+.adm .adm-ctl.adm-primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.adm .adm-ctl:not(.adm-primary).adm-selected[aria-pressed="true"]{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl:hover:not(:disabled),.adm.is-hover .adm-ctl.is-target:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl:active:not(:disabled),.adm.is-press .adm-ctl.is-target:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-text);outline:var(--ui-stroke) solid var(--ui-primary);outline-offset:-1px}
+.adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.adm.is-hover .adm-ctl.adm-primary.is-target:not(:disabled){background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled),.adm.is-press .adm-ctl.adm-primary.is-target:not(:disabled){background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary);outline-color:var(--ui-primary)}
+.dark .adm:not(.is-disabled) .adm-ctl.adm-primary{color:var(--ui-bg)}
+.dark .adm.is-hover .adm-ctl.adm-primary.is-target,.dark .adm.is-press .adm-ctl.adm-primary.is-target,.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled){color:var(--ui-on-primary)}
+.adm:not(.is-disabled).is-hover{border-color:var(--ui-primary)}
+.adm:not(.is-disabled).is-press{border-color:var(--ui-primary-press)}
+.app-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.adm .adm-ctl.app-chip{min-height:32px;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-full);font:500 12px/16px var(--ui-font);white-space:nowrap}
+.adm .adm-ctl.app-chip[aria-pressed="true"]{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl.app-chip:hover:not(:disabled),.adm.is-hover .adm-ctl.app-chip.is-target:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl.app-chip:active:not(:disabled),.adm.is-press .adm-ctl.app-chip.is-target:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text)}
+.adm .app-btn{min-height:36px;padding:6px 12px;font-size:13px;line-height:20px}
+.adm .app-btn.full{width:100%;min-height:40px}
+.app-muted{font:400 12px/18px var(--ui-font);color:var(--ui-text-3)}
+.app-foot{margin-top:auto}
+.app-grow{min-width:0;flex:1}
+.app-grow,.adm p{overflow-wrap:anywhere}
+@media(min-width:1600px){.adm-grid{grid-template-columns:repeat(4,360px)}}
+@media(max-width:791px){.adm-grid{grid-template-columns:minmax(0,360px)}}
+@media(max-width:400px){body{padding:0}.adm{width:100%}}
+/* component-css */
+.cp-list{display:grid;gap:12px}
+.cp-ticket{display:grid;grid-template-columns:94px minmax(0,1fr);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);overflow:hidden}
+.cp-value{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 4px;background:var(--ui-primary-soft);border-right:1px dashed var(--ui-primary);color:var(--ui-text);text-align:center}
+.cp-amount{font:700 30px/36px var(--ui-font);color:var(--ui-primary);white-space:nowrap}
+.cp-amount span{font-size:14px;margin-right:2px;font-weight:500}
+.cp-min{font:400 12px/16px var(--ui-font);white-space:nowrap;color:var(--ui-text-2)}
+.cp-info{padding:12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.cp-name{font-weight:700;font-size:15px;line-height:22px}
+.cp-bottom{margin-top:6px}
+.cp-date{font:400 12px/18px var(--ui-font);color:var(--ui-text-3)}
+.adm .adm-ctl.cp-action{width:100%;min-height:32px;padding:4px 8px}
+.cp-ticket.is-claimed .cp-value{background:var(--ui-surface);border-right-color:var(--ui-border)}
+.cp-ticket.is-claimed .cp-amount{color:var(--ui-text-2)}
+.adm .adm-ctl.cp-claimed,.adm .adm-ctl.cp-claimed:disabled{background:var(--ui-surface);border-color:var(--ui-border);color:var(--ui-text-2);cursor:default;outline:none}
+
+/* shared-disabled */
+.adm select:disabled,.adm button:disabled,.adm input:disabled{opacity:1}
+.adm.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.adm.is-disabled .adm-ctl,.adm.is-disabled .adm-ctl:disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed;outline:none}
+.adm.is-disabled h3,.adm.is-disabled .adm-sub,.adm.is-disabled td,.adm.is-disabled th,.adm.is-disabled label,.adm.is-disabled .adm-foot,.adm.is-disabled .adm-foot *,.adm.is-disabled [class*="muted"],.adm.is-disabled .adm-content{color:var(--ui-disabled-fg)}
+.adm.is-disabled th,.adm.is-disabled .adm-badge,.adm.is-disabled .adm-inner{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.adm.is-disabled table,.adm.is-disabled td,.adm.is-disabled .adm-foot,.adm.is-disabled .adm-filter-field,.adm.is-disabled .adm-avatar{border-color:var(--ui-disabled-border)}
+.adm.is-disabled input::placeholder{color:var(--ui-disabled-fg)}
+.adm.is-disabled svg{color:var(--ui-disabled-fg)}
+.adm.is-disabled .adm-dot,.adm.is-disabled .adm-avatar{background:var(--ui-disabled-border);color:var(--ui-disabled-bg)}
+.adm.is-disabled [class*="-text"]{color:var(--ui-disabled-fg)}
+/* disabled-extra */
+.adm button:disabled{opacity:1}
+.adm.is-disabled *, .adm.is-disabled *::before,.adm.is-disabled *::after{color:var(--ui-disabled-fg)!important;cursor:not-allowed!important}
+.adm.is-disabled :is(button,.adm-badge,.adm-inner,.bar-summary,.cp-ticket,.cp-value,.sf-avatar,.sf-tag,.sf-comments,.dg-goal){background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important;color:var(--ui-disabled-fg)!important;outline:none!important}
+.adm.is-disabled :is(.adm-foot,.sf-actions){border-color:var(--ui-disabled-border)!important}
+.adm.is-disabled .adm-dot,.adm.is-disabled .dg-fill{background:var(--ui-disabled-fg)!important}
+.adm.is-disabled .dg-track{background:var(--ui-disabled-border)!important}
+.adm.is-disabled .dn-seg{fill:var(--ui-disabled-fg)!important;cursor:not-allowed!important}
+.adm.is-disabled .dn-seg:nth-child(even){fill:var(--ui-disabled-border)!important}
+.adm.is-disabled .dn-total,.adm.is-disabled .dn-label,.adm.is-disabled .dn-sub,.adm.is-disabled .bar-chart text,.adm.is-disabled .dg-percent,.adm.is-disabled .dg-ring-label{fill:var(--ui-disabled-fg)!important}
+.adm.is-disabled .bar-grid,.adm.is-disabled .dg-ring-bg{stroke:var(--ui-disabled-border)!important}
+.adm.is-disabled .bar{fill:var(--ui-disabled-border)!important;stroke:var(--ui-disabled-border)!important;cursor:not-allowed!important}
+.adm.is-disabled .bar-group.selected .bar{fill:var(--ui-disabled-fg)!important;stroke:var(--ui-disabled-fg)!important}
+.adm.is-disabled .dg-ring-fill{stroke:var(--ui-disabled-fg)!important}
+.adm.is-disabled .sf-scene *{fill:var(--ui-disabled-border)!important;stroke:none!important}
+.adm.is-disabled .sf-scene>rect{fill:var(--ui-disabled-bg)!important}
+.adm.is-disabled .sf-scene>path:nth-of-type(2){fill:var(--ui-disabled-bg)!important}
+.adm .adm-ctl.dg-action:disabled,.dark .adm .adm-ctl.dg-action:disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:default;outline:none}
+</style></head>
+<body>
+<!-- 自创 App 首页优惠券领取卡：纯透明 body，只用 --ui-* 令牌，无半透明阴影，亮暗双版与四态完整 -->
+<div class="board">
+<section class="theme">
+<div class="ttl">Light 亮色</div>
+<div class="adm-grid">
+<div class="adm-block"><span class="cap">Default 默认</span><div class="adm " data-state="default" aria-label="App 首页优惠券领取卡" role="group">
+<div class="adm-head"><div class="app-grow"><h3>首页专属优惠券</h3><p class="adm-sub">领取后可在「我的优惠券」中查看</p></div><span class="adm-badge">限时福利</span></div>
+<div class="cp-list"><div class="cp-ticket"><div class="cp-value"><p class="cp-amount"><span>¥</span>50</p><p class="cp-min">满 299 元可用</p></div><div class="cp-info"><p class="cp-name">新年全场满减券</p><p class="app-muted">适用于商城全部商品</p><p class="cp-date">有效期至 2027-01-10</p><div class="cp-bottom"><button type="button" class="adm-ctl app-btn cp-action adm-primary is-target" data-coupon="0" aria-label="新年全场满减券：立即领取">立即领取</button></div></div></div><div class="cp-ticket is-claimed"><div class="cp-value"><p class="cp-amount"><span>¥</span>20</p><p class="cp-min">满 99 元可用</p></div><div class="cp-info"><p class="cp-name">生活好物专享券</p><p class="app-muted">适用于家居日用商品</p><p class="cp-date">有效期至 2027-01-05</p><div class="cp-bottom"><button type="button" class="adm-ctl app-btn cp-action cp-claimed" data-coupon="1" aria-label="生活好物专享券：已领取" disabled>已领取</button></div></div></div></div>
+<div class="adm-foot app-foot"><span class="app-message" role="status">每张优惠券限领 1 次</span></div>
+</div></div>
+<div class="adm-block"><span class="cap">Hover 悬停</span><div class="adm is-hover" data-state="hover" aria-label="App 首页优惠券领取卡" role="group">
+<div class="adm-head"><div class="app-grow"><h3>首页专属优惠券</h3><p class="adm-sub">领取后可在「我的优惠券」中查看</p></div><span class="adm-badge">限时福利</span></div>
+<div class="cp-list"><div class="cp-ticket"><div class="cp-value"><p class="cp-amount"><span>¥</span>50</p><p class="cp-min">满 299 元可用</p></div><div class="cp-info"><p class="cp-name">新年全场满减券</p><p class="app-muted">适用于商城全部商品</p><p class="cp-date">有效期至 2027-01-10</p><div class="cp-bottom"><button type="button" class="adm-ctl app-btn cp-action adm-primary is-target" data-coupon="0" aria-label="新年全场满减券：立即领取">立即领取</button></div></div></div><div class="cp-ticket is-claimed"><div class="cp-value"><p class="cp-amount"><span>¥</span>20</p><p class="cp-min">满 99 元可用</p></div><div class="cp-info"><p class="cp-name">生活好物专享券</p><p class="app-muted">适用于家居日用商品</p><p class="cp-date">有效期至 2027-01-05</p><div class="cp-bottom"><button type="button" class="adm-ctl app-btn cp-action cp-claimed" data-coupon="1" aria-label="生活好物专享券：已领取" disabled>已领取</button></div></div></div></div>
+<div class="adm-foot app-foot"><span class="app-message" role="status">每张优惠券限领 1 次</span></div>
+</div></div>
+<div class="adm-block"><span class="cap">Pressed 按下</span><div class="adm is-press" data-state="pressed" aria-label="App 首页优惠券领取卡" role="group">
+<div class="adm-head"><div class="app-grow"><h3>首页专属优惠券</h3><p class="adm-sub">领取后可在「我的优惠券」中查看</p></div><span class="adm-badge">限时福利</span></div>
+<div class="cp-list"><div class="cp-ticket"><div class="cp-value"><p class="cp-amount"><span>¥</span>50</p><p class="cp-min">满 299 元可用</p></div><div class="cp-info"><p class="cp-name">新年全场满减券</p><p class="app-muted">适用于商城全部商品</p><p class="cp-date">有效期至 2027-01-10</p><div class="cp-bottom"><button type="button" class="adm-ctl app-btn cp-action adm-primary is-target" data-coupon="0" aria-label="新年全场满减券：立即领取">立即领取</button></div></div></div><div class="cp-ticket is-claimed"><div class="cp-value"><p class="cp-amount"><span>¥</span>20</p><p class="cp-min">满 99 元可用</p></div><div class="cp-info"><p class="cp-name">生活好物专享券</p><p class="app-muted">适用于家居日用商品</p><p class="cp-date">有效期至 2027-01-05</p><div class="cp-bottom"><button type="button" class="adm-ctl app-btn cp-action cp-claimed" data-coupon="1" aria-label="生活好物专享券：已领取" disabled>已领取</button></div></div></div></div>
+<div class="adm-foot app-foot"><span class="app-message" role="status">每张优惠券限领 1 次</span></div>
+</div></div>
+<div class="adm-block"><span class="cap">Disabled 禁用</span><div class="adm is-disabled" data-state="disabled" aria-disabled="true" aria-label="App 首页优惠券领取卡" role="group">
+<div class="adm-head"><div class="app-grow"><h3>首页专属优惠券</h3><p class="adm-sub">领取后可在「我的优惠券」中查看</p></div><span class="adm-badge">限时福利</span></div>
+<div class="cp-list"><div class="cp-ticket"><div class="cp-value"><p class="cp-amount"><span>¥</span>50</p><p class="cp-min">满 299 元可用</p></div><div class="cp-info"><p class="cp-name">新年全场满减券</p><p class="app-muted">适用于商城全部商品</p><p class="cp-date">有效期至 2027-01-10</p><div class="cp-bottom"><button type="button" class="adm-ctl app-btn cp-action adm-primary is-target" data-coupon="0" aria-label="新年全场满减券：立即领取" disabled>立即领取</button></div></div></div><div class="cp-ticket is-claimed"><div class="cp-value"><p class="cp-amount"><span>¥</span>20</p><p class="cp-min">满 99 元可用</p></div><div class="cp-info"><p class="cp-name">生活好物专享券</p><p class="app-muted">适用于家居日用商品</p><p class="cp-date">有效期至 2027-01-05</p><div class="cp-bottom"><button type="button" class="adm-ctl app-btn cp-action cp-claimed" data-coupon="1" aria-label="生活好物专享券：已领取" disabled>已领取</button></div></div></div></div>
+<div class="adm-foot app-foot"><span class="app-message" role="status">优惠活动暂不可用</span></div>
+</div></div>
+</div>
+</section>
+<section class="theme dark">
+<div class="ttl">Dark 暗色</div>
+<div class="adm-grid">
+<div class="adm-block"><span class="cap">Default 默认</span><div class="adm " data-state="default" aria-label="App 首页优惠券领取卡" role="group">
+<div class="adm-head"><div class="app-grow"><h3>首页专属优惠券</h3><p class="adm-sub">领取后可在「我的优惠券」中查看</p></div><span class="adm-badge">限时福利</span></div>
+<div class="cp-list"><div class="cp-ticket"><div class="cp-value"><p class="cp-amount"><span>¥</span>50</p><p class="cp-min">满 299 元可用</p></div><div class="cp-info"><p class="cp-name">新年全场满减券</p><p class="app-muted">适用于商城全部商品</p><p class="cp-date">有效期至 2027-01-10</p><div class="cp-bottom"><button type="button" class="adm-ctl app-btn cp-action adm-primary is-target" data-coupon="0" aria-label="新年全场满减券：立即领取">立即领取</button></div></div></div><div class="cp-ticket is-claimed"><div class="cp-value"><p class="cp-amount"><span>¥</span>20</p><p class="cp-min">满 99 元可用</p></div><div class="cp-info"><p class="cp-name">生活好物专享券</p><p class="app-muted">适用于家居日用商品</p><p class="cp-date">有效期至 2027-01-05</p><div class="cp-bottom"><button type="button" class="adm-ctl app-btn cp-action cp-claimed" data-coupon="1" aria-label="生活好物专享券：已领取" disabled>已领取</button></div></div></div></div>
+<div class="adm-foot app-foot"><span class="app-message" role="status">每张优惠券限领 1 次</span></div>
+</div></div>
+<div class="adm-block"><span class="cap">Hover 悬停</span><div class="adm is-hover" data-state="hover" aria-label="App 首页优惠券领取卡" role="group">
+<div class="adm-head"><div class="app-grow"><h3>首页专属优惠券</h3><p class="adm-sub">领取后可在「我的优惠券」中查看</p></div><span class="adm-badge">限时福利</span></div>
+<div class="cp-list"><div class="cp-ticket"><div class="cp-value"><p class="cp-amount"><span>¥</span>50</p><p class="cp-min">满 299 元可用</p></div><div class="cp-info"><p class="cp-name">新年全场满减券</p><p class="app-muted">适用于商城全部商品</p><p class="cp-date">有效期至 2027-01-10</p><div class="cp-bottom"><button type="button" class="adm-ctl app-btn cp-action adm-primary is-target" data-coupon="0" aria-label="新年全场满减券：立即领取">立即领取</button></div></div></div><div class="cp-ticket is-claimed"><div class="cp-value"><p class="cp-amount"><span>¥</span>20</p><p class="cp-min">满 99 元可用</p></div><div class="cp-info"><p class="cp-name">生活好物专享券</p><p class="app-muted">适用于家居日用商品</p><p class="cp-date">有效期至 2027-01-05</p><div class="cp-bottom"><button type="button" class="adm-ctl app-btn cp-action cp-claimed" data-coupon="1" aria-label="生活好物专享券：已领取" disabled>已领取</button></div></div></div></div>
+<div class="adm-foot app-foot"><span class="app-message" role="status">每张优惠券限领 1 次</span></div>
+</div></div>
+<div class="adm-block"><span class="cap">Pressed 按下</span><div class="adm is-press" data-state="pressed" aria-label="App 首页优惠券领取卡" role="group">
+<div class="adm-head"><div class="app-grow"><h3>首页专属优惠券</h3><p class="adm-sub">领取后可在「我的优惠券」中查看</p></div><span class="adm-badge">限时福利</span></div>
+<div class="cp-list"><div class="cp-ticket"><div class="cp-value"><p class="cp-amount"><span>¥</span>50</p><p class="cp-min">满 299 元可用</p></div><div class="cp-info"><p class="cp-name">新年全场满减券</p><p class="app-muted">适用于商城全部商品</p><p class="cp-date">有效期至 2027-01-10</p><div class="cp-bottom"><button type="button" class="adm-ctl app-btn cp-action adm-primary is-target" data-coupon="0" aria-label="新年全场满减券：立即领取">立即领取</button></div></div></div><div class="cp-ticket is-claimed"><div class="cp-value"><p class="cp-amount"><span>¥</span>20</p><p class="cp-min">满 99 元可用</p></div><div class="cp-info"><p class="cp-name">生活好物专享券</p><p class="app-muted">适用于家居日用商品</p><p class="cp-date">有效期至 2027-01-05</p><div class="cp-bottom"><button type="button" class="adm-ctl app-btn cp-action cp-claimed" data-coupon="1" aria-label="生活好物专享券：已领取" disabled>已领取</button></div></div></div></div>
+<div class="adm-foot app-foot"><span class="app-message" role="status">每张优惠券限领 1 次</span></div>
+</div></div>
+<div class="adm-block"><span class="cap">Disabled 禁用</span><div class="adm is-disabled" data-state="disabled" aria-disabled="true" aria-label="App 首页优惠券领取卡" role="group">
+<div class="adm-head"><div class="app-grow"><h3>首页专属优惠券</h3><p class="adm-sub">领取后可在「我的优惠券」中查看</p></div><span class="adm-badge">限时福利</span></div>
+<div class="cp-list"><div class="cp-ticket"><div class="cp-value"><p class="cp-amount"><span>¥</span>50</p><p class="cp-min">满 299 元可用</p></div><div class="cp-info"><p class="cp-name">新年全场满减券</p><p class="app-muted">适用于商城全部商品</p><p class="cp-date">有效期至 2027-01-10</p><div class="cp-bottom"><button type="button" class="adm-ctl app-btn cp-action adm-primary is-target" data-coupon="0" aria-label="新年全场满减券：立即领取" disabled>立即领取</button></div></div></div><div class="cp-ticket is-claimed"><div class="cp-value"><p class="cp-amount"><span>¥</span>20</p><p class="cp-min">满 99 元可用</p></div><div class="cp-info"><p class="cp-name">生活好物专享券</p><p class="app-muted">适用于家居日用商品</p><p class="cp-date">有效期至 2027-01-05</p><div class="cp-bottom"><button type="button" class="adm-ctl app-btn cp-action cp-claimed" data-coupon="1" aria-label="生活好物专享券：已领取" disabled>已领取</button></div></div></div></div>
+<div class="adm-foot app-foot"><span class="app-message" role="status">优惠活动暂不可用</span></div>
+</div></div>
+</div>
+</section>
+</div>
+<script>
+document.querySelectorAll('.adm').forEach(root=>{
+const off=root.dataset.state==='disabled';
+
+root.querySelectorAll('[data-coupon]').forEach(b=>b.addEventListener('click',()=>{
+ if(off||b.disabled)return;
+ b.textContent='已领取';
+ b.classList.remove('adm-primary');b.classList.add('cp-claimed');
+ b.setAttribute('aria-label',b.closest('.cp-ticket').querySelector('.cp-name').textContent+'：已领取');
+ b.disabled=true;b.closest('.cp-ticket').classList.add('is-claimed');
+ root.querySelector('.app-message').textContent='领取成功，已存入我的优惠券';
+ root.dispatchEvent(new CustomEvent('ui-action',{bubbles:true,detail:{action:'claim-coupon',coupon:Number(b.dataset.coupon)}}));
+}));
+
+});
+</script>
+</body></html>

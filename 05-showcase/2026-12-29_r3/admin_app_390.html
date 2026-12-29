@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星澜云仓 StarFlow Ops · App 390 展示页</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--ui-surface);color:var(--ui-text);font-family:var(--ui-font);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}
+button,input,select{font-family:var(--ui-font);margin:0}
+svg{display:block;flex:none}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:var(--ui-radius-full);font-size:12px;font-weight:600;line-height:18px;border:1px solid transparent}
+.pill-primary{background:var(--ui-primary-soft);color:var(--ui-primary)}
+.pill-success{background:var(--ui-surface);color:var(--ui-success);border-color:var(--ui-success)}
+.pill-warning{background:var(--ui-surface);color:var(--ui-warning);border-color:var(--ui-warning)}
+.pill-danger{background:var(--ui-surface);color:var(--ui-danger);border-color:var(--ui-danger)}
+.pill-neutral{background:var(--ui-surface);color:var(--ui-text-2);border-color:var(--ui-border)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:var(--ui-radius-sm);font-size:13px;font-weight:600;border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text);cursor:pointer;white-space:nowrap}
+.btn-primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.btn-soft{background:var(--ui-primary-soft);border-color:var(--ui-primary-soft);color:var(--ui-primary)}
+.btn-sm{height:30px;padding:0 10px;font-size:12px}
+.icon-btn{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2);position:relative}
+.card{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);padding:20px}
+.card-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.card-title{font-size:15px;font-weight:700;color:var(--ui-text)}
+.card-sub{font-size:12px;color:var(--ui-text-3);margin-top:2px}
+.badge-dot{position:absolute;top:-4px;right:-4px;min-width:18px;height:16px;padding:0 5px;border-radius:var(--ui-radius-full);background:var(--ui-danger);color:var(--ui-on-primary);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.avatar{width:32px;height:32px;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--ui-primary);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ui-border)}
+.tabs{display:inline-flex;gap:4px;border-bottom:1px solid var(--ui-border);width:100%}
+.tab{padding:10px 14px;font-size:13px;font-weight:600;color:var(--ui-text-3);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.active{color:var(--ui-primary);border-bottom-color:var(--ui-primary)}
+.alert-warn{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-warning);background:var(--ui-bg);color:var(--ui-text)}
+.alert-err{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-danger);background:var(--ui-bg);color:var(--ui-text);font-size:13px}
+.kpi-val{font-size:26px;font-weight:700;color:var(--ui-text);letter-spacing:-0.02em;margin:6px 0 4px}
+.kpi-label{font-size:12px;color:var(--ui-text-3);font-weight:500}
+.kpi-foot{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--ui-text-3);margin-top:8px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;padding:10px 12px;font-size:12px;font-weight:600;color:var(--ui-text-3);border-bottom:1px solid var(--ui-border);background:var(--ui-surface)}
+.tbl td{padding:12px;border-bottom:1px solid var(--ui-border);color:var(--ui-text);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.th-sort{display:inline-flex;align-items:center;gap:4px}
+.chk{width:16px;height:16px;border-radius:var(--ui-radius-sm);border:1.5px solid var(--ui-border);display:inline-flex;align-items:center;justify-content:center;background:var(--ui-bg)}
+.chk.on{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.prog-track{height:6px;border-radius:var(--ui-radius-full);background:var(--ui-surface);border:1px solid var(--ui-border);overflow:hidden}
+.prog-fill{height:100%;background:var(--ui-primary);border-radius:var(--ui-radius-full)}
+.timeline{display:flex;flex-direction:column;gap:14px}
+.tl-item{display:flex;gap:12px;position:relative}
+.tl-icon{width:28px;height:28px;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--ui-primary);display:flex;align-items:center;justify-content:center;flex:none;border:1px solid var(--ui-border)}
+.tl-body{flex:1;min-width:0}
+.tl-title{font-size:13px;font-weight:600;color:var(--ui-text)}
+.tl-meta{font-size:12px;color:var(--ui-text-3);margin-top:2px}
+.perm-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--ui-border);font-size:13px}
+.perm-row:last-child{border-bottom:none}
+.perm-tags{display:flex;gap:6px;flex-wrap:wrap}
+.perm-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:var(--ui-radius-sm);font-size:11px;font-weight:600;border:1px solid var(--ui-border);background:var(--ui-surface);color:var(--ui-text-2)}
+.perm-chip.allow{border-color:var(--ui-primary);background:var(--ui-primary-soft);color:var(--ui-primary)}
+.dark-band{background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);padding:24px;color:var(--ui-text)}
+.bar-wrap{display:flex;align-items:flex-end;gap:12px;height:140px;padding-top:12px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bar-rect{width:100%;max-width:34px;border-radius:var(--ui-radius-sm) var(--ui-radius-sm) 0 0;background:var(--ui-primary)}
+.bar-rect.alt{background:var(--ui-primary-soft);border:1px solid var(--ui-primary)}
+.bar-lbl{font-size:11px;color:var(--ui-text-3)}
+.pager{display:flex;align-items:center;justify-content:space-between;padding-top:14px;font-size:12px;color:var(--ui-text-3)}
+.pager-btns{display:flex;gap:6px}
+.pg{min-width:30px;height:30px;padding:0 8px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2);font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+.pg.active{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+
+body{width:390px;min-height:100vh;padding-bottom:84px}
+.app-bar{height:56px;background:var(--ui-bg);border-bottom:1px solid var(--ui-border);padding:0 16px;display:flex;align-items:center;justify-content:space-between}
+.app-title{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.wrap{padding:14px 16px;display:flex;flex-direction:column;gap:14px}
+.search-app{height:42px;padding:0 12px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-bg);display:flex;align-items:center;gap:8px;color:var(--ui-text-3);font-size:13px}
+.chips{display:flex;gap:8px;overflow:hidden}
+.kpi-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi-2 .card{padding:14px}
+.kpi-2 .kpi-val{font-size:20px}
+.hero-illu svg,.sync-illu-app svg{width:100%;height:auto;color:var(--ui-text-2);margin-top:8px}.dot{flex:none}
+.order-card{padding:12px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-surface);display:flex;flex-direction:column;gap:6px}
+.bottom-nav{position:fixed;bottom:0;left:0;width:390px;height:68px;background:var(--ui-bg);border-top:1px solid var(--ui-border);display:grid;grid-template-columns:repeat(4,1fr);align-items:center}
+.bn-item{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--ui-text-3)}
+.bn-item.active{color:var(--ui-primary)}
+</style>
+</head>
+<body>
+<header class="app-bar">
+  <div class="app-title"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <rect x="3" y="3" width="18" height="18" rx="2.5"/>
+  <path d="M9 3v18"/>
+</svg><span>星澜云仓 Ops</span></div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <div class="icon-btn" style="width:32px;height:32px"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+  <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
+</svg><span class="badge-dot">4</span></div>
+    <div class="avatar" style="width:30px;height:30px">林</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="search-app"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg><span>搜索运单号、仓库节点…</span></div>
+
+  <div class="tabs">
+    <div class="tab active" style="padding:8px 10px">实时总览</div>
+    <div class="tab" style="padding:8px 10px">运单监控</div>
+    <div class="tab" style="padding:8px 10px">权限审计</div>
+  </div>
+
+  <div class="chips">
+    <span class="pill pill-primary">华东仓</span>
+    <span class="pill pill-primary">华南仓</span>
+    <span class="pill pill-neutral">近 7 天</span>
+    <span class="pill pill-danger">1 异常</span>
+  </div>
+
+  <!-- Mobile Hero -->
+  <section class="card" style="padding:16px">
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px">
+      <span class="pill pill-primary">Q4 高峰季</span>
+      <span class="pill pill-success">SLA 99.1%</span>
+    </div>
+    <h1 style="font-size:17px;font-weight:700;line-height:1.35">14 个区域云仓实时履约与数据同步中枢</h1>
+    <div class="hero-illu"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Web admin data analytics hero</title>
+  <desc>A desktop analytics monitor displaying KPI cards, a combined bar and trend chart, and a segmented distribution chart, connected to data control sliders and a database on the left and an insight magnifier and exported report on the right.</desc>
+  <path d="M104 540H856M164 556h92M704 556h92"/>
+  <rect x="226" y="78" width="508" height="370" rx="16"/>
+  <path d="M226 118H734"/>
+  <circle cx="250" cy="98" r="3.5" fill="currentColor" stroke="none"/>
+  <circle cx="268" cy="98" r="3.5" fill="currentColor" stroke="none"/>
+  <circle cx="286" cy="98" r="3.5" fill="currentColor" stroke="none"/>
+  <rect x="402" y="90" width="156" height="16" rx="8"/>
+  <circle cx="706" cy="98" r="7"/>
+  <circle cx="706" cy="98" r="2" fill="currentColor" stroke="none"/>
+  <path d="M660 92h24M666 98h12M670 104h4"/>
+  <rect x="246" y="136" width="148" height="64" rx="12"/>
+  <path d="M262 154h52M262 176h36"/>
+  <path d="M324 178l14-12 12 7 22-18M362 155h10v10"/>
+  <rect x="406" y="136" width="148" height="64" rx="12"/>
+  <path d="M422 154h52M422 176h36"/>
+  <path d="M490 184v-12M504 184v-22M518 184v-16M532 184v-30"/>
+  <rect x="566" y="136" width="148" height="64" rx="12"/>
+  <path d="M582 154h52M582 176h36"/>
+  <circle cx="678" cy="168" r="16"/>
+  <path d="M678 158v10l7 5"/>
+  <rect x="246" y="216" width="306" height="212" rx="12"/>
+  <path d="M264 238h82"/>
+  <circle cx="444" cy="238" r="4" fill="currentColor" stroke="none"/>
+  <path d="M454 238h24"/>
+  <circle cx="494" cy="238" r="4"/>
+  <path d="M504 238h28"/>
+  <path d="M268 260V404H530"/>
+  <path d="M260 282h8"/>
+  <path d="M260 322h8"/>
+  <path d="M260 362h8"/>
+  <path d="M286 404V370a8 8 0 0 1 8-8h8a8 8 0 0 1 8 8V404"/>
+  <path d="M298 414v4"/>
+  <path d="M326 404V350a8 8 0 0 1 8-8h8a8 8 0 0 1 8 8V404"/>
+  <path d="M332 362l12-8"/>
+  <path d="M332 374l12-8"/>
+  <path d="M332 386l12-8"/>
+  <path d="M332 398l12-8"/>
+  <path d="M338 414v4"/>
+  <path d="M366 404V362a8 8 0 0 1 8-8h8a8 8 0 0 1 8 8V404"/>
+  <path d="M378 414v4"/>
+  <path d="M406 404V336a8 8 0 0 1 8-8h8a8 8 0 0 1 8 8V404"/>
+  <path d="M412 348l12-8"/>
+  <path d="M412 360l12-8"/>
+  <path d="M412 372l12-8"/>
+  <path d="M412 384l12-8"/>
+  <path d="M412 396l12-8"/>
+  <path d="M418 414v4"/>
+  <path d="M446 404V346a8 8 0 0 1 8-8h8a8 8 0 0 1 8 8V404"/>
+  <path d="M458 414v4"/>
+  <path d="M486 404V318a8 8 0 0 1 8-8h8a8 8 0 0 1 8 8V404"/>
+  <path d="M492 330l12-8"/>
+  <path d="M492 342l12-8"/>
+  <path d="M492 354l12-8"/>
+  <path d="M492 366l12-8"/>
+  <path d="M492 378l12-8"/>
+  <path d="M492 390l12-8"/>
+  <path d="M498 414v4"/>
+  <path d="M301.58 336.21L334.42 319.79"/>
+  <path d="M341.83 319.15L374.17 328.85"/>
+  <path d="M381.28 327.71L414.72 304.29"/>
+  <path d="M421.83 303.15L454.17 312.85"/>
+  <path d="M460.90 311.25L495.10 278.75"/>
+  <circle cx="298" cy="338" r="4"/>
+  <circle cx="338" cy="318" r="4"/>
+  <circle cx="378" cy="330" r="4"/>
+  <circle cx="418" cy="302" r="4"/>
+  <circle cx="458" cy="314" r="4"/>
+  <circle cx="498" cy="276" r="4" fill="currentColor" stroke="none"/>
+  <rect x="568" y="216" width="146" height="212" rx="12"/>
+  <path d="M584 238h70"/>
+  <path d="M641.00 261.00A43 43 0 0 1 641.00 347.00"/>
+  <path d="M641.00 277.00A27 27 0 0 1 641.00 331.00"/>
+  <path d="M641.00 277.00L641.00 261.00"/>
+  <path d="M641.00 331.00L641.00 347.00"/>
+  <path d="M632.06 346.06A43 43 0 0 1 598.94 295.06"/>
+  <path d="M635.39 330.41A27 27 0 0 1 614.59 298.39"/>
+  <path d="M635.39 330.41L632.06 346.06"/>
+  <path d="M614.59 298.39L598.94 295.06"/>
+  <path d="M601.72 286.51A43 43 0 0 1 632.06 261.94"/>
+  <path d="M616.33 293.02A27 27 0 0 1 635.39 277.59"/>
+  <path d="M616.33 293.02L601.72 286.51"/>
+  <path d="M635.39 277.59L632.06 261.94"/>
+  <circle cx="590" cy="366" r="3.5" fill="currentColor" stroke="none"/>
+  <path d="M602 366h58M682 366h16"/>
+  <circle cx="590" cy="384" r="3.5"/>
+  <path d="M602 384h44M682 384h16"/>
+  <circle cx="590" cy="402" r="3.5"/>
+  <path d="M602 402h50M682 402h16"/>
+  <path d="M450 448l-8 44M510 448l8 44"/>
+  <path d="M404 508h152a8 8 0 0 0 0-16H404a8 8 0 0 0 0 16Z"/>
+  <rect x="62" y="110" width="132" height="142" rx="16"/>
+  <path d="M80 136h60"/>
+  <path d="M156 128h20l-8 10v9l-4 3v-12Z"/>
+  <path d="M80 166H106M118 166H176"/>
+  <circle cx="112" cy="166" r="6"/>
+  <path d="M80 194H140M152 194H176"/>
+  <circle cx="146" cy="194" r="6"/>
+  <path d="M80 222H94M106 222H176"/>
+  <circle cx="100" cy="222" r="6"/>
+  <ellipse cx="128" cy="352" rx="58" ry="18"/>
+  <path d="M70 352V484A58 18 0 0 0 186 484V352"/>
+  <path d="M70 396A58 18 0 0 0 186 396"/>
+  <path d="M70 440A58 18 0 0 0 186 440"/>
+  <circle cx="86" cy="385.7" r="2.5" fill="currentColor" stroke="none"/>
+  <path d="M98 390.2h37.7"/>
+  <circle cx="86" cy="429.7" r="2.5" fill="currentColor" stroke="none"/>
+  <path d="M98 434.2h37.7"/>
+  <circle cx="86" cy="473.7" r="2.5" fill="currentColor" stroke="none"/>
+  <path d="M98 478.2h37.7"/>
+  <path d="M128 266V312" stroke-dasharray="4 8"/>
+  <path d="M120 306l8 8 8-8"/>
+  <path d="M202 184h16"/>
+  <path d="M196 392h20"/>
+  <path d="M210 386l6 6-6 6"/>
+  <rect x="766" y="110" width="132" height="158" rx="16"/>
+  <path d="M784 132h64"/>
+  <circle cx="824" cy="184" r="30"/>
+  <circle cx="824" cy="184" r="23"/>
+  <path d="M812 190l8-9 7 6 10-13"/>
+  <path d="M842 208l23 23a5 5 0 0 0 7-7l-23-23"/>
+  <path d="M784 248h94"/>
+  <path d="M782 314h72l36 36v140a12 12 0 0 1-12 12h-96a12 12 0 0 1-12-12V326a12 12 0 0 1 12-12Z"/>
+  <path d="M854 314v28a8 8 0 0 0 8 8h28"/>
+  <path d="M788 340h44M788 356h28"/>
+  <path d="M788 438V380M788 438h84"/>
+  <path d="M800 438v-20h12v20M822 438v-34h12v34M844 438v-48h12v48"/>
+  <rect x="788" y="456" width="84" height="28" rx="8"/>
+  <path d="M804 464v12M799 472l5 5 5-5M820 470h36"/>
+  <path d="M742 190h16"/>
+  <path d="M742 400h20"/>
+  <path d="M756 394l6 6-6 6"/>
+  <path d="M314 510h40l-6 30h-28Z"/>
+  <path d="M334 510v-32"/>
+  <path d="M334 496c-22 0-30-12-30-26 18 0 30 10 30 26Z"/>
+  <path d="M334 486c20-2 30-14 30-28-18 0-30 12-30 28Z"/>
+  <path d="M606 510h40l-6 30h-28Z"/>
+  <path d="M626 510v-32"/>
+  <path d="M626 496c-22 0-30-12-30-26 18 0 30 10 30 26Z"/>
+  <path d="M626 486c20-2 30-14 30-28-18 0-30 12-30 28Z"/>
+  <path d="M480 41v14M473 48h14"/>
+  <path d="M210 47v10M205 52h10"/>
+  <path d="M750 47v10M745 52h10"/>
+  <path d="M62 295v10M57 300h10"/>
+  <path d="M914 287v10M909 292h10"/>
+  <path d="M44 463v10M39 468h10"/>
+  <path d="M914 461v10M909 466h10"/>
+  <circle cx="128" cy="78" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="832" cy="78" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="210" cy="486" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="748" cy="486" r="3" fill="currentColor" stroke="none"/>
+</svg></div>
+  </section>
+
+  <!-- 2x2 KPI -->
+  <section class="kpi-2">
+    <div class="card">
+      <div class="kpi-label">今日出库单量</div>
+      <div class="kpi-val">48,290</div>
+      <span class="pill pill-success">+14.6%</span>
+    </div>
+    <div class="card">
+      <div class="kpi-label">准时履约率</div>
+      <div class="kpi-val">99.12%</div>
+      <span class="pill pill-success">+0.38%</span>
+    </div>
+    <div class="card">
+      <div class="kpi-label">在途干线车辆</div>
+      <div class="kpi-val">316 辆</div>
+      <span class="pill pill-primary">满载 91%</span>
+    </div>
+    <div class="card">
+      <div class="kpi-label">节点健康度</div>
+      <div class="kpi-val">13 / 14</div>
+      <span class="pill pill-danger">1 告警</span>
+    </div>
+  </section>
+
+  <!-- Line Chart -->
+  <section class="card" style="padding:16px">
+    <div class="card-hd"><div class="card-title">近 7 日履约单量趋势</div><span class="pill pill-success">48.3k</span></div>
+    
+<svg viewBox="0 0 420 150" width="100%" height="150" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="28" y1="20" x2="408" y2="20" stroke="var(--ui-border)" stroke-width="1"/>
+  <line x1="28" y1="55" x2="408" y2="55" stroke="var(--ui-border)" stroke-width="1"/>
+  <line x1="28" y1="90" x2="408" y2="90" stroke="var(--ui-border)" stroke-width="1"/>
+  <line x1="28" y1="125" x2="408" y2="125" stroke="var(--ui-border)" stroke-width="1"/>
+  <polyline points="40,102 100,84 160,92 220,58 280,64 340,36 400,28" stroke="var(--ui-primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="40,115 100,108 160,112 220,96 280,90 340,78 400,72" stroke="var(--ui-success)" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="40" cy="102" r="3.5" fill="var(--ui-primary)"/>
+  <circle cx="100" cy="84" r="3.5" fill="var(--ui-primary)"/>
+  <circle cx="160" cy="92" r="3.5" fill="var(--ui-primary)"/>
+  <circle cx="220" cy="58" r="3.5" fill="var(--ui-primary)"/>
+  <circle cx="280" cy="64" r="3.5" fill="var(--ui-primary)"/>
+  <circle cx="340" cy="36" r="3.5" fill="var(--ui-primary)"/>
+  <circle cx="400" cy="28" r="4.5" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="2.5"/>
+  <text x="32" y="144" font-size="11" fill="var(--ui-text-3)">12/23</text>
+  <text x="92" y="144" font-size="11" fill="var(--ui-text-3)">12/24</text>
+  <text x="152" y="144" font-size="11" fill="var(--ui-text-3)">12/25</text>
+  <text x="212" y="144" font-size="11" fill="var(--ui-text-3)">12/26</text>
+  <text x="272" y="144" font-size="11" fill="var(--ui-text-3)">12/27</text>
+  <text x="332" y="144" font-size="11" fill="var(--ui-text-3)">12/28</text>
+  <text x="382" y="144" font-size="11" fill="var(--ui-text-3)">12/29</text>
+</svg>
+  </section>
+
+  <!-- Donut Chart -->
+  <section class="card" style="padding:16px">
+    <div class="card-hd"><div class="card-title">区域仓订单占比</div><span class="pill pill-neutral">今日</span></div>
+    <div style="display:flex;align-items:center;gap:14px">
+      
+<svg viewBox="0 0 140 140" width="136" height="136" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="70" cy="70" r="52" stroke="var(--ui-surface)" stroke-width="18"/>
+  <circle cx="70" cy="70" r="52" stroke="var(--ui-primary)" stroke-width="18" stroke-dasharray="150 327" stroke-dashoffset="0" transform="rotate(-90 70 70)"/>
+  <circle cx="70" cy="70" r="52" stroke="var(--ui-success)" stroke-width="18" stroke-dasharray="95 327" stroke-dashoffset="-150" transform="rotate(-90 70 70)"/>
+  <circle cx="70" cy="70" r="52" stroke="var(--ui-warning)" stroke-width="18" stroke-dasharray="52 327" stroke-dashoffset="-245" transform="rotate(-90 70 70)"/>
+  <circle cx="70" cy="70" r="52" stroke="var(--ui-border)" stroke-width="18" stroke-dasharray="30 327" stroke-dashoffset="-297" transform="rotate(-90 70 70)"/>
+  <text x="70" y="66" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ui-text)">48.2k</text>
+  <text x="70" y="83" text-anchor="middle" font-size="11" fill="var(--ui-text-3)">总订单</text>
+</svg>
+      <div class="legend">
+        <div class="leg-row"><span class="leg-l"><span class="dot" style="background:var(--ui-primary)"></span>华东</span><strong>46%</strong></div>
+        <div class="leg-row"><span class="leg-l"><span class="dot" style="background:var(--ui-success)"></span>华南</span><strong>29%</strong></div>
+        <div class="leg-row"><span class="leg-l"><span class="dot" style="background:var(--ui-warning)"></span>华北</span><strong>16%</strong></div>
+        <div class="leg-row"><span class="leg-l"><span class="dot" style="background:var(--ui-border)"></span>西南</span><strong>9%</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mobile Order List -->
+  <section class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px">
+    <div class="card-hd" style="margin-bottom:2px"><div class="card-title">实时干线运单</div><span class="pill pill-neutral">128 条</span></div>
+    <div class="order-card">
+      <div style="display:flex;justify-content:space-between;align-items:center"><strong>SF-20261229-084</strong><span class="pill pill-success">准时在途</span></div>
+      <div style="font-size:12px;color:var(--ui-text-2)">上海青浦 01 仓 → 杭州余杭分拨 · 2,480 件</div>
+    </div>
+    <div class="order-card">
+      <div style="display:flex;justify-content:space-between;align-items:center"><strong>SF-20261229-071</strong><span class="pill pill-danger">同步异常</span></div>
+      <div style="font-size:12px;color:var(--ui-text-2)">成都双流 02 仓 → 重庆两江分拨 · 1,640 件</div>
+    </div>
+    <div class="pager" style="padding-top:4px">
+      <span>第 1 / 13 页</span>
+      <div class="pager-btns"><span class="pg active">1</span><span class="pg">2</span><span class="pg">3</span><span class="pg">›</span></div>
+    </div>
+  </section>
+
+  <!-- Dark Mode Sync Error -->
+  <section class="dark-band dark" style="padding:16px">
+    <div class="card-hd">
+      <div><div class="card-title">节点同步异常 · 暗色巡检</div><div class="card-sub">西南成都 02 仓主链路</div></div>
+      <span class="pill pill-danger">已降级</span>
+    </div>
+    <div class="sync-illu-app" style="max-width:220px;margin:6px auto"><svg class="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Data synchronization failed</title>
+  <desc>A source database disconnected from a destination data table, with separated cable plugs, a warning triangle, a missing table record, and a retry symbol.</desc>
+  <path d="M48 322H432M86 336h54M340 336h54"/>
+  <ellipse cx="108" cy="142" rx="62" ry="18"/>
+  <path d="M46 142V278A62 18 0 0 0 170 278V142"/>
+  <path d="M46 187.333A62 18 0 0 0 170 187.333"/>
+  <path d="M46 232.667A62 18 0 0 0 170 232.667"/>
+  <circle cx="62" cy="176.4" r="2.5" fill="currentColor" stroke="none"/>
+  <path d="M74 180.867h40.3"/>
+  <circle cx="62" cy="221.7" r="2.5" fill="currentColor" stroke="none"/>
+  <path d="M74 226.2h40.3"/>
+  <circle cx="62" cy="267.0" r="2.5" fill="currentColor" stroke="none"/>
+  <path d="M74 271.533h40.3"/>
+  <rect x="310" y="118" width="124" height="188" rx="16"/>
+  <path d="M310 148H434"/>
+  <circle cx="326" cy="133" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="338" cy="133" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="350" cy="133" r="2.5" fill="currentColor" stroke="none"/>
+  <path d="M326 166h50"/>
+  <rect x="324" y="182" width="96" height="22" rx="8"/>
+  <circle cx="338" cy="193" r="3"/>
+  <path d="M350 193h54"/>
+  <rect x="324" y="212" width="96" height="22" rx="8" stroke-dasharray="4 5"/>
+  <path d="M334 219l8 8M342 219l-8 8M352 223h52"/>
+  <rect x="324" y="242" width="96" height="22" rx="8"/>
+  <circle cx="338" cy="253" r="3"/>
+  <path d="M350 253h42"/>
+  <path d="M326 286h58M402 280h16M402 286h16M402 292h16"/>
+  <path d="M233 54c3-5 11-5 14 0l43 72c3 6-1 13-8 13h-84c-7 0-11-7-8-13Z"/>
+  <path d="M240 78v25"/>
+  <circle cx="240" cy="116" r="3" fill="currentColor" stroke="none"/>
+  <path d="M170 214h18"/>
+  <rect x="188" y="198" width="24" height="32" rx="8"/>
+  <path d="M212 206h10M212 222h10"/>
+  <rect x="264" y="198" width="24" height="32" rx="8"/>
+  <path d="M288 214h22"/>
+  <circle cx="275" cy="207" r="2" fill="currentColor" stroke="none"/>
+  <circle cx="275" cy="221" r="2" fill="currentColor" stroke="none"/>
+  <path d="M244 170l-7 15 10 4-7 15"/>
+  <path d="M224 184l-10-6M258 184l10-6M232 226l-5 8M250 226l5 8"/>
+  <circle cx="240" cy="270" r="25"/>
+  <path d="M252 258a17 17 0 1 0 4 16"/>
+  <path d="M253 249v11h-11"/>
+  <path d="M194 270h10M276 270h10"/>
+  <path d="M88 62h32l16 16v30a8 8 0 0 1-8 8H88a8 8 0 0 1-8-8V70a8 8 0 0 1 8-8Z"/>
+  <path d="M120 62v16h16"/>
+  <path d="M92 88h30M92 102h20"/>
+  <rect x="340" y="54" width="66" height="42" rx="12"/>
+  <circle cx="356" cy="75" r="7"/>
+  <path d="M356 72v3M356 78v.1M372 70h22M372 81h16"/>
+  <path d="M48 97v10M43 102h10"/>
+  <path d="M430 37v10M425 42h10"/>
+  <path d="M174 57v10M169 62h10"/>
+  <path d="M310 57v10M305 62h10"/>
+  <circle cx="30" cy="270" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="446" cy="276" r="3" fill="currentColor" stroke="none"/>
+  <path d="M194 292v8M190 296h8"/>
+  <path d="M286 292v8M282 296h8"/>
+</svg></div>
+    <div class="alert-err" style="margin:10px 0">
+      <span style="color:var(--ui-danger)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M6.22 6.22a1.4 1.4 0 0 1 1.98 0L12 10.02l3.8-3.8a1.4 1.4 0 1 1 1.98 1.98L13.98 12l3.8 3.8a1.4 1.4 0 0 1-1.98 1.98L12 13.98l-3.8 3.8a1.4 1.4 0 0 1-1.98-1.98L10.02 12l-3.8-3.8a1.4 1.4 0 0 1 0-1.98Z"/>
+</svg></span>
+      <div>增量回执超时，已切换重庆热备节点。</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <button class="btn">查看日志</button>
+      <button class="btn btn-primary"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+  <path d="M3 3v5h5"/>
+  <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+  <path d="M16 16h5v5"/>
+</svg>重连节点</button>
+    </div>
+  </section>
+
+  <!-- Activity Timeline -->
+  <section class="card" style="padding:16px">
+    <div class="card-hd"><div class="card-title">最近操作日志</div><span class="pill pill-neutral">今日</span></div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <ellipse cx="12" cy="5.5" rx="8" ry="2.8"/>
+  <path d="M4 5.5v13c0 1.55 3.58 2.8 8 2.8s8-1.25 8-2.8v-13"/>
+  <path d="M4 12c0 1.55 3.58 2.8 8 2.8s8-1.25 8-2.8"/>
+</svg></div><div class="tl-body"><div class="tl-title">自动切换成都 02 至重庆热备</div><div class="tl-meta">18:32 · 自动容灾</div></div></div>
+      <div class="tl-item"><div class="tl-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M4 4.5A1.5 1.5 0 0 0 2.5 6v10.5A1.5 1.5 0 0 0 4 18h.35a3.25 3.25 0 0 1 6.3 0h2.85V6A1.5 1.5 0 0 0 12 4.5H4Z"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M15 8h2.65a1.5 1.5 0 0 1 1.18.58l2.37 3.04c.2.26.3.58.3.9V16.5A1.5 1.5 0 0 1 20 18h-.35a3.25 3.25 0 0 0-5.15-2.06V8Zm1.5 1.5v3h3.2l-1.7-2.2a.75.75 0 0 0-.6-.3h-.9Z"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M7.5 15.75a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5Zm0 1.45a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6Z"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M17.25 15.75a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5Zm0 1.45a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6Z"/>
+</svg></div><div class="tl-body"><div class="tl-title">林知秋 增派 6 辆华东冷链干线</div><div class="tl-meta">18:15 · #DS-294</div></div></div>
+      <div class="tl-item"><div class="tl-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M12 2.5 4.5 5.5v6c0 5.05 3.2 8.72 7.5 10 4.3-1.28 7.5-4.95 7.5-10v-6L12 2.5Z"/>
+  <path d="m9 12 2 2 4-4"/>
+</svg></div><div class="tl-body"><div class="tl-title">周明轩 更新运营导出权限</div><div class="tl-meta">17:48 · 权限中心</div></div></div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <div class="bn-item active"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="currentColor">
+  <path d="M9 3a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-4a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2zm0 12a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-4a2 2 0 0 1 -2 -2v-2a2 2 0 0 1 2 -2zm10 -4a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-4a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2zm0 -8a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-4a2 2 0 0 1 -2 -2v-2a2 2 0 0 1 2 -2z" />
+</svg><span>总览</span></div>
+  <div class="bn-item"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <polyline points="3.29 7 12 12 20.71 7" />
+  <path d="m7.5 4.27 9 5.15" />
+</svg><span>运单</span></div>
+  <div class="bn-item"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+  <path d="M18 17V9" />
+  <path d="M13 17V5" />
+  <path d="M8 17v-3" />
+</svg><span>报表</span></div>
+  <div class="bn-item"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M12 2.5 4.5 5.5v6c0 5.05 3.2 8.72 7.5 10 4.3-1.28 7.5-4.95 7.5-10v-6L12 2.5Z"/>
+  <path d="m9 12 2 2 4-4"/>
+</svg><span>权限</span></div>
+</nav>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "name": "card_empty-state_modern_web_auto",
+  "type": "card",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "通用",
+    "后台管理",
+    "内容"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "空状态",
+    "插画空态",
+    "暂无数据",
+    "empty state",
+    "illustration",
+    "card",
+    "web"
+  ],
+  "file": "02-components/card/card_empty-state_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2026-12-29",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/card_empty-state_modern_web_auto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-29 轮转 components 第二轮）；补缺口 P2 Web 插画版空态卡片（gaps-2026-12-29）：线性插画 SVG、标题、说明正文与主/次操作按钮；四态与亮暗双版完整，html/body 纯透明，只用 --ui-* 变量。"
+}

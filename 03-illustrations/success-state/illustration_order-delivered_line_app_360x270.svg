@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="360" height="270" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Order delivered</title>
+  <desc>A takeaway food delivery bag with a steaming bowl emblem on the front, flanked by a floating location pin badge and receipt pill on the left, and a success checkmark badge and rating card on the right.</desc>
+  <path d="M48 232H312M76 242h32M252 242h32"/>
+  <rect x="122" y="114" width="116" height="106" rx="12"/>
+  <path d="M122 140h116"/>
+  <path d="M156 114v-14a24 24 0 0 1 48 0v14"/>
+  <path d="M166 127h28"/>
+  <circle cx="180" cy="178" r="26"/>
+  <path d="M164 180h32"/>
+  <path d="M167 180a13 13 0 0 0 26 0"/>
+  <path d="M174 193h12"/>
+  <path d="M175 173c-2-3 2-5 0-8M185 173c-2-3 2-5 0-8"/>
+  <circle cx="66" cy="100" r="22"/>
+  <path d="M66 89a8 8 0 0 0-8 8c0 6 8 13 8 13s8-7 8-13a8 8 0 0 0-8-8Z"/>
+  <circle cx="66" cy="97" r="2.5"/>
+  <rect x="40" y="148" width="64" height="44" rx="12"/>
+  <path d="M54 164h36M54 178h24"/>
+  <circle cx="288" cy="92" r="24"/>
+  <path d="M278 92l7 7 13-14"/>
+  <path d="M288 58v5M322 92h-5M254 92h5"/>
+  <rect x="256" y="144" width="64" height="44" rx="12"/>
+  <path d="M275 173l-7-6.5a4.5 4.5 0 0 1 6.4-6.4l.6.7.6-.7a4.5 4.5 0 0 1 6.4 6.4L275 173Z"/>
+  <path d="M290 162h20M290 172h14"/>
+  <path d="M116 57v10M111 62h10"/>
+  <path d="M240 51v10M235 56h10"/>
+  <path d="M56 207v10M51 212h10"/>
+  <path d="M306 205v10M301 210h10"/>
+  <circle cx="106" cy="114" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="252" cy="126" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="180" cy="50" r="3" fill="currentColor" stroke="none"/>
+</svg>

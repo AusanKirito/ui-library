@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>App 运单数据卡片列表</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>html, body { background: transparent; }
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:var(--kit-space-4);font-family:var(--ui-font);font-size:var(--kit-text-sm);color:var(--ui-text);line-height:1.45}
+.asset-wrap{width:360px;max-width:100%;background:transparent}
+[hidden]{display:none!important}
+h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+h2{font-size:var(--kit-text-md);font-weight:var(--kit-font-bold);line-height:1.4}
+h3{font-size:var(--kit-text-sm);font-weight:var(--kit-font-medium);line-height:1.4}
+button{font-family:var(--ui-font);font-size:var(--kit-text-sm);font-weight:var(--kit-font-medium);cursor:pointer;margin:0;padding:0;color:inherit;background:transparent;border:0}
+svg{display:block;flex-shrink:0}
+.ui-item{width:100%;min-width:0;background:transparent;border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);padding:var(--kit-space-4);font-family:var(--ui-font);color:var(--ui-text);display:flex;flex-direction:column;gap:var(--kit-space-3)}
+.ui-item[data-state="default"]{color:var(--ui-text)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:var(--kit-space-2)}
+.muted{font-size:var(--kit-text-xs);color:var(--ui-text-3)}
+.secondary{font-size:var(--kit-text-sm);color:var(--ui-text-2)}
+.link{color:var(--ui-primary);font-size:var(--kit-text-xs);display:inline-flex;align-items:center;gap:var(--kit-space-1);white-space:nowrap;border-radius:var(--ui-radius-sm)}
+.iconbox{width:40px;height:40px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:transparent;color:var(--ui-primary);position:relative}
+.iconbox svg{width:24px;height:24px}
+.badge{display:inline-flex;align-items:center;justify-content:center;gap:var(--kit-space-1);padding:0 var(--kit-space-2);border:1px solid var(--ui-border);border-radius:var(--ui-radius-full);font-size:var(--kit-text-xs);font-weight:var(--kit-font-medium);color:var(--ui-text-2);line-height:1.6;white-space:nowrap;background:transparent}
+.badge.active{background:var(--ui-primary-soft);border-color:var(--ui-primary-soft);color:var(--kit-secondary-fg)}
+.primary-action{display:inline-flex;align-items:center;justify-content:center;gap:var(--kit-space-1);min-height:36px;padding:var(--kit-space-1) var(--kit-space-3);border:1px solid var(--ui-primary);border-radius:var(--ui-radius-sm);background:var(--ui-primary);color:var(--ui-on-primary);flex-shrink:0}
+.control{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);flex-shrink:0;color:var(--ui-text-2);background:transparent}
+.control svg{width:16px;height:16px}
+.ui-item :focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.ui-item:not([data-state="disabled"]):hover,.ui-item[data-state="hover"],.ui-item.is-hover{border-color:var(--ui-primary);}
+.ui-item:not([data-state="disabled"]):active,.ui-item[data-state="pressed"],.ui-item.is-press{border-color:var(--ui-primary-press);outline:1px solid var(--ui-primary-press);outline-offset:-2px;}
+.ui-item[data-state="disabled"],.ui-item[aria-disabled="true"]{background:transparent;border-color:var(--ui-disabled-border);border-style:dashed;color:var(--ui-disabled-fg);cursor:not-allowed;pointer-events:none;outline:none;}.ui-item:not([data-state="disabled"]):hover .iconbox,.ui-item[data-state="hover"] .iconbox,.ui-item.is-hover .iconbox{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--kit-secondary-fg);}
+.ui-item:not([data-state="disabled"]):active .iconbox,.ui-item[data-state="pressed"] .iconbox,.ui-item.is-press .iconbox{background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary);}.ui-item:not([data-state="disabled"]):hover .primary-action,.ui-item[data-state="hover"] .primary-action,.ui-item.is-hover .primary-action{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);}
+.ui-item:not([data-state="disabled"]):active .primary-action,.ui-item[data-state="pressed"] .primary-action,.ui-item.is-press .primary-action{background:var(--ui-primary-press);border-color:var(--ui-primary-press);}.ui-item:not([data-state="disabled"]):hover .control,.ui-item[data-state="hover"] .control,.ui-item.is-hover .control{border-color:var(--ui-primary);color:var(--ui-primary);}
+.ui-item:not([data-state="disabled"]):active .control,.ui-item[data-state="pressed"] .control,.ui-item.is-press .control{background:var(--ui-primary-soft);border-color:var(--ui-primary-press);color:var(--kit-secondary-fg);}
+.orders{display:flex;flex-direction:column;gap:var(--kit-space-2)}
+.order{border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:transparent}
+.order-button{display:flex;flex-direction:column;gap:var(--kit-space-2);width:100%;padding:var(--kit-space-3);text-align:left;border-radius:var(--ui-radius-md)}
+.order-top,.order-bottom,.order-id,.route{display:flex;align-items:center}
+.order-top{justify-content:space-between;gap:var(--kit-space-2)}
+.order-id{gap:var(--kit-space-1);font-size:var(--kit-text-xs);color:var(--ui-text-2);min-width:0}
+.order-id svg,.order-bottom svg,.link svg{width:16px;height:16px}
+.route{gap:var(--kit-space-3);font-size:var(--kit-text-lg);font-weight:var(--kit-font-bold);color:var(--ui-text)}
+.route-line{flex:1;display:flex;align-items:center;border-top:1px dashed var(--ui-border);position:relative}
+.route-line>span{position:absolute;right:0;width:8px;height:8px;border-top:var(--ui-stroke) solid var(--ui-text-3);border-right:var(--ui-stroke) solid var(--ui-text-3);transform:rotate(45deg)}
+.order-bottom{justify-content:space-between;gap:var(--kit-space-2);font-size:var(--kit-text-xs);color:var(--ui-text-3)}
+.ui-item:not([data-state="disabled"]):hover .order,.ui-item[data-state="hover"] .order,.ui-item.is-hover .order{border-color:var(--ui-primary);}
+.ui-item:not([data-state="disabled"]):active .order,.ui-item[data-state="pressed"] .order,.ui-item.is-press .order{border-color:var(--ui-primary-press);background:transparent;}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) *{color:var(--ui-disabled-fg)!important;cursor:not-allowed!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) :is(.iconbox,.badge,.count,.primary-action,.control,.order,.track){background:transparent!important;border-color:var(--ui-disabled-border)!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) :is(.dot,.unread,.progress-fill){background:var(--ui-disabled-border)!important;border-color:var(--ui-disabled-border)!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) svg.chart :is(.line,.point){stroke:var(--ui-disabled-fg)!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:360px){body{padding:var(--kit-space-2)}.ui-item{padding:var(--kit-space-3)}}
+</style></head>
+<body><div class="asset-wrap">
+<!-- 来源：Pixeliro DesignKit（MIT）；https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/components/app-mobile/logistics/shipment-row.html -->
+<section class="ui-item" data-component="App 运单数据卡片列表" data-state="default" aria-label="App 运单数据卡片列表">
+<div class="head"><h2>我的运单</h2><button type="button" class="link" data-action="all-orders">查看全部<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></button></div><ul class="orders"><li class="order"><button type="button" class="order-button" data-action="YD2026122901" aria-label="查看运单 YD2026122901">
+<span class="order-top"><span class="order-id"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <polyline points="3.29 7 12 12 20.71 7" /> <path d="m7.5 4.27 9 5.15" /></svg><span>YD2026122901</span></span><span class="badge active">运输中</span></span>
+<span class="route"><span>上海</span><span class="route-line" aria-hidden="true"><span></span></span><span>杭州</span></span>
+<span class="order-bottom"><span>生活用品 2 件 · 预计今天 20:00 送达</span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span>
+</button></li><li class="order"><button type="button" class="order-button" data-action="YD2026122806" aria-label="查看运单 YD2026122806">
+<span class="order-top"><span class="order-id"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <polyline points="3.29 7 12 12 20.71 7" /> <path d="m7.5 4.27 9 5.15" /></svg><span>YD2026122806</span></span><span class="badge ">已签收</span></span>
+<span class="route"><span>苏州</span><span class="route-line" aria-hidden="true"><span></span></span><span>南京</span></span>
+<span class="order-bottom"><span>图书 1 件 · 今天 09:15 由本人签收</span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span>
+</button></li></ul>
+</section>
+</div><script>
+(()=>{
+document.querySelectorAll('.ui-item').forEach(root=>{
+ const controls=[...root.querySelectorAll('button,input,select,textarea')];
+ function sync(){
+  const off=root.dataset.state==='disabled';
+  root.toggleAttribute('inert',off);
+  controls.forEach(c=>c.disabled=off);
+  if(off)root.setAttribute('aria-disabled','true');else root.removeAttribute('aria-disabled');
+ }
+ const q=new URLSearchParams(location.search);
+ if(['default','hover','pressed','disabled'].includes(q.get('state')))root.dataset.state=q.get('state');
+ if(q.get('theme')==='dark')document.documentElement.classList.add('dark');
+ root.addEventListener('click',e=>{
+  if(root.dataset.state==='disabled'){e.preventDefault();e.stopImmediatePropagation();return;}
+  const action=e.target.closest('[data-action]');
+  if(action)root.dispatchEvent(new CustomEvent('ui-action',{bubbles:true,detail:{action:action.dataset.action}}));
+ },true);
+ new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-state']});
+ sync();
+
+});
+})();
+</script></body></html>

@@ -1,0 +1,37 @@
+{
+  "name": "icon_train-front_line_both_24",
+  "type": "icon",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "出行",
+    "导航"
+  ],
+  "color": "currentColor",
+  "source": "Lucide",
+  "source_url": "https://github.com/lucide-icons/lucide/blob/4af018d9c1fca83157ecc79ecc74da629bce4071/icons/train-front.svg",
+  "license": "ISC",
+  "license_url": "https://github.com/lucide-icons/lucide/blob/4af018d9c1fca83157ecc79ecc74da629bce4071/LICENSE",
+  "source_site": "https://lucide.dev",
+  "tags": [
+    "火车",
+    "高铁",
+    "铁路",
+    "公共交通",
+    "train",
+    "railway",
+    "transit"
+  ],
+  "file": "01-icons/line/icon_train-front_line_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "collected_at": "2026-12-29",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true
+  },
+  "notes": "2026-12-29 collect r3：补缺口 P2 出行场景火车图标。描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/train-front.svg。 为满足 24 网格四周 2px 留白，使用居中 0.9 缩放保留上游路径。 组内描边已补偿缩放，实际描边仍为 1.5px。",
+  "stroke_width": 1.5
+}

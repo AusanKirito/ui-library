@@ -1,0 +1,42 @@
+{
+  "name": "icon_panel-left_line_both_24",
+  "type": "icon",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "导航",
+    "后台管理",
+    "工具"
+  ],
+  "color": "currentColor",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "tags": [
+    "侧栏",
+    "抽屉",
+    "导航开关",
+    "布局",
+    "panel",
+    "sidebar",
+    "drawer",
+    "layout"
+  ],
+  "file": "01-icons/line/icon_panel-left_line_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "collected_at": "2026-12-29",
+  "grid": "24x24",
+  "padding": "2px",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparent": true,
+    "tokens_only": true
+  },
+  "notes": "自创（2026-12-29 轮转 icons）；24 网格、内边距 2px；线性描边 1.5px（icon-default 令牌），round 端点/拐角；补缺口 P1 Web 落地页 / 侧滑抽屉开关图标",
+  "stroke_width": 1.5
+}

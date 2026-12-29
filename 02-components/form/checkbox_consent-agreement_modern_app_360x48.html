@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>checkbox consent-agreement (app 360x48)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:24px;font-family:var(--ui-font)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.ca-grid{display:grid;grid-template-columns:repeat(2,360px);gap:24px}
+.ca-block{display:grid;gap:8px}
+.ca-row{width:360px;min-height:48px;display:flex;align-items:flex-start;gap:10px;padding:4px 0}
+.ca-box{width:20px;height:20px;flex:none;margin-top:1px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:transparent;cursor:pointer;padding:0;transition:background-color .15s,border-color .15s}
+.ca-box:hover,.ca-box.is-hover{background:var(--ui-hover-bg);border-color:var(--ui-primary)}
+.ca-box:active,.ca-box.is-press{background:var(--ui-press-bg);border-color:var(--ui-primary)}
+.ca-box.is-checked{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.ca-box.is-checked:hover,.ca-box.is-checked.is-hover{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover)}
+.ca-box.is-checked:active,.ca-box.is-checked.is-press{background:var(--ui-primary-press);border-color:var(--ui-primary-press)}
+.ca-box:focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}
+.ca-box:disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.ca-box.is-checked:disabled{background:var(--ui-disabled-border);border-color:var(--ui-disabled-border);color:var(--ui-bg)}
+.ca-text{font:400 13px/20px var(--ui-font);color:var(--ui-text-2)}
+.ca-link{color:var(--ui-primary);text-decoration:none;font-weight:500;border-radius:var(--ui-radius-sm)}
+.ca-link:hover,.ca-link.is-hover{color:var(--ui-primary-hover);text-decoration:underline}
+.ca-link:active,.ca-link.is-press{color:var(--ui-primary-press);text-decoration:underline}
+.ca-row.is-disabled .ca-text,.ca-row.is-disabled .ca-link{color:var(--ui-disabled-fg);pointer-events:none}
+</style></head>
+<body>
+<!-- 自创 App 表单协议勾选行（360x48：复选框 + 协议/隐私链接 + 实名授权说明）：纯透明 body，只用 --ui-* 令牌，无半透明阴影，亮暗两版与四态完整 -->
+<div class="board">
+<section class="theme">
+<div class="ttl">Light 亮色</div>
+<div class="ca-grid">
+<div class="ca-block"><span class="cap">Default 默认</span><div class="ca-row">
+  <button type="button" class="ca-box is-checked" role="checkbox" aria-checked="true" aria-label="同意服务协议与隐私政策"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></button>
+  <span class="ca-text">我已阅读并同意 <a class="ca-link" href="#">《用户服务协议》</a>、<a class="ca-link" href="#">《隐私政策》</a>，并授权平台核验本人实名信息</span>
+</div></div>
+<div class="ca-block"><span class="cap">Hover 悬停</span><div class="ca-row">
+  <button type="button" class="ca-box is-checked is-hover" role="checkbox" aria-checked="true" aria-label="同意服务协议与隐私政策"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></button>
+  <span class="ca-text">我已阅读并同意 <a class="ca-link is-hover" href="#">《用户服务协议》</a>、<a class="ca-link is-hover" href="#">《隐私政策》</a>，并授权平台核验本人实名信息</span>
+</div></div>
+<div class="ca-block"><span class="cap">Pressed 按下</span><div class="ca-row">
+  <button type="button" class="ca-box is-checked is-press" role="checkbox" aria-checked="true" aria-label="同意服务协议与隐私政策"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></button>
+  <span class="ca-text">我已阅读并同意 <a class="ca-link is-press" href="#">《用户服务协议》</a>、<a class="ca-link is-press" href="#">《隐私政策》</a>，并授权平台核验本人实名信息</span>
+</div></div>
+<div class="ca-block"><span class="cap">Disabled 禁用</span><div class="ca-row is-disabled">
+  <button type="button" class="ca-box is-checked" role="checkbox" aria-checked="true" aria-label="同意服务协议与隐私政策" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></button>
+  <span class="ca-text">我已阅读并同意 <a class="ca-link" href="#">《用户服务协议》</a>、<a class="ca-link" href="#">《隐私政策》</a>，并授权平台核验本人实名信息</span>
+</div></div>
+</div>
+</section>
+<section class="theme dark">
+<div class="ttl">Dark 暗色</div>
+<div class="ca-grid">
+<div class="ca-block"><span class="cap">Default 默认</span><div class="ca-row">
+  <button type="button" class="ca-box is-checked" role="checkbox" aria-checked="true" aria-label="同意服务协议与隐私政策"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></button>
+  <span class="ca-text">我已阅读并同意 <a class="ca-link" href="#">《用户服务协议》</a>、<a class="ca-link" href="#">《隐私政策》</a>，并授权平台核验本人实名信息</span>
+</div></div>
+<div class="ca-block"><span class="cap">Hover 悬停</span><div class="ca-row">
+  <button type="button" class="ca-box is-checked is-hover" role="checkbox" aria-checked="true" aria-label="同意服务协议与隐私政策"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></button>
+  <span class="ca-text">我已阅读并同意 <a class="ca-link is-hover" href="#">《用户服务协议》</a>、<a class="ca-link is-hover" href="#">《隐私政策》</a>，并授权平台核验本人实名信息</span>
+</div></div>
+<div class="ca-block"><span class="cap">Pressed 按下</span><div class="ca-row">
+  <button type="button" class="ca-box is-checked is-press" role="checkbox" aria-checked="true" aria-label="同意服务协议与隐私政策"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></button>
+  <span class="ca-text">我已阅读并同意 <a class="ca-link is-press" href="#">《用户服务协议》</a>、<a class="ca-link is-press" href="#">《隐私政策》</a>，并授权平台核验本人实名信息</span>
+</div></div>
+<div class="ca-block"><span class="cap">Disabled 禁用</span><div class="ca-row is-disabled">
+  <button type="button" class="ca-box is-checked" role="checkbox" aria-checked="true" aria-label="同意服务协议与隐私政策" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></button>
+  <span class="ca-text">我已阅读并同意 <a class="ca-link" href="#">《用户服务协议》</a>、<a class="ca-link" href="#">《隐私政策》</a>，并授权平台核验本人实名信息</span>
+</div></div>
+</div>
+</section>
+</div>
+</body></html>

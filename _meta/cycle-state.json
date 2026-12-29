@@ -1,7 +1,7 @@
 {
-  "current_stage": "components",
-  "last_completed_stage": "icons",
-  "last_run_at": "2026-12-28T23:33:08+0800",
+  "current_stage": "illustrations",
+  "last_completed_stage": "components",
+  "last_run_at": "2026-12-29T23:35:11+0800",
   "cycle_order": [
     "collect",
     "icons",
@@ -9,7 +9,7 @@
     "illustrations",
     "showcase"
   ],
-  "last_github_push_date": null,
+  "last_github_push_date": "2026-12-28",
   "history": [
     {
       "stage": "icons",
@@ -104,6 +104,293 @@
         "icon_plane_fill_both_24",
         "icon_coffee_fill_both_24",
         "icon_medical-cross_fill_both_24"
+      ]
+    },
+    {
+      "stage": "components",
+      "completed_at": "2026-12-29T01:02:23+0800",
+      "added_count": 5,
+      "total_assets": 229,
+      "previews": [
+        "_previews/sheet_selfmade-components_2026-12-29_light.png",
+        "_previews/sheet_selfmade-components_2026-12-29_dark.png"
+      ],
+      "items": [
+        "list_file-attachment_modern_app_360x56",
+        "nav_sticky-action-bar_modern_app_360x72",
+        "input_time-slot-grid_modern_app_360x120",
+        "input_otp-resend_modern_app_360x96",
+        "checkbox_consent-agreement_modern_app_360x48"
+      ]
+    },
+    {
+      "stage": "illustrations",
+      "completed_at": "2026-12-29T02:27:54+0800",
+      "added_count": 3,
+      "total_assets": 232,
+      "preview": "_previews/sheet_selfmade-illustrations_2026-12-29.png",
+      "items": [
+        "illustration_empty-media_line_app_360x270",
+        "illustration_order-preparing_line_app_360x270",
+        "illustration_trip-booked_line_both_480x360"
+      ]
+    },
+    {
+      "stage": "showcase",
+      "completed_at": "2026-12-29T04:20:56+0800",
+      "showcase_type": "组件对照板",
+      "dir": "05-showcase/2026-12-29/",
+      "qa_checked": 36,
+      "qa_issues_fixed": 0,
+      "total_assets": 232,
+      "previews": [
+        "05-showcase/2026-12-29/board_web_1440.png",
+        "05-showcase/2026-12-29/board_app_390.png"
+      ]
+    },
+    {
+      "stage": "collect",
+      "completed_at": "2026-12-29T05:24:58+0800",
+      "added_count": 10,
+      "total_assets": 242,
+      "preview": "_previews/sheet_collect_2026-12-29.png",
+      "items": [
+        "tooltip_plain_modern_app_160x32",
+        "skeleton_list_modern_app_360x120",
+        "nav_drawer_modern_app_360x640",
+        "card_empty-state_modern_app_360x300",
+        "card_testimonial_modern_web_auto",
+        "card_logo-cloud_modern_web_auto",
+        "icon_star_line_both_24",
+        "icon_star_fill_both_24",
+        "icon_quote_line_both_24",
+        "icon_pizza_fill_both_24"
+      ]
+    },
+    {
+      "stage": "icons",
+      "completed_at": "2026-12-29T07:00:38+0800",
+      "added_count": 20,
+      "total_assets": 262,
+      "preview": "_previews/sheet_selfmade-icons_2026-12-29.png",
+      "items": [
+        "icon_panel-left_line_both_24",
+        "icon_inbox_line_both_24",
+        "icon_chevron-down_line_both_24",
+        "icon_pizza_line_both_24",
+        "icon_salad_line_both_24",
+        "icon_soup_line_both_24",
+        "icon_school_line_both_24",
+        "icon_backpack_line_both_24",
+        "icon_languages_line_both_24",
+        "icon_bowl_fill_both_24",
+        "icon_cake_fill_both_24",
+        "icon_chef-hat_fill_both_24",
+        "icon_utensils_fill_both_24",
+        "icon_pill_fill_both_24",
+        "icon_stethoscope_fill_both_24",
+        "icon_thermometer_fill_both_24",
+        "icon_heart-pulse_fill_both_24",
+        "icon_quote_fill_both_24",
+        "icon_navigation_fill_both_24",
+        "icon_megaphone_fill_both_24"
+      ]
+    },
+    {
+      "stage": "components",
+      "completed_at": "2026-12-29T08:30:25+0800",
+      "added_count": 5,
+      "total_assets": 267,
+      "previews": [
+        "_previews/sheet_selfmade-components_2026-12-29_r2_light.png",
+        "_previews/sheet_selfmade-components_2026-12-29_r2_dark.png"
+      ],
+      "items": [
+        "nav_dropdown-menu_modern_web_auto",
+        "tooltip_popover_modern_web_auto",
+        "nav_tabs-base_modern_app_360x48",
+        "skeleton_card_modern_web_auto",
+        "card_empty-state_modern_web_auto"
+      ]
+    },
+    {
+      "stage": "illustrations",
+      "completed_at": "2026-12-29T10:02:25+0800",
+      "added_count": 3,
+      "total_assets": 270,
+      "preview": "_previews/sheet_selfmade-illustrations_2026-12-29_r2.png",
+      "items": [
+        "illustration_hero-collaboration_line_web_960x600",
+        "illustration_course-completed_line_both_480x360",
+        "illustration_order-delivered_line_app_360x270"
+      ]
+    },
+    {
+      "stage": "showcase",
+      "completed_at": "2026-12-29T11:35:44+0800",
+      "showcase_type": "Web 落地页",
+      "dir": "05-showcase/2026-12-29_r2/",
+      "qa_checked": 38,
+      "qa_issues_fixed": 7,
+      "total_assets": 270,
+      "previews": [
+        "05-showcase/2026-12-29_r2/landing_web_1440.png",
+        "05-showcase/2026-12-29_r2/landing_app_390.png"
+      ]
+    },
+    {
+      "stage": "collect",
+      "completed_at": "2026-12-29T13:05:43+0800",
+      "added_count": 10,
+      "total_assets": 280,
+      "preview": "_previews/sheet_collect_2026-12-29_r2.png",
+      "items": [
+        "card_pricing_modern_web_auto",
+        "accordion_faq_modern_web_auto",
+        "chart_bar_modern_web_auto",
+        "table_selectable_modern_web_auto",
+        "timeline_activity_modern_web_auto",
+        "card_stats-row_modern_web_auto",
+        "icon_truck_line_both_24",
+        "icon_package_line_both_24",
+        "icon_chart-column_line_both_24",
+        "icon_layout-dashboard_fill_both_24"
+      ]
+    },
+    {
+      "stage": "icons",
+      "completed_at": "2026-12-29T14:27:48+0800",
+      "added_count": 20,
+      "total_assets": 300,
+      "preview": "_previews/sheet_selfmade-icons_2026-12-29_r2.png",
+      "items": [
+        "icon_layout-dashboard_line_both_24",
+        "icon_users_line_both_24",
+        "icon_history_line_both_24",
+        "icon_arrow-up-down_line_both_24",
+        "icon_database_line_both_24",
+        "icon_chart-column_fill_both_24",
+        "icon_truck_fill_both_24",
+        "icon_package_fill_both_24",
+        "icon_pencil_fill_both_24",
+        "icon_more-horizontal_fill_both_24",
+        "icon_sliders_fill_both_24",
+        "icon_check_fill_both_24",
+        "icon_x_fill_both_24",
+        "icon_school_fill_both_24",
+        "icon_backpack_fill_both_24",
+        "icon_languages_fill_both_24",
+        "icon_salad_fill_both_24",
+        "icon_soup_fill_both_24",
+        "icon_film_line_both_24",
+        "icon_podcast_line_both_24"
+      ]
+    },
+    {
+      "stage": "components",
+      "completed_at": "2026-12-29T16:04:23+0800",
+      "added_count": 5,
+      "total_assets": 305,
+      "previews": [
+        "_previews/sheet_selfmade-components_2026-12-29_r3_light.png",
+        "_previews/sheet_selfmade-components_2026-12-29_r3_dark.png"
+      ],
+      "items": [
+        "input_filter-panel_modern_web_auto",
+        "table_sortable_modern_web_auto",
+        "chart_line_modern_web_auto",
+        "chart_donut_modern_web_auto",
+        "card_role-permissions_modern_web_auto"
+      ]
+    },
+    {
+      "stage": "illustrations",
+      "completed_at": "2026-12-29T17:31:54+0800",
+      "added_count": 3,
+      "total_assets": 308,
+      "preview": "_previews/sheet_selfmade-illustrations_2026-12-29_r3.png",
+      "items": [
+        "illustration_hero-data-analytics_line_web_960x600",
+        "illustration_data-sync-failed_line_web_480x360",
+        "illustration_healthcare-onboarding_line_both_480x360"
+      ]
+    },
+    {
+      "stage": "showcase",
+      "completed_at": "2026-12-29T18:56:21+0800",
+      "showcase_type": "Web 后台",
+      "dir": "05-showcase/2026-12-29_r3/",
+      "qa_checked": 38,
+      "qa_issues_fixed": 3,
+      "total_assets": 308,
+      "previews": [
+        "05-showcase/2026-12-29_r3/admin_web_1440.png",
+        "05-showcase/2026-12-29_r3/admin_app_390.png"
+      ]
+    },
+    {
+      "stage": "collect",
+      "completed_at": "2026-12-29T20:40:14+0800",
+      "added_count": 10,
+      "total_assets": 318,
+      "preview": "_previews/sheet_collect_2026-12-29_r3.png",
+      "items": [
+        "nav_quick-actions_modern_app_360xauto",
+        "card_carousel-banner_modern_app_360xauto",
+        "card_notification-center_modern_app_360xauto",
+        "list_order-card_modern_app_360xauto",
+        "chart_line_modern_app_360xauto",
+        "card_audio-player_modern_app_360xauto",
+        "icon_train-front_line_both_24",
+        "icon_share-2_line_both_24",
+        "icon_tv_fill_both_24",
+        "icon_users_fill_both_24"
+      ]
+    },
+    {
+      "stage": "icons",
+      "completed_at": "2026-12-29T22:02:28+0800",
+      "added_count": 20,
+      "total_assets": 338,
+      "preview": "_previews/sheet_selfmade-icons_2026-12-29_r3.png",
+      "items": [
+        "icon_train-front_fill_both_24",
+        "icon_share-2_fill_both_24",
+        "icon_tv_line_both_24",
+        "icon_thumbs-up_line_both_24",
+        "icon_thumbs-up_fill_both_24",
+        "icon_badge-percent_line_both_24",
+        "icon_send_line_both_24",
+        "icon_qrcode_fill_both_24",
+        "icon_refresh_fill_both_24",
+        "icon_inbox_fill_both_24",
+        "icon_film_fill_both_24",
+        "icon_podcast_fill_both_24",
+        "icon_bus_fill_both_24",
+        "icon_database_fill_both_24",
+        "icon_panel-left_fill_both_24",
+        "icon_radio_line_both_24",
+        "icon_radio_fill_both_24",
+        "icon_list-music_line_both_24",
+        "icon_notebook-pen_line_both_24",
+        "icon_notebook-pen_fill_both_24"
+      ]
+    },
+    {
+      "stage": "components",
+      "completed_at": "2026-12-29T23:35:11+0800",
+      "added_count": 5,
+      "total_assets": 343,
+      "previews": [
+        "_previews/sheet_selfmade-components_2026-12-29_r4_light.png",
+        "_previews/sheet_selfmade-components_2026-12-29_r4_dark.png"
+      ],
+      "items": [
+        "chart_donut_modern_app_360xauto",
+        "chart_bar_modern_app_360xauto",
+        "card_coupon_modern_app_360xauto",
+        "card_daily-goal_modern_app_360xauto",
+        "card_social-feed_modern_app_360xauto"
       ]
     }
   ]

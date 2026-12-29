@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>tooltip popover (web auto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+svg{flex:none;display:block;background:transparent}
+button{margin:0;font-family:var(--ui-font)}
+h3,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.po-grid{display:grid;grid-template-columns:repeat(2,360px);gap:24px;align-items:start}
+.po-block{display:grid;gap:8px}
+.btn{height:40px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--ui-radius-sm);font:500 14px/20px var(--ui-font);cursor:pointer;padding:0 16px;white-space:nowrap;border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2);transition:background-color .15s,border-color .15s,color .15s}
+.btn:hover:not(:disabled),.is-hover .btn{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.btn:active:not(:disabled),.is-press .btn{background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.btn.is-primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.btn.is-primary:hover:not(:disabled),.is-hover .btn.is-primary{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.btn.is-primary:active:not(:disabled),.is-press .btn.is-primary{background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary)}
+.btn:active:not(:disabled),.is-press .btn:not(:disabled){transform:translateY(1px)}
+.btn:disabled,.is-disabled .btn{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+
+.po{width:360px;display:flex;flex-direction:column;align-items:flex-start}
+.po-trigger{height:40px;display:inline-flex;align-items:center;gap:8px;padding:0 12px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);color:var(--ui-text);font:500 14px/20px var(--ui-font);cursor:pointer}
+.po-wrap{position:relative;width:360px;padding-top:12px}
+.po-arrow{position:absolute;top:0;left:24px;z-index:1;width:24px;height:24px;overflow:visible}
+.po-arrow-fill{fill:var(--ui-bg);stroke:none}
+.po-arrow-line{color:var(--ui-border)}
+.po-panel{position:relative;width:360px;padding:16px;display:grid;gap:12px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);color:var(--ui-text)}
+.po-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.po-title{font:700 16px/24px var(--ui-font);color:var(--ui-text)}
+.po-close{width:32px;height:32px;flex:none;padding:0;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid transparent;border-radius:var(--ui-radius-sm);color:var(--ui-text-3);cursor:pointer}
+.po-desc{font:400 14px/20px var(--ui-font);color:var(--ui-text-2)}
+.po-info{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);color:var(--ui-text-2);font:400 12px/16px var(--ui-font)}
+.po-badge{margin-left:auto;padding:0 8px;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--ui-text);font:500 12px/20px var(--ui-font)}
+.po-actions{display:flex;justify-content:flex-end;gap:8px;padding-top:4px}
+.po-trigger:hover:not(:disabled),.is-hover .po-trigger,.po-close:hover:not(:disabled),.is-hover .po-close{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.is-hover .po-close{color:var(--ui-primary)}
+.po-trigger:active:not(:disabled),.is-press .po-trigger,.po-close:active:not(:disabled),.is-press .po-close{background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.is-disabled .po-trigger,.is-disabled .po-panel,.is-disabled .po-info,.is-disabled .po-badge{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.is-disabled .po-title,.is-disabled .po-desc,.is-disabled .po-close{color:var(--ui-disabled-fg)}
+.is-disabled button{cursor:not-allowed}
+.is-disabled .po-arrow-fill{fill:var(--ui-disabled-bg)}
+.is-disabled .po-arrow-line{color:var(--ui-disabled-border)}
+</style></head>
+<body>
+<!-- 自创 含指示箭头、标题、说明正文、关闭按钮与主/次操作按钮：纯透明 body，只用 --ui-* 令牌，无半透明阴影，亮暗两版与四态完整 -->
+<div class="board">
+<section class="theme">
+<div class="ttl">Light 亮色</div>
+<div class="po-grid">
+<div class="po-block"><span class="cap">Default 默认</span><div class="po" data-state="default">
+<button type="button" class="po-trigger" aria-haspopup="dialog" aria-expanded="true" aria-controls="po-light-default-pop"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7-7l-2 2"/><path d="M14 11a5 5 0 0 0-7-.1l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>分享访问权限</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>
+<div class="po-wrap">
+<svg class="po-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="po-arrow-fill" d="M2 14 12 4 22 14Z"/><path class="po-arrow-line" d="M4 12 12 4 20 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="po-panel" id="po-light-default-pop" role="dialog" aria-labelledby="po-light-default-title" aria-describedby="po-light-default-desc">
+<div class="po-head"><h3 class="po-title" id="po-light-default-title">与团队成员共享项目</h3><button type="button" class="po-close" aria-label="关闭"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<p class="po-desc" id="po-light-default-desc">开启链接访问后，团队成员可以查看此项目。你也可以随时在项目设置中更改访问权限。</p>
+<div class="po-info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 5a3 3 0 0 1 0 6"/><path d="M18 14a3 3 0 0 1 3 3v3"/></svg><span>当前可见范围</span><span class="po-badge">仅项目成员</span></div>
+<div class="po-actions"><button type="button" class="btn">暂不开启</button><button type="button" class="btn is-primary">开启共享</button></div>
+</div>
+</div>
+</div></div>
+<div class="po-block"><span class="cap">Hover 悬停</span><div class="po is-hover" data-state="hover">
+<button type="button" class="po-trigger" aria-haspopup="dialog" aria-expanded="true" aria-controls="po-light-hover-pop"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7-7l-2 2"/><path d="M14 11a5 5 0 0 0-7-.1l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>分享访问权限</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>
+<div class="po-wrap">
+<svg class="po-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="po-arrow-fill" d="M2 14 12 4 22 14Z"/><path class="po-arrow-line" d="M4 12 12 4 20 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="po-panel" id="po-light-hover-pop" role="dialog" aria-labelledby="po-light-hover-title" aria-describedby="po-light-hover-desc">
+<div class="po-head"><h3 class="po-title" id="po-light-hover-title">与团队成员共享项目</h3><button type="button" class="po-close" aria-label="关闭"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<p class="po-desc" id="po-light-hover-desc">开启链接访问后，团队成员可以查看此项目。你也可以随时在项目设置中更改访问权限。</p>
+<div class="po-info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 5a3 3 0 0 1 0 6"/><path d="M18 14a3 3 0 0 1 3 3v3"/></svg><span>当前可见范围</span><span class="po-badge">仅项目成员</span></div>
+<div class="po-actions"><button type="button" class="btn">暂不开启</button><button type="button" class="btn is-primary">开启共享</button></div>
+</div>
+</div>
+</div></div>
+<div class="po-block"><span class="cap">Pressed 按下</span><div class="po is-press" data-state="pressed">
+<button type="button" class="po-trigger" aria-haspopup="dialog" aria-expanded="true" aria-controls="po-light-pressed-pop"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7-7l-2 2"/><path d="M14 11a5 5 0 0 0-7-.1l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>分享访问权限</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>
+<div class="po-wrap">
+<svg class="po-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="po-arrow-fill" d="M2 14 12 4 22 14Z"/><path class="po-arrow-line" d="M4 12 12 4 20 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="po-panel" id="po-light-pressed-pop" role="dialog" aria-labelledby="po-light-pressed-title" aria-describedby="po-light-pressed-desc">
+<div class="po-head"><h3 class="po-title" id="po-light-pressed-title">与团队成员共享项目</h3><button type="button" class="po-close" aria-label="关闭"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<p class="po-desc" id="po-light-pressed-desc">开启链接访问后，团队成员可以查看此项目。你也可以随时在项目设置中更改访问权限。</p>
+<div class="po-info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 5a3 3 0 0 1 0 6"/><path d="M18 14a3 3 0 0 1 3 3v3"/></svg><span>当前可见范围</span><span class="po-badge">仅项目成员</span></div>
+<div class="po-actions"><button type="button" class="btn">暂不开启</button><button type="button" class="btn is-primary">开启共享</button></div>
+</div>
+</div>
+</div></div>
+<div class="po-block"><span class="cap">Disabled 禁用</span><div class="po is-disabled" data-state="disabled">
+<button type="button" class="po-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="po-light-disabled-pop" disabled aria-disabled="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7-7l-2 2"/><path d="M14 11a5 5 0 0 0-7-.1l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>分享访问权限</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>
+<div class="po-wrap">
+<svg class="po-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="po-arrow-fill" d="M2 14 12 4 22 14Z"/><path class="po-arrow-line" d="M4 12 12 4 20 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="po-panel" id="po-light-disabled-pop" role="dialog" aria-labelledby="po-light-disabled-title" aria-describedby="po-light-disabled-desc" aria-disabled="true">
+<div class="po-head"><h3 class="po-title" id="po-light-disabled-title">与团队成员共享项目</h3><button type="button" class="po-close" aria-label="关闭" disabled aria-disabled="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<p class="po-desc" id="po-light-disabled-desc">开启链接访问后，团队成员可以查看此项目。你也可以随时在项目设置中更改访问权限。</p>
+<div class="po-info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 5a3 3 0 0 1 0 6"/><path d="M18 14a3 3 0 0 1 3 3v3"/></svg><span>当前可见范围</span><span class="po-badge">仅项目成员</span></div>
+<div class="po-actions"><button type="button" class="btn" disabled aria-disabled="true">暂不开启</button><button type="button" class="btn is-primary" disabled aria-disabled="true">开启共享</button></div>
+</div>
+</div>
+</div></div>
+</div>
+</section>
+<section class="theme dark">
+<div class="ttl">Dark 暗色</div>
+<div class="po-grid">
+<div class="po-block"><span class="cap">Default 默认</span><div class="po" data-state="default">
+<button type="button" class="po-trigger" aria-haspopup="dialog" aria-expanded="true" aria-controls="po-dark-default-pop"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7-7l-2 2"/><path d="M14 11a5 5 0 0 0-7-.1l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>分享访问权限</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>
+<div class="po-wrap">
+<svg class="po-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="po-arrow-fill" d="M2 14 12 4 22 14Z"/><path class="po-arrow-line" d="M4 12 12 4 20 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="po-panel" id="po-dark-default-pop" role="dialog" aria-labelledby="po-dark-default-title" aria-describedby="po-dark-default-desc">
+<div class="po-head"><h3 class="po-title" id="po-dark-default-title">与团队成员共享项目</h3><button type="button" class="po-close" aria-label="关闭"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<p class="po-desc" id="po-dark-default-desc">开启链接访问后，团队成员可以查看此项目。你也可以随时在项目设置中更改访问权限。</p>
+<div class="po-info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 5a3 3 0 0 1 0 6"/><path d="M18 14a3 3 0 0 1 3 3v3"/></svg><span>当前可见范围</span><span class="po-badge">仅项目成员</span></div>
+<div class="po-actions"><button type="button" class="btn">暂不开启</button><button type="button" class="btn is-primary">开启共享</button></div>
+</div>
+</div>
+</div></div>
+<div class="po-block"><span class="cap">Hover 悬停</span><div class="po is-hover" data-state="hover">
+<button type="button" class="po-trigger" aria-haspopup="dialog" aria-expanded="true" aria-controls="po-dark-hover-pop"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7-7l-2 2"/><path d="M14 11a5 5 0 0 0-7-.1l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>分享访问权限</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>
+<div class="po-wrap">
+<svg class="po-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="po-arrow-fill" d="M2 14 12 4 22 14Z"/><path class="po-arrow-line" d="M4 12 12 4 20 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="po-panel" id="po-dark-hover-pop" role="dialog" aria-labelledby="po-dark-hover-title" aria-describedby="po-dark-hover-desc">
+<div class="po-head"><h3 class="po-title" id="po-dark-hover-title">与团队成员共享项目</h3><button type="button" class="po-close" aria-label="关闭"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<p class="po-desc" id="po-dark-hover-desc">开启链接访问后，团队成员可以查看此项目。你也可以随时在项目设置中更改访问权限。</p>
+<div class="po-info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 5a3 3 0 0 1 0 6"/><path d="M18 14a3 3 0 0 1 3 3v3"/></svg><span>当前可见范围</span><span class="po-badge">仅项目成员</span></div>
+<div class="po-actions"><button type="button" class="btn">暂不开启</button><button type="button" class="btn is-primary">开启共享</button></div>
+</div>
+</div>
+</div></div>
+<div class="po-block"><span class="cap">Pressed 按下</span><div class="po is-press" data-state="pressed">
+<button type="button" class="po-trigger" aria-haspopup="dialog" aria-expanded="true" aria-controls="po-dark-pressed-pop"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7-7l-2 2"/><path d="M14 11a5 5 0 0 0-7-.1l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>分享访问权限</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>
+<div class="po-wrap">
+<svg class="po-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="po-arrow-fill" d="M2 14 12 4 22 14Z"/><path class="po-arrow-line" d="M4 12 12 4 20 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="po-panel" id="po-dark-pressed-pop" role="dialog" aria-labelledby="po-dark-pressed-title" aria-describedby="po-dark-pressed-desc">
+<div class="po-head"><h3 class="po-title" id="po-dark-pressed-title">与团队成员共享项目</h3><button type="button" class="po-close" aria-label="关闭"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<p class="po-desc" id="po-dark-pressed-desc">开启链接访问后，团队成员可以查看此项目。你也可以随时在项目设置中更改访问权限。</p>
+<div class="po-info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 5a3 3 0 0 1 0 6"/><path d="M18 14a3 3 0 0 1 3 3v3"/></svg><span>当前可见范围</span><span class="po-badge">仅项目成员</span></div>
+<div class="po-actions"><button type="button" class="btn">暂不开启</button><button type="button" class="btn is-primary">开启共享</button></div>
+</div>
+</div>
+</div></div>
+<div class="po-block"><span class="cap">Disabled 禁用</span><div class="po is-disabled" data-state="disabled">
+<button type="button" class="po-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="po-dark-disabled-pop" disabled aria-disabled="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7-7l-2 2"/><path d="M14 11a5 5 0 0 0-7-.1l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>分享访问权限</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>
+<div class="po-wrap">
+<svg class="po-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="po-arrow-fill" d="M2 14 12 4 22 14Z"/><path class="po-arrow-line" d="M4 12 12 4 20 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="po-panel" id="po-dark-disabled-pop" role="dialog" aria-labelledby="po-dark-disabled-title" aria-describedby="po-dark-disabled-desc" aria-disabled="true">
+<div class="po-head"><h3 class="po-title" id="po-dark-disabled-title">与团队成员共享项目</h3><button type="button" class="po-close" aria-label="关闭" disabled aria-disabled="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<p class="po-desc" id="po-dark-disabled-desc">开启链接访问后，团队成员可以查看此项目。你也可以随时在项目设置中更改访问权限。</p>
+<div class="po-info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 5a3 3 0 0 1 0 6"/><path d="M18 14a3 3 0 0 1 3 3v3"/></svg><span>当前可见范围</span><span class="po-badge">仅项目成员</span></div>
+<div class="po-actions"><button type="button" class="btn" disabled aria-disabled="true">暂不开启</button><button type="button" class="btn is-primary" disabled aria-disabled="true">开启共享</button></div>
+</div>
+</div>
+</div></div>
+</div>
+</section>
+</div>
+</body></html>

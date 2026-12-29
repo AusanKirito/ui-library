@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>skeleton card (web auto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+svg{flex:none;display:block;background:transparent}
+button{margin:0;font-family:var(--ui-font)}
+h3,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.sk-grid{display:grid;grid-template-columns:repeat(2,360px);gap:24px;align-items:start}
+.sk-cell{display:grid;gap:8px}
+.sk{width:360px;padding:16px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);transition:background-color .15s,border-color .15s}
+.sk-content{display:grid;gap:16px}
+.sk-block{background:var(--ui-press-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);transition:background-color .15s,border-color .15s}
+.sk-cover{height:144px;display:flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-md);color:var(--ui-text-3)}
+.sk-body{display:grid;gap:16px}
+.sk-lines{display:grid;gap:8px}
+.sk-title{width:68%;height:20px}
+.sk-line{width:100%;height:12px}
+.sk-short{width:84%}
+.sk-footer{padding-top:16px;border-top:1px solid var(--ui-border);display:flex;align-items:center;gap:12px}
+.sk-avatar{width:36px;height:36px;flex:none;border-radius:var(--ui-radius-full)}
+.sk-author{flex:1;display:grid;gap:8px}
+.sk-author-a{width:64%;height:12px}
+.sk-author-b{width:44%;height:8px}
+.sk-action{width:80px;height:32px;flex:none}
+.sk:hover:not(.is-disabled),.sk.is-hover{border-color:var(--ui-primary);background:var(--ui-hover-bg)}
+.sk.is-hover .sk-cover,.sk:hover:not(.is-disabled) .sk-cover{border-color:var(--ui-primary);color:var(--ui-primary)}
+.sk.is-hover .sk-block,.sk:hover:not(.is-disabled) .sk-block{border-color:var(--ui-text-3)}
+.sk:active:not(.is-disabled),.sk.is-press{background:var(--ui-press-bg);border-color:var(--ui-primary);transform:translateY(1px)}
+.sk.is-press .sk-block,.sk:active:not(.is-disabled) .sk-block{background:var(--ui-primary-soft);border-color:var(--ui-primary)}
+.sk.is-press .sk-cover,.sk:active:not(.is-disabled) .sk-cover{color:var(--ui-text)}
+.sk.is-disabled{background:var(--ui-disabled-bg);border:1px dashed var(--ui-disabled-border);cursor:not-allowed;transform:none}
+.sk.is-disabled .sk-block{background:var(--ui-disabled-bg);border:1px dashed var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.sk.is-disabled .sk-footer{border-color:var(--ui-disabled-border)}
+/* 保持强制状态演示优先于鼠标实际交互 */
+.sk.is-hover:active{background:var(--ui-hover-bg);transform:none}
+.sk.is-hover:active .sk-block{background:var(--ui-press-bg);border-color:var(--ui-text-3)}
+.sk.is-hover:active .sk-cover{border-color:var(--ui-primary);color:var(--ui-primary)}
+</style></head>
+<body>
+<!-- 自创 含封面占位、标题与正文行、头像及操作区骨架占位：纯透明 body，只用 --ui-* 令牌，无半透明阴影，亮暗两版与四态完整 -->
+<div class="board">
+<section class="theme">
+<div class="ttl">Light 亮色</div>
+<div class="sk-grid">
+<div class="sk-cell"><span class="cap">Default 默认</span><article class="sk" data-state="default" role="status" aria-label="内容加载中" aria-busy="true">
+<div aria-hidden="true" class="sk-content">
+<div class="sk-block sk-cover"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div>
+<div class="sk-body">
+<div class="sk-lines"><div class="sk-block sk-title"></div><div class="sk-block sk-line"></div><div class="sk-block sk-line sk-short"></div></div>
+<div class="sk-footer"><div class="sk-block sk-avatar"></div><div class="sk-author"><div class="sk-block sk-author-a"></div><div class="sk-block sk-author-b"></div></div><div class="sk-block sk-action"></div></div>
+</div>
+</div>
+</article></div>
+<div class="sk-cell"><span class="cap">Hover 悬停</span><article class="sk is-hover" data-state="hover" role="status" aria-label="内容加载中" aria-busy="true">
+<div aria-hidden="true" class="sk-content">
+<div class="sk-block sk-cover"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div>
+<div class="sk-body">
+<div class="sk-lines"><div class="sk-block sk-title"></div><div class="sk-block sk-line"></div><div class="sk-block sk-line sk-short"></div></div>
+<div class="sk-footer"><div class="sk-block sk-avatar"></div><div class="sk-author"><div class="sk-block sk-author-a"></div><div class="sk-block sk-author-b"></div></div><div class="sk-block sk-action"></div></div>
+</div>
+</div>
+</article></div>
+<div class="sk-cell"><span class="cap">Pressed 按下</span><article class="sk is-press" data-state="pressed" role="status" aria-label="内容加载中" aria-busy="true">
+<div aria-hidden="true" class="sk-content">
+<div class="sk-block sk-cover"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div>
+<div class="sk-body">
+<div class="sk-lines"><div class="sk-block sk-title"></div><div class="sk-block sk-line"></div><div class="sk-block sk-line sk-short"></div></div>
+<div class="sk-footer"><div class="sk-block sk-avatar"></div><div class="sk-author"><div class="sk-block sk-author-a"></div><div class="sk-block sk-author-b"></div></div><div class="sk-block sk-action"></div></div>
+</div>
+</div>
+</article></div>
+<div class="sk-cell"><span class="cap">Disabled 禁用</span><article class="sk is-disabled" data-state="disabled" role="status" aria-label="内容加载已停用" aria-busy="false" aria-disabled="true">
+<div aria-hidden="true" class="sk-content">
+<div class="sk-block sk-cover"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div>
+<div class="sk-body">
+<div class="sk-lines"><div class="sk-block sk-title"></div><div class="sk-block sk-line"></div><div class="sk-block sk-line sk-short"></div></div>
+<div class="sk-footer"><div class="sk-block sk-avatar"></div><div class="sk-author"><div class="sk-block sk-author-a"></div><div class="sk-block sk-author-b"></div></div><div class="sk-block sk-action"></div></div>
+</div>
+</div>
+</article></div>
+</div>
+</section>
+<section class="theme dark">
+<div class="ttl">Dark 暗色</div>
+<div class="sk-grid">
+<div class="sk-cell"><span class="cap">Default 默认</span><article class="sk" data-state="default" role="status" aria-label="内容加载中" aria-busy="true">
+<div aria-hidden="true" class="sk-content">
+<div class="sk-block sk-cover"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div>
+<div class="sk-body">
+<div class="sk-lines"><div class="sk-block sk-title"></div><div class="sk-block sk-line"></div><div class="sk-block sk-line sk-short"></div></div>
+<div class="sk-footer"><div class="sk-block sk-avatar"></div><div class="sk-author"><div class="sk-block sk-author-a"></div><div class="sk-block sk-author-b"></div></div><div class="sk-block sk-action"></div></div>
+</div>
+</div>
+</article></div>
+<div class="sk-cell"><span class="cap">Hover 悬停</span><article class="sk is-hover" data-state="hover" role="status" aria-label="内容加载中" aria-busy="true">
+<div aria-hidden="true" class="sk-content">
+<div class="sk-block sk-cover"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div>
+<div class="sk-body">
+<div class="sk-lines"><div class="sk-block sk-title"></div><div class="sk-block sk-line"></div><div class="sk-block sk-line sk-short"></div></div>
+<div class="sk-footer"><div class="sk-block sk-avatar"></div><div class="sk-author"><div class="sk-block sk-author-a"></div><div class="sk-block sk-author-b"></div></div><div class="sk-block sk-action"></div></div>
+</div>
+</div>
+</article></div>
+<div class="sk-cell"><span class="cap">Pressed 按下</span><article class="sk is-press" data-state="pressed" role="status" aria-label="内容加载中" aria-busy="true">
+<div aria-hidden="true" class="sk-content">
+<div class="sk-block sk-cover"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div>
+<div class="sk-body">
+<div class="sk-lines"><div class="sk-block sk-title"></div><div class="sk-block sk-line"></div><div class="sk-block sk-line sk-short"></div></div>
+<div class="sk-footer"><div class="sk-block sk-avatar"></div><div class="sk-author"><div class="sk-block sk-author-a"></div><div class="sk-block sk-author-b"></div></div><div class="sk-block sk-action"></div></div>
+</div>
+</div>
+</article></div>
+<div class="sk-cell"><span class="cap">Disabled 禁用</span><article class="sk is-disabled" data-state="disabled" role="status" aria-label="内容加载已停用" aria-busy="false" aria-disabled="true">
+<div aria-hidden="true" class="sk-content">
+<div class="sk-block sk-cover"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div>
+<div class="sk-body">
+<div class="sk-lines"><div class="sk-block sk-title"></div><div class="sk-block sk-line"></div><div class="sk-block sk-line sk-short"></div></div>
+<div class="sk-footer"><div class="sk-block sk-avatar"></div><div class="sk-author"><div class="sk-block sk-author-a"></div><div class="sk-block sk-author-b"></div></div><div class="sk-block sk-action"></div></div>
+</div>
+</div>
+</article></div>
+</div>
+</section>
+</div>
+</body></html>

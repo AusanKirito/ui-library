@@ -1,0 +1,47 @@
+{
+  "name": "card_audio-player_modern_app_360xauto",
+  "type": "card",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "媒体",
+    "内容"
+  ],
+  "color": "design-tokens (CSS variables)",
+  "source": "Pixeliro DesignKit",
+  "source_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/components/app-mobile/media/audio-player.html",
+  "license": "MIT",
+  "license_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/LICENSE",
+  "source_site": "https://github.com/pixeliro-sys/designkit-source-for-ai",
+  "tags": [
+    "迷你播放器",
+    "继续收听",
+    "音频播放",
+    "播放进度",
+    "mini player",
+    "audio player",
+    "continue listening"
+  ],
+  "file": "02-components/card/card_audio-player_modern_app_360xauto.html",
+  "size": "360xauto",
+  "format": "html",
+  "collected_at": "2026-12-29",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "2026-12-29 collect r3：补缺口 P2 低覆盖媒体场景与 App 首页继续收听。基于上游结构适配；中文默认文案；引用 00-tokens/tokens.css，颜色、圆角、字体、间距、字重统一为设计令牌，页面与容器纯透明，无半透明与阴影；支持 default / hover / pressed / disabled 四态及亮暗主题。上游文件：components/app-mobile/media/audio-player.html。播放按钮用于切换界面状态；实际音频播放需由接入方监听事件实现。"
+}

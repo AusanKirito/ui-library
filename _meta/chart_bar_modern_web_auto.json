@@ -1,0 +1,49 @@
+{
+  "name": "chart_bar_modern_web_auto",
+  "type": "chart",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "后台管理",
+    "工具",
+    "金融"
+  ],
+  "color": "design-tokens (CSS variables / Tailwind classes)",
+  "source": "Pixeliro DesignKit",
+  "source_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/components/web/charts/chart-bar.html",
+  "license": "MIT",
+  "license_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/LICENSE",
+  "source_site": "https://github.com/pixeliro-sys/designkit-source-for-ai",
+  "tags": [
+    "柱状图",
+    "图表",
+    "数据分析",
+    "每周活跃度",
+    "chart",
+    "bar chart",
+    "dashboard",
+    "analytics"
+  ],
+  "file": "02-components/data-display/chart_bar_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2026-12-29",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": null,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "2026-12-29 collect r2：补缺口 P0 下期 Web 后台数据图表。基于上游结构适配；中文默认文案；引用 00-tokens/tokens.css，颜色、圆角、字体、字重统一为设计令牌，移除硬编码回退值、半透明与阴影；支持 default / hover / pressed / disabled 四态及亮暗主题。上游文件：components/web/charts/chart-bar.html。"
+}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>card pricing</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+html, body { background: transparent; }
+html,body{background:transparent}
+html,body{background:transparent}*,*::before,*::after{box-sizing:border-box}
+body{font-family:var(--ui-font);color:var(--ui-text)}
+.ui-item[data-state="default"]{color:var(--ui-text)}
+.ui-item:not([data-state="disabled"]):hover,.ui-item[data-state="hover"],.ui-item.is-hover{border-color:var(--ui-primary)!important;background:var(--ui-hover-bg)!important}
+.ui-item:not([data-state="disabled"]):active,.ui-item[data-state="pressed"],.ui-item.is-press{border-color:var(--ui-primary-press)!important;background:var(--ui-press-bg)!important}
+.primary-action{background:var(--ui-primary);color:var(--ui-on-primary)}
+.ui-item:not([data-state="disabled"]) .primary-action:hover,.ui-item[data-state="hover"] .primary-action,.ui-item.is-hover .primary-action{background:var(--ui-primary-hover)!important}
+.ui-item:not([data-state="disabled"]) .primary-action:active,.ui-item[data-state="pressed"] .primary-action,.ui-item.is-press .primary-action{background:var(--ui-primary-press)!important}
+.ui-item:not([data-state="disabled"]) .bulk-action:hover{background:var(--ui-primary-hover)!important}
+.ui-item:not([data-state="disabled"]) .bulk-action:active{background:var(--ui-primary-press)!important}
+.ui-item:not([data-state="disabled"]) .event:hover{background:var(--ui-hover-bg)}
+.ui-item :focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}
+.ui-item[data-state="disabled"],.ui-item[aria-disabled="true"],.ui-item[data-state="disabled"]:hover,.ui-item[data-state="disabled"]:active{background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important;color:var(--ui-disabled-fg)!important;cursor:not-allowed!important;pointer-events:none!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) *{color:var(--ui-disabled-fg)!important;cursor:not-allowed!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) :is([style*="background"],.bar,.primary-action,.avatar,.badge,.status,input){background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) :is(.bar,.event>div:nth-child(2)>div:first-child){background:var(--ui-disabled-border)!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) svg{stroke:var(--ui-disabled-fg)!important}
+.ui-item.faq{background:transparent}
+@media(max-width:420px){body{padding:8px!important}.pricing{padding:20px!important}}
+
+
+</style></head>
+<body style="margin:0;padding:16px;background:transparent"><div style="width:320px;max-width:100%">
+<!--
+  @name: Card — Pricing Tier
+  @kit: web
+  @width: 320
+  @height: 480
+  @tags: card, pricing, plan, subscription, features
+-->
+<div class="ui-item pricing" data-component="Card — Pricing Tier" data-state="default" style="width:100%;background:var(--kit-bg);border:2px solid var(--kit-primary);border-radius:var(--ui-radius-lg);padding:32px;box-sizing:border-box;font-family:var(--kit-font);position:relative;overflow:hidden">
+
+<div style="display:flex;align-items:center;justify-content:space-between;gap:var(--kit-space-2);margin-bottom:var(--kit-space-2)"><div style="font-size:var(--kit-text-sm);font-weight:var(--kit-font-bold);color:var(--kit-primary);margin-bottom:0">专业版</div><div class="badge" style="display:inline-flex;background:var(--ui-primary-soft);color:var(--kit-secondary-fg);font-size:var(--kit-text-xs);font-weight:var(--kit-font-bold);padding:3px 10px;border-radius:var(--ui-radius-full)">推荐</div></div>
+<div style="display:flex;align-items:baseline;gap:4px;margin-bottom:4px"><span style="font-size:40px;font-weight:var(--kit-font-bold);color:var(--kit-text)">$29</span><span style="font-size:var(--kit-text-sm);color:var(--kit-text-3)">/ 月</span></div>
+<div style="font-size:var(--kit-text-sm);color:var(--kit-text-2);margin-bottom:24px">适合正在成长的团队</div>
+<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:32px">
+<div style="display:flex;align-items:center;gap:10px;font-size:var(--kit-text-sm);color:var(--kit-text)"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" style="color:var(--kit-success)" viewBox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg>无限项目</div>
+<div style="display:flex;align-items:center;gap:10px;font-size:var(--kit-text-sm);color:var(--kit-text)"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" style="color:var(--kit-success)" viewBox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg>50GB 存储空间</div>
+<div style="display:flex;align-items:center;gap:10px;font-size:var(--kit-text-sm);color:var(--kit-text)"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" style="color:var(--kit-success)" viewBox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg>优先客户支持</div>
+<div style="display:flex;align-items:center;gap:10px;font-size:var(--kit-text-sm);color:var(--kit-text)"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" style="color:var(--kit-success)" viewBox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg>高级数据分析</div>
+<div style="display:flex;align-items:center;gap:10px;font-size:var(--kit-text-sm);color:var(--kit-text)"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" style="color:var(--kit-success)" viewBox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg>团队协作</div>
+</div>
+<button class="primary-action" style="display:flex;align-items:center;justify-content:center;height:44px;background:var(--kit-primary);color:var(--ui-on-primary);border-radius:var(--ui-radius-sm);font-size:var(--kit-text-sm);font-weight:var(--kit-font-bold);cursor:pointer;width:100%;border:1px solid transparent;font-family:inherit" type="button">选择专业版</button>
+</div>
+</div><script>
+(()=>{
+ const root=document.querySelector('.ui-item');
+ const controls=[...root.querySelectorAll('button,input,select,textarea')];
+ function sync(){
+  const off=root.dataset.state==='disabled';
+  root.toggleAttribute('inert',off);
+  controls.forEach(c=>c.disabled=off);
+  if(off) root.setAttribute('aria-disabled','true'); else root.removeAttribute('aria-disabled');
+ }
+ new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-state']});
+ sync();
+ const rows=[...root.querySelectorAll('.select-row')];
+ const all=root.querySelector('.select-all');
+ if(all){
+  function update(){
+   const n=rows.filter(r=>r.checked).length;
+   rows.forEach(r=>{const tr=r.closest('tr');tr.classList.toggle('selected',r.checked);if(r.checked)tr.style.background='var(--kit-secondary)';else tr.style.removeProperty('background');});
+   all.checked=n===rows.length;all.indeterminate=n>0&&n<rows.length;
+   root.querySelector('.bulk > span').textContent='已选择 '+n+' 项';
+  }
+  all.addEventListener('change',()=>{rows.forEach(r=>r.checked=all.checked);update();});
+  rows.forEach(r=>r.addEventListener('change',update));
+  update();
+ }
+})();
+</script>
+</body></html>

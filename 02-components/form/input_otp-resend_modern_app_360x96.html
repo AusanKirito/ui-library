@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>input otp-resend (app 360x96)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:24px;font-family:var(--ui-font)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.or-grid{display:grid;grid-template-columns:repeat(2,360px);gap:24px}
+.or-block{display:grid;gap:8px}
+.or-wrap{width:360px;display:grid;gap:8px}
+.or-label{font:500 12px/16px var(--ui-font);color:var(--ui-text-2)}
+.or-cells{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.or-cell{height:48px;display:flex;align-items:center;justify-content:center;background:var(--ui-bg);border:1.5px solid var(--ui-border);border-radius:var(--ui-radius-sm);font:700 20px/24px var(--ui-font);color:var(--ui-text);transition:background-color .15s,border-color .15s}
+.or-cell.is-filled{border-color:var(--ui-text-3)}
+.or-cell.is-focus{border-color:var(--ui-primary);border-width:2px}
+.or-cell.is-focus::after{content:"";width:2px;height:22px;background:var(--ui-primary)}
+.or-cells.is-err .or-cell{border-color:var(--ui-danger)}
+.or-cells:hover .or-cell,.or-cells.is-hover .or-cell{background:var(--ui-hover-bg)}
+.or-cells:active .or-cell,.or-cells.is-press .or-cell{background:var(--ui-press-bg)}
+.or-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px}
+.or-msg{display:inline-flex;align-items:center;gap:4px;font:400 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.or-msg.is-err{color:var(--ui-danger)}
+.or-resend{height:24px;display:inline-flex;align-items:center;gap:4px;padding:0 8px;border:0;border-radius:var(--ui-radius-sm);background:transparent;font:500 12px/16px var(--ui-font);color:var(--ui-primary);cursor:pointer;transition:background-color .15s,color .15s}
+.or-resend.is-wait{color:var(--ui-text-3);cursor:default}
+.or-resend:hover:not(:disabled):not(.is-wait),.or-resend.is-hover{background:var(--ui-hover-bg);color:var(--ui-primary-hover)}
+.or-resend:active:not(:disabled):not(.is-wait),.or-resend.is-press{background:var(--ui-press-bg);color:var(--ui-primary-press)}
+.or-resend:focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}
+.or-cells.is-disabled .or-cell{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.or-cells.is-disabled .or-cell.is-focus::after{background:var(--ui-disabled-fg)}
+.or-wrap.is-disabled .or-label,.or-wrap.is-disabled .or-msg{color:var(--ui-disabled-fg)}
+.or-resend:disabled{color:var(--ui-disabled-fg);cursor:not-allowed;background:transparent}
+</style></head>
+<body>
+<!-- 自创 App 验证码倒计时重发组件（360x96：6 位分段格 + 错误提示 + 倒计时/重新发送按钮，补齐已收集 OTP 缺失的重发与错误/禁用态）：纯透明 body，只用 --ui-* 令牌，无半透明阴影，亮暗两版与四态完整 -->
+<div class="board">
+<section class="theme">
+<div class="ttl">Light 亮色</div>
+<div class="or-grid">
+<div class="or-block"><span class="cap">Default 默认</span><div class="or-wrap">
+  <span class="or-label">短信验证码 · 已发送至 138****8000</span>
+  <div class="or-cells is-err" role="group" aria-label="6 位验证码"><span class="or-cell is-filled">4</span><span class="or-cell is-filled">8</span><span class="or-cell is-filled">2</span><span class="or-cell is-focus"></span><span class="or-cell"></span><span class="or-cell"></span></div>
+  <div class="or-foot"><span class="or-msg is-err"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5"/><path d="M12 16h.01"/></svg><span>验证码错误，请重新输入</span></span><button type="button" class="or-resend is-wait" aria-disabled="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M10 2h4"/></svg><span>59 秒后重发</span></button></div>
+</div></div>
+<div class="or-block"><span class="cap">Hover 悬停</span><div class="or-wrap">
+  <span class="or-label">短信验证码 · 已发送至 138****8000</span>
+  <div class="or-cells is-err is-hover" role="group" aria-label="6 位验证码"><span class="or-cell is-filled">4</span><span class="or-cell is-filled">8</span><span class="or-cell is-filled">2</span><span class="or-cell is-focus"></span><span class="or-cell"></span><span class="or-cell"></span></div>
+  <div class="or-foot"><span class="or-msg is-err"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5"/><path d="M12 16h.01"/></svg><span>验证码错误，请重新输入</span></span><button type="button" class="or-resend is-hover"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg><span>重新发送</span></button></div>
+</div></div>
+<div class="or-block"><span class="cap">Pressed 按下</span><div class="or-wrap">
+  <span class="or-label">短信验证码 · 已发送至 138****8000</span>
+  <div class="or-cells is-err is-press" role="group" aria-label="6 位验证码"><span class="or-cell is-filled">4</span><span class="or-cell is-filled">8</span><span class="or-cell is-filled">2</span><span class="or-cell is-focus"></span><span class="or-cell"></span><span class="or-cell"></span></div>
+  <div class="or-foot"><span class="or-msg is-err"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5"/><path d="M12 16h.01"/></svg><span>验证码错误，请重新输入</span></span><button type="button" class="or-resend is-press"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg><span>重新发送</span></button></div>
+</div></div>
+<div class="or-block"><span class="cap">Disabled 禁用</span><div class="or-wrap is-disabled">
+  <span class="or-label">短信验证码 · 已发送至 138****8000</span>
+  <div class="or-cells is-err is-disabled" role="group" aria-label="6 位验证码"><span class="or-cell is-filled">4</span><span class="or-cell is-filled">8</span><span class="or-cell is-filled">2</span><span class="or-cell is-focus"></span><span class="or-cell"></span><span class="or-cell"></span></div>
+  <div class="or-foot"><span class="or-msg is-err"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5"/><path d="M12 16h.01"/></svg><span>验证码错误，请重新输入</span></span><button type="button" class="or-resend is-wait" aria-disabled="true" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M10 2h4"/></svg><span>59 秒后重发</span></button></div>
+</div></div>
+</div>
+</section>
+<section class="theme dark">
+<div class="ttl">Dark 暗色</div>
+<div class="or-grid">
+<div class="or-block"><span class="cap">Default 默认</span><div class="or-wrap">
+  <span class="or-label">短信验证码 · 已发送至 138****8000</span>
+  <div class="or-cells is-err" role="group" aria-label="6 位验证码"><span class="or-cell is-filled">4</span><span class="or-cell is-filled">8</span><span class="or-cell is-filled">2</span><span class="or-cell is-focus"></span><span class="or-cell"></span><span class="or-cell"></span></div>
+  <div class="or-foot"><span class="or-msg is-err"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5"/><path d="M12 16h.01"/></svg><span>验证码错误，请重新输入</span></span><button type="button" class="or-resend is-wait" aria-disabled="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M10 2h4"/></svg><span>59 秒后重发</span></button></div>
+</div></div>
+<div class="or-block"><span class="cap">Hover 悬停</span><div class="or-wrap">
+  <span class="or-label">短信验证码 · 已发送至 138****8000</span>
+  <div class="or-cells is-err is-hover" role="group" aria-label="6 位验证码"><span class="or-cell is-filled">4</span><span class="or-cell is-filled">8</span><span class="or-cell is-filled">2</span><span class="or-cell is-focus"></span><span class="or-cell"></span><span class="or-cell"></span></div>
+  <div class="or-foot"><span class="or-msg is-err"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5"/><path d="M12 16h.01"/></svg><span>验证码错误，请重新输入</span></span><button type="button" class="or-resend is-hover"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg><span>重新发送</span></button></div>
+</div></div>
+<div class="or-block"><span class="cap">Pressed 按下</span><div class="or-wrap">
+  <span class="or-label">短信验证码 · 已发送至 138****8000</span>
+  <div class="or-cells is-err is-press" role="group" aria-label="6 位验证码"><span class="or-cell is-filled">4</span><span class="or-cell is-filled">8</span><span class="or-cell is-filled">2</span><span class="or-cell is-focus"></span><span class="or-cell"></span><span class="or-cell"></span></div>
+  <div class="or-foot"><span class="or-msg is-err"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5"/><path d="M12 16h.01"/></svg><span>验证码错误，请重新输入</span></span><button type="button" class="or-resend is-press"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg><span>重新发送</span></button></div>
+</div></div>
+<div class="or-block"><span class="cap">Disabled 禁用</span><div class="or-wrap is-disabled">
+  <span class="or-label">短信验证码 · 已发送至 138****8000</span>
+  <div class="or-cells is-err is-disabled" role="group" aria-label="6 位验证码"><span class="or-cell is-filled">4</span><span class="or-cell is-filled">8</span><span class="or-cell is-filled">2</span><span class="or-cell is-focus"></span><span class="or-cell"></span><span class="or-cell"></span></div>
+  <div class="or-foot"><span class="or-msg is-err"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5"/><path d="M12 16h.01"/></svg><span>验证码错误，请重新输入</span></span><button type="button" class="or-resend is-wait" aria-disabled="true" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M10 2h4"/></svg><span>59 秒后重发</span></button></div>
+</div></div>
+</div>
+</section>
+</div>
+</body></html>

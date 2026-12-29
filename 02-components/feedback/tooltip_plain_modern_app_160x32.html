@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>tooltip plain</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>html,body{background:transparent}*,*::before,*::after{box-sizing:border-box}
+/* 四态：default / hover / pressed / disabled；可用 data-state 固定展示状态 */
+[data-component="Tooltip — Plain"]:not([data-state="disabled"],[aria-disabled="true"]):hover,[data-component="Tooltip — Plain"][data-state="hover"],[data-component="Tooltip — Plain"].is-hover{background:var(--ui-primary)!important;color:var(--ui-on-primary)!important}
+[data-component="Tooltip — Plain"]:not([data-state="disabled"],[aria-disabled="true"]):active,[data-component="Tooltip — Plain"][data-state="pressed"],[data-component="Tooltip — Plain"].is-press{background:var(--ui-primary-press)!important;color:var(--ui-on-primary)!important}
+[data-component="Tooltip — Plain"]:is([data-state="disabled"],[aria-disabled="true"]),[data-component="Tooltip — Plain"][data-state="disabled"],[data-component="Tooltip — Plain"][aria-disabled="true"]{background:var(--ui-disabled-bg)!important;color:var(--ui-disabled-fg)!important;outline:1px solid var(--ui-disabled-border)!important;outline-offset:-1px!important;cursor:not-allowed!important;pointer-events:none!important}
+</style></head>
+<body style="margin:0;padding:16px;background:transparent"><div style="width:160px;max-width:100%">
+<!--
+  @name: Tooltip — Plain
+  @category: feedback
+  @kit: app-mobile
+  @width: 160
+  @height: 32
+  @tags: tooltip, hint, help, popup
+-->
+<div data-component="Tooltip — Plain" data-state="default" role="tooltip" style="display:inline-flex;align-items:center;padding:6px 12px;background:var(--kit-text);color:var(--ui-bg);border-radius:var(--kit-radius-sm);font-family:var(--kit-font);font-size:var(--kit-text-xs)">Tooltip label</div>
+</div></body></html>

@@ -1,0 +1,50 @@
+{
+  "name": "skeleton_card_modern_web_auto",
+  "type": "skeleton",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "通用",
+    "内容",
+    "后台管理"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "骨架屏",
+    "卡片骨架",
+    "加载",
+    "skeleton",
+    "card",
+    "loading",
+    "web"
+  ],
+  "file": "02-components/feedback/skeleton_card_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2026-12-29",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/skeleton_card_modern_web_auto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-29 轮转 components 第二轮）；补缺口 P2 Web 卡片骨架屏（gaps-2026-12-29）：含封面占位、标题与正文行、头像及操作区骨架占位；四态与亮暗双版完整，html/body 纯透明，只用 --ui-* 变量。"
+}

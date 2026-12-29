@@ -1,0 +1,36 @@
+{
+  "name": "icon_tv_fill_both_24",
+  "type": "icon",
+  "style": "fill",
+  "platform": "both",
+  "scene": [
+    "媒体",
+    "内容"
+  ],
+  "color": "currentColor",
+  "source": "Tabler Icons",
+  "source_url": "https://github.com/tabler/tabler-icons/blob/8f13ff6ee8b01794b4a0605833e091a18f612f43/icons/filled/device-tv.svg",
+  "license": "MIT",
+  "license_url": "https://github.com/tabler/tabler-icons/blob/8f13ff6ee8b01794b4a0605833e091a18f612f43/LICENSE",
+  "source_site": "https://tabler.io/icons",
+  "tags": [
+    "电视",
+    "影视",
+    "视频观看",
+    "television",
+    "tv",
+    "media",
+    "solid"
+  ],
+  "file": "01-icons/fill/icon_tv_fill_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "collected_at": "2026-12-29",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true
+  },
+  "notes": "2026-12-29 collect r3：补缺口 P2 低覆盖媒体场景电视图标。填充统一为 currentColor，保留上游路径；上游文件：icons/filled/device-tv.svg。"
+}

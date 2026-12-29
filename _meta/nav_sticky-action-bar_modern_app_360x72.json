@@ -1,0 +1,52 @@
+{
+  "name": "nav_sticky-action-bar_modern_app_360x72",
+  "type": "nav",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "通用",
+    "表单",
+    "导航",
+    "医疗"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "底部操作栏",
+    "固定操作栏",
+    "上一步",
+    "提交",
+    "sticky action bar",
+    "bottom bar",
+    "nav",
+    "app"
+  ],
+  "file": "02-components/navigation/nav_sticky-action-bar_modern_app_360x72.html",
+  "size": "360x72",
+  "format": "html",
+  "collected_at": "2026-12-29",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/nav_sticky-action-bar_modern_app_360x72.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-29 轮转 components）；补缺口 P1 App 底部固定表单操作栏（gaps §5-3 / §7-2）：App 360x72 多步表单底部双按钮操作区（次按钮「上一步」+ 主按钮「提交预约」），四态与亮暗双版完整，body 纯透明，只用 --ui-* 变量。"
+}

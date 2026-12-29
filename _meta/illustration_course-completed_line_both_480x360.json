@@ -1,0 +1,50 @@
+{
+  "name": "illustration_course-completed_line_both_480x360",
+  "type": "illustration",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "教育",
+    "内容",
+    "通用"
+  ],
+  "color": "currentColor",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "成功状态",
+    "课程完成",
+    "结业证书",
+    "学士帽",
+    "教育学习",
+    "success state",
+    "course completed",
+    "certificate",
+    "graduation",
+    "education",
+    "learning"
+  ],
+  "file": "03-illustrations/success-state/illustration_course-completed_line_both_480x360.svg",
+  "size": "480x360",
+  "format": "svg",
+  "collected_at": "2026-12-29",
+  "stroke_width": 2,
+  "png": [
+    "03-illustrations/success-state/png/illustration_course-completed_line_both_480x360.png",
+    "03-illustrations/success-state/png/illustration_course-completed_line_both_480x360@2x.png",
+    "03-illustrations/success-state/png/illustration_course-completed_line_both_480x360@3x.png"
+  ],
+  "preview": "_previews/illustration_course-completed_line_both_480x360.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "png_alpha_binary": true
+  },
+  "notes": "自创（2026-12-29 r2 轮转 illustrations）手写 SVG；描边 2px（icon-strong 令牌）currentColor，round 端点/拐角，圆角 8/12/16 取自 radius 令牌；无底板、无半透明、无颜色字面量，亮暗主题靠父元素 color 切换。PNG 1x/2x/3x 透明底，currentColor 烘焙为 #314158（neutral-700），抗锯齿边缘按 50% 阈值二值化，Alpha 只有 0 或 255。"
+}

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>chart donut (app 360xauto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>/* shared-base */
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+svg{flex:none;display:block;background:transparent}
+button,input,select{margin:0;font-family:var(--ui-font)}
+h3,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+[hidden]{display:none!important}
+.adm-grid{display:grid;grid-template-columns:repeat(2,360px);gap:24px;align-items:stretch}
+.adm-block{display:flex;flex-direction:column;gap:8px;min-width:0}
+.adm{width:360px;max-width:100%;min-width:0;flex:1;display:flex;flex-direction:column;gap:16px;padding:16px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);color:var(--ui-text);font:400 14px/20px var(--ui-font)}
+.adm *{box-sizing:border-box}
+.adm-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.adm h3{font:700 16px/24px var(--ui-font);color:var(--ui-text)}
+.adm-sub{font:400 12px/16px var(--ui-font);color:var(--ui-text-3);margin-top:4px}
+.adm-badge{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:2px 8px;border:1px solid transparent;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--ui-text);font:500 12px/16px var(--ui-font)}
+.adm-ctl{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);color:var(--ui-text-2);font:500 14px/20px var(--ui-font);cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.adm-btn{min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px;white-space:nowrap}
+.adm-primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.adm-ctl[aria-pressed="true"].adm-selected{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl:hover:not(:disabled),.adm.is-hover .adm-ctl.is-target:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl:active:not(:disabled),.adm.is-press .adm-ctl.is-target:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-text);outline:var(--ui-stroke) solid var(--ui-primary);outline-offset:-1px}
+.adm:not(.is-disabled) .adm-primary:hover:not(:disabled),.adm.is-hover .adm-primary.is-target:not(:disabled){background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.adm:not(.is-disabled) .adm-primary:active:not(:disabled),.adm.is-press .adm-primary.is-target:not(:disabled){background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary);outline-color:var(--ui-primary)}
+.dark .adm:not(.is-disabled) .adm-ctl.adm-primary{color:var(--ui-bg)}
+.dark .adm.is-hover .adm-ctl.adm-primary.is-target,.dark .adm.is-press .adm-ctl.adm-primary.is-target,.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled){color:var(--ui-on-primary)}
+.dark .adm:not(.is-disabled) .rp-check[aria-checked="true"]:not(:disabled) .rp-box{color:var(--ui-bg)}
+.adm input::placeholder{color:var(--ui-text-3);opacity:1}
+.adm-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--ui-border);color:var(--ui-text-2);font:400 12px/16px var(--ui-font)}
+.adm-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.adm-dot{display:inline-block;width:8px;height:8px;border-radius:var(--ui-radius-full);flex:none;background:var(--ui-primary)}
+.adm table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);overflow:hidden}
+.adm th,.adm td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--ui-border);font:400 14px/20px var(--ui-font)}
+.adm th{background:var(--ui-surface);color:var(--ui-text-2);font-weight:500;font-size:12px;padding:6px 8px;white-space:nowrap}
+.adm tr:last-child td{border-bottom:0}
+.adm .adm-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.adm .adm-center{text-align:center}
+ul{list-style:none;margin:0;padding:0}
+.adm button{border:0;padding:0;background:transparent;color:inherit;cursor:pointer}
+.adm button.adm-ctl{background:var(--ui-bg);border:1px solid var(--ui-border);color:var(--ui-text-2)}
+.adm .adm-ctl.adm-primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.adm .adm-ctl:not(.adm-primary).adm-selected[aria-pressed="true"]{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl:hover:not(:disabled),.adm.is-hover .adm-ctl.is-target:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl:active:not(:disabled),.adm.is-press .adm-ctl.is-target:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-text);outline:var(--ui-stroke) solid var(--ui-primary);outline-offset:-1px}
+.adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.adm.is-hover .adm-ctl.adm-primary.is-target:not(:disabled){background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled),.adm.is-press .adm-ctl.adm-primary.is-target:not(:disabled){background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary);outline-color:var(--ui-primary)}
+.dark .adm:not(.is-disabled) .adm-ctl.adm-primary{color:var(--ui-bg)}
+.dark .adm.is-hover .adm-ctl.adm-primary.is-target,.dark .adm.is-press .adm-ctl.adm-primary.is-target,.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled){color:var(--ui-on-primary)}
+.adm:not(.is-disabled).is-hover{border-color:var(--ui-primary)}
+.adm:not(.is-disabled).is-press{border-color:var(--ui-primary-press)}
+.app-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.adm .adm-ctl.app-chip{min-height:32px;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-full);font:500 12px/16px var(--ui-font);white-space:nowrap}
+.adm .adm-ctl.app-chip[aria-pressed="true"]{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl.app-chip:hover:not(:disabled),.adm.is-hover .adm-ctl.app-chip.is-target:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl.app-chip:active:not(:disabled),.adm.is-press .adm-ctl.app-chip.is-target:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text)}
+.adm .app-btn{min-height:36px;padding:6px 12px;font-size:13px;line-height:20px}
+.adm .app-btn.full{width:100%;min-height:40px}
+.app-muted{font:400 12px/18px var(--ui-font);color:var(--ui-text-3)}
+.app-foot{margin-top:auto}
+.app-grow{min-width:0;flex:1}
+.app-grow,.adm p{overflow-wrap:anywhere}
+@media(min-width:1600px){.adm-grid{grid-template-columns:repeat(4,360px)}}
+@media(max-width:791px){.adm-grid{grid-template-columns:minmax(0,360px)}}
+@media(max-width:400px){body{padding:0}.adm{width:100%}}
+/* component-css */
+.dn-filter{display:grid;gap:8px}
+.dn-cats{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:4px}
+.adm .adm-ctl.dn-cats .app-chip{padding:4px 2px}
+.dn-svg{width:188px;height:188px;max-width:100%;align-self:center;font-family:var(--ui-font)}
+.dn-seg{cursor:pointer;stroke:none}
+.dn-c0{fill:var(--ui-primary)}.dn-c1{fill:var(--ui-success)}.dn-c2{fill:var(--ui-warning)}.dn-c3{fill:var(--ui-danger)}
+.dn-bg0{background:var(--ui-primary)}.dn-bg1{background:var(--ui-success)}.dn-bg2{background:var(--ui-warning)}.dn-bg3{background:var(--ui-danger)}
+.dn-total{font-size:24px;font-weight:700;fill:var(--ui-text);font-variant-numeric:tabular-nums}
+.dn-label,.dn-sub{font-size:12px;fill:var(--ui-text-3)}
+.dn-list{display:grid;gap:8px}
+.dn-list li{display:grid;grid-template-columns:8px 1fr auto 48px;gap:8px;align-items:center}
+.dn-list strong{text-align:right;font-weight:500}
+.dn-list li.is-selected{color:var(--ui-primary)}
+
+/* shared-disabled */
+.adm select:disabled,.adm button:disabled,.adm input:disabled{opacity:1}
+.adm.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.adm.is-disabled .adm-ctl,.adm.is-disabled .adm-ctl:disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed;outline:none}
+.adm.is-disabled h3,.adm.is-disabled .adm-sub,.adm.is-disabled td,.adm.is-disabled th,.adm.is-disabled label,.adm.is-disabled .adm-foot,.adm.is-disabled .adm-foot *,.adm.is-disabled [class*="muted"],.adm.is-disabled .adm-content{color:var(--ui-disabled-fg)}
+.adm.is-disabled th,.adm.is-disabled .adm-badge,.adm.is-disabled .adm-inner{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.adm.is-disabled table,.adm.is-disabled td,.adm.is-disabled .adm-foot,.adm.is-disabled .adm-filter-field,.adm.is-disabled .adm-avatar{border-color:var(--ui-disabled-border)}
+.adm.is-disabled input::placeholder{color:var(--ui-disabled-fg)}
+.adm.is-disabled svg{color:var(--ui-disabled-fg)}
+.adm.is-disabled .adm-dot,.adm.is-disabled .adm-avatar{background:var(--ui-disabled-border);color:var(--ui-disabled-bg)}
+.adm.is-disabled [class*="-text"]{color:var(--ui-disabled-fg)}
+/* disabled-extra */
+.adm button:disabled{opacity:1}
+.adm.is-disabled *, .adm.is-disabled *::before,.adm.is-disabled *::after{color:var(--ui-disabled-fg)!important;cursor:not-allowed!important}
+.adm.is-disabled :is(button,.adm-badge,.adm-inner,.bar-summary,.cp-ticket,.cp-value,.sf-avatar,.sf-tag,.sf-comments,.dg-goal){background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important;color:var(--ui-disabled-fg)!important;outline:none!important}
+.adm.is-disabled :is(.adm-foot,.sf-actions){border-color:var(--ui-disabled-border)!important}
+.adm.is-disabled .adm-dot,.adm.is-disabled .dg-fill{background:var(--ui-disabled-fg)!important}
+.adm.is-disabled .dg-track{background:var(--ui-disabled-border)!important}
+.adm.is-disabled .dn-seg{fill:var(--ui-disabled-fg)!important;cursor:not-allowed!important}
+.adm.is-disabled .dn-seg:nth-child(even){fill:var(--ui-disabled-border)!important}
+.adm.is-disabled .dn-total,.adm.is-disabled .dn-label,.adm.is-disabled .dn-sub,.adm.is-disabled .bar-chart text,.adm.is-disabled .dg-percent,.adm.is-disabled .dg-ring-label{fill:var(--ui-disabled-fg)!important}
+.adm.is-disabled .bar-grid,.adm.is-disabled .dg-ring-bg{stroke:var(--ui-disabled-border)!important}
+.adm.is-disabled .bar{fill:var(--ui-disabled-border)!important;stroke:var(--ui-disabled-border)!important;cursor:not-allowed!important}
+.adm.is-disabled .bar-group.selected .bar{fill:var(--ui-disabled-fg)!important;stroke:var(--ui-disabled-fg)!important}
+.adm.is-disabled .dg-ring-fill{stroke:var(--ui-disabled-fg)!important}
+.adm.is-disabled .sf-scene *{fill:var(--ui-disabled-border)!important;stroke:none!important}
+.adm.is-disabled .sf-scene>rect{fill:var(--ui-disabled-bg)!important}
+.adm.is-disabled .sf-scene>path:nth-of-type(2){fill:var(--ui-disabled-bg)!important}
+.adm .adm-ctl.dg-action:disabled,.dark .adm .adm-ctl.dg-action:disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:default;outline:none}
+</style></head>
+<body>
+<!-- 自创 App 消费分布环形图：纯透明 body，只用 --ui-* 令牌，无半透明阴影，亮暗双版与四态完整 -->
+<div class="board">
+<section class="theme">
+<div class="ttl">Light 亮色</div>
+<div class="adm-grid">
+<div class="adm-block"><span class="cap">Default 默认</span><div class="adm " data-state="default" aria-label="App 消费分布环形图" role="group">
+<div class="adm-head"><div class="app-grow"><h3>消费分布</h3><p class="adm-sub"><span class="dn-date">2026 年 12 月 · 人民币</span></p></div><span class="adm-badge dn-count">42 笔消费</span></div>
+<div class="dn-filter"><div class="app-chips" role="group" aria-label="切换月份"><button type="button" class="adm-ctl app-chip" data-month="0" aria-pressed="true">12 月</button><button type="button" class="adm-ctl app-chip" data-month="1" aria-pressed="false">11 月</button><button type="button" class="adm-ctl app-chip" data-month="2" aria-pressed="false">10 月</button></div><div class="app-chips dn-cats" role="group" aria-label="切换消费分类"><button type="button" class="adm-ctl app-chip" data-category="-1" aria-pressed="true">全部分类</button><button type="button" class="adm-ctl app-chip" data-category="0" aria-pressed="false">餐饮</button><button type="button" class="adm-ctl app-chip" data-category="1" aria-pressed="false">出行</button><button type="button" class="adm-ctl app-chip" data-category="2" aria-pressed="false">娱乐</button><button type="button" class="adm-ctl app-chip is-target" data-category="3" aria-pressed="false">购物</button></div></div>
+<svg class="dn-svg" viewBox="0 0 200 200" role="img" aria-label="12 月消费分布环形图，总计 4000 元"><g><path class="dn-seg dn-c0" data-segment="0" d="M102.27,9.03 A91,91 0 0 1 187.22,125.95 L164.22,119.10 A67,67 0 0 0 101.67,33.02 Z"><title>餐饮：¥1,200</title></path><path class="dn-seg dn-c1" data-segment="1" d="M185.82,130.28 A91,91 0 0 1 145.82,178.62 L133.74,157.89 A67,67 0 0 0 163.18,122.29 Z"><title>出行：¥480</title></path><path class="dn-seg dn-c2" data-segment="2" d="M141.83,180.81 A91,91 0 0 1 48.37,174.93 L61.99,155.17 A67,67 0 0 0 130.80,159.50 Z"><title>娱乐：¥720</title></path><path class="dn-seg dn-c3" data-segment="3" d="M44.69,172.26 A91,91 0 0 1 97.73,9.03 L98.33,33.02 A67,67 0 0 0 59.28,153.20 Z"><title>购物：¥1,600</title></path><text class="dn-label" x="100" y="81" text-anchor="middle">总消费</text><text class="dn-total" x="100" y="108" text-anchor="middle">¥4,000</text><text class="dn-sub" x="100" y="130" text-anchor="middle">12 月</text></g></svg>
+<ul class="dn-list" aria-label="消费图例"><li><span class="adm-dot dn-bg0"></span><span class="dn-name">餐饮</span><span class="adm-num">¥1,200</span><strong class="adm-num dn-pct">30%</strong></li><li><span class="adm-dot dn-bg1"></span><span class="dn-name">出行</span><span class="adm-num">¥480</span><strong class="adm-num dn-pct">12%</strong></li><li><span class="adm-dot dn-bg2"></span><span class="dn-name">娱乐</span><span class="adm-num">¥720</span><strong class="adm-num dn-pct">18%</strong></li><li><span class="adm-dot dn-bg3"></span><span class="dn-name">购物</span><span class="adm-num">¥1,600</span><strong class="adm-num dn-pct">40%</strong></li></ul>
+<div class="adm-foot app-foot"><span class="app-message" role="status">点击分类，查看对应消费占比</span></div>
+</div></div>
+<div class="adm-block"><span class="cap">Hover 悬停</span><div class="adm is-hover" data-state="hover" aria-label="App 消费分布环形图" role="group">
+<div class="adm-head"><div class="app-grow"><h3>消费分布</h3><p class="adm-sub"><span class="dn-date">2026 年 12 月 · 人民币</span></p></div><span class="adm-badge dn-count">42 笔消费</span></div>
+<div class="dn-filter"><div class="app-chips" role="group" aria-label="切换月份"><button type="button" class="adm-ctl app-chip" data-month="0" aria-pressed="true">12 月</button><button type="button" class="adm-ctl app-chip" data-month="1" aria-pressed="false">11 月</button><button type="button" class="adm-ctl app-chip" data-month="2" aria-pressed="false">10 月</button></div><div class="app-chips dn-cats" role="group" aria-label="切换消费分类"><button type="button" class="adm-ctl app-chip" data-category="-1" aria-pressed="true">全部分类</button><button type="button" class="adm-ctl app-chip" data-category="0" aria-pressed="false">餐饮</button><button type="button" class="adm-ctl app-chip" data-category="1" aria-pressed="false">出行</button><button type="button" class="adm-ctl app-chip" data-category="2" aria-pressed="false">娱乐</button><button type="button" class="adm-ctl app-chip is-target" data-category="3" aria-pressed="false">购物</button></div></div>
+<svg class="dn-svg" viewBox="0 0 200 200" role="img" aria-label="12 月消费分布环形图，总计 4000 元"><g><path class="dn-seg dn-c0" data-segment="0" d="M102.27,9.03 A91,91 0 0 1 187.22,125.95 L164.22,119.10 A67,67 0 0 0 101.67,33.02 Z"><title>餐饮：¥1,200</title></path><path class="dn-seg dn-c1" data-segment="1" d="M185.82,130.28 A91,91 0 0 1 145.82,178.62 L133.74,157.89 A67,67 0 0 0 163.18,122.29 Z"><title>出行：¥480</title></path><path class="dn-seg dn-c2" data-segment="2" d="M141.83,180.81 A91,91 0 0 1 48.37,174.93 L61.99,155.17 A67,67 0 0 0 130.80,159.50 Z"><title>娱乐：¥720</title></path><path class="dn-seg dn-c3" data-segment="3" d="M41.04,177.02 A97,97 0 0 1 97.58,3.03 L98.33,33.02 A67,67 0 0 0 59.28,153.20 Z"><title>购物：¥1,600</title></path><text class="dn-label" x="100" y="81" text-anchor="middle">购物</text><text class="dn-total" x="100" y="108" text-anchor="middle">¥1,600</text><text class="dn-sub" x="100" y="130" text-anchor="middle">占比 40%</text></g></svg>
+<ul class="dn-list" aria-label="消费图例"><li><span class="adm-dot dn-bg0"></span><span class="dn-name">餐饮</span><span class="adm-num">¥1,200</span><strong class="adm-num dn-pct">30%</strong></li><li><span class="adm-dot dn-bg1"></span><span class="dn-name">出行</span><span class="adm-num">¥480</span><strong class="adm-num dn-pct">12%</strong></li><li><span class="adm-dot dn-bg2"></span><span class="dn-name">娱乐</span><span class="adm-num">¥720</span><strong class="adm-num dn-pct">18%</strong></li><li><span class="adm-dot dn-bg3"></span><span class="dn-name">购物</span><span class="adm-num">¥1,600</span><strong class="adm-num dn-pct">40%</strong></li></ul>
+<div class="adm-foot app-foot"><span class="app-message" role="status">购物 · ¥1,600 · 占比 40%</span></div>
+</div></div>
+<div class="adm-block"><span class="cap">Pressed 按下</span><div class="adm is-press" data-state="pressed" aria-label="App 消费分布环形图" role="group">
+<div class="adm-head"><div class="app-grow"><h3>消费分布</h3><p class="adm-sub"><span class="dn-date">2026 年 12 月 · 人民币</span></p></div><span class="adm-badge dn-count">42 笔消费</span></div>
+<div class="dn-filter"><div class="app-chips" role="group" aria-label="切换月份"><button type="button" class="adm-ctl app-chip" data-month="0" aria-pressed="true">12 月</button><button type="button" class="adm-ctl app-chip" data-month="1" aria-pressed="false">11 月</button><button type="button" class="adm-ctl app-chip" data-month="2" aria-pressed="false">10 月</button></div><div class="app-chips dn-cats" role="group" aria-label="切换消费分类"><button type="button" class="adm-ctl app-chip" data-category="-1" aria-pressed="false">全部分类</button><button type="button" class="adm-ctl app-chip" data-category="0" aria-pressed="false">餐饮</button><button type="button" class="adm-ctl app-chip" data-category="1" aria-pressed="false">出行</button><button type="button" class="adm-ctl app-chip" data-category="2" aria-pressed="false">娱乐</button><button type="button" class="adm-ctl app-chip is-target" data-category="3" aria-pressed="true">购物</button></div></div>
+<svg class="dn-svg" viewBox="0 0 200 200" role="img" aria-label="12 月消费分布环形图，总计 4000 元"><g><path class="dn-seg dn-c0" data-segment="0" d="M102.27,9.03 A91,91 0 0 1 187.22,125.95 L164.22,119.10 A67,67 0 0 0 101.67,33.02 Z"><title>餐饮：¥1,200</title></path><path class="dn-seg dn-c1" data-segment="1" d="M185.82,130.28 A91,91 0 0 1 145.82,178.62 L133.74,157.89 A67,67 0 0 0 163.18,122.29 Z"><title>出行：¥480</title></path><path class="dn-seg dn-c2" data-segment="2" d="M141.83,180.81 A91,91 0 0 1 48.37,174.93 L61.99,155.17 A67,67 0 0 0 130.80,159.50 Z"><title>娱乐：¥720</title></path><path class="dn-seg dn-c3" data-segment="3" d="M41.04,177.02 A97,97 0 0 1 97.58,3.03 L98.33,33.02 A67,67 0 0 0 59.28,153.20 Z"><title>购物：¥1,600</title></path><text class="dn-label" x="100" y="81" text-anchor="middle">购物</text><text class="dn-total" x="100" y="108" text-anchor="middle">¥1,600</text><text class="dn-sub" x="100" y="130" text-anchor="middle">占比 40%</text></g></svg>
+<ul class="dn-list" aria-label="消费图例"><li><span class="adm-dot dn-bg0"></span><span class="dn-name">餐饮</span><span class="adm-num">¥1,200</span><strong class="adm-num dn-pct">30%</strong></li><li><span class="adm-dot dn-bg1"></span><span class="dn-name">出行</span><span class="adm-num">¥480</span><strong class="adm-num dn-pct">12%</strong></li><li><span class="adm-dot dn-bg2"></span><span class="dn-name">娱乐</span><span class="adm-num">¥720</span><strong class="adm-num dn-pct">18%</strong></li><li><span class="adm-dot dn-bg3"></span><span class="dn-name">购物</span><span class="adm-num">¥1,600</span><strong class="adm-num dn-pct">40%</strong></li></ul>
+<div class="adm-foot app-foot"><span class="app-message" role="status">购物 · ¥1,600 · 占比 40%</span></div>
+</div></div>
+<div class="adm-block"><span class="cap">Disabled 禁用</span><div class="adm is-disabled" data-state="disabled" aria-disabled="true" aria-label="App 消费分布环形图" role="group">
+<div class="adm-head"><div class="app-grow"><h3>消费分布</h3><p class="adm-sub"><span class="dn-date">2026 年 12 月 · 人民币</span></p></div><span class="adm-badge dn-count">42 笔消费</span></div>
+<div class="dn-filter"><div class="app-chips" role="group" aria-label="切换月份"><button type="button" class="adm-ctl app-chip" data-month="0" aria-pressed="true" disabled>12 月</button><button type="button" class="adm-ctl app-chip" data-month="1" aria-pressed="false" disabled>11 月</button><button type="button" class="adm-ctl app-chip" data-month="2" aria-pressed="false" disabled>10 月</button></div><div class="app-chips dn-cats" role="group" aria-label="切换消费分类"><button type="button" class="adm-ctl app-chip" data-category="-1" aria-pressed="true" disabled>全部分类</button><button type="button" class="adm-ctl app-chip" data-category="0" aria-pressed="false" disabled>餐饮</button><button type="button" class="adm-ctl app-chip" data-category="1" aria-pressed="false" disabled>出行</button><button type="button" class="adm-ctl app-chip" data-category="2" aria-pressed="false" disabled>娱乐</button><button type="button" class="adm-ctl app-chip is-target" data-category="3" aria-pressed="false" disabled>购物</button></div></div>
+<svg class="dn-svg" viewBox="0 0 200 200" role="img" aria-label="12 月消费分布环形图，总计 4000 元"><g><path class="dn-seg dn-c0" data-segment="0" d="M102.27,9.03 A91,91 0 0 1 187.22,125.95 L164.22,119.10 A67,67 0 0 0 101.67,33.02 Z"><title>餐饮：¥1,200</title></path><path class="dn-seg dn-c1" data-segment="1" d="M185.82,130.28 A91,91 0 0 1 145.82,178.62 L133.74,157.89 A67,67 0 0 0 163.18,122.29 Z"><title>出行：¥480</title></path><path class="dn-seg dn-c2" data-segment="2" d="M141.83,180.81 A91,91 0 0 1 48.37,174.93 L61.99,155.17 A67,67 0 0 0 130.80,159.50 Z"><title>娱乐：¥720</title></path><path class="dn-seg dn-c3" data-segment="3" d="M44.69,172.26 A91,91 0 0 1 97.73,9.03 L98.33,33.02 A67,67 0 0 0 59.28,153.20 Z"><title>购物：¥1,600</title></path><text class="dn-label" x="100" y="81" text-anchor="middle">总消费</text><text class="dn-total" x="100" y="108" text-anchor="middle">¥4,000</text><text class="dn-sub" x="100" y="130" text-anchor="middle">12 月</text></g></svg>
+<ul class="dn-list" aria-label="消费图例"><li><span class="adm-dot dn-bg0"></span><span class="dn-name">餐饮</span><span class="adm-num">¥1,200</span><strong class="adm-num dn-pct">30%</strong></li><li><span class="adm-dot dn-bg1"></span><span class="dn-name">出行</span><span class="adm-num">¥480</span><strong class="adm-num dn-pct">12%</strong></li><li><span class="adm-dot dn-bg2"></span><span class="dn-name">娱乐</span><span class="adm-num">¥720</span><strong class="adm-num dn-pct">18%</strong></li><li><span class="adm-dot dn-bg3"></span><span class="dn-name">购物</span><span class="adm-num">¥1,600</span><strong class="adm-num dn-pct">40%</strong></li></ul>
+<div class="adm-foot app-foot"><span class="app-message" role="status">组件已禁用</span></div>
+</div></div>
+</div>
+</section>
+<section class="theme dark">
+<div class="ttl">Dark 暗色</div>
+<div class="adm-grid">
+<div class="adm-block"><span class="cap">Default 默认</span><div class="adm " data-state="default" aria-label="App 消费分布环形图" role="group">
+<div class="adm-head"><div class="app-grow"><h3>消费分布</h3><p class="adm-sub"><span class="dn-date">2026 年 12 月 · 人民币</span></p></div><span class="adm-badge dn-count">42 笔消费</span></div>
+<div class="dn-filter"><div class="app-chips" role="group" aria-label="切换月份"><button type="button" class="adm-ctl app-chip" data-month="0" aria-pressed="true">12 月</button><button type="button" class="adm-ctl app-chip" data-month="1" aria-pressed="false">11 月</button><button type="button" class="adm-ctl app-chip" data-month="2" aria-pressed="false">10 月</button></div><div class="app-chips dn-cats" role="group" aria-label="切换消费分类"><button type="button" class="adm-ctl app-chip" data-category="-1" aria-pressed="true">全部分类</button><button type="button" class="adm-ctl app-chip" data-category="0" aria-pressed="false">餐饮</button><button type="button" class="adm-ctl app-chip" data-category="1" aria-pressed="false">出行</button><button type="button" class="adm-ctl app-chip" data-category="2" aria-pressed="false">娱乐</button><button type="button" class="adm-ctl app-chip is-target" data-category="3" aria-pressed="false">购物</button></div></div>
+<svg class="dn-svg" viewBox="0 0 200 200" role="img" aria-label="12 月消费分布环形图，总计 4000 元"><g><path class="dn-seg dn-c0" data-segment="0" d="M102.27,9.03 A91,91 0 0 1 187.22,125.95 L164.22,119.10 A67,67 0 0 0 101.67,33.02 Z"><title>餐饮：¥1,200</title></path><path class="dn-seg dn-c1" data-segment="1" d="M185.82,130.28 A91,91 0 0 1 145.82,178.62 L133.74,157.89 A67,67 0 0 0 163.18,122.29 Z"><title>出行：¥480</title></path><path class="dn-seg dn-c2" data-segment="2" d="M141.83,180.81 A91,91 0 0 1 48.37,174.93 L61.99,155.17 A67,67 0 0 0 130.80,159.50 Z"><title>娱乐：¥720</title></path><path class="dn-seg dn-c3" data-segment="3" d="M44.69,172.26 A91,91 0 0 1 97.73,9.03 L98.33,33.02 A67,67 0 0 0 59.28,153.20 Z"><title>购物：¥1,600</title></path><text class="dn-label" x="100" y="81" text-anchor="middle">总消费</text><text class="dn-total" x="100" y="108" text-anchor="middle">¥4,000</text><text class="dn-sub" x="100" y="130" text-anchor="middle">12 月</text></g></svg>
+<ul class="dn-list" aria-label="消费图例"><li><span class="adm-dot dn-bg0"></span><span class="dn-name">餐饮</span><span class="adm-num">¥1,200</span><strong class="adm-num dn-pct">30%</strong></li><li><span class="adm-dot dn-bg1"></span><span class="dn-name">出行</span><span class="adm-num">¥480</span><strong class="adm-num dn-pct">12%</strong></li><li><span class="adm-dot dn-bg2"></span><span class="dn-name">娱乐</span><span class="adm-num">¥720</span><strong class="adm-num dn-pct">18%</strong></li><li><span class="adm-dot dn-bg3"></span><span class="dn-name">购物</span><span class="adm-num">¥1,600</span><strong class="adm-num dn-pct">40%</strong></li></ul>
+<div class="adm-foot app-foot"><span class="app-message" role="status">点击分类，查看对应消费占比</span></div>
+</div></div>
+<div class="adm-block"><span class="cap">Hover 悬停</span><div class="adm is-hover" data-state="hover" aria-label="App 消费分布环形图" role="group">
+<div class="adm-head"><div class="app-grow"><h3>消费分布</h3><p class="adm-sub"><span class="dn-date">2026 年 12 月 · 人民币</span></p></div><span class="adm-badge dn-count">42 笔消费</span></div>
+<div class="dn-filter"><div class="app-chips" role="group" aria-label="切换月份"><button type="button" class="adm-ctl app-chip" data-month="0" aria-pressed="true">12 月</button><button type="button" class="adm-ctl app-chip" data-month="1" aria-pressed="false">11 月</button><button type="button" class="adm-ctl app-chip" data-month="2" aria-pressed="false">10 月</button></div><div class="app-chips dn-cats" role="group" aria-label="切换消费分类"><button type="button" class="adm-ctl app-chip" data-category="-1" aria-pressed="true">全部分类</button><button type="button" class="adm-ctl app-chip" data-category="0" aria-pressed="false">餐饮</button><button type="button" class="adm-ctl app-chip" data-category="1" aria-pressed="false">出行</button><button type="button" class="adm-ctl app-chip" data-category="2" aria-pressed="false">娱乐</button><button type="button" class="adm-ctl app-chip is-target" data-category="3" aria-pressed="false">购物</button></div></div>
+<svg class="dn-svg" viewBox="0 0 200 200" role="img" aria-label="12 月消费分布环形图，总计 4000 元"><g><path class="dn-seg dn-c0" data-segment="0" d="M102.27,9.03 A91,91 0 0 1 187.22,125.95 L164.22,119.10 A67,67 0 0 0 101.67,33.02 Z"><title>餐饮：¥1,200</title></path><path class="dn-seg dn-c1" data-segment="1" d="M185.82,130.28 A91,91 0 0 1 145.82,178.62 L133.74,157.89 A67,67 0 0 0 163.18,122.29 Z"><title>出行：¥480</title></path><path class="dn-seg dn-c2" data-segment="2" d="M141.83,180.81 A91,91 0 0 1 48.37,174.93 L61.99,155.17 A67,67 0 0 0 130.80,159.50 Z"><title>娱乐：¥720</title></path><path class="dn-seg dn-c3" data-segment="3" d="M41.04,177.02 A97,97 0 0 1 97.58,3.03 L98.33,33.02 A67,67 0 0 0 59.28,153.20 Z"><title>购物：¥1,600</title></path><text class="dn-label" x="100" y="81" text-anchor="middle">购物</text><text class="dn-total" x="100" y="108" text-anchor="middle">¥1,600</text><text class="dn-sub" x="100" y="130" text-anchor="middle">占比 40%</text></g></svg>
+<ul class="dn-list" aria-label="消费图例"><li><span class="adm-dot dn-bg0"></span><span class="dn-name">餐饮</span><span class="adm-num">¥1,200</span><strong class="adm-num dn-pct">30%</strong></li><li><span class="adm-dot dn-bg1"></span><span class="dn-name">出行</span><span class="adm-num">¥480</span><strong class="adm-num dn-pct">12%</strong></li><li><span class="adm-dot dn-bg2"></span><span class="dn-name">娱乐</span><span class="adm-num">¥720</span><strong class="adm-num dn-pct">18%</strong></li><li><span class="adm-dot dn-bg3"></span><span class="dn-name">购物</span><span class="adm-num">¥1,600</span><strong class="adm-num dn-pct">40%</strong></li></ul>
+<div class="adm-foot app-foot"><span class="app-message" role="status">购物 · ¥1,600 · 占比 40%</span></div>
+</div></div>
+<div class="adm-block"><span class="cap">Pressed 按下</span><div class="adm is-press" data-state="pressed" aria-label="App 消费分布环形图" role="group">
+<div class="adm-head"><div class="app-grow"><h3>消费分布</h3><p class="adm-sub"><span class="dn-date">2026 年 12 月 · 人民币</span></p></div><span class="adm-badge dn-count">42 笔消费</span></div>
+<div class="dn-filter"><div class="app-chips" role="group" aria-label="切换月份"><button type="button" class="adm-ctl app-chip" data-month="0" aria-pressed="true">12 月</button><button type="button" class="adm-ctl app-chip" data-month="1" aria-pressed="false">11 月</button><button type="button" class="adm-ctl app-chip" data-month="2" aria-pressed="false">10 月</button></div><div class="app-chips dn-cats" role="group" aria-label="切换消费分类"><button type="button" class="adm-ctl app-chip" data-category="-1" aria-pressed="false">全部分类</button><button type="button" class="adm-ctl app-chip" data-category="0" aria-pressed="false">餐饮</button><button type="button" class="adm-ctl app-chip" data-category="1" aria-pressed="false">出行</button><button type="button" class="adm-ctl app-chip" data-category="2" aria-pressed="false">娱乐</button><button type="button" class="adm-ctl app-chip is-target" data-category="3" aria-pressed="true">购物</button></div></div>
+<svg class="dn-svg" viewBox="0 0 200 200" role="img" aria-label="12 月消费分布环形图，总计 4000 元"><g><path class="dn-seg dn-c0" data-segment="0" d="M102.27,9.03 A91,91 0 0 1 187.22,125.95 L164.22,119.10 A67,67 0 0 0 101.67,33.02 Z"><title>餐饮：¥1,200</title></path><path class="dn-seg dn-c1" data-segment="1" d="M185.82,130.28 A91,91 0 0 1 145.82,178.62 L133.74,157.89 A67,67 0 0 0 163.18,122.29 Z"><title>出行：¥480</title></path><path class="dn-seg dn-c2" data-segment="2" d="M141.83,180.81 A91,91 0 0 1 48.37,174.93 L61.99,155.17 A67,67 0 0 0 130.80,159.50 Z"><title>娱乐：¥720</title></path><path class="dn-seg dn-c3" data-segment="3" d="M41.04,177.02 A97,97 0 0 1 97.58,3.03 L98.33,33.02 A67,67 0 0 0 59.28,153.20 Z"><title>购物：¥1,600</title></path><text class="dn-label" x="100" y="81" text-anchor="middle">购物</text><text class="dn-total" x="100" y="108" text-anchor="middle">¥1,600</text><text class="dn-sub" x="100" y="130" text-anchor="middle">占比 40%</text></g></svg>
+<ul class="dn-list" aria-label="消费图例"><li><span class="adm-dot dn-bg0"></span><span class="dn-name">餐饮</span><span class="adm-num">¥1,200</span><strong class="adm-num dn-pct">30%</strong></li><li><span class="adm-dot dn-bg1"></span><span class="dn-name">出行</span><span class="adm-num">¥480</span><strong class="adm-num dn-pct">12%</strong></li><li><span class="adm-dot dn-bg2"></span><span class="dn-name">娱乐</span><span class="adm-num">¥720</span><strong class="adm-num dn-pct">18%</strong></li><li><span class="adm-dot dn-bg3"></span><span class="dn-name">购物</span><span class="adm-num">¥1,600</span><strong class="adm-num dn-pct">40%</strong></li></ul>
+<div class="adm-foot app-foot"><span class="app-message" role="status">购物 · ¥1,600 · 占比 40%</span></div>
+</div></div>
+<div class="adm-block"><span class="cap">Disabled 禁用</span><div class="adm is-disabled" data-state="disabled" aria-disabled="true" aria-label="App 消费分布环形图" role="group">
+<div class="adm-head"><div class="app-grow"><h3>消费分布</h3><p class="adm-sub"><span class="dn-date">2026 年 12 月 · 人民币</span></p></div><span class="adm-badge dn-count">42 笔消费</span></div>
+<div class="dn-filter"><div class="app-chips" role="group" aria-label="切换月份"><button type="button" class="adm-ctl app-chip" data-month="0" aria-pressed="true" disabled>12 月</button><button type="button" class="adm-ctl app-chip" data-month="1" aria-pressed="false" disabled>11 月</button><button type="button" class="adm-ctl app-chip" data-month="2" aria-pressed="false" disabled>10 月</button></div><div class="app-chips dn-cats" role="group" aria-label="切换消费分类"><button type="button" class="adm-ctl app-chip" data-category="-1" aria-pressed="true" disabled>全部分类</button><button type="button" class="adm-ctl app-chip" data-category="0" aria-pressed="false" disabled>餐饮</button><button type="button" class="adm-ctl app-chip" data-category="1" aria-pressed="false" disabled>出行</button><button type="button" class="adm-ctl app-chip" data-category="2" aria-pressed="false" disabled>娱乐</button><button type="button" class="adm-ctl app-chip is-target" data-category="3" aria-pressed="false" disabled>购物</button></div></div>
+<svg class="dn-svg" viewBox="0 0 200 200" role="img" aria-label="12 月消费分布环形图，总计 4000 元"><g><path class="dn-seg dn-c0" data-segment="0" d="M102.27,9.03 A91,91 0 0 1 187.22,125.95 L164.22,119.10 A67,67 0 0 0 101.67,33.02 Z"><title>餐饮：¥1,200</title></path><path class="dn-seg dn-c1" data-segment="1" d="M185.82,130.28 A91,91 0 0 1 145.82,178.62 L133.74,157.89 A67,67 0 0 0 163.18,122.29 Z"><title>出行：¥480</title></path><path class="dn-seg dn-c2" data-segment="2" d="M141.83,180.81 A91,91 0 0 1 48.37,174.93 L61.99,155.17 A67,67 0 0 0 130.80,159.50 Z"><title>娱乐：¥720</title></path><path class="dn-seg dn-c3" data-segment="3" d="M44.69,172.26 A91,91 0 0 1 97.73,9.03 L98.33,33.02 A67,67 0 0 0 59.28,153.20 Z"><title>购物：¥1,600</title></path><text class="dn-label" x="100" y="81" text-anchor="middle">总消费</text><text class="dn-total" x="100" y="108" text-anchor="middle">¥4,000</text><text class="dn-sub" x="100" y="130" text-anchor="middle">12 月</text></g></svg>
+<ul class="dn-list" aria-label="消费图例"><li><span class="adm-dot dn-bg0"></span><span class="dn-name">餐饮</span><span class="adm-num">¥1,200</span><strong class="adm-num dn-pct">30%</strong></li><li><span class="adm-dot dn-bg1"></span><span class="dn-name">出行</span><span class="adm-num">¥480</span><strong class="adm-num dn-pct">12%</strong></li><li><span class="adm-dot dn-bg2"></span><span class="dn-name">娱乐</span><span class="adm-num">¥720</span><strong class="adm-num dn-pct">18%</strong></li><li><span class="adm-dot dn-bg3"></span><span class="dn-name">购物</span><span class="adm-num">¥1,600</span><strong class="adm-num dn-pct">40%</strong></li></ul>
+<div class="adm-foot app-foot"><span class="app-message" role="status">组件已禁用</span></div>
+</div></div>
+</div>
+</section>
+</div>
+<script>
+document.querySelectorAll('.adm').forEach(root=>{
+const off=root.dataset.state==='disabled';
+
+const months=[{"month": "12 月", "data": [["餐饮", 1200], ["出行", 480], ["娱乐", 720], ["购物", 1600]], "count": 42}, {"month": "11 月", "data": [["餐饮", 1050], ["出行", 450], ["娱乐", 600], ["购物", 900]], "count": 36}, {"month": "10 月", "data": [["餐饮", 1000], ["出行", 250], ["娱乐", 500], ["购物", 750]], "count": 30}];
+let month=0,pinned=null;
+root.querySelectorAll('[data-category]').forEach(b=>{if(b.getAttribute('aria-pressed')==='true'&&Number(b.dataset.category)>=0)pinned=Number(b.dataset.category);});
+let hover=root.dataset.state==='hover'?3:null;
+const q=s=>root.querySelector(s),qa=s=>[...root.querySelectorAll(s)];
+function arc(start,end,hi){
+ const a=start*2*Math.PI+.025-Math.PI/2,b=end*2*Math.PI-.025-Math.PI/2;
+ const R=hi?97:91,r=67;
+ const p=(rad,t)=>(100+rad*Math.cos(t)).toFixed(2)+','+(100+rad*Math.sin(t)).toFixed(2);
+ const large=end-start>.5?1:0;
+ return 'M'+p(R,a)+' A'+R+','+R+' 0 '+large+' 1 '+p(R,b)+' L'+p(r,b)+' A'+r+','+r+' 0 '+large+' 0 '+p(r,a)+' Z';
+}
+function update(){
+ const m=months[month],data=m.data,total=data.reduce((s,d)=>s+d[1],0);
+ const active=hover!==null?hover:pinned;
+ let acc=0;
+ data.forEach((d,i)=>{
+  const end=acc+d[1]/total,pct=Math.round(d[1]/total*100);
+  const seg=q('[data-segment="'+i+'"]');
+  seg.setAttribute('d',arc(acc,end,i===active));
+  seg.querySelector('title').textContent=d[0]+'：¥'+d[1].toLocaleString('en-US');
+  const li=qa('.dn-list li')[i];
+  li.children[2].textContent='¥'+d[1].toLocaleString('en-US');
+  li.children[3].textContent=pct+'%';
+  li.classList.toggle('is-selected',i===active);
+  acc=end;
+ });
+ const c=active===null?null:data[active];
+ q('.dn-label').textContent=c?c[0]:'总消费';
+ q('.dn-total').textContent='¥'+(c?c[1]:total).toLocaleString('en-US');
+ q('.dn-sub').textContent=c?'占比 '+Math.round(c[1]/total*100)+'%':m.month;
+ q('.dn-date').textContent='2026 年 '+m.month+' · 人民币';
+ q('.dn-count').textContent=m.count+' 笔消费';
+ q('.dn-svg').setAttribute('aria-label',m.month+'消费分布环形图，总计 '+total+' 元');
+ qa('[data-month]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.month)===month)));
+ qa('[data-category]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.category)===(pinned===null?-1:pinned))));
+ q('.app-message').textContent=c?c[0]+' · ¥'+c[1].toLocaleString('en-US')+' · 占比 '+Math.round(c[1]/total*100)+'%':'点击分类，查看对应消费占比';
+}
+qa('[data-month]').forEach(b=>b.addEventListener('click',()=>{month=Number(b.dataset.month);hover=null;update();}));
+qa('[data-category]').forEach(b=>{
+ const i=Number(b.dataset.category);
+ b.addEventListener('click',()=>{pinned=i<0||pinned===i?null:i;hover=null;update();});
+ if(i>=0){
+  b.addEventListener('pointerenter',()=>{if(!off){hover=i;update();}});
+  b.addEventListener('pointerleave',()=>{if(!off){hover=null;update();}});
+ }
+});
+qa('[data-segment]').forEach(s=>{
+ const i=Number(s.dataset.segment);
+ s.addEventListener('pointerenter',()=>{if(!off){hover=i;update();}});
+ s.addEventListener('pointerleave',()=>{if(!off){hover=null;update();}});
+ s.addEventListener('click',()=>{if(!off){pinned=pinned===i?null:i;hover=null;update();}});
+});
+if(!off)update();
+
+});
+</script>
+</body></html>

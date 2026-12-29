@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>card social-feed (app 360xauto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>/* shared-base */
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+svg{flex:none;display:block;background:transparent}
+button,input,select{margin:0;font-family:var(--ui-font)}
+h3,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+[hidden]{display:none!important}
+.adm-grid{display:grid;grid-template-columns:repeat(2,360px);gap:24px;align-items:stretch}
+.adm-block{display:flex;flex-direction:column;gap:8px;min-width:0}
+.adm{width:360px;max-width:100%;min-width:0;flex:1;display:flex;flex-direction:column;gap:16px;padding:16px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);color:var(--ui-text);font:400 14px/20px var(--ui-font)}
+.adm *{box-sizing:border-box}
+.adm-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.adm h3{font:700 16px/24px var(--ui-font);color:var(--ui-text)}
+.adm-sub{font:400 12px/16px var(--ui-font);color:var(--ui-text-3);margin-top:4px}
+.adm-badge{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:2px 8px;border:1px solid transparent;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--ui-text);font:500 12px/16px var(--ui-font)}
+.adm-ctl{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);color:var(--ui-text-2);font:500 14px/20px var(--ui-font);cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.adm-btn{min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px;white-space:nowrap}
+.adm-primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.adm-ctl[aria-pressed="true"].adm-selected{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl:hover:not(:disabled),.adm.is-hover .adm-ctl.is-target:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl:active:not(:disabled),.adm.is-press .adm-ctl.is-target:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-text);outline:var(--ui-stroke) solid var(--ui-primary);outline-offset:-1px}
+.adm:not(.is-disabled) .adm-primary:hover:not(:disabled),.adm.is-hover .adm-primary.is-target:not(:disabled){background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.adm:not(.is-disabled) .adm-primary:active:not(:disabled),.adm.is-press .adm-primary.is-target:not(:disabled){background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary);outline-color:var(--ui-primary)}
+.dark .adm:not(.is-disabled) .adm-ctl.adm-primary{color:var(--ui-bg)}
+.dark .adm.is-hover .adm-ctl.adm-primary.is-target,.dark .adm.is-press .adm-ctl.adm-primary.is-target,.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled){color:var(--ui-on-primary)}
+.dark .adm:not(.is-disabled) .rp-check[aria-checked="true"]:not(:disabled) .rp-box{color:var(--ui-bg)}
+.adm input::placeholder{color:var(--ui-text-3);opacity:1}
+.adm-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--ui-border);color:var(--ui-text-2);font:400 12px/16px var(--ui-font)}
+.adm-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.adm-dot{display:inline-block;width:8px;height:8px;border-radius:var(--ui-radius-full);flex:none;background:var(--ui-primary)}
+.adm table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);overflow:hidden}
+.adm th,.adm td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--ui-border);font:400 14px/20px var(--ui-font)}
+.adm th{background:var(--ui-surface);color:var(--ui-text-2);font-weight:500;font-size:12px;padding:6px 8px;white-space:nowrap}
+.adm tr:last-child td{border-bottom:0}
+.adm .adm-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.adm .adm-center{text-align:center}
+ul{list-style:none;margin:0;padding:0}
+.adm button{border:0;padding:0;background:transparent;color:inherit;cursor:pointer}
+.adm button.adm-ctl{background:var(--ui-bg);border:1px solid var(--ui-border);color:var(--ui-text-2)}
+.adm .adm-ctl.adm-primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.adm .adm-ctl:not(.adm-primary).adm-selected[aria-pressed="true"]{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl:hover:not(:disabled),.adm.is-hover .adm-ctl.is-target:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl:active:not(:disabled),.adm.is-press .adm-ctl.is-target:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-text);outline:var(--ui-stroke) solid var(--ui-primary);outline-offset:-1px}
+.adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.adm.is-hover .adm-ctl.adm-primary.is-target:not(:disabled){background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled),.adm.is-press .adm-ctl.adm-primary.is-target:not(:disabled){background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary);outline-color:var(--ui-primary)}
+.dark .adm:not(.is-disabled) .adm-ctl.adm-primary{color:var(--ui-bg)}
+.dark .adm.is-hover .adm-ctl.adm-primary.is-target,.dark .adm.is-press .adm-ctl.adm-primary.is-target,.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled){color:var(--ui-on-primary)}
+.adm:not(.is-disabled).is-hover{border-color:var(--ui-primary)}
+.adm:not(.is-disabled).is-press{border-color:var(--ui-primary-press)}
+.app-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.adm .adm-ctl.app-chip{min-height:32px;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-full);font:500 12px/16px var(--ui-font);white-space:nowrap}
+.adm .adm-ctl.app-chip[aria-pressed="true"]{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl.app-chip:hover:not(:disabled),.adm.is-hover .adm-ctl.app-chip.is-target:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl.app-chip:active:not(:disabled),.adm.is-press .adm-ctl.app-chip.is-target:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text)}
+.adm .app-btn{min-height:36px;padding:6px 12px;font-size:13px;line-height:20px}
+.adm .app-btn.full{width:100%;min-height:40px}
+.app-muted{font:400 12px/18px var(--ui-font);color:var(--ui-text-3)}
+.app-foot{margin-top:auto}
+.app-grow{min-width:0;flex:1}
+.app-grow,.adm p{overflow-wrap:anywhere}
+@media(min-width:1600px){.adm-grid{grid-template-columns:repeat(4,360px)}}
+@media(max-width:791px){.adm-grid{grid-template-columns:minmax(0,360px)}}
+@media(max-width:400px){body{padding:0}.adm{width:100%}}
+/* component-css */
+.sf-author{display:flex;align-items:center;gap:10px}
+.sf-avatar{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--ui-primary);font:700 18px/24px var(--ui-font)}
+.sf-follow{flex:none;min-width:68px}
+.sf-content{font:400 14px/23px var(--ui-font);color:var(--ui-text-2)}
+.sf-scene{width:100%;height:auto;border-radius:var(--ui-radius-md)}
+.sf-tags{display:flex;flex-wrap:wrap;gap:8px}
+.adm button.sf-tag{padding:3px 10px;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--ui-text);font:500 12px/18px var(--ui-font);border:1px solid transparent}
+.adm:not(.is-disabled) button.sf-tag:hover{border-color:var(--ui-primary)}
+.adm:not(.is-disabled) button.sf-tag:active{background:var(--ui-press-bg);border-color:var(--ui-primary-press)}
+.sf-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border-top:1px solid var(--ui-border);padding-top:8px;margin-top:auto}
+.adm .adm-ctl.sf-action{display:flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:4px 2px;border-color:transparent;background:transparent;font:400 12px/18px var(--ui-font);white-space:nowrap}
+.adm:not(.is-disabled) .adm-ctl.sf-action:hover:not(:disabled){background:var(--ui-hover-bg);color:var(--ui-primary)}
+.adm:not(.is-disabled) .adm-ctl.sf-action:active:not(:disabled){background:var(--ui-press-bg);color:var(--ui-primary-press)}
+.adm:not(.is-disabled) .adm-ctl.sf-like[aria-pressed="true"]{color:var(--ui-danger)}
+.sf-like[aria-pressed="true"] svg{fill:currentColor}
+.sf-comments{display:grid;gap:8px;padding:10px 12px;background:var(--ui-surface);border-radius:var(--ui-radius-sm);font:400 12px/18px var(--ui-font);color:var(--ui-text-2)}
+.sf-feedback{font:400 12px/18px var(--ui-font);color:var(--ui-text-2)}
+
+/* shared-disabled */
+.adm select:disabled,.adm button:disabled,.adm input:disabled{opacity:1}
+.adm.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.adm.is-disabled .adm-ctl,.adm.is-disabled .adm-ctl:disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed;outline:none}
+.adm.is-disabled h3,.adm.is-disabled .adm-sub,.adm.is-disabled td,.adm.is-disabled th,.adm.is-disabled label,.adm.is-disabled .adm-foot,.adm.is-disabled .adm-foot *,.adm.is-disabled [class*="muted"],.adm.is-disabled .adm-content{color:var(--ui-disabled-fg)}
+.adm.is-disabled th,.adm.is-disabled .adm-badge,.adm.is-disabled .adm-inner{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.adm.is-disabled table,.adm.is-disabled td,.adm.is-disabled .adm-foot,.adm.is-disabled .adm-filter-field,.adm.is-disabled .adm-avatar{border-color:var(--ui-disabled-border)}
+.adm.is-disabled input::placeholder{color:var(--ui-disabled-fg)}
+.adm.is-disabled svg{color:var(--ui-disabled-fg)}
+.adm.is-disabled .adm-dot,.adm.is-disabled .adm-avatar{background:var(--ui-disabled-border);color:var(--ui-disabled-bg)}
+.adm.is-disabled [class*="-text"]{color:var(--ui-disabled-fg)}
+/* disabled-extra */
+.adm button:disabled{opacity:1}
+.adm.is-disabled *, .adm.is-disabled *::before,.adm.is-disabled *::after{color:var(--ui-disabled-fg)!important;cursor:not-allowed!important}
+.adm.is-disabled :is(button,.adm-badge,.adm-inner,.bar-summary,.cp-ticket,.cp-value,.sf-avatar,.sf-tag,.sf-comments,.dg-goal){background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important;color:var(--ui-disabled-fg)!important;outline:none!important}
+.adm.is-disabled :is(.adm-foot,.sf-actions){border-color:var(--ui-disabled-border)!important}
+.adm.is-disabled .adm-dot,.adm.is-disabled .dg-fill{background:var(--ui-disabled-fg)!important}
+.adm.is-disabled .dg-track{background:var(--ui-disabled-border)!important}
+.adm.is-disabled .dn-seg{fill:var(--ui-disabled-fg)!important;cursor:not-allowed!important}
+.adm.is-disabled .dn-seg:nth-child(even){fill:var(--ui-disabled-border)!important}
+.adm.is-disabled .dn-total,.adm.is-disabled .dn-label,.adm.is-disabled .dn-sub,.adm.is-disabled .bar-chart text,.adm.is-disabled .dg-percent,.adm.is-disabled .dg-ring-label{fill:var(--ui-disabled-fg)!important}
+.adm.is-disabled .bar-grid,.adm.is-disabled .dg-ring-bg{stroke:var(--ui-disabled-border)!important}
+.adm.is-disabled .bar{fill:var(--ui-disabled-border)!important;stroke:var(--ui-disabled-border)!important;cursor:not-allowed!important}
+.adm.is-disabled .bar-group.selected .bar{fill:var(--ui-disabled-fg)!important;stroke:var(--ui-disabled-fg)!important}
+.adm.is-disabled .dg-ring-fill{stroke:var(--ui-disabled-fg)!important}
+.adm.is-disabled .sf-scene *{fill:var(--ui-disabled-border)!important;stroke:none!important}
+.adm.is-disabled .sf-scene>rect{fill:var(--ui-disabled-bg)!important}
+.adm.is-disabled .sf-scene>path:nth-of-type(2){fill:var(--ui-disabled-bg)!important}
+.adm .adm-ctl.dg-action:disabled,.dark .adm .adm-ctl.dg-action:disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:default;outline:none}
+</style></head>
+<body>
+<!-- 自创 App 首页社交动态卡：纯透明 body，只用 --ui-* 令牌，无半透明阴影，亮暗双版与四态完整 -->
+<div class="board">
+<section class="theme">
+<div class="ttl">Light 亮色</div>
+<div class="adm-grid">
+<div class="adm-block"><span class="cap">Default 默认</span><div class="adm " data-state="default" aria-label="App 首页社交动态卡" role="group">
+<div class="sf-author"><div class="sf-avatar" aria-hidden="true">林</div><div class="app-grow"><h3>林间小满</h3><p class="adm-sub"><time datetime="2026-12-29T23:20:00+08:00">10 分钟前</time> · 杭州</p></div><button type="button" class="adm-ctl app-btn adm-primary sf-follow is-target" aria-pressed="false">关注</button></div>
+<p class="sf-content">傍晚沿着西湖北岸慢慢走了一圈，路边的桂花香还没有散去。偶遇一家安静的小书店，坐在窗边读了几页书。把这些平凡而温暖的瞬间记下来，今天也是充实的一天。</p>
+<svg class="sf-scene" viewBox="0 0 326 132" role="img" aria-label="西湖傍晚景色插画">
+<rect width="326" height="132" rx="12" fill="var(--ui-primary-soft)"/>
+<circle cx="246" cy="39" r="20" fill="var(--ui-warning)"/>
+<path d="M0 88 55 47 92 72 151 30 213 83 265 60 326 91V120a12 12 0 0 1-12 12H12A12 12 0 0 1 0 120Z" fill="var(--ui-primary)"/>
+<path d="M0 99Q65 79 127 96T326 88V120a12 12 0 0 1-12 12H12A12 12 0 0 1 0 120Z" fill="var(--ui-bg)"/>
+<path d="M38 108h64m22 12h72m31-14h59M85 124h28" fill="none" stroke="var(--ui-border)" stroke-width="2" stroke-linecap="round"/>
+<path d="M83 91c0-13 8-26 17-36 10 11 16 23 16 36m-17-2v13" fill="var(--ui-success)" stroke="var(--ui-success)" stroke-width="2" stroke-linejoin="round"/>
+</svg>
+<div class="sf-tags" aria-label="话题标签"><button type="button" class="sf-tag" data-tag="城市漫步">#城市漫步</button><button type="button" class="sf-tag" data-tag="日常记录">#日常记录</button></div>
+<div class="sf-feedback" role="status" hidden></div>
+<div class="sf-comments" hidden><p><strong>阿青</strong>：这样的傍晚真让人放松，也想去走一走。</p><p><strong>小林</strong>：记下这家书店了，周末去看看！</p></div>
+<div class="sf-actions"><button type="button" class="adm-ctl sf-action sf-like" aria-pressed="false" aria-label="点赞"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>点赞 <span class="sf-like-count">128</span></span></button><button type="button" class="adm-ctl sf-action sf-comment" aria-expanded="false" aria-label="评论"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8.5Z"/></svg><span>评论 2</span></button><button type="button" class="adm-ctl sf-action sf-share" aria-label="分享"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>分享</span></button></div>
+
+</div></div>
+<div class="adm-block"><span class="cap">Hover 悬停</span><div class="adm is-hover" data-state="hover" aria-label="App 首页社交动态卡" role="group">
+<div class="sf-author"><div class="sf-avatar" aria-hidden="true">林</div><div class="app-grow"><h3>林间小满</h3><p class="adm-sub"><time datetime="2026-12-29T23:20:00+08:00">10 分钟前</time> · 杭州</p></div><button type="button" class="adm-ctl app-btn adm-primary sf-follow is-target" aria-pressed="false">关注</button></div>
+<p class="sf-content">傍晚沿着西湖北岸慢慢走了一圈，路边的桂花香还没有散去。偶遇一家安静的小书店，坐在窗边读了几页书。把这些平凡而温暖的瞬间记下来，今天也是充实的一天。</p>
+<svg class="sf-scene" viewBox="0 0 326 132" role="img" aria-label="西湖傍晚景色插画">
+<rect width="326" height="132" rx="12" fill="var(--ui-primary-soft)"/>
+<circle cx="246" cy="39" r="20" fill="var(--ui-warning)"/>
+<path d="M0 88 55 47 92 72 151 30 213 83 265 60 326 91V120a12 12 0 0 1-12 12H12A12 12 0 0 1 0 120Z" fill="var(--ui-primary)"/>
+<path d="M0 99Q65 79 127 96T326 88V120a12 12 0 0 1-12 12H12A12 12 0 0 1 0 120Z" fill="var(--ui-bg)"/>
+<path d="M38 108h64m22 12h72m31-14h59M85 124h28" fill="none" stroke="var(--ui-border)" stroke-width="2" stroke-linecap="round"/>
+<path d="M83 91c0-13 8-26 17-36 10 11 16 23 16 36m-17-2v13" fill="var(--ui-success)" stroke="var(--ui-success)" stroke-width="2" stroke-linejoin="round"/>
+</svg>
+<div class="sf-tags" aria-label="话题标签"><button type="button" class="sf-tag" data-tag="城市漫步">#城市漫步</button><button type="button" class="sf-tag" data-tag="日常记录">#日常记录</button></div>
+<div class="sf-feedback" role="status" hidden></div>
+<div class="sf-comments" hidden><p><strong>阿青</strong>：这样的傍晚真让人放松，也想去走一走。</p><p><strong>小林</strong>：记下这家书店了，周末去看看！</p></div>
+<div class="sf-actions"><button type="button" class="adm-ctl sf-action sf-like" aria-pressed="false" aria-label="点赞"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>点赞 <span class="sf-like-count">128</span></span></button><button type="button" class="adm-ctl sf-action sf-comment" aria-expanded="false" aria-label="评论"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8.5Z"/></svg><span>评论 2</span></button><button type="button" class="adm-ctl sf-action sf-share" aria-label="分享"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>分享</span></button></div>
+
+</div></div>
+<div class="adm-block"><span class="cap">Pressed 按下</span><div class="adm is-press" data-state="pressed" aria-label="App 首页社交动态卡" role="group">
+<div class="sf-author"><div class="sf-avatar" aria-hidden="true">林</div><div class="app-grow"><h3>林间小满</h3><p class="adm-sub"><time datetime="2026-12-29T23:20:00+08:00">10 分钟前</time> · 杭州</p></div><button type="button" class="adm-ctl app-btn adm-primary sf-follow is-target" aria-pressed="false">关注</button></div>
+<p class="sf-content">傍晚沿着西湖北岸慢慢走了一圈，路边的桂花香还没有散去。偶遇一家安静的小书店，坐在窗边读了几页书。把这些平凡而温暖的瞬间记下来，今天也是充实的一天。</p>
+<svg class="sf-scene" viewBox="0 0 326 132" role="img" aria-label="西湖傍晚景色插画">
+<rect width="326" height="132" rx="12" fill="var(--ui-primary-soft)"/>
+<circle cx="246" cy="39" r="20" fill="var(--ui-warning)"/>
+<path d="M0 88 55 47 92 72 151 30 213 83 265 60 326 91V120a12 12 0 0 1-12 12H12A12 12 0 0 1 0 120Z" fill="var(--ui-primary)"/>
+<path d="M0 99Q65 79 127 96T326 88V120a12 12 0 0 1-12 12H12A12 12 0 0 1 0 120Z" fill="var(--ui-bg)"/>
+<path d="M38 108h64m22 12h72m31-14h59M85 124h28" fill="none" stroke="var(--ui-border)" stroke-width="2" stroke-linecap="round"/>
+<path d="M83 91c0-13 8-26 17-36 10 11 16 23 16 36m-17-2v13" fill="var(--ui-success)" stroke="var(--ui-success)" stroke-width="2" stroke-linejoin="round"/>
+</svg>
+<div class="sf-tags" aria-label="话题标签"><button type="button" class="sf-tag" data-tag="城市漫步">#城市漫步</button><button type="button" class="sf-tag" data-tag="日常记录">#日常记录</button></div>
+<div class="sf-feedback" role="status" hidden></div>
+<div class="sf-comments" hidden><p><strong>阿青</strong>：这样的傍晚真让人放松，也想去走一走。</p><p><strong>小林</strong>：记下这家书店了，周末去看看！</p></div>
+<div class="sf-actions"><button type="button" class="adm-ctl sf-action sf-like" aria-pressed="false" aria-label="点赞"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>点赞 <span class="sf-like-count">128</span></span></button><button type="button" class="adm-ctl sf-action sf-comment" aria-expanded="false" aria-label="评论"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8.5Z"/></svg><span>评论 2</span></button><button type="button" class="adm-ctl sf-action sf-share" aria-label="分享"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>分享</span></button></div>
+
+</div></div>
+<div class="adm-block"><span class="cap">Disabled 禁用</span><div class="adm is-disabled" data-state="disabled" aria-disabled="true" aria-label="App 首页社交动态卡" role="group">
+<div class="sf-author"><div class="sf-avatar" aria-hidden="true">林</div><div class="app-grow"><h3>林间小满</h3><p class="adm-sub"><time datetime="2026-12-29T23:20:00+08:00">10 分钟前</time> · 杭州</p></div><button type="button" class="adm-ctl app-btn adm-primary sf-follow is-target" aria-pressed="false" disabled>关注</button></div>
+<p class="sf-content">傍晚沿着西湖北岸慢慢走了一圈，路边的桂花香还没有散去。偶遇一家安静的小书店，坐在窗边读了几页书。把这些平凡而温暖的瞬间记下来，今天也是充实的一天。</p>
+<svg class="sf-scene" viewBox="0 0 326 132" role="img" aria-label="西湖傍晚景色插画">
+<rect width="326" height="132" rx="12" fill="var(--ui-primary-soft)"/>
+<circle cx="246" cy="39" r="20" fill="var(--ui-warning)"/>
+<path d="M0 88 55 47 92 72 151 30 213 83 265 60 326 91V120a12 12 0 0 1-12 12H12A12 12 0 0 1 0 120Z" fill="var(--ui-primary)"/>
+<path d="M0 99Q65 79 127 96T326 88V120a12 12 0 0 1-12 12H12A12 12 0 0 1 0 120Z" fill="var(--ui-bg)"/>
+<path d="M38 108h64m22 12h72m31-14h59M85 124h28" fill="none" stroke="var(--ui-border)" stroke-width="2" stroke-linecap="round"/>
+<path d="M83 91c0-13 8-26 17-36 10 11 16 23 16 36m-17-2v13" fill="var(--ui-success)" stroke="var(--ui-success)" stroke-width="2" stroke-linejoin="round"/>
+</svg>
+<div class="sf-tags" aria-label="话题标签"><button type="button" class="sf-tag" data-tag="城市漫步" disabled>#城市漫步</button><button type="button" class="sf-tag" data-tag="日常记录" disabled>#日常记录</button></div>
+<div class="sf-feedback" role="status" hidden></div>
+<div class="sf-comments" hidden><p><strong>阿青</strong>：这样的傍晚真让人放松，也想去走一走。</p><p><strong>小林</strong>：记下这家书店了，周末去看看！</p></div>
+<div class="sf-actions"><button type="button" class="adm-ctl sf-action sf-like" aria-pressed="false" aria-label="点赞" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>点赞 <span class="sf-like-count">128</span></span></button><button type="button" class="adm-ctl sf-action sf-comment" aria-expanded="false" aria-label="评论" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8.5Z"/></svg><span>评论 2</span></button><button type="button" class="adm-ctl sf-action sf-share" aria-label="分享" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>分享</span></button></div>
+<p class="app-muted">此动态暂不可互动</p>
+</div></div>
+</div>
+</section>
+<section class="theme dark">
+<div class="ttl">Dark 暗色</div>
+<div class="adm-grid">
+<div class="adm-block"><span class="cap">Default 默认</span><div class="adm " data-state="default" aria-label="App 首页社交动态卡" role="group">
+<div class="sf-author"><div class="sf-avatar" aria-hidden="true">林</div><div class="app-grow"><h3>林间小满</h3><p class="adm-sub"><time datetime="2026-12-29T23:20:00+08:00">10 分钟前</time> · 杭州</p></div><button type="button" class="adm-ctl app-btn adm-primary sf-follow is-target" aria-pressed="false">关注</button></div>
+<p class="sf-content">傍晚沿着西湖北岸慢慢走了一圈，路边的桂花香还没有散去。偶遇一家安静的小书店，坐在窗边读了几页书。把这些平凡而温暖的瞬间记下来，今天也是充实的一天。</p>
+<svg class="sf-scene" viewBox="0 0 326 132" role="img" aria-label="西湖傍晚景色插画">
+<rect width="326" height="132" rx="12" fill="var(--ui-primary-soft)"/>
+<circle cx="246" cy="39" r="20" fill="var(--ui-warning)"/>
+<path d="M0 88 55 47 92 72 151 30 213 83 265 60 326 91V120a12 12 0 0 1-12 12H12A12 12 0 0 1 0 120Z" fill="var(--ui-primary)"/>
+<path d="M0 99Q65 79 127 96T326 88V120a12 12 0 0 1-12 12H12A12 12 0 0 1 0 120Z" fill="var(--ui-bg)"/>
+<path d="M38 108h64m22 12h72m31-14h59M85 124h28" fill="none" stroke="var(--ui-border)" stroke-width="2" stroke-linecap="round"/>
+<path d="M83 91c0-13 8-26 17-36 10 11 16 23 16 36m-17-2v13" fill="var(--ui-success)" stroke="var(--ui-success)" stroke-width="2" stroke-linejoin="round"/>
+</svg>
+<div class="sf-tags" aria-label="话题标签"><button type="button" class="sf-tag" data-tag="城市漫步">#城市漫步</button><button type="button" class="sf-tag" data-tag="日常记录">#日常记录</button></div>
+<div class="sf-feedback" role="status" hidden></div>
+<div class="sf-comments" hidden><p><strong>阿青</strong>：这样的傍晚真让人放松，也想去走一走。</p><p><strong>小林</strong>：记下这家书店了，周末去看看！</p></div>
+<div class="sf-actions"><button type="button" class="adm-ctl sf-action sf-like" aria-pressed="false" aria-label="点赞"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>点赞 <span class="sf-like-count">128</span></span></button><button type="button" class="adm-ctl sf-action sf-comment" aria-expanded="false" aria-label="评论"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8.5Z"/></svg><span>评论 2</span></button><button type="button" class="adm-ctl sf-action sf-share" aria-label="分享"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>分享</span></button></div>
+
+</div></div>
+<div class="adm-block"><span class="cap">Hover 悬停</span><div class="adm is-hover" data-state="hover" aria-label="App 首页社交动态卡" role="group">
+<div class="sf-author"><div class="sf-avatar" aria-hidden="true">林</div><div class="app-grow"><h3>林间小满</h3><p class="adm-sub"><time datetime="2026-12-29T23:20:00+08:00">10 分钟前</time> · 杭州</p></div><button type="button" class="adm-ctl app-btn adm-primary sf-follow is-target" aria-pressed="false">关注</button></div>
+<p class="sf-content">傍晚沿着西湖北岸慢慢走了一圈，路边的桂花香还没有散去。偶遇一家安静的小书店，坐在窗边读了几页书。把这些平凡而温暖的瞬间记下来，今天也是充实的一天。</p>
+<svg class="sf-scene" viewBox="0 0 326 132" role="img" aria-label="西湖傍晚景色插画">
+<rect width="326" height="132" rx="12" fill="var(--ui-primary-soft)"/>
+<circle cx="246" cy="39" r="20" fill="var(--ui-warning)"/>
+<path d="M0 88 55 47 92 72 151 30 213 83 265 60 326 91V120a12 12 0 0 1-12 12H12A12 12 0 0 1 0 120Z" fill="var(--ui-primary)"/>
+<path d="M0 99Q65 79 127 96T326 88V120a12 12 0 0 1-12 12H12A12 12 0 0 1 0 120Z" fill="var(--ui-bg)"/>
+<path d="M38 108h64m22 12h72m31-14h59M85 124h28" fill="none" stroke="var(--ui-border)" stroke-width="2" stroke-linecap="round"/>
+<path d="M83 91c0-13 8-26 17-36 10 11 16 23 16 36m-17-2v13" fill="var(--ui-success)" stroke="var(--ui-success)" stroke-width="2" stroke-linejoin="round"/>
+</svg>
+<div class="sf-tags" aria-label="话题标签"><button type="button" class="sf-tag" data-tag="城市漫步">#城市漫步</button><button type="button" class="sf-tag" data-tag="日常记录">#日常记录</button></div>
+<div class="sf-feedback" role="status" hidden></div>
+<div class="sf-comments" hidden><p><strong>阿青</strong>：这样的傍晚真让人放松，也想去走一走。</p><p><strong>小林</strong>：记下这家书店了，周末去看看！</p></div>
+<div class="sf-actions"><button type="button" class="adm-ctl sf-action sf-like" aria-pressed="false" aria-label="点赞"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>点赞 <span class="sf-like-count">128</span></span></button><button type="button" class="adm-ctl sf-action sf-comment" aria-expanded="false" aria-label="评论"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8.5Z"/></svg><span>评论 2</span></button><button type="button" class="adm-ctl sf-action sf-share" aria-label="分享"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>分享</span></button></div>
+
+</div></div>
+<div class="adm-block"><span class="cap">Pressed 按下</span><div class="adm is-press" data-state="pressed" aria-label="App 首页社交动态卡" role="group">
+<div class="sf-author"><div class="sf-avatar" aria-hidden="true">林</div><div class="app-grow"><h3>林间小满</h3><p class="adm-sub"><time datetime="2026-12-29T23:20:00+08:00">10 分钟前</time> · 杭州</p></div><button type="button" class="adm-ctl app-btn adm-primary sf-follow is-target" aria-pressed="false">关注</button></div>
+<p class="sf-content">傍晚沿着西湖北岸慢慢走了一圈，路边的桂花香还没有散去。偶遇一家安静的小书店，坐在窗边读了几页书。把这些平凡而温暖的瞬间记下来，今天也是充实的一天。</p>
+<svg class="sf-scene" viewBox="0 0 326 132" role="img" aria-label="西湖傍晚景色插画">
+<rect width="326" height="132" rx="12" fill="var(--ui-primary-soft)"/>
+<circle cx="246" cy="39" r="20" fill="var(--ui-warning)"/>
+<path d="M0 88 55 47 92 72 151 30 213 83 265 60 326 91V120a12 12 0 0 1-12 12H12A12 12 0 0 1 0 120Z" fill="var(--ui-primary)"/>
+<path d="M0 99Q65 79 127 96T326 88V120a12 12 0 0 1-12 12H12A12 12 0 0 1 0 120Z" fill="var(--ui-bg)"/>
+<path d="M38 108h64m22 12h72m31-14h59M85 124h28" fill="none" stroke="var(--ui-border)" stroke-width="2" stroke-linecap="round"/>
+<path d="M83 91c0-13 8-26 17-36 10 11 16 23 16 36m-17-2v13" fill="var(--ui-success)" stroke="var(--ui-success)" stroke-width="2" stroke-linejoin="round"/>
+</svg>
+<div class="sf-tags" aria-label="话题标签"><button type="button" class="sf-tag" data-tag="城市漫步">#城市漫步</button><button type="button" class="sf-tag" data-tag="日常记录">#日常记录</button></div>
+<div class="sf-feedback" role="status" hidden></div>
+<div class="sf-comments" hidden><p><strong>阿青</strong>：这样的傍晚真让人放松，也想去走一走。</p><p><strong>小林</strong>：记下这家书店了，周末去看看！</p></div>
+<div class="sf-actions"><button type="button" class="adm-ctl sf-action sf-like" aria-pressed="false" aria-label="点赞"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>点赞 <span class="sf-like-count">128</span></span></button><button type="button" class="adm-ctl sf-action sf-comment" aria-expanded="false" aria-label="评论"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8.5Z"/></svg><span>评论 2</span></button><button type="button" class="adm-ctl sf-action sf-share" aria-label="分享"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>分享</span></button></div>
+
+</div></div>
+<div class="adm-block"><span class="cap">Disabled 禁用</span><div class="adm is-disabled" data-state="disabled" aria-disabled="true" aria-label="App 首页社交动态卡" role="group">
+<div class="sf-author"><div class="sf-avatar" aria-hidden="true">林</div><div class="app-grow"><h3>林间小满</h3><p class="adm-sub"><time datetime="2026-12-29T23:20:00+08:00">10 分钟前</time> · 杭州</p></div><button type="button" class="adm-ctl app-btn adm-primary sf-follow is-target" aria-pressed="false" disabled>关注</button></div>
+<p class="sf-content">傍晚沿着西湖北岸慢慢走了一圈，路边的桂花香还没有散去。偶遇一家安静的小书店，坐在窗边读了几页书。把这些平凡而温暖的瞬间记下来，今天也是充实的一天。</p>
+<svg class="sf-scene" viewBox="0 0 326 132" role="img" aria-label="西湖傍晚景色插画">
+<rect width="326" height="132" rx="12" fill="var(--ui-primary-soft)"/>
+<circle cx="246" cy="39" r="20" fill="var(--ui-warning)"/>
+<path d="M0 88 55 47 92 72 151 30 213 83 265 60 326 91V120a12 12 0 0 1-12 12H12A12 12 0 0 1 0 120Z" fill="var(--ui-primary)"/>
+<path d="M0 99Q65 79 127 96T326 88V120a12 12 0 0 1-12 12H12A12 12 0 0 1 0 120Z" fill="var(--ui-bg)"/>
+<path d="M38 108h64m22 12h72m31-14h59M85 124h28" fill="none" stroke="var(--ui-border)" stroke-width="2" stroke-linecap="round"/>
+<path d="M83 91c0-13 8-26 17-36 10 11 16 23 16 36m-17-2v13" fill="var(--ui-success)" stroke="var(--ui-success)" stroke-width="2" stroke-linejoin="round"/>
+</svg>
+<div class="sf-tags" aria-label="话题标签"><button type="button" class="sf-tag" data-tag="城市漫步" disabled>#城市漫步</button><button type="button" class="sf-tag" data-tag="日常记录" disabled>#日常记录</button></div>
+<div class="sf-feedback" role="status" hidden></div>
+<div class="sf-comments" hidden><p><strong>阿青</strong>：这样的傍晚真让人放松，也想去走一走。</p><p><strong>小林</strong>：记下这家书店了，周末去看看！</p></div>
+<div class="sf-actions"><button type="button" class="adm-ctl sf-action sf-like" aria-pressed="false" aria-label="点赞" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>点赞 <span class="sf-like-count">128</span></span></button><button type="button" class="adm-ctl sf-action sf-comment" aria-expanded="false" aria-label="评论" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8.5Z"/></svg><span>评论 2</span></button><button type="button" class="adm-ctl sf-action sf-share" aria-label="分享" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>分享</span></button></div>
+<p class="app-muted">此动态暂不可互动</p>
+</div></div>
+</div>
+</section>
+</div>
+<script>
+document.querySelectorAll('.adm').forEach(root=>{
+const off=root.dataset.state==='disabled';
+
+const q=s=>root.querySelector(s);
+function emit(action,detail={}){root.dispatchEvent(new CustomEvent('ui-action',{bubbles:true,detail:{action,...detail}}));}
+function feedback(t){const f=q('.sf-feedback');f.textContent=t;f.hidden=!t;}
+q('.sf-follow').addEventListener('click',e=>{
+ const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';
+ b.setAttribute('aria-pressed',String(on));b.textContent=on?'已关注':'关注';
+ b.classList.toggle('adm-primary',!on);b.classList.toggle('adm-selected',on);
+ emit('follow',{following:on});
+});
+q('.sf-like').addEventListener('click',e=>{
+ const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';
+ b.setAttribute('aria-pressed',String(on));q('.sf-like-count').textContent=on?'129':'128';
+ emit('like',{liked:on});
+});
+q('.sf-comment').addEventListener('click',e=>{
+ const b=e.currentTarget,open=b.getAttribute('aria-expanded')!=='true';
+ b.setAttribute('aria-expanded',String(open));q('.sf-comments').hidden=!open;
+});
+q('.sf-share').addEventListener('click',async()=>{
+ emit('share');const f=q('.sf-feedback');f.hidden=!f.hidden;if(!f.hidden)f.textContent='分享内容：林间小满 · 傍晚沿着西湖北岸散步。 #城市漫步 #日常记录';
+});
+root.querySelectorAll('[data-tag]').forEach(b=>b.addEventListener('click',()=>{emit('topic',{topic:b.dataset.tag});feedback('已选择话题 #'+b.dataset.tag);}));
+
+});
+</script>
+</body></html>

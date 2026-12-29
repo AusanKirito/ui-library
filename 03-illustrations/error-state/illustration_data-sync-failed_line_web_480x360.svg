@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Data synchronization failed</title>
+  <desc>A source database disconnected from a destination data table, with separated cable plugs, a warning triangle, a missing table record, and a retry symbol.</desc>
+  <path d="M48 322H432M86 336h54M340 336h54"/>
+  <ellipse cx="108" cy="142" rx="62" ry="18"/>
+  <path d="M46 142V278A62 18 0 0 0 170 278V142"/>
+  <path d="M46 187.333A62 18 0 0 0 170 187.333"/>
+  <path d="M46 232.667A62 18 0 0 0 170 232.667"/>
+  <circle cx="62" cy="176.4" r="2.5" fill="currentColor" stroke="none"/>
+  <path d="M74 180.867h40.3"/>
+  <circle cx="62" cy="221.7" r="2.5" fill="currentColor" stroke="none"/>
+  <path d="M74 226.2h40.3"/>
+  <circle cx="62" cy="267.0" r="2.5" fill="currentColor" stroke="none"/>
+  <path d="M74 271.533h40.3"/>
+  <rect x="310" y="118" width="124" height="188" rx="16"/>
+  <path d="M310 148H434"/>
+  <circle cx="326" cy="133" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="338" cy="133" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="350" cy="133" r="2.5" fill="currentColor" stroke="none"/>
+  <path d="M326 166h50"/>
+  <rect x="324" y="182" width="96" height="22" rx="8"/>
+  <circle cx="338" cy="193" r="3"/>
+  <path d="M350 193h54"/>
+  <rect x="324" y="212" width="96" height="22" rx="8" stroke-dasharray="4 5"/>
+  <path d="M334 219l8 8M342 219l-8 8M352 223h52"/>
+  <rect x="324" y="242" width="96" height="22" rx="8"/>
+  <circle cx="338" cy="253" r="3"/>
+  <path d="M350 253h42"/>
+  <path d="M326 286h58M402 280h16M402 286h16M402 292h16"/>
+  <path d="M233 54c3-5 11-5 14 0l43 72c3 6-1 13-8 13h-84c-7 0-11-7-8-13Z"/>
+  <path d="M240 78v25"/>
+  <circle cx="240" cy="116" r="3" fill="currentColor" stroke="none"/>
+  <path d="M170 214h18"/>
+  <rect x="188" y="198" width="24" height="32" rx="8"/>
+  <path d="M212 206h10M212 222h10"/>
+  <rect x="264" y="198" width="24" height="32" rx="8"/>
+  <path d="M288 214h22"/>
+  <circle cx="275" cy="207" r="2" fill="currentColor" stroke="none"/>
+  <circle cx="275" cy="221" r="2" fill="currentColor" stroke="none"/>
+  <path d="M244 170l-7 15 10 4-7 15"/>
+  <path d="M224 184l-10-6M258 184l10-6M232 226l-5 8M250 226l5 8"/>
+  <circle cx="240" cy="270" r="25"/>
+  <path d="M252 258a17 17 0 1 0 4 16"/>
+  <path d="M253 249v11h-11"/>
+  <path d="M194 270h10M276 270h10"/>
+  <path d="M88 62h32l16 16v30a8 8 0 0 1-8 8H88a8 8 0 0 1-8-8V70a8 8 0 0 1 8-8Z"/>
+  <path d="M120 62v16h16"/>
+  <path d="M92 88h30M92 102h20"/>
+  <rect x="340" y="54" width="66" height="42" rx="12"/>
+  <circle cx="356" cy="75" r="7"/>
+  <path d="M356 72v3M356 78v.1M372 70h22M372 81h16"/>
+  <path d="M48 97v10M43 102h10"/>
+  <path d="M430 37v10M425 42h10"/>
+  <path d="M174 57v10M169 62h10"/>
+  <path d="M310 57v10M305 62h10"/>
+  <circle cx="30" cy="270" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="446" cy="276" r="3" fill="currentColor" stroke="none"/>
+  <path d="M194 292v8M190 296h8"/>
+  <path d="M286 292v8M282 296h8"/>
+</svg>

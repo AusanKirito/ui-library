@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>card daily-goal (app 360xauto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>/* shared-base */
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+svg{flex:none;display:block;background:transparent}
+button,input,select{margin:0;font-family:var(--ui-font)}
+h3,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+[hidden]{display:none!important}
+.adm-grid{display:grid;grid-template-columns:repeat(2,360px);gap:24px;align-items:stretch}
+.adm-block{display:flex;flex-direction:column;gap:8px;min-width:0}
+.adm{width:360px;max-width:100%;min-width:0;flex:1;display:flex;flex-direction:column;gap:16px;padding:16px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);color:var(--ui-text);font:400 14px/20px var(--ui-font)}
+.adm *{box-sizing:border-box}
+.adm-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.adm h3{font:700 16px/24px var(--ui-font);color:var(--ui-text)}
+.adm-sub{font:400 12px/16px var(--ui-font);color:var(--ui-text-3);margin-top:4px}
+.adm-badge{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:2px 8px;border:1px solid transparent;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--ui-text);font:500 12px/16px var(--ui-font)}
+.adm-ctl{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);color:var(--ui-text-2);font:500 14px/20px var(--ui-font);cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.adm-btn{min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px;white-space:nowrap}
+.adm-primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.adm-ctl[aria-pressed="true"].adm-selected{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl:hover:not(:disabled),.adm.is-hover .adm-ctl.is-target:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl:active:not(:disabled),.adm.is-press .adm-ctl.is-target:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-text);outline:var(--ui-stroke) solid var(--ui-primary);outline-offset:-1px}
+.adm:not(.is-disabled) .adm-primary:hover:not(:disabled),.adm.is-hover .adm-primary.is-target:not(:disabled){background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.adm:not(.is-disabled) .adm-primary:active:not(:disabled),.adm.is-press .adm-primary.is-target:not(:disabled){background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary);outline-color:var(--ui-primary)}
+.dark .adm:not(.is-disabled) .adm-ctl.adm-primary{color:var(--ui-bg)}
+.dark .adm.is-hover .adm-ctl.adm-primary.is-target,.dark .adm.is-press .adm-ctl.adm-primary.is-target,.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled){color:var(--ui-on-primary)}
+.dark .adm:not(.is-disabled) .rp-check[aria-checked="true"]:not(:disabled) .rp-box{color:var(--ui-bg)}
+.adm input::placeholder{color:var(--ui-text-3);opacity:1}
+.adm-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--ui-border);color:var(--ui-text-2);font:400 12px/16px var(--ui-font)}
+.adm-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.adm-dot{display:inline-block;width:8px;height:8px;border-radius:var(--ui-radius-full);flex:none;background:var(--ui-primary)}
+.adm table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);overflow:hidden}
+.adm th,.adm td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--ui-border);font:400 14px/20px var(--ui-font)}
+.adm th{background:var(--ui-surface);color:var(--ui-text-2);font-weight:500;font-size:12px;padding:6px 8px;white-space:nowrap}
+.adm tr:last-child td{border-bottom:0}
+.adm .adm-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.adm .adm-center{text-align:center}
+ul{list-style:none;margin:0;padding:0}
+.adm button{border:0;padding:0;background:transparent;color:inherit;cursor:pointer}
+.adm button.adm-ctl{background:var(--ui-bg);border:1px solid var(--ui-border);color:var(--ui-text-2)}
+.adm .adm-ctl.adm-primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.adm .adm-ctl:not(.adm-primary).adm-selected[aria-pressed="true"]{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl:hover:not(:disabled),.adm.is-hover .adm-ctl.is-target:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl:active:not(:disabled),.adm.is-press .adm-ctl.is-target:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-text);outline:var(--ui-stroke) solid var(--ui-primary);outline-offset:-1px}
+.adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.adm.is-hover .adm-ctl.adm-primary.is-target:not(:disabled){background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled),.adm.is-press .adm-ctl.adm-primary.is-target:not(:disabled){background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary);outline-color:var(--ui-primary)}
+.dark .adm:not(.is-disabled) .adm-ctl.adm-primary{color:var(--ui-bg)}
+.dark .adm.is-hover .adm-ctl.adm-primary.is-target,.dark .adm.is-press .adm-ctl.adm-primary.is-target,.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled){color:var(--ui-on-primary)}
+.adm:not(.is-disabled).is-hover{border-color:var(--ui-primary)}
+.adm:not(.is-disabled).is-press{border-color:var(--ui-primary-press)}
+.app-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.adm .adm-ctl.app-chip{min-height:32px;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-full);font:500 12px/16px var(--ui-font);white-space:nowrap}
+.adm .adm-ctl.app-chip[aria-pressed="true"]{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl.app-chip:hover:not(:disabled),.adm.is-hover .adm-ctl.app-chip.is-target:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl.app-chip:active:not(:disabled),.adm.is-press .adm-ctl.app-chip.is-target:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text)}
+.adm .app-btn{min-height:36px;padding:6px 12px;font-size:13px;line-height:20px}
+.adm .app-btn.full{width:100%;min-height:40px}
+.app-muted{font:400 12px/18px var(--ui-font);color:var(--ui-text-3)}
+.app-foot{margin-top:auto}
+.app-grow{min-width:0;flex:1}
+.app-grow,.adm p{overflow-wrap:anywhere}
+@media(min-width:1600px){.adm-grid{grid-template-columns:repeat(4,360px)}}
+@media(max-width:791px){.adm-grid{grid-template-columns:minmax(0,360px)}}
+@media(max-width:400px){body{padding:0}.adm{width:100%}}
+/* component-css */
+.dn-bg0{background:var(--ui-primary)}.dn-bg1{background:var(--ui-success)}.dn-bg2{background:var(--ui-warning)}
+.dg-overview{display:grid;grid-template-columns:116px minmax(0,1fr);align-items:center;gap:16px}
+.dg-ring{font-family:var(--ui-font)}
+.dg-ring-bg{stroke:var(--ui-border);stroke-width:10}
+.dg-ring-fill{stroke:var(--ui-primary);stroke-width:10;stroke-linecap:round}
+.adm.is-hover .dg-ring-fill{stroke:var(--ui-primary-hover)}
+.adm.is-press .dg-ring-fill{stroke:var(--ui-primary-press)}
+.dg-percent{font:700 24px var(--ui-font);fill:var(--ui-text)}
+.dg-ring-label{font:400 11px var(--ui-font);fill:var(--ui-text-3)}
+.dg-copy{display:grid;gap:8px}
+.dg-title{font:700 16px/24px var(--ui-font)}
+.dg-list{display:grid;gap:4px}
+.adm button.dg-goal{display:grid;gap:8px;width:100%;padding:8px;border:1px solid transparent;border-radius:var(--ui-radius-sm);text-align:left;background:transparent}
+.adm button.dg-goal[aria-pressed="true"]{background:var(--ui-surface);border-color:var(--ui-border)}
+.adm:not(.is-disabled) button.dg-goal:hover{background:var(--ui-hover-bg);border-color:var(--ui-primary)}
+.adm:not(.is-disabled) button.dg-goal:active{background:var(--ui-press-bg);border-color:var(--ui-primary-press)}
+.dg-line{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;line-height:18px}
+.dg-name{display:inline-flex;align-items:center;gap:8px;font-weight:500}
+.dg-detail{font-size:12px;color:var(--ui-text-3);font-variant-numeric:tabular-nums}
+.dg-track{display:block;width:100%;height:6px;border-radius:var(--ui-radius-full);overflow:hidden;background:var(--ui-border)}
+.dg-fill{display:block;height:100%;border-radius:var(--ui-radius-full)}
+
+/* shared-disabled */
+.adm select:disabled,.adm button:disabled,.adm input:disabled{opacity:1}
+.adm.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.adm.is-disabled .adm-ctl,.adm.is-disabled .adm-ctl:disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed;outline:none}
+.adm.is-disabled h3,.adm.is-disabled .adm-sub,.adm.is-disabled td,.adm.is-disabled th,.adm.is-disabled label,.adm.is-disabled .adm-foot,.adm.is-disabled .adm-foot *,.adm.is-disabled [class*="muted"],.adm.is-disabled .adm-content{color:var(--ui-disabled-fg)}
+.adm.is-disabled th,.adm.is-disabled .adm-badge,.adm.is-disabled .adm-inner{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.adm.is-disabled table,.adm.is-disabled td,.adm.is-disabled .adm-foot,.adm.is-disabled .adm-filter-field,.adm.is-disabled .adm-avatar{border-color:var(--ui-disabled-border)}
+.adm.is-disabled input::placeholder{color:var(--ui-disabled-fg)}
+.adm.is-disabled svg{color:var(--ui-disabled-fg)}
+.adm.is-disabled .adm-dot,.adm.is-disabled .adm-avatar{background:var(--ui-disabled-border);color:var(--ui-disabled-bg)}
+.adm.is-disabled [class*="-text"]{color:var(--ui-disabled-fg)}
+/* disabled-extra */
+.adm button:disabled{opacity:1}
+.adm.is-disabled *, .adm.is-disabled *::before,.adm.is-disabled *::after{color:var(--ui-disabled-fg)!important;cursor:not-allowed!important}
+.adm.is-disabled :is(button,.adm-badge,.adm-inner,.bar-summary,.cp-ticket,.cp-value,.sf-avatar,.sf-tag,.sf-comments,.dg-goal){background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important;color:var(--ui-disabled-fg)!important;outline:none!important}
+.adm.is-disabled :is(.adm-foot,.sf-actions){border-color:var(--ui-disabled-border)!important}
+.adm.is-disabled .adm-dot,.adm.is-disabled .dg-fill{background:var(--ui-disabled-fg)!important}
+.adm.is-disabled .dg-track{background:var(--ui-disabled-border)!important}
+.adm.is-disabled .dn-seg{fill:var(--ui-disabled-fg)!important;cursor:not-allowed!important}
+.adm.is-disabled .dn-seg:nth-child(even){fill:var(--ui-disabled-border)!important}
+.adm.is-disabled .dn-total,.adm.is-disabled .dn-label,.adm.is-disabled .dn-sub,.adm.is-disabled .bar-chart text,.adm.is-disabled .dg-percent,.adm.is-disabled .dg-ring-label{fill:var(--ui-disabled-fg)!important}
+.adm.is-disabled .bar-grid,.adm.is-disabled .dg-ring-bg{stroke:var(--ui-disabled-border)!important}
+.adm.is-disabled .bar{fill:var(--ui-disabled-border)!important;stroke:var(--ui-disabled-border)!important;cursor:not-allowed!important}
+.adm.is-disabled .bar-group.selected .bar{fill:var(--ui-disabled-fg)!important;stroke:var(--ui-disabled-fg)!important}
+.adm.is-disabled .dg-ring-fill{stroke:var(--ui-disabled-fg)!important}
+.adm.is-disabled .sf-scene *{fill:var(--ui-disabled-border)!important;stroke:none!important}
+.adm.is-disabled .sf-scene>rect{fill:var(--ui-disabled-bg)!important}
+.adm.is-disabled .sf-scene>path:nth-of-type(2){fill:var(--ui-disabled-bg)!important}
+.adm .adm-ctl.dg-action:disabled,.dark .adm .adm-ctl.dg-action:disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:default;outline:none}
+</style></head>
+<body>
+<!-- 自创 App 每日目标进度卡：纯透明 body，只用 --ui-* 令牌，无半透明阴影，亮暗双版与四态完整 -->
+<div class="board">
+<section class="theme">
+<div class="ttl">Light 亮色</div>
+<div class="adm-grid">
+<div class="adm-block"><span class="cap">Default 默认</span><div class="adm " data-state="default" aria-label="App 每日目标进度卡" role="group">
+<div class="adm-head"><div class="app-grow"><h3>今日目标</h3><p class="adm-sub">2026 年 12 月 29 日 · 星期二</p></div><span class="adm-badge dg-streak"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 5 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 3 1 4 2 4 0-4-1-6 1-10Z"/></svg>连续 6 天</span></div>
+<div class="dg-overview"><svg class="dg-ring" width="116" height="116" viewBox="0 0 116 116" role="progressbar" aria-label="今日目标总进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><circle class="dg-ring-bg" cx="58" cy="58" r="42" fill="none"/><circle class="dg-ring-fill" cx="58" cy="58" r="42" fill="none" stroke-dasharray="263.894" stroke-dashoffset="79.168" transform="rotate(-90 58 58)"/><text class="dg-percent" x="58" y="62" text-anchor="middle">70%</text><text class="dg-ring-label" x="58" y="80" text-anchor="middle">总进度</text></svg>
+<div class="dg-copy"><p class="dg-title">今天状态不错</p><p class="app-muted dg-description">已完成大部分日常计划，坚持一点点，让健康成为习惯。</p></div></div>
+<div class="dg-list" role="group" aria-label="选择要打卡的分项目标"><button type="button" class="dg-goal" data-goal="0" aria-pressed="false"><span class="dg-line"><span class="dg-name"><span class="adm-dot dn-bg0"></span>运动</span><span class="dg-detail">30 / 40 分钟</span></span><span class="dg-track"><span class="dg-fill dn-bg0" style="width:75%"></span></span></button><button type="button" class="dg-goal" data-goal="1" aria-pressed="false"><span class="dg-line"><span class="dg-name"><span class="adm-dot dn-bg1"></span>阅读</span><span class="dg-detail">18 / 30 分钟</span></span><span class="dg-track"><span class="dg-fill dn-bg1" style="width:60%"></span></span></button><button type="button" class="dg-goal" data-goal="2" aria-pressed="true"><span class="dg-line"><span class="dg-name"><span class="adm-dot dn-bg2"></span>饮水</span><span class="dg-detail">1,500 / 2,000 毫升</span></span><span class="dg-track"><span class="dg-fill dn-bg2" style="width:75%"></span></span></button></div>
+<button type="button" class="adm-ctl app-btn adm-primary full dg-action is-target" data-checkin>饮水打卡 · 增加 250 毫升</button>
+<div class="adm-foot app-foot"><span class="app-message" role="status">选择分项目标，点击下方按钮完成打卡</span></div>
+</div></div>
+<div class="adm-block"><span class="cap">Hover 悬停</span><div class="adm is-hover" data-state="hover" aria-label="App 每日目标进度卡" role="group">
+<div class="adm-head"><div class="app-grow"><h3>今日目标</h3><p class="adm-sub">2026 年 12 月 29 日 · 星期二</p></div><span class="adm-badge dg-streak"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 5 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 3 1 4 2 4 0-4-1-6 1-10Z"/></svg>连续 6 天</span></div>
+<div class="dg-overview"><svg class="dg-ring" width="116" height="116" viewBox="0 0 116 116" role="progressbar" aria-label="今日目标总进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><circle class="dg-ring-bg" cx="58" cy="58" r="42" fill="none"/><circle class="dg-ring-fill" cx="58" cy="58" r="42" fill="none" stroke-dasharray="263.894" stroke-dashoffset="79.168" transform="rotate(-90 58 58)"/><text class="dg-percent" x="58" y="62" text-anchor="middle">70%</text><text class="dg-ring-label" x="58" y="80" text-anchor="middle">总进度</text></svg>
+<div class="dg-copy"><p class="dg-title">今天状态不错</p><p class="app-muted dg-description">已完成大部分日常计划，坚持一点点，让健康成为习惯。</p></div></div>
+<div class="dg-list" role="group" aria-label="选择要打卡的分项目标"><button type="button" class="dg-goal" data-goal="0" aria-pressed="false"><span class="dg-line"><span class="dg-name"><span class="adm-dot dn-bg0"></span>运动</span><span class="dg-detail">30 / 40 分钟</span></span><span class="dg-track"><span class="dg-fill dn-bg0" style="width:75%"></span></span></button><button type="button" class="dg-goal" data-goal="1" aria-pressed="false"><span class="dg-line"><span class="dg-name"><span class="adm-dot dn-bg1"></span>阅读</span><span class="dg-detail">18 / 30 分钟</span></span><span class="dg-track"><span class="dg-fill dn-bg1" style="width:60%"></span></span></button><button type="button" class="dg-goal" data-goal="2" aria-pressed="true"><span class="dg-line"><span class="dg-name"><span class="adm-dot dn-bg2"></span>饮水</span><span class="dg-detail">1,500 / 2,000 毫升</span></span><span class="dg-track"><span class="dg-fill dn-bg2" style="width:75%"></span></span></button></div>
+<button type="button" class="adm-ctl app-btn adm-primary full dg-action is-target" data-checkin>饮水打卡 · 增加 250 毫升</button>
+<div class="adm-foot app-foot"><span class="app-message" role="status">选择分项目标，点击下方按钮完成打卡</span></div>
+</div></div>
+<div class="adm-block"><span class="cap">Pressed 按下</span><div class="adm is-press" data-state="pressed" aria-label="App 每日目标进度卡" role="group">
+<div class="adm-head"><div class="app-grow"><h3>今日目标</h3><p class="adm-sub">2026 年 12 月 29 日 · 星期二</p></div><span class="adm-badge dg-streak"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 5 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 3 1 4 2 4 0-4-1-6 1-10Z"/></svg>连续 6 天</span></div>
+<div class="dg-overview"><svg class="dg-ring" width="116" height="116" viewBox="0 0 116 116" role="progressbar" aria-label="今日目标总进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><circle class="dg-ring-bg" cx="58" cy="58" r="42" fill="none"/><circle class="dg-ring-fill" cx="58" cy="58" r="42" fill="none" stroke-dasharray="263.894" stroke-dashoffset="79.168" transform="rotate(-90 58 58)"/><text class="dg-percent" x="58" y="62" text-anchor="middle">70%</text><text class="dg-ring-label" x="58" y="80" text-anchor="middle">总进度</text></svg>
+<div class="dg-copy"><p class="dg-title">今天状态不错</p><p class="app-muted dg-description">已完成大部分日常计划，坚持一点点，让健康成为习惯。</p></div></div>
+<div class="dg-list" role="group" aria-label="选择要打卡的分项目标"><button type="button" class="dg-goal" data-goal="0" aria-pressed="false"><span class="dg-line"><span class="dg-name"><span class="adm-dot dn-bg0"></span>运动</span><span class="dg-detail">30 / 40 分钟</span></span><span class="dg-track"><span class="dg-fill dn-bg0" style="width:75%"></span></span></button><button type="button" class="dg-goal" data-goal="1" aria-pressed="false"><span class="dg-line"><span class="dg-name"><span class="adm-dot dn-bg1"></span>阅读</span><span class="dg-detail">18 / 30 分钟</span></span><span class="dg-track"><span class="dg-fill dn-bg1" style="width:60%"></span></span></button><button type="button" class="dg-goal" data-goal="2" aria-pressed="true"><span class="dg-line"><span class="dg-name"><span class="adm-dot dn-bg2"></span>饮水</span><span class="dg-detail">1,500 / 2,000 毫升</span></span><span class="dg-track"><span class="dg-fill dn-bg2" style="width:75%"></span></span></button></div>
+<button type="button" class="adm-ctl app-btn adm-primary full dg-action is-target" data-checkin>饮水打卡 · 增加 250 毫升</button>
+<div class="adm-foot app-foot"><span class="app-message" role="status">选择分项目标，点击下方按钮完成打卡</span></div>
+</div></div>
+<div class="adm-block"><span class="cap">Disabled 禁用</span><div class="adm is-disabled" data-state="disabled" aria-disabled="true" aria-label="App 每日目标进度卡" role="group">
+<div class="adm-head"><div class="app-grow"><h3>今日目标</h3><p class="adm-sub">2026 年 12 月 29 日 · 星期二</p></div><span class="adm-badge dg-streak"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 5 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 3 1 4 2 4 0-4-1-6 1-10Z"/></svg>连续 6 天</span></div>
+<div class="dg-overview"><svg class="dg-ring" width="116" height="116" viewBox="0 0 116 116" role="progressbar" aria-label="今日目标总进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><circle class="dg-ring-bg" cx="58" cy="58" r="42" fill="none"/><circle class="dg-ring-fill" cx="58" cy="58" r="42" fill="none" stroke-dasharray="263.894" stroke-dashoffset="79.168" transform="rotate(-90 58 58)"/><text class="dg-percent" x="58" y="62" text-anchor="middle">70%</text><text class="dg-ring-label" x="58" y="80" text-anchor="middle">总进度</text></svg>
+<div class="dg-copy"><p class="dg-title">今天状态不错</p><p class="app-muted dg-description">已完成大部分日常计划，坚持一点点，让健康成为习惯。</p></div></div>
+<div class="dg-list" role="group" aria-label="选择要打卡的分项目标"><button type="button" class="dg-goal" data-goal="0" aria-pressed="false" disabled><span class="dg-line"><span class="dg-name"><span class="adm-dot dn-bg0"></span>运动</span><span class="dg-detail">30 / 40 分钟</span></span><span class="dg-track"><span class="dg-fill dn-bg0" style="width:75%"></span></span></button><button type="button" class="dg-goal" data-goal="1" aria-pressed="false" disabled><span class="dg-line"><span class="dg-name"><span class="adm-dot dn-bg1"></span>阅读</span><span class="dg-detail">18 / 30 分钟</span></span><span class="dg-track"><span class="dg-fill dn-bg1" style="width:60%"></span></span></button><button type="button" class="dg-goal" data-goal="2" aria-pressed="true" disabled><span class="dg-line"><span class="dg-name"><span class="adm-dot dn-bg2"></span>饮水</span><span class="dg-detail">1,500 / 2,000 毫升</span></span><span class="dg-track"><span class="dg-fill dn-bg2" style="width:75%"></span></span></button></div>
+<button type="button" class="adm-ctl app-btn adm-primary full dg-action is-target" data-checkin disabled>饮水打卡 · 增加 250 毫升</button>
+<div class="adm-foot app-foot"><span class="app-message" role="status">今日目标已禁用</span></div>
+</div></div>
+</div>
+</section>
+<section class="theme dark">
+<div class="ttl">Dark 暗色</div>
+<div class="adm-grid">
+<div class="adm-block"><span class="cap">Default 默认</span><div class="adm " data-state="default" aria-label="App 每日目标进度卡" role="group">
+<div class="adm-head"><div class="app-grow"><h3>今日目标</h3><p class="adm-sub">2026 年 12 月 29 日 · 星期二</p></div><span class="adm-badge dg-streak"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 5 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 3 1 4 2 4 0-4-1-6 1-10Z"/></svg>连续 6 天</span></div>
+<div class="dg-overview"><svg class="dg-ring" width="116" height="116" viewBox="0 0 116 116" role="progressbar" aria-label="今日目标总进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><circle class="dg-ring-bg" cx="58" cy="58" r="42" fill="none"/><circle class="dg-ring-fill" cx="58" cy="58" r="42" fill="none" stroke-dasharray="263.894" stroke-dashoffset="79.168" transform="rotate(-90 58 58)"/><text class="dg-percent" x="58" y="62" text-anchor="middle">70%</text><text class="dg-ring-label" x="58" y="80" text-anchor="middle">总进度</text></svg>
+<div class="dg-copy"><p class="dg-title">今天状态不错</p><p class="app-muted dg-description">已完成大部分日常计划，坚持一点点，让健康成为习惯。</p></div></div>
+<div class="dg-list" role="group" aria-label="选择要打卡的分项目标"><button type="button" class="dg-goal" data-goal="0" aria-pressed="false"><span class="dg-line"><span class="dg-name"><span class="adm-dot dn-bg0"></span>运动</span><span class="dg-detail">30 / 40 分钟</span></span><span class="dg-track"><span class="dg-fill dn-bg0" style="width:75%"></span></span></button><button type="button" class="dg-goal" data-goal="1" aria-pressed="false"><span class="dg-line"><span class="dg-name"><span class="adm-dot dn-bg1"></span>阅读</span><span class="dg-detail">18 / 30 分钟</span></span><span class="dg-track"><span class="dg-fill dn-bg1" style="width:60%"></span></span></button><button type="button" class="dg-goal" data-goal="2" aria-pressed="true"><span class="dg-line"><span class="dg-name"><span class="adm-dot dn-bg2"></span>饮水</span><span class="dg-detail">1,500 / 2,000 毫升</span></span><span class="dg-track"><span class="dg-fill dn-bg2" style="width:75%"></span></span></button></div>
+<button type="button" class="adm-ctl app-btn adm-primary full dg-action is-target" data-checkin>饮水打卡 · 增加 250 毫升</button>
+<div class="adm-foot app-foot"><span class="app-message" role="status">选择分项目标，点击下方按钮完成打卡</span></div>
+</div></div>
+<div class="adm-block"><span class="cap">Hover 悬停</span><div class="adm is-hover" data-state="hover" aria-label="App 每日目标进度卡" role="group">
+<div class="adm-head"><div class="app-grow"><h3>今日目标</h3><p class="adm-sub">2026 年 12 月 29 日 · 星期二</p></div><span class="adm-badge dg-streak"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 5 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 3 1 4 2 4 0-4-1-6 1-10Z"/></svg>连续 6 天</span></div>
+<div class="dg-overview"><svg class="dg-ring" width="116" height="116" viewBox="0 0 116 116" role="progressbar" aria-label="今日目标总进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><circle class="dg-ring-bg" cx="58" cy="58" r="42" fill="none"/><circle class="dg-ring-fill" cx="58" cy="58" r="42" fill="none" stroke-dasharray="263.894" stroke-dashoffset="79.168" transform="rotate(-90 58 58)"/><text class="dg-percent" x="58" y="62" text-anchor="middle">70%</text><text class="dg-ring-label" x="58" y="80" text-anchor="middle">总进度</text></svg>
+<div class="dg-copy"><p class="dg-title">今天状态不错</p><p class="app-muted dg-description">已完成大部分日常计划，坚持一点点，让健康成为习惯。</p></div></div>
+<div class="dg-list" role="group" aria-label="选择要打卡的分项目标"><button type="button" class="dg-goal" data-goal="0" aria-pressed="false"><span class="dg-line"><span class="dg-name"><span class="adm-dot dn-bg0"></span>运动</span><span class="dg-detail">30 / 40 分钟</span></span><span class="dg-track"><span class="dg-fill dn-bg0" style="width:75%"></span></span></button><button type="button" class="dg-goal" data-goal="1" aria-pressed="false"><span class="dg-line"><span class="dg-name"><span class="adm-dot dn-bg1"></span>阅读</span><span class="dg-detail">18 / 30 分钟</span></span><span class="dg-track"><span class="dg-fill dn-bg1" style="width:60%"></span></span></button><button type="button" class="dg-goal" data-goal="2" aria-pressed="true"><span class="dg-line"><span class="dg-name"><span class="adm-dot dn-bg2"></span>饮水</span><span class="dg-detail">1,500 / 2,000 毫升</span></span><span class="dg-track"><span class="dg-fill dn-bg2" style="width:75%"></span></span></button></div>
+<button type="button" class="adm-ctl app-btn adm-primary full dg-action is-target" data-checkin>饮水打卡 · 增加 250 毫升</button>
+<div class="adm-foot app-foot"><span class="app-message" role="status">选择分项目标，点击下方按钮完成打卡</span></div>
+</div></div>
+<div class="adm-block"><span class="cap">Pressed 按下</span><div class="adm is-press" data-state="pressed" aria-label="App 每日目标进度卡" role="group">
+<div class="adm-head"><div class="app-grow"><h3>今日目标</h3><p class="adm-sub">2026 年 12 月 29 日 · 星期二</p></div><span class="adm-badge dg-streak"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 5 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 3 1 4 2 4 0-4-1-6 1-10Z"/></svg>连续 6 天</span></div>
+<div class="dg-overview"><svg class="dg-ring" width="116" height="116" viewBox="0 0 116 116" role="progressbar" aria-label="今日目标总进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><circle class="dg-ring-bg" cx="58" cy="58" r="42" fill="none"/><circle class="dg-ring-fill" cx="58" cy="58" r="42" fill="none" stroke-dasharray="263.894" stroke-dashoffset="79.168" transform="rotate(-90 58 58)"/><text class="dg-percent" x="58" y="62" text-anchor="middle">70%</text><text class="dg-ring-label" x="58" y="80" text-anchor="middle">总进度</text></svg>
+<div class="dg-copy"><p class="dg-title">今天状态不错</p><p class="app-muted dg-description">已完成大部分日常计划，坚持一点点，让健康成为习惯。</p></div></div>
+<div class="dg-list" role="group" aria-label="选择要打卡的分项目标"><button type="button" class="dg-goal" data-goal="0" aria-pressed="false"><span class="dg-line"><span class="dg-name"><span class="adm-dot dn-bg0"></span>运动</span><span class="dg-detail">30 / 40 分钟</span></span><span class="dg-track"><span class="dg-fill dn-bg0" style="width:75%"></span></span></button><button type="button" class="dg-goal" data-goal="1" aria-pressed="false"><span class="dg-line"><span class="dg-name"><span class="adm-dot dn-bg1"></span>阅读</span><span class="dg-detail">18 / 30 分钟</span></span><span class="dg-track"><span class="dg-fill dn-bg1" style="width:60%"></span></span></button><button type="button" class="dg-goal" data-goal="2" aria-pressed="true"><span class="dg-line"><span class="dg-name"><span class="adm-dot dn-bg2"></span>饮水</span><span class="dg-detail">1,500 / 2,000 毫升</span></span><span class="dg-track"><span class="dg-fill dn-bg2" style="width:75%"></span></span></button></div>
+<button type="button" class="adm-ctl app-btn adm-primary full dg-action is-target" data-checkin>饮水打卡 · 增加 250 毫升</button>
+<div class="adm-foot app-foot"><span class="app-message" role="status">选择分项目标，点击下方按钮完成打卡</span></div>
+</div></div>
+<div class="adm-block"><span class="cap">Disabled 禁用</span><div class="adm is-disabled" data-state="disabled" aria-disabled="true" aria-label="App 每日目标进度卡" role="group">
+<div class="adm-head"><div class="app-grow"><h3>今日目标</h3><p class="adm-sub">2026 年 12 月 29 日 · 星期二</p></div><span class="adm-badge dg-streak"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 5 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 3 1 4 2 4 0-4-1-6 1-10Z"/></svg>连续 6 天</span></div>
+<div class="dg-overview"><svg class="dg-ring" width="116" height="116" viewBox="0 0 116 116" role="progressbar" aria-label="今日目标总进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><circle class="dg-ring-bg" cx="58" cy="58" r="42" fill="none"/><circle class="dg-ring-fill" cx="58" cy="58" r="42" fill="none" stroke-dasharray="263.894" stroke-dashoffset="79.168" transform="rotate(-90 58 58)"/><text class="dg-percent" x="58" y="62" text-anchor="middle">70%</text><text class="dg-ring-label" x="58" y="80" text-anchor="middle">总进度</text></svg>
+<div class="dg-copy"><p class="dg-title">今天状态不错</p><p class="app-muted dg-description">已完成大部分日常计划，坚持一点点，让健康成为习惯。</p></div></div>
+<div class="dg-list" role="group" aria-label="选择要打卡的分项目标"><button type="button" class="dg-goal" data-goal="0" aria-pressed="false" disabled><span class="dg-line"><span class="dg-name"><span class="adm-dot dn-bg0"></span>运动</span><span class="dg-detail">30 / 40 分钟</span></span><span class="dg-track"><span class="dg-fill dn-bg0" style="width:75%"></span></span></button><button type="button" class="dg-goal" data-goal="1" aria-pressed="false" disabled><span class="dg-line"><span class="dg-name"><span class="adm-dot dn-bg1"></span>阅读</span><span class="dg-detail">18 / 30 分钟</span></span><span class="dg-track"><span class="dg-fill dn-bg1" style="width:60%"></span></span></button><button type="button" class="dg-goal" data-goal="2" aria-pressed="true" disabled><span class="dg-line"><span class="dg-name"><span class="adm-dot dn-bg2"></span>饮水</span><span class="dg-detail">1,500 / 2,000 毫升</span></span><span class="dg-track"><span class="dg-fill dn-bg2" style="width:75%"></span></span></button></div>
+<button type="button" class="adm-ctl app-btn adm-primary full dg-action is-target" data-checkin disabled>饮水打卡 · 增加 250 毫升</button>
+<div class="adm-foot app-foot"><span class="app-message" role="status">今日目标已禁用</span></div>
+</div></div>
+</div>
+</section>
+</div>
+<script>
+document.querySelectorAll('.adm').forEach(root=>{
+const off=root.dataset.state==='disabled';
+
+const goals=[{"name": "运动", "value": 30, "goal": 40, "step": 5, "unit": "分钟", "verb": "运动打卡"}, {"name": "阅读", "value": 18, "goal": 30, "step": 3, "unit": "分钟", "verb": "阅读打卡"}, {"name": "饮水", "value": 1500, "goal": 2000, "step": 250, "unit": "毫升", "verb": "饮水打卡"}].map(g=>({...g}));
+let selected=2;
+const q=s=>root.querySelector(s),qa=s=>[...root.querySelectorAll(s)];
+function update(){
+ const pct=Math.round(goals.reduce((s,g)=>s+g.value/g.goal,0)/goals.length*100);
+ const C=2*Math.PI*42;
+ q('.dg-percent').textContent=pct+'%';
+ q('.dg-ring').setAttribute('aria-valuenow',pct);
+ q('.dg-ring-fill').setAttribute('stroke-dashoffset',(C*(1-pct/100)).toFixed(3));
+ goals.forEach((g,i)=>{
+  const b=q('[data-goal="'+i+'"]');
+  b.setAttribute('aria-pressed',String(i===selected));
+  b.querySelector('.dg-detail').textContent=g.value.toLocaleString('en-US')+' / '+g.goal.toLocaleString('en-US')+' '+g.unit;
+  b.querySelector('.dg-fill').style.width=(g.value/g.goal*100)+'%';
+ });
+ const g=goals[selected],a=q('.dg-action');
+ const done=g.value>=g.goal;
+ a.disabled=off||done;
+ a.textContent=done?g.name+'目标已完成':g.verb+' · 增加 '+g.step+' '+g.unit;
+ if(pct===100){q('.dg-title').textContent='今日目标已完成';q('.dg-description').textContent='运动、阅读和饮水全部达标，为自己的坚持点个赞。';}
+}
+qa('[data-goal]').forEach(b=>b.addEventListener('click',()=>{selected=Number(b.dataset.goal);update();}));
+q('.dg-action').addEventListener('click',()=>{
+ if(off)return;
+ const g=goals[selected],before=g.value;
+ g.value=Math.min(g.goal,g.value+g.step);
+ update();
+ q('.app-message').textContent='打卡成功，'+g.name+'增加 '+(g.value-before)+' '+g.unit;
+ root.dispatchEvent(new CustomEvent('ui-action',{bubbles:true,detail:{action:'daily-checkin',goal:g.name}}));
+});
+
+});
+</script>
+</body></html>

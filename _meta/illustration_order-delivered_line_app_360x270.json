@@ -1,0 +1,50 @@
+{
+  "name": "illustration_order-delivered_line_app_360x270",
+  "type": "illustration",
+  "style": "line",
+  "platform": "app",
+  "scene": [
+    "餐饮",
+    "电商",
+    "通用"
+  ],
+  "color": "currentColor",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "成功状态",
+    "订单已送达",
+    "外卖",
+    "餐袋",
+    "餐饮配送",
+    "success state",
+    "order delivered",
+    "food delivery",
+    "takeaway",
+    "restaurant",
+    "app"
+  ],
+  "file": "03-illustrations/success-state/illustration_order-delivered_line_app_360x270.svg",
+  "size": "360x270",
+  "format": "svg",
+  "collected_at": "2026-12-29",
+  "stroke_width": 2,
+  "png": [
+    "03-illustrations/success-state/png/illustration_order-delivered_line_app_360x270.png",
+    "03-illustrations/success-state/png/illustration_order-delivered_line_app_360x270@2x.png",
+    "03-illustrations/success-state/png/illustration_order-delivered_line_app_360x270@3x.png"
+  ],
+  "preview": "_previews/illustration_order-delivered_line_app_360x270.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "png_alpha_binary": true
+  },
+  "notes": "自创（2026-12-29 r2 轮转 illustrations）手写 SVG；描边 2px（icon-strong 令牌）currentColor，round 端点/拐角，圆角 8/12/16 取自 radius 令牌；无底板、无半透明、无颜色字面量，亮暗主题靠父元素 color 切换。PNG 1x/2x/3x 透明底，currentColor 烘焙为 #314158（neutral-700），抗锯齿边缘按 50% 阈值二值化，Alpha 只有 0 或 255。"
+}

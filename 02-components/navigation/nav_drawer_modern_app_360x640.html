@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>nav drawer</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>html,body{background:transparent}*,*::before,*::after{box-sizing:border-box}
+/* 四态：default / hover / pressed / disabled；可用 data-state 固定展示状态 */
+[data-component="Navigation Drawer"]:not([data-state="disabled"],[aria-disabled="true"]) [style*="cursor:pointer"]:hover,[data-component="Navigation Drawer"][data-state="hover"] [style*="cursor:pointer"],[data-component="Navigation Drawer"].is-hover [style*="cursor:pointer"],[data-component="Navigation Drawer"]:not([data-state="disabled"],[aria-disabled="true"]) [style*="cursor:pointer"][data-state="hover"]{outline:1px solid var(--ui-primary)!important;outline-offset:-1px!important;background:var(--ui-hover-bg)!important}
+[data-component="Navigation Drawer"]:not([data-state="disabled"],[aria-disabled="true"]) [style*="cursor:pointer"]:active,[data-component="Navigation Drawer"][data-state="pressed"] [style*="cursor:pointer"],[data-component="Navigation Drawer"].is-press [style*="cursor:pointer"],[data-component="Navigation Drawer"]:not([data-state="disabled"],[aria-disabled="true"]) [style*="cursor:pointer"][data-state="pressed"]{outline:1px solid var(--ui-primary)!important;outline-offset:-1px!important;background:var(--ui-press-bg)!important}
+[data-component="Navigation Drawer"]:is([data-state="disabled"],[aria-disabled="true"]) [style*="cursor:pointer"],[data-component="Navigation Drawer"] [style*="cursor:pointer"][data-state="disabled"],[data-component="Navigation Drawer"] [style*="cursor:pointer"][aria-disabled="true"]{background:var(--ui-disabled-bg)!important;outline:none!important;color:var(--ui-disabled-fg)!important;cursor:not-allowed!important;pointer-events:none!important}
+[data-component="Navigation Drawer"]:is([data-state="disabled"],[aria-disabled="true"]) [style*="cursor:pointer"] *,[data-component="Navigation Drawer"] [style*="cursor:pointer"][data-state="disabled"] *,[data-component="Navigation Drawer"] [style*="cursor:pointer"][aria-disabled="true"] *{color:var(--ui-disabled-fg)!important;cursor:not-allowed!important}
+</style></head>
+<body style="margin:0;padding:16px;background:transparent"><div style="width:360px;max-width:100%">
+<!--
+  @name: Navigation Drawer
+  @category: surfaces
+  @kit: app-mobile
+  @width: 360
+  @height: 640
+  @tags: nav-drawer, navigation, sidebar, menu
+-->
+<div data-component="Navigation Drawer" data-state="default" role="navigation" aria-label="Navigation drawer" style="width:360px;height:640px;background:var(--kit-bg);border:1px solid var(--ui-border);font-family:var(--kit-font);box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column">
+  <div style="padding:16px 16px 24px">
+    <div style="font-size:20px;font-weight:var(--kit-font-medium);color:var(--kit-text);margin-bottom:2px">App Name</div>
+    <div style="font-size:var(--kit-text-sm);color:var(--kit-text-2)">user@example.com</div>
+  </div>
+  <div style="height:1px;background:var(--kit-border);margin:0 16px"></div>
+  <div style="padding:8px 12px;flex:1">
+    <div style="display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;border-radius:var(--ui-radius-md);background:var(--kit-secondary);cursor:pointer"><div style="color:var(--kit-secondary-fg)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div style="font-size:var(--kit-text-sm);font-weight:var(--kit-font-bold);color:var(--kit-secondary-fg)">Home</div></div>
+    <div style="display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;cursor:pointer"><div style="color:var(--kit-text-2)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/></svg></div><div style="font-size:var(--kit-text-sm);color:var(--kit-text)">Messages</div></div>
+    <div style="display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;cursor:pointer"><div style="color:var(--kit-text-2)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1.08z"/></svg></div><div style="font-size:var(--kit-text-sm);color:var(--kit-text)">Settings</div></div>
+  </div>
+</div>
+</div></body></html>

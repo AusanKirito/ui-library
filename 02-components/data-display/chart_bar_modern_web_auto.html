@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>chart bar</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+html, body { background: transparent; }
+html,body{background:transparent}
+html,body{background:transparent}*,*::before,*::after{box-sizing:border-box}
+body{font-family:var(--ui-font);color:var(--ui-text)}
+.ui-item[data-state="default"]{color:var(--ui-text)}
+.ui-item:not([data-state="disabled"]):hover,.ui-item[data-state="hover"],.ui-item.is-hover{border-color:var(--ui-primary)!important;background:var(--ui-hover-bg)!important}
+.ui-item:not([data-state="disabled"]):active,.ui-item[data-state="pressed"],.ui-item.is-press{border-color:var(--ui-primary-press)!important;background:var(--ui-press-bg)!important}
+.primary-action{background:var(--ui-primary);color:var(--ui-on-primary)}
+.ui-item:not([data-state="disabled"]) .primary-action:hover,.ui-item[data-state="hover"] .primary-action,.ui-item.is-hover .primary-action{background:var(--ui-primary-hover)!important}
+.ui-item:not([data-state="disabled"]) .primary-action:active,.ui-item[data-state="pressed"] .primary-action,.ui-item.is-press .primary-action{background:var(--ui-primary-press)!important}
+.ui-item:not([data-state="disabled"]) .bulk-action:hover{background:var(--ui-primary-hover)!important}
+.ui-item:not([data-state="disabled"]) .bulk-action:active{background:var(--ui-primary-press)!important}
+.ui-item:not([data-state="disabled"]) .event:hover{background:var(--ui-hover-bg)}
+.ui-item :focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}
+.ui-item[data-state="disabled"],.ui-item[aria-disabled="true"],.ui-item[data-state="disabled"]:hover,.ui-item[data-state="disabled"]:active{background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important;color:var(--ui-disabled-fg)!important;cursor:not-allowed!important;pointer-events:none!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) *{color:var(--ui-disabled-fg)!important;cursor:not-allowed!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) :is([style*="background"],.bar,.primary-action,.avatar,.badge,.status,input){background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) :is(.bar,.event>div:nth-child(2)>div:first-child){background:var(--ui-disabled-border)!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) svg{stroke:var(--ui-disabled-fg)!important}
+.ui-item.faq{background:transparent}
+@media(max-width:420px){body{padding:8px!important}.pricing{padding:20px!important}}
+
+
+</style></head>
+<body style="margin:0;padding:16px;background:transparent"><div style="width:560px;max-width:100%">
+<!--
+  @name: Bar Chart — Vertical
+  @kit: web
+  @width: 560
+  @height: 280
+  @tags: chart, bar, vertical, data, visualization
+-->
+<div aria-label="每周活跃度柱状图" class="ui-item" data-component="Bar Chart — Vertical" data-state="default" role="group" style="width:100%;background:var(--kit-bg);border:1px solid var(--kit-border);border-radius:var(--kit-radius-md);padding:24px;box-sizing:border-box;font-family:var(--kit-font)">
+<div style="font-size:var(--kit-text-md);font-weight:var(--kit-font-bold);color:var(--kit-text);margin-bottom:20px">每周活跃度</div>
+<div style="display:flex;align-items:flex-end;justify-content:space-between;height:220px;padding:0 8px;gap:var(--kit-space-2)">
+<div aria-label="周一活跃度 55" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;min-width:0;justify-content:flex-end;padding:4px 2px;border-radius:var(--ui-radius-sm)" title="周一：55"><span style="font-size:var(--kit-text-xs);color:var(--ui-text-2);flex-shrink:0">55</span><div class="bar" style="width:100%;height:85px;background:var(--kit-primary);border-radius:var(--ui-radius-sm) var(--ui-radius-sm) 0 0;"></div><span style="font-size:var(--kit-text-xs);color:var(--kit-text-3)">周一</span></div>
+<div aria-label="周二活跃度 80" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;min-width:0;justify-content:flex-end;padding:4px 2px;border-radius:var(--ui-radius-sm)" title="周二：80"><span style="font-size:var(--kit-text-xs);color:var(--ui-text-2);flex-shrink:0">80</span><div class="bar" style="width:100%;height:124px;background:var(--kit-primary);border-radius:var(--ui-radius-sm) var(--ui-radius-sm) 0 0;"></div><span style="font-size:var(--kit-text-xs);color:var(--kit-text-3)">周二</span></div>
+<div aria-label="周三活跃度 45" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;min-width:0;justify-content:flex-end;padding:4px 2px;border-radius:var(--ui-radius-sm)" title="周三：45"><span style="font-size:var(--kit-text-xs);color:var(--ui-text-2);flex-shrink:0">45</span><div class="bar" style="width:100%;height:69px;background:var(--kit-primary);border-radius:var(--ui-radius-sm) var(--ui-radius-sm) 0 0;"></div><span style="font-size:var(--kit-text-xs);color:var(--kit-text-3)">周三</span></div>
+<div aria-label="周四活跃度 95" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;min-width:0;justify-content:flex-end;padding:4px 2px;border-radius:var(--ui-radius-sm)" title="周四：95"><span style="font-size:var(--kit-text-xs);color:var(--ui-text-2);flex-shrink:0">95</span><div class="bar" style="width:100%;height:147px;background:var(--kit-primary);border-radius:var(--ui-radius-sm) var(--ui-radius-sm) 0 0"></div><span style="font-size:var(--kit-text-xs);color:var(--kit-text-3)">周四</span></div>
+<div aria-label="周五活跃度 100" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;min-width:0;justify-content:flex-end;padding:4px 2px;border-radius:var(--ui-radius-sm)" title="周五：100"><span style="font-size:var(--kit-text-xs);color:var(--ui-text-2);flex-shrink:0">100</span><div class="bar" style="width:100%;height:155px;background:var(--kit-primary);border-radius:var(--ui-radius-sm) var(--ui-radius-sm) 0 0"></div><span style="font-size:var(--kit-text-xs);color:var(--kit-text-3)">周五</span></div>
+<div aria-label="周六活跃度 70" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;min-width:0;justify-content:flex-end;padding:4px 2px;border-radius:var(--ui-radius-sm)" title="周六：70"><span style="font-size:var(--kit-text-xs);color:var(--ui-text-2);flex-shrink:0">70</span><div class="bar" style="width:100%;height:108px;background:var(--kit-primary);border-radius:var(--ui-radius-sm) var(--ui-radius-sm) 0 0;"></div><span style="font-size:var(--kit-text-xs);color:var(--kit-text-3)">周六</span></div>
+<div aria-label="周日活跃度 30" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;min-width:0;justify-content:flex-end;padding:4px 2px;border-radius:var(--ui-radius-sm)" title="周日：30"><span style="font-size:var(--kit-text-xs);color:var(--ui-text-2);flex-shrink:0">30</span><div class="bar" style="width:100%;height:46px;background:var(--kit-primary);border-radius:var(--ui-radius-sm) var(--ui-radius-sm) 0 0;"></div><span style="font-size:var(--kit-text-xs);color:var(--kit-text-3)">周日</span></div>
+</div>
+</div>
+</div><script>
+(()=>{
+ const root=document.querySelector('.ui-item');
+ const controls=[...root.querySelectorAll('button,input,select,textarea')];
+ function sync(){
+  const off=root.dataset.state==='disabled';
+  root.toggleAttribute('inert',off);
+  controls.forEach(c=>c.disabled=off);
+  if(off) root.setAttribute('aria-disabled','true'); else root.removeAttribute('aria-disabled');
+ }
+ new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-state']});
+ sync();
+ const rows=[...root.querySelectorAll('.select-row')];
+ const all=root.querySelector('.select-all');
+ if(all){
+  function update(){
+   const n=rows.filter(r=>r.checked).length;
+   rows.forEach(r=>{const tr=r.closest('tr');tr.classList.toggle('selected',r.checked);if(r.checked)tr.style.background='var(--kit-secondary)';else tr.style.removeProperty('background');});
+   all.checked=n===rows.length;all.indeterminate=n>0&&n<rows.length;
+   root.querySelector('.bulk > span').textContent='已选择 '+n+' 项';
+  }
+  all.addEventListener('change',()=>{rows.forEach(r=>r.checked=all.checked);update();});
+  rows.forEach(r=>r.addEventListener('change',update));
+  update();
+ }
+})();
+</script>
+</body></html>

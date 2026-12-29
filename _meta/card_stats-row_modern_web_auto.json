@@ -1,0 +1,49 @@
+{
+  "name": "card_stats-row_modern_web_auto",
+  "type": "card",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "营销",
+    "后台管理",
+    "通用"
+  ],
+  "color": "design-tokens (CSS variables / Tailwind classes)",
+  "source": "Pixeliro DesignKit",
+  "source_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/components/web/layout/stats-row.html",
+  "license": "MIT",
+  "license_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/LICENSE",
+  "source_site": "https://github.com/pixeliro-sys/designkit-source-for-ai",
+  "tags": [
+    "统计数据",
+    "关键指标",
+    "数据概览",
+    "stats",
+    "metrics",
+    "kpi",
+    "dashboard",
+    "landing"
+  ],
+  "file": "02-components/card/card_stats-row_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2026-12-29",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": null,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "2026-12-29 collect r2：补缺口 P2 关键数据统计组（落地页与后台通用）。基于上游结构适配；中文默认文案；引用 00-tokens/tokens.css，颜色、圆角、字体、字重统一为设计令牌，移除硬编码回退值、半透明与阴影；支持 default / hover / pressed / disabled 四态及亮暗主题。上游文件：components/web/layout/stats-row.html。"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "nav_tabs-base_modern_app_360x48",
+  "type": "nav",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "通用",
+    "导航",
+    "内容"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "标签栏",
+    "移动端标签",
+    "角标",
+    "tabs",
+    "nav",
+    "app"
+  ],
+  "file": "02-components/navigation/nav_tabs-base_modern_app_360x48.html",
+  "size": "360x48",
+  "format": "html",
+  "collected_at": "2026-12-29",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/nav_tabs-base_modern_app_360x48.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-29 轮转 components 第二轮）；补缺口 P2 App 端 Tabs（gaps-2026-12-29）：App 360x48 四项图标标签栏，含选中下划线、胶囊交互指示与未读角标；四态与亮暗双版完整，html/body 纯透明，只用 --ui-* 变量。"
+}

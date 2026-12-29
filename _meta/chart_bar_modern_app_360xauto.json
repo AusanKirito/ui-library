@@ -1,0 +1,49 @@
+{
+  "name": "chart_bar_modern_app_360xauto",
+  "type": "chart",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "App 首页",
+    "教育",
+    "数据分析"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "柱状图",
+    "学习时长",
+    "周月统计",
+    "bar chart",
+    "education",
+    "mobile"
+  ],
+  "file": "02-components/data-display/chart_bar_modern_app_360xauto.html",
+  "size": "360xauto",
+  "format": "html",
+  "collected_at": "2026-12-29",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/chart_bar_modern_app_360xauto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-29 轮转 components 第四轮）；补缺口 P0 App 首页组件（gaps-2026-12-29 §16）：SVG 学习时长柱状图，含数值标签、高亮柱、日均统计及周／月切换；四态与亮暗双版完整，适配 360px 窄屏，html/body 纯透明，只用 --ui-* 变量。"
+}

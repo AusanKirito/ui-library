@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Healthcare and daily wellness onboarding</title>
+  <desc>A central first-aid kit with a medical cross beneath a heart-rate monitor, accompanied by a stethoscope, a medicine bottle, and a capsule.</desc>
+  <path d="M46 322H434M88 336h52M340 336h52"/>
+  <path d="M208 150v-22a12 12 0 0 1 12-12h40a12 12 0 0 1 12 12v22"/>
+  <path d="M222 150v-18h36v18"/>
+  <rect x="142" y="150" width="196" height="148" rx="16"/>
+  <path d="M142 184h58M280 184h58"/>
+  <rect x="200" y="174" width="80" height="90" rx="12"/>
+  <path d="M232 190h16v21h21v16h-21v21h-16v-21h-21v-16h21Z"/>
+  <path d="M162 184v18a8 8 0 0 0 16 0v-18M302 184v18a8 8 0 0 0 16 0v-18"/>
+  <path d="M158 298v10h24v-10M298 298v10h24v-10"/>
+  <path d="M160 280h160"/>
+  <path d="M158 222h24M158 234h16M298 222h24M306 234h16"/>
+  <rect x="150" y="40" width="180" height="60" rx="12"/>
+  <path d="M166 70h36l10-18 14 36 12-28 8 10h68"/>
+  <circle cx="46" cy="88" r="6"/>
+  <circle cx="90" cy="88" r="6"/>
+  <path d="M46 94v30c0 26 10 40 22 40s22-14 22-40V94"/>
+  <path d="M68 164v78c0 34 12 50 30 50s22-18 22-42v-12"/>
+  <circle cx="120" cy="224" r="14"/>
+  <circle cx="120" cy="224" r="7"/>
+  <rect x="358" y="132" width="62" height="24" rx="8"/>
+  <path d="M370 140v8M382 140v8M394 140v8M406 140v8"/>
+  <path d="M366 156v14c0 8-10 10-10 22v88a12 12 0 0 0 12 12h42a12 12 0 0 0 12-12v-88c0-12-10-14-10-22v-14"/>
+  <rect x="364" y="194" width="50" height="66" rx="8"/>
+  <path d="M389 238c-4-4-14-11-14-20 0-10 10-13 14-5 4-8 14-5 14 5 0 9-10 16-14 20Z"/>
+  <path d="M378 249h22"/>
+  <g transform="rotate(-35 386 78)">
+  <rect x="360" y="65" width="52" height="26" rx="12"/>
+  <path d="M386 65v26M394 72h10"/>
+  </g>
+  <path d="M46 209v10M41 214h10"/>
+  <path d="M122 37v10M117 42h10"/>
+  <path d="M344 38v8M340 42h8"/>
+  <path d="M430 124v8M426 128h8"/>
+  <path d="M120 107v10M115 112h10"/>
+  <circle cx="346" cy="124" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="136" cy="132" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="68" cy="50" r="12"/>
+  <path d="M60 58l16-16"/>
+  <circle cx="46" cy="282" r="3" fill="currentColor" stroke="none"/>
+</svg>

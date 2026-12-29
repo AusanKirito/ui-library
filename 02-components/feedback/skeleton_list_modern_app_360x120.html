@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>skeleton list</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>html,body{background:transparent}*,*::before,*::after{box-sizing:border-box}
+/* 四态：default / hover / pressed / disabled；可用 data-state 固定展示状态 */
+[data-component="Skeleton Loading"]:not([data-state="disabled"],[aria-disabled="true"]):hover,[data-component="Skeleton Loading"][data-state="hover"],[data-component="Skeleton Loading"].is-hover{outline:1px solid var(--ui-primary)!important;outline-offset:4px!important}
+[data-component="Skeleton Loading"]:not([data-state="disabled"],[aria-disabled="true"]):hover [style*="background"],[data-component="Skeleton Loading"][data-state="hover"] [style*="background"],[data-component="Skeleton Loading"].is-hover [style*="background"]{background:var(--ui-text-3)!important}
+[data-component="Skeleton Loading"]:not([data-state="disabled"],[aria-disabled="true"]):active,[data-component="Skeleton Loading"][data-state="pressed"],[data-component="Skeleton Loading"].is-press{outline:1px solid var(--ui-primary)!important;outline-offset:4px!important}
+[data-component="Skeleton Loading"]:not([data-state="disabled"],[aria-disabled="true"]):active [style*="background"],[data-component="Skeleton Loading"][data-state="pressed"] [style*="background"],[data-component="Skeleton Loading"].is-press [style*="background"]{background:var(--ui-primary)!important}
+[data-component="Skeleton Loading"]:is([data-state="disabled"],[aria-disabled="true"]),[data-component="Skeleton Loading"][data-state="disabled"],[data-component="Skeleton Loading"][aria-disabled="true"]{cursor:not-allowed!important;cursor:not-allowed!important;pointer-events:none!important}
+[data-component="Skeleton Loading"]:is([data-state="disabled"],[aria-disabled="true"]) [style*="background"],[data-component="Skeleton Loading"][data-state="disabled"] [style*="background"],[data-component="Skeleton Loading"][aria-disabled="true"] [style*="background"]{background:var(--ui-disabled-border)!important}
+</style></head>
+<body style="margin:0;padding:16px;background:transparent"><div style="width:360px;max-width:100%">
+<!--
+  @name: Skeleton Loading
+  @category: feedback
+  @kit: app-mobile
+  @width: 360
+  @height: 120
+  @tags: skeleton, loading, placeholder
+-->
+<div data-component="Skeleton Loading" data-state="default" role="status" aria-label="Loading" aria-busy="true" style="width:100%;font-family:var(--kit-font)">
+  <div style="display:flex;gap:12px;align-items:center;margin-bottom:16px">
+    <div style="width:40px;height:40px;border-radius:var(--ui-radius-full);background:var(--ui-border)"></div>
+    <div style="flex:1">
+      <div style="width:60%;height:12px;background:var(--ui-border);border-radius:var(--ui-radius-sm);margin-bottom:8px"></div>
+      <div style="width:40%;height:10px;background:var(--ui-border);border-radius:var(--ui-radius-sm)"></div>
+    </div>
+  </div>
+  <div style="width:100%;height:14px;background:var(--ui-border);border-radius:var(--ui-radius-sm);margin-bottom:8px"></div>
+  <div style="width:85%;height:14px;background:var(--ui-border);border-radius:var(--ui-radius-sm);margin-bottom:8px"></div>
+  <div style="width:70%;height:14px;background:var(--ui-border);border-radius:var(--ui-radius-sm)"></div>
+</div>
+</div></body></html>

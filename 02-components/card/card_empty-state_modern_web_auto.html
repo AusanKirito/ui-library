@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>card empty-state (web auto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+svg{flex:none;display:block;background:transparent}
+button{margin:0;font-family:var(--ui-font)}
+h3,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.es-grid{display:grid;grid-template-columns:repeat(2,360px);gap:24px;align-items:start}
+.es-block{display:grid;gap:8px}
+.btn{height:40px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--ui-radius-sm);font:500 14px/20px var(--ui-font);cursor:pointer;padding:0 16px;white-space:nowrap;border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2);transition:background-color .15s,border-color .15s,color .15s}
+.btn:hover:not(:disabled),.is-hover .btn{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.btn:active:not(:disabled),.is-press .btn{background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.btn.is-primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.btn.is-primary:hover:not(:disabled),.is-hover .btn.is-primary{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.btn.is-primary:active:not(:disabled),.is-press .btn.is-primary{background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary)}
+.btn:active:not(:disabled),.is-press .btn:not(:disabled){transform:translateY(1px)}
+.btn:disabled,.is-disabled .btn{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+
+.es{width:360px;padding:24px;display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);transition:background-color .15s,border-color .15s}
+.es-art{color:var(--ui-primary);margin-bottom:16px}
+.es-plus-bg{fill:var(--ui-bg)}
+.es-title{font:700 18px/24px var(--ui-font);color:var(--ui-text);margin-bottom:8px}
+.es-desc{font:400 14px/20px var(--ui-font);color:var(--ui-text-2);margin-bottom:24px}
+.es-actions{display:flex;align-items:center;justify-content:center;gap:8px}
+.es:hover:not(.is-disabled),.es.is-hover{border-color:var(--ui-primary)}
+.es:active:not(.is-disabled),.es.is-press{background:var(--ui-press-bg);border-color:var(--ui-primary)}
+.es.is-disabled,.es.is-disabled:hover,.es.is-disabled:active{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border)}
+.es.is-disabled .es-art,.es.is-disabled .es-title,.es.is-disabled .es-desc{color:var(--ui-disabled-fg)}
+.es.is-disabled .es-plus-bg{fill:var(--ui-disabled-bg)}
+</style></head>
+<body>
+<!-- 自创 线性插画 SVG、标题、说明正文与主/次操作按钮：纯透明 body，只用 --ui-* 令牌，无半透明阴影，亮暗两版与四态完整 -->
+<div class="board">
+<section class="theme">
+<div class="ttl">Light 亮色</div>
+<div class="es-grid">
+<div class="es-block"><span class="cap">Default 默认</span><section class="es" data-state="default" aria-labelledby="es-light-default-title">
+<svg class="es-art" width="192" height="144" viewBox="0 0 192 144" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 128h144"/>
+<path d="M52 54V42a8 8 0 0 1 8-8h28l10 12h36a8 8 0 0 1 8 8v8"/>
+<path d="M66 30V18a6 6 0 0 1 6-6h42l16 16v18"/>
+<path d="M114 12v16h16"/>
+<path d="M80 26h20"/>
+<path d="M44 64h104a8 8 0 0 1 7.8 9.8l-6 40A8 8 0 0 1 142 120H50a8 8 0 0 1-7.8-6.2l-6-40A8 8 0 0 1 44 64Z"/>
+<path d="M42 88h34l6 10h28l6-10h12"/>
+<circle cx="148" cy="96" r="18" class="es-plus-bg"/>
+<path d="M148 88v16M140 96h16"/>
+<path d="M42 34v12M36 40h12"/>
+<path d="M154 26v10M149 31h10"/>
+<circle cx="174" cy="58" r="3"/>
+<circle cx="22" cy="88" r="3"/></svg>
+<h3 class="es-title" id="es-light-default-title">还没有创建任何项目</h3>
+<p class="es-desc">创建第一个项目，集中管理任务与文件，<br>邀请团队成员一起开始协作。</p>
+<div class="es-actions"><button type="button" class="btn is-primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>创建项目</span></button><button type="button" class="btn">浏览模板</button></div>
+</section></div>
+<div class="es-block"><span class="cap">Hover 悬停</span><section class="es is-hover" data-state="hover" aria-labelledby="es-light-hover-title">
+<svg class="es-art" width="192" height="144" viewBox="0 0 192 144" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 128h144"/>
+<path d="M52 54V42a8 8 0 0 1 8-8h28l10 12h36a8 8 0 0 1 8 8v8"/>
+<path d="M66 30V18a6 6 0 0 1 6-6h42l16 16v18"/>
+<path d="M114 12v16h16"/>
+<path d="M80 26h20"/>
+<path d="M44 64h104a8 8 0 0 1 7.8 9.8l-6 40A8 8 0 0 1 142 120H50a8 8 0 0 1-7.8-6.2l-6-40A8 8 0 0 1 44 64Z"/>
+<path d="M42 88h34l6 10h28l6-10h12"/>
+<circle cx="148" cy="96" r="18" class="es-plus-bg"/>
+<path d="M148 88v16M140 96h16"/>
+<path d="M42 34v12M36 40h12"/>
+<path d="M154 26v10M149 31h10"/>
+<circle cx="174" cy="58" r="3"/>
+<circle cx="22" cy="88" r="3"/></svg>
+<h3 class="es-title" id="es-light-hover-title">还没有创建任何项目</h3>
+<p class="es-desc">创建第一个项目，集中管理任务与文件，<br>邀请团队成员一起开始协作。</p>
+<div class="es-actions"><button type="button" class="btn is-primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>创建项目</span></button><button type="button" class="btn">浏览模板</button></div>
+</section></div>
+<div class="es-block"><span class="cap">Pressed 按下</span><section class="es is-press" data-state="pressed" aria-labelledby="es-light-pressed-title">
+<svg class="es-art" width="192" height="144" viewBox="0 0 192 144" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 128h144"/>
+<path d="M52 54V42a8 8 0 0 1 8-8h28l10 12h36a8 8 0 0 1 8 8v8"/>
+<path d="M66 30V18a6 6 0 0 1 6-6h42l16 16v18"/>
+<path d="M114 12v16h16"/>
+<path d="M80 26h20"/>
+<path d="M44 64h104a8 8 0 0 1 7.8 9.8l-6 40A8 8 0 0 1 142 120H50a8 8 0 0 1-7.8-6.2l-6-40A8 8 0 0 1 44 64Z"/>
+<path d="M42 88h34l6 10h28l6-10h12"/>
+<circle cx="148" cy="96" r="18" class="es-plus-bg"/>
+<path d="M148 88v16M140 96h16"/>
+<path d="M42 34v12M36 40h12"/>
+<path d="M154 26v10M149 31h10"/>
+<circle cx="174" cy="58" r="3"/>
+<circle cx="22" cy="88" r="3"/></svg>
+<h3 class="es-title" id="es-light-pressed-title">还没有创建任何项目</h3>
+<p class="es-desc">创建第一个项目，集中管理任务与文件，<br>邀请团队成员一起开始协作。</p>
+<div class="es-actions"><button type="button" class="btn is-primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>创建项目</span></button><button type="button" class="btn">浏览模板</button></div>
+</section></div>
+<div class="es-block"><span class="cap">Disabled 禁用</span><section class="es is-disabled" data-state="disabled" aria-labelledby="es-light-disabled-title" aria-disabled="true">
+<svg class="es-art" width="192" height="144" viewBox="0 0 192 144" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 128h144"/>
+<path d="M52 54V42a8 8 0 0 1 8-8h28l10 12h36a8 8 0 0 1 8 8v8"/>
+<path d="M66 30V18a6 6 0 0 1 6-6h42l16 16v18"/>
+<path d="M114 12v16h16"/>
+<path d="M80 26h20"/>
+<path d="M44 64h104a8 8 0 0 1 7.8 9.8l-6 40A8 8 0 0 1 142 120H50a8 8 0 0 1-7.8-6.2l-6-40A8 8 0 0 1 44 64Z"/>
+<path d="M42 88h34l6 10h28l6-10h12"/>
+<circle cx="148" cy="96" r="18" class="es-plus-bg"/>
+<path d="M148 88v16M140 96h16"/>
+<path d="M42 34v12M36 40h12"/>
+<path d="M154 26v10M149 31h10"/>
+<circle cx="174" cy="58" r="3"/>
+<circle cx="22" cy="88" r="3"/></svg>
+<h3 class="es-title" id="es-light-disabled-title">还没有创建任何项目</h3>
+<p class="es-desc">创建第一个项目，集中管理任务与文件，<br>邀请团队成员一起开始协作。</p>
+<div class="es-actions"><button type="button" class="btn is-primary" disabled aria-disabled="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>创建项目</span></button><button type="button" class="btn" disabled aria-disabled="true">浏览模板</button></div>
+</section></div>
+</div>
+</section>
+<section class="theme dark">
+<div class="ttl">Dark 暗色</div>
+<div class="es-grid">
+<div class="es-block"><span class="cap">Default 默认</span><section class="es" data-state="default" aria-labelledby="es-dark-default-title">
+<svg class="es-art" width="192" height="144" viewBox="0 0 192 144" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 128h144"/>
+<path d="M52 54V42a8 8 0 0 1 8-8h28l10 12h36a8 8 0 0 1 8 8v8"/>
+<path d="M66 30V18a6 6 0 0 1 6-6h42l16 16v18"/>
+<path d="M114 12v16h16"/>
+<path d="M80 26h20"/>
+<path d="M44 64h104a8 8 0 0 1 7.8 9.8l-6 40A8 8 0 0 1 142 120H50a8 8 0 0 1-7.8-6.2l-6-40A8 8 0 0 1 44 64Z"/>
+<path d="M42 88h34l6 10h28l6-10h12"/>
+<circle cx="148" cy="96" r="18" class="es-plus-bg"/>
+<path d="M148 88v16M140 96h16"/>
+<path d="M42 34v12M36 40h12"/>
+<path d="M154 26v10M149 31h10"/>
+<circle cx="174" cy="58" r="3"/>
+<circle cx="22" cy="88" r="3"/></svg>
+<h3 class="es-title" id="es-dark-default-title">还没有创建任何项目</h3>
+<p class="es-desc">创建第一个项目，集中管理任务与文件，<br>邀请团队成员一起开始协作。</p>
+<div class="es-actions"><button type="button" class="btn is-primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>创建项目</span></button><button type="button" class="btn">浏览模板</button></div>
+</section></div>
+<div class="es-block"><span class="cap">Hover 悬停</span><section class="es is-hover" data-state="hover" aria-labelledby="es-dark-hover-title">
+<svg class="es-art" width="192" height="144" viewBox="0 0 192 144" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 128h144"/>
+<path d="M52 54V42a8 8 0 0 1 8-8h28l10 12h36a8 8 0 0 1 8 8v8"/>
+<path d="M66 30V18a6 6 0 0 1 6-6h42l16 16v18"/>
+<path d="M114 12v16h16"/>
+<path d="M80 26h20"/>
+<path d="M44 64h104a8 8 0 0 1 7.8 9.8l-6 40A8 8 0 0 1 142 120H50a8 8 0 0 1-7.8-6.2l-6-40A8 8 0 0 1 44 64Z"/>
+<path d="M42 88h34l6 10h28l6-10h12"/>
+<circle cx="148" cy="96" r="18" class="es-plus-bg"/>
+<path d="M148 88v16M140 96h16"/>
+<path d="M42 34v12M36 40h12"/>
+<path d="M154 26v10M149 31h10"/>
+<circle cx="174" cy="58" r="3"/>
+<circle cx="22" cy="88" r="3"/></svg>
+<h3 class="es-title" id="es-dark-hover-title">还没有创建任何项目</h3>
+<p class="es-desc">创建第一个项目，集中管理任务与文件，<br>邀请团队成员一起开始协作。</p>
+<div class="es-actions"><button type="button" class="btn is-primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>创建项目</span></button><button type="button" class="btn">浏览模板</button></div>
+</section></div>
+<div class="es-block"><span class="cap">Pressed 按下</span><section class="es is-press" data-state="pressed" aria-labelledby="es-dark-pressed-title">
+<svg class="es-art" width="192" height="144" viewBox="0 0 192 144" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 128h144"/>
+<path d="M52 54V42a8 8 0 0 1 8-8h28l10 12h36a8 8 0 0 1 8 8v8"/>
+<path d="M66 30V18a6 6 0 0 1 6-6h42l16 16v18"/>
+<path d="M114 12v16h16"/>
+<path d="M80 26h20"/>
+<path d="M44 64h104a8 8 0 0 1 7.8 9.8l-6 40A8 8 0 0 1 142 120H50a8 8 0 0 1-7.8-6.2l-6-40A8 8 0 0 1 44 64Z"/>
+<path d="M42 88h34l6 10h28l6-10h12"/>
+<circle cx="148" cy="96" r="18" class="es-plus-bg"/>
+<path d="M148 88v16M140 96h16"/>
+<path d="M42 34v12M36 40h12"/>
+<path d="M154 26v10M149 31h10"/>
+<circle cx="174" cy="58" r="3"/>
+<circle cx="22" cy="88" r="3"/></svg>
+<h3 class="es-title" id="es-dark-pressed-title">还没有创建任何项目</h3>
+<p class="es-desc">创建第一个项目，集中管理任务与文件，<br>邀请团队成员一起开始协作。</p>
+<div class="es-actions"><button type="button" class="btn is-primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>创建项目</span></button><button type="button" class="btn">浏览模板</button></div>
+</section></div>
+<div class="es-block"><span class="cap">Disabled 禁用</span><section class="es is-disabled" data-state="disabled" aria-labelledby="es-dark-disabled-title" aria-disabled="true">
+<svg class="es-art" width="192" height="144" viewBox="0 0 192 144" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 128h144"/>
+<path d="M52 54V42a8 8 0 0 1 8-8h28l10 12h36a8 8 0 0 1 8 8v8"/>
+<path d="M66 30V18a6 6 0 0 1 6-6h42l16 16v18"/>
+<path d="M114 12v16h16"/>
+<path d="M80 26h20"/>
+<path d="M44 64h104a8 8 0 0 1 7.8 9.8l-6 40A8 8 0 0 1 142 120H50a8 8 0 0 1-7.8-6.2l-6-40A8 8 0 0 1 44 64Z"/>
+<path d="M42 88h34l6 10h28l6-10h12"/>
+<circle cx="148" cy="96" r="18" class="es-plus-bg"/>
+<path d="M148 88v16M140 96h16"/>
+<path d="M42 34v12M36 40h12"/>
+<path d="M154 26v10M149 31h10"/>
+<circle cx="174" cy="58" r="3"/>
+<circle cx="22" cy="88" r="3"/></svg>
+<h3 class="es-title" id="es-dark-disabled-title">还没有创建任何项目</h3>
+<p class="es-desc">创建第一个项目，集中管理任务与文件，<br>邀请团队成员一起开始协作。</p>
+<div class="es-actions"><button type="button" class="btn is-primary" disabled aria-disabled="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>创建项目</span></button><button type="button" class="btn" disabled aria-disabled="true">浏览模板</button></div>
+</section></div>
+</div>
+</section>
+</div>
+</body></html>

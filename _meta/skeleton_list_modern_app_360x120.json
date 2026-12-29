@@ -1,0 +1,50 @@
+{
+  "name": "skeleton_list_modern_app_360x120",
+  "type": "skeleton",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "通用",
+    "后台管理",
+    "内容",
+    "社交"
+  ],
+  "color": "design-tokens (CSS variables / Tailwind classes)",
+  "source": "Pixeliro DesignKit",
+  "source_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/components/app-mobile/feedback/skeleton.html",
+  "license": "MIT",
+  "license_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/LICENSE",
+  "source_site": "https://github.com/pixeliro-sys/designkit-source-for-ai",
+  "tags": [
+    "骨架屏",
+    "加载中",
+    "占位",
+    "列表骨架",
+    "skeleton",
+    "loading",
+    "placeholder",
+    "list"
+  ],
+  "file": "02-components/feedback/skeleton_list_modern_app_360x120.html",
+  "size": "360x120",
+  "format": "html",
+  "collected_at": "2026-12-29",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": null,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "2026-12-29 collect：补缺口 P0 Skeleton 骨架屏。保留上游结构，包最小 HTML 外壳并引用 00-tokens/tokens.css；html/body 纯透明底；颜色、圆角、字体、字重统一为设计令牌，移除硬编码回退值、半透明与阴影；内嵌线性图标统一 1.5px round。亮暗双态由 tokens.css 的 :root / .dark 适配。上游文件：components/app-mobile/feedback/skeleton.html。骨架占位色由 --kit-surface-2 改为 --ui-border，以提高浅色背景下的可见度。 2026-12-29 质检：补齐默认、悬停、按下、禁用四态 CSS（仅用设计令牌，支持 data-state 固定状态）；亮暗随 tokens.css 切换。"
+}

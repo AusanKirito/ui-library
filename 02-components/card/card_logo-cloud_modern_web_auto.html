@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>card logo-cloud</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>html,body{background:transparent}*,*::before,*::after{box-sizing:border-box}
+/* 四态：default / hover / pressed / disabled；可用 data-state 固定展示状态 */
+[data-component="Logo Cloud"]:not([data-state="disabled"],[aria-disabled="true"]) span:hover,[data-component="Logo Cloud"][data-state="hover"] span,[data-component="Logo Cloud"].is-hover span,[data-component="Logo Cloud"]:not([data-state="disabled"],[aria-disabled="true"]) span[data-state="hover"]{color:var(--ui-primary)!important}
+[data-component="Logo Cloud"]:not([data-state="disabled"],[aria-disabled="true"]) span:active,[data-component="Logo Cloud"][data-state="pressed"] span,[data-component="Logo Cloud"].is-press span,[data-component="Logo Cloud"]:not([data-state="disabled"],[aria-disabled="true"]) span[data-state="pressed"]{color:var(--ui-text)!important;text-decoration:underline!important}
+[data-component="Logo Cloud"]:is([data-state="disabled"],[aria-disabled="true"]) span,[data-component="Logo Cloud"] span[data-state="disabled"],[data-component="Logo Cloud"] span[aria-disabled="true"]{color:var(--ui-disabled-fg)!important;cursor:not-allowed!important;pointer-events:none!important}
+</style></head>
+<body style="margin:0;padding:16px;background:transparent"><div style="width:1200px;max-width:100%">
+<!--
+  @name: Logo Cloud
+  @kit: web
+  @width: 1200
+  @height: 120
+  @tags: logos, partners, trusted, brands
+-->
+<div data-component="Logo Cloud" data-state="default" style="width:100%;box-sizing:border-box;padding:32px 40px;background:transparent;font-family:var(--kit-font);display:flex;flex-direction:column;align-items:center;gap:24px;">
+  <p style="margin:0;font-size:var(--kit-text-sm);font-weight:var(--kit-font-medium);color:var(--kit-text-3);text-transform:uppercase;letter-spacing:0.05em;">Trusted by industry leaders</p>
+  <div style="display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap;width:100%;">
+    <span style="font-size:20px;font-weight:var(--kit-font-bold);color:var(--kit-text-3);">Acme Corp</span>
+    <span style="font-size:20px;font-weight:var(--kit-font-bold);color:var(--kit-text-3);">Globex</span>
+    <span style="font-size:20px;font-weight:var(--kit-font-bold);color:var(--kit-text-3);">Initech</span>
+    <span style="font-size:20px;font-weight:var(--kit-font-bold);color:var(--kit-text-3);">Hooli</span>
+    <span style="font-size:20px;font-weight:var(--kit-font-bold);color:var(--kit-text-3);">Pied Piper</span>
+    <span style="font-size:20px;font-weight:var(--kit-font-bold);color:var(--kit-text-3);">Umbrella</span>
+  </div>
+</div>
+</div></body></html>

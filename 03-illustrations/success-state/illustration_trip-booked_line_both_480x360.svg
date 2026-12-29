@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Trip booked</title>
+  <desc>A horizontal boarding pass ticket with a flight route arc and barcode stub, accompanied by a floating luggage badge on the top-left, a location pin above center, and a success checkmark badge on the top-right.</desc>
+  <path d="M64 308H416M104 320h44M332 320h44"/>
+  <rect x="116" y="142" width="248" height="134" rx="16"/>
+  <path d="M292 154v110" stroke-dasharray="4 5"/>
+  <circle cx="144" cy="180" r="5"/>
+  <circle cx="262" cy="180" r="5"/>
+  <path d="M154 176c11-7 23-11 35-12M217 164c12 1 24 5 35 12" stroke-dasharray="4 4"/>
+  <path d="M196 164l14-4-5 12-3-5-6-3Z"/>
+  <path d="M138 212h62M138 224h42"/>
+  <path d="M222 212h46M222 224h32"/>
+  <rect x="138" y="242" width="58" height="18" rx="8"/>
+  <path d="M150 251h34"/>
+  <path d="M312 168v48M322 168v48M332 168v48M342 168v48"/>
+  <path d="M312 234h30M312 246h20"/>
+  <rect x="74" y="72" width="60" height="46" rx="12"/>
+  <path d="M92 72v-10a6 6 0 0 1 6-6h12a6 6 0 0 1 6 6v10"/>
+  <path d="M92 72v46M116 72v46"/>
+  <path d="M224 84c0-10 8-18 18-18s18 8 18 18c0 13-18 26-18 26s-18-13-18-26Z"/>
+  <circle cx="242" cy="84" r="6"/>
+  <circle cx="382" cy="90" r="26"/>
+  <path d="M371 90l7 7 15-16"/>
+  <path d="M382 54v6M418 90h-6M346 90h6"/>
+  <path d="M170 68v12M164 74h12"/>
+  <path d="M318 61v10M313 66h10"/>
+  <path d="M84 172v12M78 178h12"/>
+  <path d="M414 188v12M408 194h12"/>
+  <circle cx="68" cy="248" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="156" cy="114" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="408" cy="258" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="308" cy="114" r="3" fill="currentColor" stroke="none"/>
+</svg>

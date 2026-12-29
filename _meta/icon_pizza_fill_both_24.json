@@ -1,0 +1,37 @@
+{
+  "name": "icon_pizza_fill_both_24",
+  "type": "icon",
+  "style": "fill",
+  "platform": "both",
+  "scene": [
+    "餐饮",
+    "电商"
+  ],
+  "color": "currentColor",
+  "source": "Tabler Icons",
+  "source_url": "https://github.com/tabler/tabler-icons/blob/5efeb4ef919a7c0b3a1cf99dd90cbbd7f46627e0/icons/filled/pizza.svg",
+  "license": "MIT",
+  "license_url": "https://github.com/tabler/tabler-icons/blob/5efeb4ef919a7c0b3a1cf99dd90cbbd7f46627e0/LICENSE",
+  "source_site": "https://tabler.io/icons",
+  "tags": [
+    "披萨",
+    "餐饮",
+    "外卖",
+    "美食",
+    "pizza",
+    "food",
+    "restaurant",
+    "delivery"
+  ],
+  "file": "01-icons/fill/icon_pizza_fill_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "collected_at": "2026-12-29",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true
+  },
+  "notes": "2026-12-29 collect：补缺口 P2 低覆盖餐饮场景及 fill 图标。填充统一为 currentColor，保留上游路径；上游文件：icons/filled/pizza.svg。"
+}

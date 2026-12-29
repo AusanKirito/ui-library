@@ -1,0 +1,51 @@
+{
+  "name": "list_file-attachment_modern_app_360x56",
+  "type": "list",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "通用",
+    "表单",
+    "医疗"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "附件条",
+    "已上传文件",
+    "上传进度",
+    "文件删除",
+    "file attachment",
+    "upload",
+    "list",
+    "app"
+  ],
+  "file": "02-components/data-display/list_file-attachment_modern_app_360x56.html",
+  "size": "360x56",
+  "format": "html",
+  "collected_at": "2026-12-29",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/list_file-attachment_modern_app_360x56.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-29 轮转 components）；补缺口 P0 已上传附件条（gaps §5-2 / §7-1）：App 360x56 附件行，与 input_file-upload 配套，含文件图标、文件名、上传进度（68%）、校验通过+脱敏信息、上传失败可重试与删除/取消操作；每条 360x56，示例叠放上传中/已校验/失败三种内容；四态与亮暗双版完整，body 纯透明，只用 --ui-* 变量。"
+}

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>timeline activity</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+html, body { background: transparent; }
+html,body{background:transparent}
+html,body{background:transparent}*,*::before,*::after{box-sizing:border-box}
+body{font-family:var(--ui-font);color:var(--ui-text)}
+.ui-item[data-state="default"]{color:var(--ui-text)}
+.ui-item:not([data-state="disabled"]):hover,.ui-item[data-state="hover"],.ui-item.is-hover{border-color:var(--ui-primary)!important;background:var(--ui-hover-bg)!important}
+.ui-item:not([data-state="disabled"]):active,.ui-item[data-state="pressed"],.ui-item.is-press{border-color:var(--ui-primary-press)!important;background:var(--ui-press-bg)!important}
+.primary-action{background:var(--ui-primary);color:var(--ui-on-primary)}
+.ui-item:not([data-state="disabled"]) .primary-action:hover,.ui-item[data-state="hover"] .primary-action,.ui-item.is-hover .primary-action{background:var(--ui-primary-hover)!important}
+.ui-item:not([data-state="disabled"]) .primary-action:active,.ui-item[data-state="pressed"] .primary-action,.ui-item.is-press .primary-action{background:var(--ui-primary-press)!important}
+.ui-item:not([data-state="disabled"]) .bulk-action:hover{background:var(--ui-primary-hover)!important}
+.ui-item:not([data-state="disabled"]) .bulk-action:active{background:var(--ui-primary-press)!important}
+.ui-item:not([data-state="disabled"]) .event:hover{background:var(--ui-hover-bg)}
+.ui-item :focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}
+.ui-item[data-state="disabled"],.ui-item[aria-disabled="true"],.ui-item[data-state="disabled"]:hover,.ui-item[data-state="disabled"]:active{background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important;color:var(--ui-disabled-fg)!important;cursor:not-allowed!important;pointer-events:none!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) *{color:var(--ui-disabled-fg)!important;cursor:not-allowed!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) :is([style*="background"],.bar,.primary-action,.avatar,.badge,.status,input){background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) :is(.bar,.event>div:nth-child(2)>div:first-child){background:var(--ui-disabled-border)!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) svg{stroke:var(--ui-disabled-fg)!important}
+.ui-item.faq{background:transparent}
+@media(max-width:420px){body{padding:8px!important}.pricing{padding:20px!important}}
+
+
+@media(max-width:420px){
+ .event{gap:var(--kit-space-2)!important}
+ .event>div:first-child{width:52px!important}
+}
+
+</style></head>
+<body style="margin:0;padding:16px;background:transparent"><div style="width:520px;max-width:100%">
+<!--
+  @name: Timeline — Vertical
+  @kit: web
+  @width: 400
+  @height: 400
+  @tags: timeline, vertical, events, history
+-->
+<div aria-label="操作日志" class="ui-item" data-component="Timeline — Vertical" data-state="default" role="region" style="width:100%;box-sizing:border-box;padding:var(--kit-space-4);background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);font-family:var(--kit-font);color:var(--ui-text)"><h3 style="margin:0 0 16px;font-size:var(--kit-text-md);font-weight:var(--kit-font-bold)">操作日志</h3>
+<!-- Event 1 -->
+<div class="event" style="display:flex;gap:var(--kit-space-4);">
+<!-- Timestamp -->
+<div style="width:80px;flex-shrink:0;text-align:right;padding-top:2px;">
+<div style="font-size:var(--kit-text-xs);font-weight:var(--kit-font-medium);color:var(--kit-text-2);">3月25日</div>
+<div style="font-size:var(--kit-text-xs);color:var(--kit-text-3);">10:30</div>
+</div>
+<!-- Dot + Line -->
+<div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
+<div style="width:12px;height:12px;border-radius:var(--kit-radius-full);background:var(--kit-primary);flex-shrink:0;margin-top:4px;"></div>
+<div style="width:2px;flex:1;background:var(--kit-border);min-height:40px;"></div>
+</div>
+<!-- Content -->
+<div style="padding-bottom:24px;flex:1;min-width:0;">
+<div style="font-size:var(--kit-text-sm);font-weight:var(--kit-font-bold);color:var(--kit-text);margin-bottom:var(--kit-space-1);">项目启动会议</div>
+<div style="font-size:var(--kit-text-sm);color:var(--kit-text-2);line-height:1.5;">与团队确认项目范围、时间计划和交付内容，并建立初始任务看板。</div>
+</div>
+</div>
+<!-- Event 2 -->
+<div class="event" style="display:flex;gap:var(--kit-space-4);">
+<div style="width:80px;flex-shrink:0;text-align:right;padding-top:2px;">
+<div style="font-size:var(--kit-text-xs);font-weight:var(--kit-font-medium);color:var(--kit-text-2);">3月22日</div>
+<div style="font-size:var(--kit-text-xs);color:var(--kit-text-3);">15:15</div>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
+<div style="width:12px;height:12px;border-radius:var(--kit-radius-full);background:var(--kit-success);flex-shrink:0;margin-top:4px;"></div>
+<div style="width:2px;flex:1;background:var(--kit-border);min-height:40px;"></div>
+</div>
+<div style="padding-bottom:24px;flex:1;min-width:0;">
+<div style="font-size:var(--kit-text-sm);font-weight:var(--kit-font-bold);color:var(--kit-text);margin-bottom:var(--kit-space-1);">设计评审完成</div>
+<div style="font-size:var(--kit-text-sm);color:var(--kit-text-2);line-height:1.5;">所有设计稿已获相关方确认，项目进入开发阶段。</div>
+</div>
+</div>
+<!-- Event 3 -->
+<div class="event" style="display:flex;gap:var(--kit-space-4);">
+<div style="width:80px;flex-shrink:0;text-align:right;padding-top:2px;">
+<div style="font-size:var(--kit-text-xs);font-weight:var(--kit-font-medium);color:var(--kit-text-2);">3月18日</div>
+<div style="font-size:var(--kit-text-xs);color:var(--kit-text-3);">11:00</div>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
+<div style="width:12px;height:12px;border-radius:var(--kit-radius-full);background:var(--kit-warning);flex-shrink:0;margin-top:4px;"></div>
+<div style="width:2px;flex:1;background:var(--kit-border);min-height:40px;"></div>
+</div>
+<div style="padding-bottom:24px;flex:1;min-width:0;">
+<div style="font-size:var(--kit-text-sm);font-weight:var(--kit-font-bold);color:var(--kit-text);margin-bottom:var(--kit-space-1);">预算调整申请</div>
+<div style="font-size:var(--kit-text-sm);color:var(--kit-text-2);line-height:1.5;">已提交用于第三方接口集成的追加预算申请。</div>
+</div>
+</div>
+<!-- Event 4 -->
+<div class="event" style="display:flex;gap:var(--kit-space-4);">
+<div style="width:80px;flex-shrink:0;text-align:right;padding-top:2px;">
+<div style="font-size:var(--kit-text-xs);font-weight:var(--kit-font-medium);color:var(--kit-text-2);">3月14日</div>
+<div style="font-size:var(--kit-text-xs);color:var(--kit-text-3);">09:00</div>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
+<div style="width:12px;height:12px;border-radius:var(--kit-radius-full);background:var(--kit-text-3);flex-shrink:0;margin-top:4px;"></div>
+</div>
+<div style="flex:1;min-width:0;">
+<div style="font-size:var(--kit-text-sm);font-weight:var(--kit-font-bold);color:var(--kit-text);margin-bottom:var(--kit-space-1);">项目已创建</div>
+<div style="font-size:var(--kit-text-sm);color:var(--kit-text-2);line-height:1.5;">已建立初始项目仓库与项目文档。</div>
+</div>
+</div>
+</div>
+</div><script>
+(()=>{
+ const root=document.querySelector('.ui-item');
+ const controls=[...root.querySelectorAll('button,input,select,textarea')];
+ function sync(){
+  const off=root.dataset.state==='disabled';
+  root.toggleAttribute('inert',off);
+  controls.forEach(c=>c.disabled=off);
+  if(off) root.setAttribute('aria-disabled','true'); else root.removeAttribute('aria-disabled');
+ }
+ new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-state']});
+ sync();
+ const rows=[...root.querySelectorAll('.select-row')];
+ const all=root.querySelector('.select-all');
+ if(all){
+  function update(){
+   const n=rows.filter(r=>r.checked).length;
+   rows.forEach(r=>{const tr=r.closest('tr');tr.classList.toggle('selected',r.checked);if(r.checked)tr.style.background='var(--kit-secondary)';else tr.style.removeProperty('background');});
+   all.checked=n===rows.length;all.indeterminate=n>0&&n<rows.length;
+   root.querySelector('.bulk > span').textContent='已选择 '+n+' 项';
+  }
+  all.addEventListener('change',()=>{rows.forEach(r=>r.checked=all.checked);update();});
+  rows.forEach(r=>r.addEventListener('change',update));
+  update();
+ }
+})();
+</script>
+</body></html>

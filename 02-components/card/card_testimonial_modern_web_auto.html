@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>card testimonial</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>html,body{background:transparent}*,*::before,*::after{box-sizing:border-box}
+/* 四态：default / hover / pressed / disabled；可用 data-state 固定展示状态 */
+[data-component="Card — Testimonial"]:not([data-state="disabled"],[aria-disabled="true"]):hover,[data-component="Card — Testimonial"][data-state="hover"],[data-component="Card — Testimonial"].is-hover{border-color:var(--ui-primary)!important}
+[data-component="Card — Testimonial"]:not([data-state="disabled"],[aria-disabled="true"]):active,[data-component="Card — Testimonial"][data-state="pressed"],[data-component="Card — Testimonial"].is-press{border-color:var(--ui-primary)!important;background:var(--ui-press-bg)!important}
+[data-component="Card — Testimonial"]:is([data-state="disabled"],[aria-disabled="true"]),[data-component="Card — Testimonial"][data-state="disabled"],[data-component="Card — Testimonial"][aria-disabled="true"]{background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important;color:var(--ui-disabled-fg)!important;cursor:not-allowed!important;pointer-events:none!important}
+[data-component="Card — Testimonial"]:is([data-state="disabled"],[aria-disabled="true"]) *,[data-component="Card — Testimonial"][data-state="disabled"] *,[data-component="Card — Testimonial"][aria-disabled="true"] *{color:var(--ui-disabled-fg)!important}
+[data-component="Card — Testimonial"]:is([data-state="disabled"],[aria-disabled="true"]) [style*="background"],[data-component="Card — Testimonial"][data-state="disabled"] [style*="background"],[data-component="Card — Testimonial"][aria-disabled="true"] [style*="background"]{background:var(--ui-disabled-bg)!important}
+</style></head>
+<body style="margin:0;padding:16px;background:transparent"><div style="width:360px;max-width:100%">
+<!--
+  @name: Card — Testimonial
+  @kit: web
+  @width: 360
+  @height: 240
+  @tags: card, testimonial, review, quote, social-proof
+-->
+<div data-component="Card — Testimonial" data-state="default" style="width:100%;background:var(--kit-bg);border:1px solid var(--kit-border);border-radius:var(--kit-radius-md);padding:24px;box-sizing:border-box;font-family:var(--kit-font)">
+  <div style="display:flex;gap:2px;margin-bottom:16px">
+    <svg width="16" height="16" viewBox="0 0 24 24" style="fill:var(--ui-warning);stroke:none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" style="fill:var(--ui-warning);stroke:none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" style="fill:var(--ui-warning);stroke:none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" style="fill:var(--ui-warning);stroke:none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" style="fill:var(--ui-warning);stroke:none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+  </div>
+  <div style="font-size:var(--kit-text-md);color:var(--kit-text);line-height:1.6;margin-bottom:20px;font-style:italic">"This tool has completely transformed our design workflow. We shipped 3x faster since adopting it."</div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <div style="width:40px;height:40px;border-radius:var(--ui-radius-full);background:var(--ui-primary);display:flex;align-items:center;justify-content:center;color:var(--ui-on-primary);font-size:var(--kit-text-md);font-weight:var(--kit-font-bold);flex-shrink:0">SC</div>
+    <div><div style="font-size:var(--kit-text-sm);font-weight:var(--kit-font-bold);color:var(--kit-text)">Sarah Chen</div><div style="font-size:var(--kit-text-xs);color:var(--kit-text-3)">Head of Design, Acme Inc.</div></div>
+  </div>
+</div>
+</div></body></html>

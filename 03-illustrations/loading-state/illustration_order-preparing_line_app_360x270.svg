@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="360" height="270" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Order preparing</title>
+  <desc>A restaurant serving cloche dome on a platter with rising steam waves, flanked by a floating order ticket on the left and a countdown clock badge and progress pill on the right.</desc>
+  <path d="M48 232H312M76 242h32M252 242h32"/>
+  <path d="M104 202h152"/>
+  <path d="M114 202c0 8 8 14 18 14h96c10 0 18-6 18-14"/>
+  <path d="M118 202a62 62 0 0 1 124 0"/>
+  <circle cx="180" cy="134" r="6"/>
+  <path d="M134 186a46 46 0 0 1 30-34"/>
+  <path d="M156 116c-4-7 4-13 0-20"/>
+  <path d="M180 110c-4-7 4-13 0-20"/>
+  <path d="M204 116c-4-7 4-13 0-20"/>
+  <rect x="44" y="88" width="66" height="78" rx="12"/>
+  <path d="M58 106h38"/>
+  <circle cx="60" cy="124" r="4"/>
+  <path d="M70 124h26"/>
+  <circle cx="60" cy="140" r="4"/>
+  <path d="M70 140h20"/>
+  <path d="M54 154h46" stroke-dasharray="3 4"/>
+  <circle cx="288" cy="96" r="22"/>
+  <path d="M288 84v12l8 5"/>
+  <path d="M288 79v2M288 111v2M271 96h2M303 96h2"/>
+  <rect x="256" y="138" width="64" height="30" rx="8"/>
+  <path d="M268 153h28"/>
+  <circle cx="308" cy="153" r="3" fill="currentColor" stroke="none"/>
+  <path d="M114 51v10M109 56h10"/>
+  <path d="M248 48v12M242 54h12"/>
+  <path d="M54 189v10M49 194h10"/>
+  <circle cx="68" cy="62" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="316" cy="192" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="246" cy="108" r="3" fill="currentColor" stroke="none"/>
+</svg>

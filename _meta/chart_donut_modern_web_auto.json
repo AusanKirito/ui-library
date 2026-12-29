@@ -1,0 +1,51 @@
+{
+  "name": "chart_donut_modern_web_auto",
+  "type": "chart",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "后台管理",
+    "工具",
+    "数据分析"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "环形图",
+    "访问来源",
+    "占比分析",
+    "数据分析",
+    "donut chart",
+    "distribution",
+    "analytics",
+    "admin"
+  ],
+  "file": "02-components/data-display/chart_donut_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2026-12-29",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/chart_donut_modern_web_auto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-29 轮转 components 第三轮）；补缺口 P0 Web 后台环形占比图（gaps-2026-12-29 §10，下期展示页为 Web 后台）：纯 SVG 访问来源环形图，含中心总计指标、分类数值与占比图例，支持悬停和点击高亮；四态与亮暗双版完整，html/body 纯透明，只用 --ui-* 变量。"
+}

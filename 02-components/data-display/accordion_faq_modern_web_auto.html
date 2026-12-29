@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>accordion faq</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+html, body { background: transparent; }
+html,body{background:transparent}
+html,body{background:transparent}*,*::before,*::after{box-sizing:border-box}
+body{font-family:var(--ui-font);color:var(--ui-text)}
+.ui-item[data-state="default"]{color:var(--ui-text)}
+.ui-item:not([data-state="disabled"]):hover,.ui-item[data-state="hover"],.ui-item.is-hover{border-color:var(--ui-primary)!important;background:var(--ui-hover-bg)!important}
+.ui-item:not([data-state="disabled"]):active,.ui-item[data-state="pressed"],.ui-item.is-press{border-color:var(--ui-primary-press)!important;background:var(--ui-press-bg)!important}
+.primary-action{background:var(--ui-primary);color:var(--ui-on-primary)}
+.ui-item:not([data-state="disabled"]) .primary-action:hover,.ui-item[data-state="hover"] .primary-action,.ui-item.is-hover .primary-action{background:var(--ui-primary-hover)!important}
+.ui-item:not([data-state="disabled"]) .primary-action:active,.ui-item[data-state="pressed"] .primary-action,.ui-item.is-press .primary-action{background:var(--ui-primary-press)!important}
+.ui-item:not([data-state="disabled"]) .bulk-action:hover{background:var(--ui-primary-hover)!important}
+.ui-item:not([data-state="disabled"]) .bulk-action:active{background:var(--ui-primary-press)!important}
+.ui-item:not([data-state="disabled"]) .event:hover{background:var(--ui-hover-bg)}
+.ui-item :focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}
+.ui-item[data-state="disabled"],.ui-item[aria-disabled="true"],.ui-item[data-state="disabled"]:hover,.ui-item[data-state="disabled"]:active{background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important;color:var(--ui-disabled-fg)!important;cursor:not-allowed!important;pointer-events:none!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) *{color:var(--ui-disabled-fg)!important;cursor:not-allowed!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) :is([style*="background"],.bar,.primary-action,.avatar,.badge,.status,input){background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) :is(.bar,.event>div:nth-child(2)>div:first-child){background:var(--ui-disabled-border)!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) svg{stroke:var(--ui-disabled-fg)!important}
+.ui-item.faq{background:transparent}
+@media(max-width:420px){body{padding:8px!important}.pricing{padding:20px!important}}
+
+
+.faq-item{border-bottom:1px solid var(--ui-border);padding:4px 0}
+.faq-item:last-child{border-bottom:0}
+.faq-item summary{display:flex;justify-content:space-between;align-items:center;gap:var(--kit-space-3);cursor:pointer;padding:12px 8px;border-radius:var(--ui-radius-sm);font-size:var(--kit-text-md);font-weight:var(--kit-font-bold);color:var(--ui-text);list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary svg{flex-shrink:0;color:var(--ui-text-2)}
+.faq-item[open] .plus,.faq-item:not([open]) .minus{display:none}
+.faq-item p{margin:4px 8px 12px;font-size:var(--kit-text-sm);color:var(--ui-text-2);line-height:1.6}
+.ui-item:not([data-state="disabled"]) summary:hover{background:var(--ui-hover-bg)}
+.ui-item:not([data-state="disabled"]) summary:active{background:var(--ui-press-bg)}
+
+</style></head>
+<body style="margin:0;padding:16px;background:transparent"><div style="width:600px;max-width:100%">
+<!--
+  @name: FAQ Accordion
+  @kit: web
+  @width: 800
+  @height: 400
+  @tags: faq, accordion, questions, answers
+-->
+<div class="ui-item faq" data-component="FAQ Accordion" data-state="default" style="width:100%;box-sizing:border-box;padding:var(--kit-space-4);background:transparent;border:1px solid transparent;border-radius:var(--ui-radius-md);font-family:var(--kit-font);color:var(--ui-text)">
+<!-- Header -->
+<h2 style="margin:0 0 16px 0;font-size:24px;font-weight:var(--kit-font-bold);color:var(--kit-text);text-align:center">常见问题</h2>
+<!-- Accordion Items -->
+<div style="width:100%;max-width:720px;display:flex;flex-direction:column;"><details class="faq-item" open=""><summary><span>免费试用如何使用？</span><svg aria-hidden="true" class="minus" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="20"><line x1="5" x2="19" y1="12" y2="12"></line></svg><svg aria-hidden="true" class="plus" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="20"><line x1="12" x2="12" y1="5" y2="19"></line><line x1="5" x2="19" y1="12" y2="12"></line></svg></summary><p>你可以在 14 天内使用专业版的全部功能，无需绑定信用卡。试用结束后，可以选择适合团队的方案，或继续使用免费的基础版。</p></details><details class="faq-item"><summary><span>之后可以更换方案吗？</span><svg aria-hidden="true" class="minus" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="20"><line x1="5" x2="19" y1="12" y2="12"></line></svg><svg aria-hidden="true" class="plus" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="20"><line x1="12" x2="12" y1="5" y2="19"></line><line x1="5" x2="19" y1="12" y2="12"></line></svg></summary><p>可以。在账户设置的订阅页面中随时升级或调整方案，新的计费周期将按更新后的方案计算。</p></details><details class="faq-item"><summary><span>支持哪些付款方式？</span><svg aria-hidden="true" class="minus" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="20"><line x1="5" x2="19" y1="12" y2="12"></line></svg><svg aria-hidden="true" class="plus" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="20"><line x1="12" x2="12" y1="5" y2="19"></line><line x1="5" x2="19" y1="12" y2="12"></line></svg></summary><p>支持主流银行卡、支付宝和微信支付。企业客户也可以联系我们进行对公转账。</p></details><details class="faq-item"><summary><span>我的数据安全吗？</span><svg aria-hidden="true" class="minus" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="20"><line x1="5" x2="19" y1="12" y2="12"></line></svg><svg aria-hidden="true" class="plus" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="20"><line x1="12" x2="12" y1="5" y2="19"></line><line x1="5" x2="19" y1="12" y2="12"></line></svg></summary><p>数据在传输和存储过程中均会加密，管理员可以为团队成员分配不同的访问权限。</p></details></div>
+</div>
+</div><script>
+(()=>{
+ const root=document.querySelector('.ui-item');
+ const controls=[...root.querySelectorAll('button,input,select,textarea')];
+ function sync(){
+  const off=root.dataset.state==='disabled';
+  root.toggleAttribute('inert',off);
+  controls.forEach(c=>c.disabled=off);
+  if(off) root.setAttribute('aria-disabled','true'); else root.removeAttribute('aria-disabled');
+ }
+ new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-state']});
+ sync();
+ const rows=[...root.querySelectorAll('.select-row')];
+ const all=root.querySelector('.select-all');
+ if(all){
+  function update(){
+   const n=rows.filter(r=>r.checked).length;
+   rows.forEach(r=>{const tr=r.closest('tr');tr.classList.toggle('selected',r.checked);if(r.checked)tr.style.background='var(--kit-secondary)';else tr.style.removeProperty('background');});
+   all.checked=n===rows.length;all.indeterminate=n>0&&n<rows.length;
+   root.querySelector('.bulk > span').textContent='已选择 '+n+' 项';
+  }
+  all.addEventListener('change',()=>{rows.forEach(r=>r.checked=all.checked);update();});
+  rows.forEach(r=>r.addEventListener('change',update));
+  update();
+ }
+})();
+</script>
+</body></html>

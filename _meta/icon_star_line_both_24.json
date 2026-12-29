@@ -1,0 +1,39 @@
+{
+  "name": "icon_star_line_both_24",
+  "type": "icon",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "通用",
+    "营销",
+    "餐饮",
+    "电商"
+  ],
+  "color": "currentColor",
+  "source": "Lucide",
+  "source_url": "https://github.com/lucide-icons/lucide/blob/89204a69c8cfa63369fdf300cd89540144ec69be/icons/star.svg",
+  "license": "ISC",
+  "license_url": "https://github.com/lucide-icons/lucide/blob/89204a69c8cfa63369fdf300cd89540144ec69be/LICENSE",
+  "source_site": "https://lucide.dev",
+  "tags": [
+    "星标",
+    "评分",
+    "收藏",
+    "评价",
+    "star",
+    "rating",
+    "favorite"
+  ],
+  "file": "01-icons/line/icon_star_line_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "collected_at": "2026-12-29",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true
+  },
+  "notes": "2026-12-29 collect：补缺口 P1 Web 落地页客户评价评分图标（未选评分）。描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/star.svg。",
+  "stroke_width": 1.5
+}

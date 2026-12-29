@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>input filter-panel (web auto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>/* shared-base */
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+svg{flex:none;display:block;background:transparent}
+button,input,select{margin:0;font-family:var(--ui-font)}
+h3,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+[hidden]{display:none!important}
+.adm-grid{display:grid;grid-template-columns:repeat(2,720px);gap:24px;align-items:stretch}
+.adm-block{display:flex;flex-direction:column;gap:8px;min-width:0}
+.adm{width:720px;flex:1;display:flex;flex-direction:column;gap:16px;padding:20px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);color:var(--ui-text);font:400 14px/20px var(--ui-font)}
+.adm *{box-sizing:border-box}
+.adm-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.adm h3{font:700 18px/24px var(--ui-font);color:var(--ui-text)}
+.adm-sub{font:400 12px/16px var(--ui-font);color:var(--ui-text-3);margin-top:4px}
+.adm-badge{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:2px 8px;border:1px solid transparent;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--ui-text);font:500 12px/16px var(--ui-font)}
+.adm-ctl{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);color:var(--ui-text-2);font:500 14px/20px var(--ui-font);cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.adm-btn{min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px;white-space:nowrap}
+.adm-primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.adm-ctl[aria-pressed="true"].adm-selected{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl:hover:not(:disabled),.adm.is-hover .adm-ctl.is-target:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl:active:not(:disabled),.adm.is-press .adm-ctl.is-target:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-text);outline:var(--ui-stroke) solid var(--ui-primary);outline-offset:-1px}
+.adm:not(.is-disabled) .adm-primary:hover:not(:disabled),.adm.is-hover .adm-primary.is-target:not(:disabled){background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.adm:not(.is-disabled) .adm-primary:active:not(:disabled),.adm.is-press .adm-primary.is-target:not(:disabled){background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary);outline-color:var(--ui-primary)}
+.dark .adm:not(.is-disabled) .adm-ctl.adm-primary{color:var(--ui-bg)}
+.dark .adm.is-hover .adm-ctl.adm-primary.is-target,.dark .adm.is-press .adm-ctl.adm-primary.is-target,.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled){color:var(--ui-on-primary)}
+.dark .adm:not(.is-disabled) .rp-check[aria-checked="true"]:not(:disabled) .rp-box{color:var(--ui-bg)}
+.adm input::placeholder{color:var(--ui-text-3);opacity:1}
+.adm-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--ui-border);color:var(--ui-text-2);font:400 12px/16px var(--ui-font)}
+.adm-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.adm-dot{display:inline-block;width:8px;height:8px;border-radius:var(--ui-radius-full);flex:none;background:var(--ui-primary)}
+.adm table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);overflow:hidden}
+.adm th,.adm td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--ui-border);font:400 14px/20px var(--ui-font)}
+.adm th{background:var(--ui-surface);color:var(--ui-text-2);font-weight:500;font-size:12px;padding:6px 8px;white-space:nowrap}
+.adm tr:last-child td{border-bottom:0}
+.adm .adm-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.adm .adm-center{text-align:center}
+@media(max-width:1511px){.adm-grid{grid-template-columns:minmax(0,720px)}}
+@media(max-width:767px){.adm{width:100%}.adm table{min-width:600px}}
+/* component-css */
+.fp-search-wrap{position:relative;display:flex;align-items:center}
+.fp-search-wrap>svg{position:absolute;left:12px;color:var(--ui-text-3);pointer-events:none}
+.fp-fields{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:12px}
+.fp-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fp-field>label{font:500 12px/16px var(--ui-font);color:var(--ui-text-2)}
+.fp-input{width:100%;min-width:0;height:40px;padding:0 12px;font-weight:400;color:var(--ui-text)}
+.fp-search{padding-left:36px;cursor:text}
+.fp-select-wrap{position:relative}
+.fp-select{appearance:none;padding-right:32px;width:100%}
+.fp-select-wrap>svg{position:absolute;right:10px;top:12px;pointer-events:none;color:var(--ui-text-3)}
+.fp-time{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fp-time-label{font:500 12px/16px var(--ui-font);color:var(--ui-text-2);margin-right:4px}
+.fp-range-btn{min-height:32px;padding:4px 12px;font-size:12px}
+.fp-dates{display:inline-flex;align-items:center;gap:4px;margin-left:auto;color:var(--ui-text-3);font:400 12px/16px var(--ui-font);white-space:nowrap}
+.fp-chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:28px}
+.fp-chip{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:2px 8px;background:var(--ui-primary-soft);border-color:var(--ui-border);color:var(--ui-text);font-size:12px;line-height:16px}
+.fp-empty{color:var(--ui-text-3);font-size:12px}
+.adm.is-disabled .fp-time-label,.adm.is-disabled .fp-dates,.adm.is-disabled .fp-empty{color:var(--ui-disabled-fg)}
+/* shared-disabled */
+.adm select:disabled,.adm button:disabled,.adm input:disabled{opacity:1}
+.adm.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.adm.is-disabled .adm-ctl,.adm.is-disabled .adm-ctl:disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed;outline:none}
+.adm.is-disabled h3,.adm.is-disabled .adm-sub,.adm.is-disabled td,.adm.is-disabled th,.adm.is-disabled label,.adm.is-disabled .adm-foot,.adm.is-disabled .adm-foot *,.adm.is-disabled [class*="muted"],.adm.is-disabled .adm-content{color:var(--ui-disabled-fg)}
+.adm.is-disabled th,.adm.is-disabled .adm-badge,.adm.is-disabled .adm-inner{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.adm.is-disabled table,.adm.is-disabled td,.adm.is-disabled .adm-foot,.adm.is-disabled .adm-filter-field,.adm.is-disabled .adm-avatar{border-color:var(--ui-disabled-border)}
+.adm.is-disabled input::placeholder{color:var(--ui-disabled-fg)}
+.adm.is-disabled svg{color:var(--ui-disabled-fg)}
+.adm.is-disabled .adm-dot,.adm.is-disabled .adm-avatar{background:var(--ui-disabled-border);color:var(--ui-disabled-bg)}
+.adm.is-disabled [class*="-text"]{color:var(--ui-disabled-fg)}
+/* disabled-extra */</style></head>
+<body>
+<!-- 自创 Web 后台搜索筛选面板：纯透明 body，只用 --ui-* 令牌，无半透明阴影，亮暗两版与四态完整 -->
+<div class="board">
+<section class="theme">
+<div class="ttl">Light 亮色</div>
+<div class="adm-grid">
+<div class="adm-block"><span class="cap">Default 默认</span><div class="adm " data-state="default">
+<div class="adm-head"><div><h3>用户筛选</h3><p class="adm-sub">组合搜索条件，快速定位目标成员</p></div><span class="adm-badge fp-count">已选 4 项</span></div>
+<div class="fp-fields">
+<div class="fp-field"><label for="input-light-default-q">关键词</label><div class="fp-search-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="adm-ctl fp-input fp-search" id="input-light-default-q" name="keyword" type="search" placeholder="搜索姓名、邮箱或手机号" value="张"></div></div>
+<div class="fp-field"><label for="input-light-default-s">账号状态</label><div class="fp-select-wrap"><select class="adm-ctl fp-input fp-select" id="input-light-default-s" name="status"><option value="">全部状态</option><option value="正常" selected>正常</option><option value="待审核">待审核</option><option value="已停用">已停用</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+<div class="fp-field"><label for="input-light-default-r">用户角色</label><div class="fp-select-wrap"><select class="adm-ctl fp-input fp-select" id="input-light-default-r" name="role"><option value="">全部角色</option><option value="运营专员" selected>运营专员</option><option value="审核员">审核员</option><option value="超级管理员">超级管理员</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+</div>
+<div class="fp-time" role="group" aria-label="创建时间"><span class="fp-time-label">创建时间</span><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="today" aria-pressed="false">今天</button><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="7" aria-pressed="true">近 7 天</button><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="30" aria-pressed="false">近 30 天</button><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="90" aria-pressed="false">近 90 天</button><span class="fp-dates"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><span class="fp-date-text">12-23 至 12-29</span></span></div>
+<div class="fp-chips" aria-label="已选筛选条件">
+<button type="button" class="adm-ctl fp-chip" data-chip="keyword" aria-label="移除关键词筛选"><span>关键词：张</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<button type="button" class="adm-ctl fp-chip" data-chip="status" aria-label="移除状态筛选"><span>状态：正常</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<button type="button" class="adm-ctl fp-chip" data-chip="role" aria-label="移除角色筛选"><span>角色：运营专员</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<button type="button" class="adm-ctl fp-chip" data-chip="range" aria-label="移除时间筛选"><span>时间：近 7 天</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="adm-foot"><span class="fp-result" role="status">共 128 位成员，调整条件后查询</span><div class="adm-actions"><button type="button" class="adm-ctl adm-btn fp-reset">重置</button><button type="button" class="adm-ctl adm-btn adm-primary fp-query"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>查询</button></div></div>
+
+</div></div>
+<div class="adm-block"><span class="cap">Hover 悬停</span><div class="adm is-hover" data-state="hover">
+<div class="adm-head"><div><h3>用户筛选</h3><p class="adm-sub">组合搜索条件，快速定位目标成员</p></div><span class="adm-badge fp-count">已选 4 项</span></div>
+<div class="fp-fields">
+<div class="fp-field"><label for="input-light-hover-q">关键词</label><div class="fp-search-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="adm-ctl fp-input fp-search is-target" id="input-light-hover-q" name="keyword" type="search" placeholder="搜索姓名、邮箱或手机号" value="张"></div></div>
+<div class="fp-field"><label for="input-light-hover-s">账号状态</label><div class="fp-select-wrap"><select class="adm-ctl fp-input fp-select" id="input-light-hover-s" name="status"><option value="">全部状态</option><option value="正常" selected>正常</option><option value="待审核">待审核</option><option value="已停用">已停用</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+<div class="fp-field"><label for="input-light-hover-r">用户角色</label><div class="fp-select-wrap"><select class="adm-ctl fp-input fp-select" id="input-light-hover-r" name="role"><option value="">全部角色</option><option value="运营专员" selected>运营专员</option><option value="审核员">审核员</option><option value="超级管理员">超级管理员</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+</div>
+<div class="fp-time" role="group" aria-label="创建时间"><span class="fp-time-label">创建时间</span><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="today" aria-pressed="false">今天</button><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="7" aria-pressed="true">近 7 天</button><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="30" aria-pressed="false">近 30 天</button><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="90" aria-pressed="false">近 90 天</button><span class="fp-dates"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><span class="fp-date-text">12-23 至 12-29</span></span></div>
+<div class="fp-chips" aria-label="已选筛选条件">
+<button type="button" class="adm-ctl fp-chip" data-chip="keyword" aria-label="移除关键词筛选"><span>关键词：张</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<button type="button" class="adm-ctl fp-chip" data-chip="status" aria-label="移除状态筛选"><span>状态：正常</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<button type="button" class="adm-ctl fp-chip" data-chip="role" aria-label="移除角色筛选"><span>角色：运营专员</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<button type="button" class="adm-ctl fp-chip" data-chip="range" aria-label="移除时间筛选"><span>时间：近 7 天</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="adm-foot"><span class="fp-result" role="status">共 128 位成员，调整条件后查询</span><div class="adm-actions"><button type="button" class="adm-ctl adm-btn fp-reset">重置</button><button type="button" class="adm-ctl adm-btn adm-primary fp-query"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>查询</button></div></div>
+
+</div></div>
+<div class="adm-block"><span class="cap">Pressed 按下</span><div class="adm is-press" data-state="pressed">
+<div class="adm-head"><div><h3>用户筛选</h3><p class="adm-sub">组合搜索条件，快速定位目标成员</p></div><span class="adm-badge fp-count">已选 4 项</span></div>
+<div class="fp-fields">
+<div class="fp-field"><label for="input-light-press-q">关键词</label><div class="fp-search-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="adm-ctl fp-input fp-search" id="input-light-press-q" name="keyword" type="search" placeholder="搜索姓名、邮箱或手机号" value="张"></div></div>
+<div class="fp-field"><label for="input-light-press-s">账号状态</label><div class="fp-select-wrap"><select class="adm-ctl fp-input fp-select" id="input-light-press-s" name="status"><option value="">全部状态</option><option value="正常" selected>正常</option><option value="待审核">待审核</option><option value="已停用">已停用</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+<div class="fp-field"><label for="input-light-press-r">用户角色</label><div class="fp-select-wrap"><select class="adm-ctl fp-input fp-select" id="input-light-press-r" name="role"><option value="">全部角色</option><option value="运营专员" selected>运营专员</option><option value="审核员">审核员</option><option value="超级管理员">超级管理员</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+</div>
+<div class="fp-time" role="group" aria-label="创建时间"><span class="fp-time-label">创建时间</span><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="today" aria-pressed="false">今天</button><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="7" aria-pressed="true">近 7 天</button><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="30" aria-pressed="false">近 30 天</button><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="90" aria-pressed="false">近 90 天</button><span class="fp-dates"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><span class="fp-date-text">12-23 至 12-29</span></span></div>
+<div class="fp-chips" aria-label="已选筛选条件">
+<button type="button" class="adm-ctl fp-chip" data-chip="keyword" aria-label="移除关键词筛选"><span>关键词：张</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<button type="button" class="adm-ctl fp-chip" data-chip="status" aria-label="移除状态筛选"><span>状态：正常</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<button type="button" class="adm-ctl fp-chip" data-chip="role" aria-label="移除角色筛选"><span>角色：运营专员</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<button type="button" class="adm-ctl fp-chip" data-chip="range" aria-label="移除时间筛选"><span>时间：近 7 天</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="adm-foot"><span class="fp-result" role="status">正在查询…</span><div class="adm-actions"><button type="button" class="adm-ctl adm-btn fp-reset">重置</button><button type="button" class="adm-ctl adm-btn adm-primary fp-query is-target"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>查询</button></div></div>
+
+</div></div>
+<div class="adm-block"><span class="cap">Disabled 禁用</span><div class="adm is-disabled" data-state="disabled" aria-disabled="true">
+<div class="adm-head"><div><h3>用户筛选</h3><p class="adm-sub">组合搜索条件，快速定位目标成员</p></div><span class="adm-badge fp-count">已选 4 项</span></div>
+<div class="fp-fields">
+<div class="fp-field"><label for="input-light-disabled-q">关键词</label><div class="fp-search-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="adm-ctl fp-input fp-search" id="input-light-disabled-q" name="keyword" type="search" placeholder="搜索姓名、邮箱或手机号" value="张" disabled></div></div>
+<div class="fp-field"><label for="input-light-disabled-s">账号状态</label><div class="fp-select-wrap"><select class="adm-ctl fp-input fp-select" id="input-light-disabled-s" name="status" disabled><option value="">全部状态</option><option value="正常" selected>正常</option><option value="待审核">待审核</option><option value="已停用">已停用</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+<div class="fp-field"><label for="input-light-disabled-r">用户角色</label><div class="fp-select-wrap"><select class="adm-ctl fp-input fp-select" id="input-light-disabled-r" name="role" disabled><option value="">全部角色</option><option value="运营专员" selected>运营专员</option><option value="审核员">审核员</option><option value="超级管理员">超级管理员</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+</div>
+<div class="fp-time" role="group" aria-label="创建时间"><span class="fp-time-label">创建时间</span><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="today" aria-pressed="false" disabled>今天</button><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="7" aria-pressed="true" disabled>近 7 天</button><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="30" aria-pressed="false" disabled>近 30 天</button><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="90" aria-pressed="false" disabled>近 90 天</button><span class="fp-dates"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><span class="fp-date-text">12-23 至 12-29</span></span></div>
+<div class="fp-chips" aria-label="已选筛选条件">
+<button type="button" class="adm-ctl fp-chip" data-chip="keyword" aria-label="移除关键词筛选" disabled><span>关键词：张</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<button type="button" class="adm-ctl fp-chip" data-chip="status" aria-label="移除状态筛选" disabled><span>状态：正常</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<button type="button" class="adm-ctl fp-chip" data-chip="role" aria-label="移除角色筛选" disabled><span>角色：运营专员</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<button type="button" class="adm-ctl fp-chip" data-chip="range" aria-label="移除时间筛选" disabled><span>时间：近 7 天</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="adm-foot"><span class="fp-result" role="status">已禁用筛选功能</span><div class="adm-actions"><button type="button" class="adm-ctl adm-btn fp-reset" disabled>重置</button><button type="button" class="adm-ctl adm-btn adm-primary fp-query" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>查询</button></div></div>
+
+</div></div>
+</div>
+</section>
+<section class="theme dark">
+<div class="ttl">Dark 暗色</div>
+<div class="adm-grid">
+<div class="adm-block"><span class="cap">Default 默认</span><div class="adm " data-state="default">
+<div class="adm-head"><div><h3>用户筛选</h3><p class="adm-sub">组合搜索条件，快速定位目标成员</p></div><span class="adm-badge fp-count">已选 4 项</span></div>
+<div class="fp-fields">
+<div class="fp-field"><label for="input-dark-default-q">关键词</label><div class="fp-search-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="adm-ctl fp-input fp-search" id="input-dark-default-q" name="keyword" type="search" placeholder="搜索姓名、邮箱或手机号" value="张"></div></div>
+<div class="fp-field"><label for="input-dark-default-s">账号状态</label><div class="fp-select-wrap"><select class="adm-ctl fp-input fp-select" id="input-dark-default-s" name="status"><option value="">全部状态</option><option value="正常" selected>正常</option><option value="待审核">待审核</option><option value="已停用">已停用</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+<div class="fp-field"><label for="input-dark-default-r">用户角色</label><div class="fp-select-wrap"><select class="adm-ctl fp-input fp-select" id="input-dark-default-r" name="role"><option value="">全部角色</option><option value="运营专员" selected>运营专员</option><option value="审核员">审核员</option><option value="超级管理员">超级管理员</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+</div>
+<div class="fp-time" role="group" aria-label="创建时间"><span class="fp-time-label">创建时间</span><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="today" aria-pressed="false">今天</button><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="7" aria-pressed="true">近 7 天</button><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="30" aria-pressed="false">近 30 天</button><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="90" aria-pressed="false">近 90 天</button><span class="fp-dates"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><span class="fp-date-text">12-23 至 12-29</span></span></div>
+<div class="fp-chips" aria-label="已选筛选条件">
+<button type="button" class="adm-ctl fp-chip" data-chip="keyword" aria-label="移除关键词筛选"><span>关键词：张</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<button type="button" class="adm-ctl fp-chip" data-chip="status" aria-label="移除状态筛选"><span>状态：正常</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<button type="button" class="adm-ctl fp-chip" data-chip="role" aria-label="移除角色筛选"><span>角色：运营专员</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<button type="button" class="adm-ctl fp-chip" data-chip="range" aria-label="移除时间筛选"><span>时间：近 7 天</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="adm-foot"><span class="fp-result" role="status">共 128 位成员，调整条件后查询</span><div class="adm-actions"><button type="button" class="adm-ctl adm-btn fp-reset">重置</button><button type="button" class="adm-ctl adm-btn adm-primary fp-query"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>查询</button></div></div>
+
+</div></div>
+<div class="adm-block"><span class="cap">Hover 悬停</span><div class="adm is-hover" data-state="hover">
+<div class="adm-head"><div><h3>用户筛选</h3><p class="adm-sub">组合搜索条件，快速定位目标成员</p></div><span class="adm-badge fp-count">已选 4 项</span></div>
+<div class="fp-fields">
+<div class="fp-field"><label for="input-dark-hover-q">关键词</label><div class="fp-search-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="adm-ctl fp-input fp-search is-target" id="input-dark-hover-q" name="keyword" type="search" placeholder="搜索姓名、邮箱或手机号" value="张"></div></div>
+<div class="fp-field"><label for="input-dark-hover-s">账号状态</label><div class="fp-select-wrap"><select class="adm-ctl fp-input fp-select" id="input-dark-hover-s" name="status"><option value="">全部状态</option><option value="正常" selected>正常</option><option value="待审核">待审核</option><option value="已停用">已停用</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+<div class="fp-field"><label for="input-dark-hover-r">用户角色</label><div class="fp-select-wrap"><select class="adm-ctl fp-input fp-select" id="input-dark-hover-r" name="role"><option value="">全部角色</option><option value="运营专员" selected>运营专员</option><option value="审核员">审核员</option><option value="超级管理员">超级管理员</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+</div>
+<div class="fp-time" role="group" aria-label="创建时间"><span class="fp-time-label">创建时间</span><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="today" aria-pressed="false">今天</button><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="7" aria-pressed="true">近 7 天</button><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="30" aria-pressed="false">近 30 天</button><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="90" aria-pressed="false">近 90 天</button><span class="fp-dates"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><span class="fp-date-text">12-23 至 12-29</span></span></div>
+<div class="fp-chips" aria-label="已选筛选条件">
+<button type="button" class="adm-ctl fp-chip" data-chip="keyword" aria-label="移除关键词筛选"><span>关键词：张</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<button type="button" class="adm-ctl fp-chip" data-chip="status" aria-label="移除状态筛选"><span>状态：正常</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<button type="button" class="adm-ctl fp-chip" data-chip="role" aria-label="移除角色筛选"><span>角色：运营专员</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<button type="button" class="adm-ctl fp-chip" data-chip="range" aria-label="移除时间筛选"><span>时间：近 7 天</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="adm-foot"><span class="fp-result" role="status">共 128 位成员，调整条件后查询</span><div class="adm-actions"><button type="button" class="adm-ctl adm-btn fp-reset">重置</button><button type="button" class="adm-ctl adm-btn adm-primary fp-query"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>查询</button></div></div>
+
+</div></div>
+<div class="adm-block"><span class="cap">Pressed 按下</span><div class="adm is-press" data-state="pressed">
+<div class="adm-head"><div><h3>用户筛选</h3><p class="adm-sub">组合搜索条件，快速定位目标成员</p></div><span class="adm-badge fp-count">已选 4 项</span></div>
+<div class="fp-fields">
+<div class="fp-field"><label for="input-dark-press-q">关键词</label><div class="fp-search-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="adm-ctl fp-input fp-search" id="input-dark-press-q" name="keyword" type="search" placeholder="搜索姓名、邮箱或手机号" value="张"></div></div>
+<div class="fp-field"><label for="input-dark-press-s">账号状态</label><div class="fp-select-wrap"><select class="adm-ctl fp-input fp-select" id="input-dark-press-s" name="status"><option value="">全部状态</option><option value="正常" selected>正常</option><option value="待审核">待审核</option><option value="已停用">已停用</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+<div class="fp-field"><label for="input-dark-press-r">用户角色</label><div class="fp-select-wrap"><select class="adm-ctl fp-input fp-select" id="input-dark-press-r" name="role"><option value="">全部角色</option><option value="运营专员" selected>运营专员</option><option value="审核员">审核员</option><option value="超级管理员">超级管理员</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+</div>
+<div class="fp-time" role="group" aria-label="创建时间"><span class="fp-time-label">创建时间</span><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="today" aria-pressed="false">今天</button><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="7" aria-pressed="true">近 7 天</button><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="30" aria-pressed="false">近 30 天</button><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="90" aria-pressed="false">近 90 天</button><span class="fp-dates"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><span class="fp-date-text">12-23 至 12-29</span></span></div>
+<div class="fp-chips" aria-label="已选筛选条件">
+<button type="button" class="adm-ctl fp-chip" data-chip="keyword" aria-label="移除关键词筛选"><span>关键词：张</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<button type="button" class="adm-ctl fp-chip" data-chip="status" aria-label="移除状态筛选"><span>状态：正常</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<button type="button" class="adm-ctl fp-chip" data-chip="role" aria-label="移除角色筛选"><span>角色：运营专员</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<button type="button" class="adm-ctl fp-chip" data-chip="range" aria-label="移除时间筛选"><span>时间：近 7 天</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="adm-foot"><span class="fp-result" role="status">正在查询…</span><div class="adm-actions"><button type="button" class="adm-ctl adm-btn fp-reset">重置</button><button type="button" class="adm-ctl adm-btn adm-primary fp-query is-target"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>查询</button></div></div>
+
+</div></div>
+<div class="adm-block"><span class="cap">Disabled 禁用</span><div class="adm is-disabled" data-state="disabled" aria-disabled="true">
+<div class="adm-head"><div><h3>用户筛选</h3><p class="adm-sub">组合搜索条件，快速定位目标成员</p></div><span class="adm-badge fp-count">已选 4 项</span></div>
+<div class="fp-fields">
+<div class="fp-field"><label for="input-dark-disabled-q">关键词</label><div class="fp-search-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="adm-ctl fp-input fp-search" id="input-dark-disabled-q" name="keyword" type="search" placeholder="搜索姓名、邮箱或手机号" value="张" disabled></div></div>
+<div class="fp-field"><label for="input-dark-disabled-s">账号状态</label><div class="fp-select-wrap"><select class="adm-ctl fp-input fp-select" id="input-dark-disabled-s" name="status" disabled><option value="">全部状态</option><option value="正常" selected>正常</option><option value="待审核">待审核</option><option value="已停用">已停用</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+<div class="fp-field"><label for="input-dark-disabled-r">用户角色</label><div class="fp-select-wrap"><select class="adm-ctl fp-input fp-select" id="input-dark-disabled-r" name="role" disabled><option value="">全部角色</option><option value="运营专员" selected>运营专员</option><option value="审核员">审核员</option><option value="超级管理员">超级管理员</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div>
+</div>
+<div class="fp-time" role="group" aria-label="创建时间"><span class="fp-time-label">创建时间</span><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="today" aria-pressed="false" disabled>今天</button><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="7" aria-pressed="true" disabled>近 7 天</button><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="30" aria-pressed="false" disabled>近 30 天</button><button type="button" class="adm-ctl adm-btn fp-range-btn adm-selected" data-range="90" aria-pressed="false" disabled>近 90 天</button><span class="fp-dates"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><span class="fp-date-text">12-23 至 12-29</span></span></div>
+<div class="fp-chips" aria-label="已选筛选条件">
+<button type="button" class="adm-ctl fp-chip" data-chip="keyword" aria-label="移除关键词筛选" disabled><span>关键词：张</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<button type="button" class="adm-ctl fp-chip" data-chip="status" aria-label="移除状态筛选" disabled><span>状态：正常</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<button type="button" class="adm-ctl fp-chip" data-chip="role" aria-label="移除角色筛选" disabled><span>角色：运营专员</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<button type="button" class="adm-ctl fp-chip" data-chip="range" aria-label="移除时间筛选" disabled><span>时间：近 7 天</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="adm-foot"><span class="fp-result" role="status">已禁用筛选功能</span><div class="adm-actions"><button type="button" class="adm-ctl adm-btn fp-reset" disabled>重置</button><button type="button" class="adm-ctl adm-btn adm-primary fp-query" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>查询</button></div></div>
+
+</div></div>
+</div>
+</section>
+</div>
+<script>
+document.querySelectorAll('.adm').forEach(root=>{
+
+const q=root.querySelector('[name=keyword]'), st=root.querySelector('[name=status]'), role=root.querySelector('[name=role]');
+const filters={keyword:'张',status:'正常',role:'运营专员',range:'7'};
+const labels={keyword:'关键词',status:'状态',role:'角色',range:'时间'};
+const ranges={'today':['今天','12-29'], '7':['近 7 天','12-23 至 12-29'],'30':['近 30 天','11-30 至 12-29'],'90':['近 90 天','10-01 至 12-29']};
+const chips=root.querySelector('.fp-chips');
+function sync(){
+ if(root.inert||root.classList.contains('is-disabled'))return;
+ q.value=filters.keyword;st.value=filters.status;role.value=filters.role;
+ chips.replaceChildren();
+ let count=0;
+ Object.keys(filters).forEach(k=>{
+  if(!filters[k])return;count++;
+  const b=document.createElement('button');b.type='button';b.className='adm-ctl fp-chip';b.dataset.chip=k;
+  const text=labels[k]+'：'+(k==='range'?ranges[filters[k]][0]:filters[k]);
+  const sp=document.createElement('span');sp.textContent=text;b.append(sp);
+  b.insertAdjacentHTML('beforeend','<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>');
+  b.setAttribute('aria-label','移除'+text);chips.append(b);
+ });
+ if(!count){const e=document.createElement('span');e.className='fp-empty';e.textContent='暂无筛选条件';chips.append(e);}
+ root.querySelector('.fp-count').textContent='已选 '+count+' 项';
+ root.querySelectorAll('[data-range]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.range===filters.range)));
+ root.querySelector('.fp-date-text').textContent=filters.range?ranges[filters.range][1]:'不限时间';
+}
+q.addEventListener('input',()=>{
+ filters.keyword=q.value;
+ // Preserve cursor while typing.
+ const pos=q.selectionStart;sync();q.focus();try{q.setSelectionRange(pos,pos);}catch(e){}
+});
+st.addEventListener('change',()=>{filters.status=st.value;sync();});
+role.addEventListener('change',()=>{filters.role=role.value;sync();});
+root.addEventListener('click',e=>{
+ const r=e.target.closest('[data-range]');if(r){filters.range=r.dataset.range;sync();}
+ const chip=e.target.closest('[data-chip]');if(chip){filters[chip.dataset.chip]='';sync();}
+ const result=root.querySelector('.fp-result');
+ if(e.target.closest('.fp-reset')){Object.keys(filters).forEach(k=>filters[k]='');sync();result.textContent='已重置全部筛选条件';}
+ if(e.target.closest('.fp-query'))query();
+});
+function query(){
+ if(root.classList.contains('is-disabled'))return;
+ const n=Object.values(filters).filter(Boolean).length;
+ root.querySelector('.fp-result').textContent='已提交查询（'+n+' 项筛选条件）';
+ root.dispatchEvent(new CustomEvent('ui-filter-query',{bubbles:true,detail:{...filters}}));
+}
+q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();query();}});
+
+});
+</script>
+</body></html>

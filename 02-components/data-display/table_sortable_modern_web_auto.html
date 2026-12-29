@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>table sortable (web auto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>/* shared-base */
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+svg{flex:none;display:block;background:transparent}
+button,input,select{margin:0;font-family:var(--ui-font)}
+h3,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+[hidden]{display:none!important}
+.adm-grid{display:grid;grid-template-columns:repeat(2,720px);gap:24px;align-items:stretch}
+.adm-block{display:flex;flex-direction:column;gap:8px;min-width:0}
+.adm{width:720px;flex:1;display:flex;flex-direction:column;gap:16px;padding:20px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);color:var(--ui-text);font:400 14px/20px var(--ui-font)}
+.adm *{box-sizing:border-box}
+.adm-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.adm h3{font:700 18px/24px var(--ui-font);color:var(--ui-text)}
+.adm-sub{font:400 12px/16px var(--ui-font);color:var(--ui-text-3);margin-top:4px}
+.adm-badge{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:2px 8px;border:1px solid transparent;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--ui-text);font:500 12px/16px var(--ui-font)}
+.adm-ctl{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);color:var(--ui-text-2);font:500 14px/20px var(--ui-font);cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.adm-btn{min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px;white-space:nowrap}
+.adm-primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.adm-ctl[aria-pressed="true"].adm-selected{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl:hover:not(:disabled),.adm.is-hover .adm-ctl.is-target:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl:active:not(:disabled),.adm.is-press .adm-ctl.is-target:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-text);outline:var(--ui-stroke) solid var(--ui-primary);outline-offset:-1px}
+.adm:not(.is-disabled) .adm-primary:hover:not(:disabled),.adm.is-hover .adm-primary.is-target:not(:disabled){background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.adm:not(.is-disabled) .adm-primary:active:not(:disabled),.adm.is-press .adm-primary.is-target:not(:disabled){background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary);outline-color:var(--ui-primary)}
+.dark .adm:not(.is-disabled) .adm-ctl.adm-primary{color:var(--ui-bg)}
+.dark .adm.is-hover .adm-ctl.adm-primary.is-target,.dark .adm.is-press .adm-ctl.adm-primary.is-target,.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled){color:var(--ui-on-primary)}
+.dark .adm:not(.is-disabled) .rp-check[aria-checked="true"]:not(:disabled) .rp-box{color:var(--ui-bg)}
+.adm input::placeholder{color:var(--ui-text-3);opacity:1}
+.adm-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--ui-border);color:var(--ui-text-2);font:400 12px/16px var(--ui-font)}
+.adm-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.adm-dot{display:inline-block;width:8px;height:8px;border-radius:var(--ui-radius-full);flex:none;background:var(--ui-primary)}
+.adm table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);overflow:hidden}
+.adm th,.adm td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--ui-border);font:400 14px/20px var(--ui-font)}
+.adm th{background:var(--ui-surface);color:var(--ui-text-2);font-weight:500;font-size:12px;padding:6px 8px;white-space:nowrap}
+.adm tr:last-child td{border-bottom:0}
+.adm .adm-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.adm .adm-center{text-align:center}
+@media(max-width:1511px){.adm-grid{grid-template-columns:minmax(0,720px)}}
+@media(max-width:767px){.adm{width:100%}.adm table{min-width:600px}}
+/* component-css */.dark .adm:not(.is-disabled) .ts-action.ts-delete{color:var(--ui-text);border-color:var(--ui-danger)}
+
+.adm .ts-dot-success{background:var(--ui-success)}
+.adm .ts-dot-warning{background:var(--ui-warning)}
+.adm .ts-dot-danger{background:var(--ui-danger)}
+
+.ts-sort{display:inline-flex;align-items:center;justify-content:flex-start;gap:4px;padding:4px 6px;border:1px solid transparent;background:transparent;font:500 12px/16px var(--ui-font);color:var(--ui-text-2);white-space:nowrap}
+.ts-sort[data-direction="ascending"],.ts-sort[data-direction="descending"]{color:var(--ui-primary);font-weight:700}
+.adm-num .ts-sort{justify-content:flex-end}
+.adm .ts-table td{height:52px;padding:6px 12px}
+.ts-user{display:flex;align-items:center;gap:10px}
+.adm-avatar{width:32px;height:32px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid var(--ui-border);border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--ui-text);font:500 12px/16px var(--ui-font)}
+.ts-name{font:500 14px/20px var(--ui-font);color:var(--ui-text)}
+.ts-id{font:400 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.ts-status{background:var(--ui-surface);border-color:var(--ui-border)}
+.ts-row-actions{display:flex;justify-content:center;gap:4px}
+.ts-action{padding:4px 8px;min-height:28px;font-size:12px;line-height:16px;background:transparent;border-color:transparent;color:var(--ui-primary)}
+.adm .ts-action.ts-delete{color:var(--ui-danger)}
+.adm:not(.is-disabled) .ts-delete:hover:not(:disabled){border-color:var(--ui-danger);color:var(--ui-danger)}
+.adm:not(.is-disabled) tbody tr:hover td{background:var(--ui-hover-bg)}
+.adm:not(.is-disabled) tbody tr:active td{background:var(--ui-press-bg)}
+.adm.is-hover tr.is-row-target td{background:var(--ui-hover-bg)}
+.adm.is-press tr.is-row-target td{background:var(--ui-press-bg)}
+.ts-legend{display:flex;gap:12px;align-items:center;white-space:nowrap}
+.ts-legend span{display:inline-flex;align-items:center;gap:4px}
+.adm.is-disabled .ts-name,.adm.is-disabled .ts-id{color:var(--ui-disabled-fg)}
+/* shared-disabled */
+.adm select:disabled,.adm button:disabled,.adm input:disabled{opacity:1}
+.adm.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.adm.is-disabled .adm-ctl,.adm.is-disabled .adm-ctl:disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed;outline:none}
+.adm.is-disabled h3,.adm.is-disabled .adm-sub,.adm.is-disabled td,.adm.is-disabled th,.adm.is-disabled label,.adm.is-disabled .adm-foot,.adm.is-disabled .adm-foot *,.adm.is-disabled [class*="muted"],.adm.is-disabled .adm-content{color:var(--ui-disabled-fg)}
+.adm.is-disabled th,.adm.is-disabled .adm-badge,.adm.is-disabled .adm-inner{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.adm.is-disabled table,.adm.is-disabled td,.adm.is-disabled .adm-foot,.adm.is-disabled .adm-filter-field,.adm.is-disabled .adm-avatar{border-color:var(--ui-disabled-border)}
+.adm.is-disabled input::placeholder{color:var(--ui-disabled-fg)}
+.adm.is-disabled svg{color:var(--ui-disabled-fg)}
+.adm.is-disabled .adm-dot,.adm.is-disabled .adm-avatar{background:var(--ui-disabled-border);color:var(--ui-disabled-bg)}
+.adm.is-disabled [class*="-text"]{color:var(--ui-disabled-fg)}
+/* disabled-extra */.adm.is-disabled .adm-dot{background:var(--ui-disabled-fg)}
+</style></head>
+<body>
+<!-- 自创 Web 后台可排序数据表格：纯透明 body，只用 --ui-* 令牌，无半透明阴影，亮暗两版与四态完整 -->
+<div class="board">
+<section class="theme">
+<div class="ttl">Light 亮色</div>
+<div class="adm-grid">
+<div class="adm-block"><span class="cap">Default 默认</span><div class="adm " data-state="default">
+<div class="adm-head"><div><h3>客户订单统计</h3><p class="adm-sub">点击表头切换排序方式</p></div><span class="adm-badge">共 4 条记录</span></div>
+<table class="ts-table"><colgroup><col style="width:24%"><col style="width:15%"><col style="width:13%"><col style="width:23%"><col style="width:25%"></colgroup>
+<thead><tr><th scope="col" class="" aria-sort="none"><button type="button" class="adm-ctl ts-sort" data-sort="name" data-direction="none">成员<span class="ts-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9 4-4 4 4m-8 6 4 4 4-4"/></svg></span></button></th><th scope="col" class="">状态</th><th scope="col" class="adm-num" aria-sort="none"><button type="button" class="adm-ctl ts-sort" data-sort="orders" data-direction="none">订单数<span class="ts-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9 4-4 4 4m-8 6 4 4 4-4"/></svg></span></button></th><th scope="col" class="adm-num" aria-sort="descending"><button type="button" class="adm-ctl ts-sort" data-sort="amount" data-direction="descending">消费金额<span class="ts-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></span></button></th><th scope="col" class="adm-center">操作</th></tr></thead><tbody><tr class="" data-name="李娜" data-orders="58" data-amount="24980">
+<td><div class="ts-user"><span class="adm-avatar">李</span><div><div class="ts-name">李娜</div><div class="ts-id">U1003</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-success"></span>正常</span></td>
+<td class="adm-num">58</td><td class="adm-num">¥ 24,980.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看李娜">查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑李娜">编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除李娜">删除</button></div></td></tr><tr class="" data-name="安然" data-orders="36" data-amount="12860">
+<td><div class="ts-user"><span class="adm-avatar">安</span><div><div class="ts-name">安然</div><div class="ts-id">U1001</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-success"></span>正常</span></td>
+<td class="adm-num">36</td><td class="adm-num">¥ 12,860.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看安然">查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑安然">编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除安然">删除</button></div></td></tr><tr class="" data-name="陈晨" data-orders="12" data-amount="4320">
+<td><div class="ts-user"><span class="adm-avatar">陈</span><div><div class="ts-name">陈晨</div><div class="ts-id">U1002</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-warning"></span>待审核</span></td>
+<td class="adm-num">12</td><td class="adm-num">¥ 4,320.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看陈晨">查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑陈晨">编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除陈晨">删除</button></div></td></tr><tr class="" data-name="王强" data-orders="8" data-amount="1860">
+<td><div class="ts-user"><span class="adm-avatar">王</span><div><div class="ts-name">王强</div><div class="ts-id">U1004</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-danger"></span>已停用</span></td>
+<td class="adm-num">8</td><td class="adm-num">¥ 1,860.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看王强">查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑王强">编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除王强">删除</button></div></td></tr></tbody></table>
+<div class="adm-foot"><span class="ts-message" role="status">按消费金额降序排列</span><div class="ts-legend"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>升序</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>降序</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9 4-4 4 4m-8 6 4 4 4-4"/></svg>未排序</span></div></div>
+
+</div></div>
+<div class="adm-block"><span class="cap">Hover 悬停</span><div class="adm is-hover" data-state="hover">
+<div class="adm-head"><div><h3>客户订单统计</h3><p class="adm-sub">点击表头切换排序方式</p></div><span class="adm-badge">共 4 条记录</span></div>
+<table class="ts-table"><colgroup><col style="width:24%"><col style="width:15%"><col style="width:13%"><col style="width:23%"><col style="width:25%"></colgroup>
+<thead><tr><th scope="col" class="" aria-sort="none"><button type="button" class="adm-ctl ts-sort" data-sort="name" data-direction="none">成员<span class="ts-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9 4-4 4 4m-8 6 4 4 4-4"/></svg></span></button></th><th scope="col" class="">状态</th><th scope="col" class="adm-num" aria-sort="ascending"><button type="button" class="adm-ctl ts-sort is-target" data-sort="orders" data-direction="ascending">订单数<span class="ts-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></span></button></th><th scope="col" class="adm-num" aria-sort="none"><button type="button" class="adm-ctl ts-sort" data-sort="amount" data-direction="none">消费金额<span class="ts-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9 4-4 4 4m-8 6 4 4 4-4"/></svg></span></button></th><th scope="col" class="adm-center">操作</th></tr></thead><tbody><tr class="is-row-target" data-name="王强" data-orders="8" data-amount="1860">
+<td><div class="ts-user"><span class="adm-avatar">王</span><div><div class="ts-name">王强</div><div class="ts-id">U1004</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-danger"></span>已停用</span></td>
+<td class="adm-num">8</td><td class="adm-num">¥ 1,860.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看王强">查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑王强">编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除王强">删除</button></div></td></tr><tr class="" data-name="陈晨" data-orders="12" data-amount="4320">
+<td><div class="ts-user"><span class="adm-avatar">陈</span><div><div class="ts-name">陈晨</div><div class="ts-id">U1002</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-warning"></span>待审核</span></td>
+<td class="adm-num">12</td><td class="adm-num">¥ 4,320.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看陈晨">查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑陈晨">编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除陈晨">删除</button></div></td></tr><tr class="" data-name="安然" data-orders="36" data-amount="12860">
+<td><div class="ts-user"><span class="adm-avatar">安</span><div><div class="ts-name">安然</div><div class="ts-id">U1001</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-success"></span>正常</span></td>
+<td class="adm-num">36</td><td class="adm-num">¥ 12,860.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看安然">查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑安然">编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除安然">删除</button></div></td></tr><tr class="" data-name="李娜" data-orders="58" data-amount="24980">
+<td><div class="ts-user"><span class="adm-avatar">李</span><div><div class="ts-name">李娜</div><div class="ts-id">U1003</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-success"></span>正常</span></td>
+<td class="adm-num">58</td><td class="adm-num">¥ 24,980.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看李娜">查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑李娜">编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除李娜">删除</button></div></td></tr></tbody></table>
+<div class="adm-foot"><span class="ts-message" role="status">按订单数升序排列</span><div class="ts-legend"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>升序</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>降序</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9 4-4 4 4m-8 6 4 4 4-4"/></svg>未排序</span></div></div>
+
+</div></div>
+<div class="adm-block"><span class="cap">Pressed 按下</span><div class="adm is-press" data-state="pressed">
+<div class="adm-head"><div><h3>客户订单统计</h3><p class="adm-sub">点击表头切换排序方式</p></div><span class="adm-badge">共 4 条记录</span></div>
+<table class="ts-table"><colgroup><col style="width:24%"><col style="width:15%"><col style="width:13%"><col style="width:23%"><col style="width:25%"></colgroup>
+<thead><tr><th scope="col" class="" aria-sort="none"><button type="button" class="adm-ctl ts-sort" data-sort="name" data-direction="none">成员<span class="ts-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9 4-4 4 4m-8 6 4 4 4-4"/></svg></span></button></th><th scope="col" class="">状态</th><th scope="col" class="adm-num" aria-sort="ascending"><button type="button" class="adm-ctl ts-sort" data-sort="orders" data-direction="ascending">订单数<span class="ts-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></span></button></th><th scope="col" class="adm-num" aria-sort="none"><button type="button" class="adm-ctl ts-sort" data-sort="amount" data-direction="none">消费金额<span class="ts-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9 4-4 4 4m-8 6 4 4 4-4"/></svg></span></button></th><th scope="col" class="adm-center">操作</th></tr></thead><tbody><tr class="is-row-target" data-name="王强" data-orders="8" data-amount="1860">
+<td><div class="ts-user"><span class="adm-avatar">王</span><div><div class="ts-name">王强</div><div class="ts-id">U1004</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-danger"></span>已停用</span></td>
+<td class="adm-num">8</td><td class="adm-num">¥ 1,860.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action is-target" data-action="查看" aria-label="查看王强">查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑王强">编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除王强">删除</button></div></td></tr><tr class="" data-name="陈晨" data-orders="12" data-amount="4320">
+<td><div class="ts-user"><span class="adm-avatar">陈</span><div><div class="ts-name">陈晨</div><div class="ts-id">U1002</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-warning"></span>待审核</span></td>
+<td class="adm-num">12</td><td class="adm-num">¥ 4,320.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看陈晨">查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑陈晨">编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除陈晨">删除</button></div></td></tr><tr class="" data-name="安然" data-orders="36" data-amount="12860">
+<td><div class="ts-user"><span class="adm-avatar">安</span><div><div class="ts-name">安然</div><div class="ts-id">U1001</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-success"></span>正常</span></td>
+<td class="adm-num">36</td><td class="adm-num">¥ 12,860.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看安然">查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑安然">编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除安然">删除</button></div></td></tr><tr class="" data-name="李娜" data-orders="58" data-amount="24980">
+<td><div class="ts-user"><span class="adm-avatar">李</span><div><div class="ts-name">李娜</div><div class="ts-id">U1003</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-success"></span>正常</span></td>
+<td class="adm-num">58</td><td class="adm-num">¥ 24,980.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看李娜">查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑李娜">编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除李娜">删除</button></div></td></tr></tbody></table>
+<div class="adm-foot"><span class="ts-message" role="status">按订单数升序排列</span><div class="ts-legend"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>升序</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>降序</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9 4-4 4 4m-8 6 4 4 4-4"/></svg>未排序</span></div></div>
+
+</div></div>
+<div class="adm-block"><span class="cap">Disabled 禁用</span><div class="adm is-disabled" data-state="disabled" aria-disabled="true">
+<div class="adm-head"><div><h3>客户订单统计</h3><p class="adm-sub">点击表头切换排序方式</p></div><span class="adm-badge">共 4 条记录</span></div>
+<table class="ts-table"><colgroup><col style="width:24%"><col style="width:15%"><col style="width:13%"><col style="width:23%"><col style="width:25%"></colgroup>
+<thead><tr><th scope="col" class="" aria-sort="none"><button type="button" class="adm-ctl ts-sort" data-sort="name" data-direction="none" disabled>成员<span class="ts-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9 4-4 4 4m-8 6 4 4 4-4"/></svg></span></button></th><th scope="col" class="">状态</th><th scope="col" class="adm-num" aria-sort="none"><button type="button" class="adm-ctl ts-sort" data-sort="orders" data-direction="none" disabled>订单数<span class="ts-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9 4-4 4 4m-8 6 4 4 4-4"/></svg></span></button></th><th scope="col" class="adm-num" aria-sort="descending"><button type="button" class="adm-ctl ts-sort" data-sort="amount" data-direction="descending" disabled>消费金额<span class="ts-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></span></button></th><th scope="col" class="adm-center">操作</th></tr></thead><tbody><tr class="" data-name="李娜" data-orders="58" data-amount="24980">
+<td><div class="ts-user"><span class="adm-avatar">李</span><div><div class="ts-name">李娜</div><div class="ts-id">U1003</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-success"></span>正常</span></td>
+<td class="adm-num">58</td><td class="adm-num">¥ 24,980.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看李娜" disabled>查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑李娜" disabled>编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除李娜" disabled>删除</button></div></td></tr><tr class="" data-name="安然" data-orders="36" data-amount="12860">
+<td><div class="ts-user"><span class="adm-avatar">安</span><div><div class="ts-name">安然</div><div class="ts-id">U1001</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-success"></span>正常</span></td>
+<td class="adm-num">36</td><td class="adm-num">¥ 12,860.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看安然" disabled>查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑安然" disabled>编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除安然" disabled>删除</button></div></td></tr><tr class="" data-name="陈晨" data-orders="12" data-amount="4320">
+<td><div class="ts-user"><span class="adm-avatar">陈</span><div><div class="ts-name">陈晨</div><div class="ts-id">U1002</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-warning"></span>待审核</span></td>
+<td class="adm-num">12</td><td class="adm-num">¥ 4,320.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看陈晨" disabled>查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑陈晨" disabled>编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除陈晨" disabled>删除</button></div></td></tr><tr class="" data-name="王强" data-orders="8" data-amount="1860">
+<td><div class="ts-user"><span class="adm-avatar">王</span><div><div class="ts-name">王强</div><div class="ts-id">U1004</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-danger"></span>已停用</span></td>
+<td class="adm-num">8</td><td class="adm-num">¥ 1,860.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看王强" disabled>查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑王强" disabled>编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除王强" disabled>删除</button></div></td></tr></tbody></table>
+<div class="adm-foot"><span class="ts-message" role="status">数据表格已禁用</span><div class="ts-legend"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>升序</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>降序</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9 4-4 4 4m-8 6 4 4 4-4"/></svg>未排序</span></div></div>
+
+</div></div>
+</div>
+</section>
+<section class="theme dark">
+<div class="ttl">Dark 暗色</div>
+<div class="adm-grid">
+<div class="adm-block"><span class="cap">Default 默认</span><div class="adm " data-state="default">
+<div class="adm-head"><div><h3>客户订单统计</h3><p class="adm-sub">点击表头切换排序方式</p></div><span class="adm-badge">共 4 条记录</span></div>
+<table class="ts-table"><colgroup><col style="width:24%"><col style="width:15%"><col style="width:13%"><col style="width:23%"><col style="width:25%"></colgroup>
+<thead><tr><th scope="col" class="" aria-sort="none"><button type="button" class="adm-ctl ts-sort" data-sort="name" data-direction="none">成员<span class="ts-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9 4-4 4 4m-8 6 4 4 4-4"/></svg></span></button></th><th scope="col" class="">状态</th><th scope="col" class="adm-num" aria-sort="none"><button type="button" class="adm-ctl ts-sort" data-sort="orders" data-direction="none">订单数<span class="ts-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9 4-4 4 4m-8 6 4 4 4-4"/></svg></span></button></th><th scope="col" class="adm-num" aria-sort="descending"><button type="button" class="adm-ctl ts-sort" data-sort="amount" data-direction="descending">消费金额<span class="ts-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></span></button></th><th scope="col" class="adm-center">操作</th></tr></thead><tbody><tr class="" data-name="李娜" data-orders="58" data-amount="24980">
+<td><div class="ts-user"><span class="adm-avatar">李</span><div><div class="ts-name">李娜</div><div class="ts-id">U1003</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-success"></span>正常</span></td>
+<td class="adm-num">58</td><td class="adm-num">¥ 24,980.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看李娜">查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑李娜">编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除李娜">删除</button></div></td></tr><tr class="" data-name="安然" data-orders="36" data-amount="12860">
+<td><div class="ts-user"><span class="adm-avatar">安</span><div><div class="ts-name">安然</div><div class="ts-id">U1001</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-success"></span>正常</span></td>
+<td class="adm-num">36</td><td class="adm-num">¥ 12,860.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看安然">查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑安然">编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除安然">删除</button></div></td></tr><tr class="" data-name="陈晨" data-orders="12" data-amount="4320">
+<td><div class="ts-user"><span class="adm-avatar">陈</span><div><div class="ts-name">陈晨</div><div class="ts-id">U1002</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-warning"></span>待审核</span></td>
+<td class="adm-num">12</td><td class="adm-num">¥ 4,320.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看陈晨">查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑陈晨">编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除陈晨">删除</button></div></td></tr><tr class="" data-name="王强" data-orders="8" data-amount="1860">
+<td><div class="ts-user"><span class="adm-avatar">王</span><div><div class="ts-name">王强</div><div class="ts-id">U1004</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-danger"></span>已停用</span></td>
+<td class="adm-num">8</td><td class="adm-num">¥ 1,860.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看王强">查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑王强">编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除王强">删除</button></div></td></tr></tbody></table>
+<div class="adm-foot"><span class="ts-message" role="status">按消费金额降序排列</span><div class="ts-legend"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>升序</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>降序</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9 4-4 4 4m-8 6 4 4 4-4"/></svg>未排序</span></div></div>
+
+</div></div>
+<div class="adm-block"><span class="cap">Hover 悬停</span><div class="adm is-hover" data-state="hover">
+<div class="adm-head"><div><h3>客户订单统计</h3><p class="adm-sub">点击表头切换排序方式</p></div><span class="adm-badge">共 4 条记录</span></div>
+<table class="ts-table"><colgroup><col style="width:24%"><col style="width:15%"><col style="width:13%"><col style="width:23%"><col style="width:25%"></colgroup>
+<thead><tr><th scope="col" class="" aria-sort="none"><button type="button" class="adm-ctl ts-sort" data-sort="name" data-direction="none">成员<span class="ts-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9 4-4 4 4m-8 6 4 4 4-4"/></svg></span></button></th><th scope="col" class="">状态</th><th scope="col" class="adm-num" aria-sort="ascending"><button type="button" class="adm-ctl ts-sort is-target" data-sort="orders" data-direction="ascending">订单数<span class="ts-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></span></button></th><th scope="col" class="adm-num" aria-sort="none"><button type="button" class="adm-ctl ts-sort" data-sort="amount" data-direction="none">消费金额<span class="ts-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9 4-4 4 4m-8 6 4 4 4-4"/></svg></span></button></th><th scope="col" class="adm-center">操作</th></tr></thead><tbody><tr class="is-row-target" data-name="王强" data-orders="8" data-amount="1860">
+<td><div class="ts-user"><span class="adm-avatar">王</span><div><div class="ts-name">王强</div><div class="ts-id">U1004</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-danger"></span>已停用</span></td>
+<td class="adm-num">8</td><td class="adm-num">¥ 1,860.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看王强">查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑王强">编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除王强">删除</button></div></td></tr><tr class="" data-name="陈晨" data-orders="12" data-amount="4320">
+<td><div class="ts-user"><span class="adm-avatar">陈</span><div><div class="ts-name">陈晨</div><div class="ts-id">U1002</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-warning"></span>待审核</span></td>
+<td class="adm-num">12</td><td class="adm-num">¥ 4,320.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看陈晨">查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑陈晨">编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除陈晨">删除</button></div></td></tr><tr class="" data-name="安然" data-orders="36" data-amount="12860">
+<td><div class="ts-user"><span class="adm-avatar">安</span><div><div class="ts-name">安然</div><div class="ts-id">U1001</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-success"></span>正常</span></td>
+<td class="adm-num">36</td><td class="adm-num">¥ 12,860.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看安然">查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑安然">编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除安然">删除</button></div></td></tr><tr class="" data-name="李娜" data-orders="58" data-amount="24980">
+<td><div class="ts-user"><span class="adm-avatar">李</span><div><div class="ts-name">李娜</div><div class="ts-id">U1003</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-success"></span>正常</span></td>
+<td class="adm-num">58</td><td class="adm-num">¥ 24,980.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看李娜">查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑李娜">编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除李娜">删除</button></div></td></tr></tbody></table>
+<div class="adm-foot"><span class="ts-message" role="status">按订单数升序排列</span><div class="ts-legend"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>升序</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>降序</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9 4-4 4 4m-8 6 4 4 4-4"/></svg>未排序</span></div></div>
+
+</div></div>
+<div class="adm-block"><span class="cap">Pressed 按下</span><div class="adm is-press" data-state="pressed">
+<div class="adm-head"><div><h3>客户订单统计</h3><p class="adm-sub">点击表头切换排序方式</p></div><span class="adm-badge">共 4 条记录</span></div>
+<table class="ts-table"><colgroup><col style="width:24%"><col style="width:15%"><col style="width:13%"><col style="width:23%"><col style="width:25%"></colgroup>
+<thead><tr><th scope="col" class="" aria-sort="none"><button type="button" class="adm-ctl ts-sort" data-sort="name" data-direction="none">成员<span class="ts-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9 4-4 4 4m-8 6 4 4 4-4"/></svg></span></button></th><th scope="col" class="">状态</th><th scope="col" class="adm-num" aria-sort="ascending"><button type="button" class="adm-ctl ts-sort" data-sort="orders" data-direction="ascending">订单数<span class="ts-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></span></button></th><th scope="col" class="adm-num" aria-sort="none"><button type="button" class="adm-ctl ts-sort" data-sort="amount" data-direction="none">消费金额<span class="ts-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9 4-4 4 4m-8 6 4 4 4-4"/></svg></span></button></th><th scope="col" class="adm-center">操作</th></tr></thead><tbody><tr class="is-row-target" data-name="王强" data-orders="8" data-amount="1860">
+<td><div class="ts-user"><span class="adm-avatar">王</span><div><div class="ts-name">王强</div><div class="ts-id">U1004</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-danger"></span>已停用</span></td>
+<td class="adm-num">8</td><td class="adm-num">¥ 1,860.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action is-target" data-action="查看" aria-label="查看王强">查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑王强">编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除王强">删除</button></div></td></tr><tr class="" data-name="陈晨" data-orders="12" data-amount="4320">
+<td><div class="ts-user"><span class="adm-avatar">陈</span><div><div class="ts-name">陈晨</div><div class="ts-id">U1002</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-warning"></span>待审核</span></td>
+<td class="adm-num">12</td><td class="adm-num">¥ 4,320.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看陈晨">查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑陈晨">编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除陈晨">删除</button></div></td></tr><tr class="" data-name="安然" data-orders="36" data-amount="12860">
+<td><div class="ts-user"><span class="adm-avatar">安</span><div><div class="ts-name">安然</div><div class="ts-id">U1001</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-success"></span>正常</span></td>
+<td class="adm-num">36</td><td class="adm-num">¥ 12,860.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看安然">查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑安然">编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除安然">删除</button></div></td></tr><tr class="" data-name="李娜" data-orders="58" data-amount="24980">
+<td><div class="ts-user"><span class="adm-avatar">李</span><div><div class="ts-name">李娜</div><div class="ts-id">U1003</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-success"></span>正常</span></td>
+<td class="adm-num">58</td><td class="adm-num">¥ 24,980.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看李娜">查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑李娜">编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除李娜">删除</button></div></td></tr></tbody></table>
+<div class="adm-foot"><span class="ts-message" role="status">按订单数升序排列</span><div class="ts-legend"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>升序</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>降序</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9 4-4 4 4m-8 6 4 4 4-4"/></svg>未排序</span></div></div>
+
+</div></div>
+<div class="adm-block"><span class="cap">Disabled 禁用</span><div class="adm is-disabled" data-state="disabled" aria-disabled="true">
+<div class="adm-head"><div><h3>客户订单统计</h3><p class="adm-sub">点击表头切换排序方式</p></div><span class="adm-badge">共 4 条记录</span></div>
+<table class="ts-table"><colgroup><col style="width:24%"><col style="width:15%"><col style="width:13%"><col style="width:23%"><col style="width:25%"></colgroup>
+<thead><tr><th scope="col" class="" aria-sort="none"><button type="button" class="adm-ctl ts-sort" data-sort="name" data-direction="none" disabled>成员<span class="ts-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9 4-4 4 4m-8 6 4 4 4-4"/></svg></span></button></th><th scope="col" class="">状态</th><th scope="col" class="adm-num" aria-sort="none"><button type="button" class="adm-ctl ts-sort" data-sort="orders" data-direction="none" disabled>订单数<span class="ts-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9 4-4 4 4m-8 6 4 4 4-4"/></svg></span></button></th><th scope="col" class="adm-num" aria-sort="descending"><button type="button" class="adm-ctl ts-sort" data-sort="amount" data-direction="descending" disabled>消费金额<span class="ts-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></span></button></th><th scope="col" class="adm-center">操作</th></tr></thead><tbody><tr class="" data-name="李娜" data-orders="58" data-amount="24980">
+<td><div class="ts-user"><span class="adm-avatar">李</span><div><div class="ts-name">李娜</div><div class="ts-id">U1003</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-success"></span>正常</span></td>
+<td class="adm-num">58</td><td class="adm-num">¥ 24,980.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看李娜" disabled>查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑李娜" disabled>编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除李娜" disabled>删除</button></div></td></tr><tr class="" data-name="安然" data-orders="36" data-amount="12860">
+<td><div class="ts-user"><span class="adm-avatar">安</span><div><div class="ts-name">安然</div><div class="ts-id">U1001</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-success"></span>正常</span></td>
+<td class="adm-num">36</td><td class="adm-num">¥ 12,860.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看安然" disabled>查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑安然" disabled>编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除安然" disabled>删除</button></div></td></tr><tr class="" data-name="陈晨" data-orders="12" data-amount="4320">
+<td><div class="ts-user"><span class="adm-avatar">陈</span><div><div class="ts-name">陈晨</div><div class="ts-id">U1002</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-warning"></span>待审核</span></td>
+<td class="adm-num">12</td><td class="adm-num">¥ 4,320.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看陈晨" disabled>查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑陈晨" disabled>编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除陈晨" disabled>删除</button></div></td></tr><tr class="" data-name="王强" data-orders="8" data-amount="1860">
+<td><div class="ts-user"><span class="adm-avatar">王</span><div><div class="ts-name">王强</div><div class="ts-id">U1004</div></div></div></td>
+<td><span class="adm-badge ts-status"><span class="adm-dot ts-dot-danger"></span>已停用</span></td>
+<td class="adm-num">8</td><td class="adm-num">¥ 1,860.00</td>
+<td class="adm-center"><div class="ts-row-actions"><button type="button" class="adm-ctl adm-btn ts-action" data-action="查看" aria-label="查看王强" disabled>查看</button><button type="button" class="adm-ctl adm-btn ts-action" data-action="编辑" aria-label="编辑王强" disabled>编辑</button><button type="button" class="adm-ctl adm-btn ts-action ts-delete" data-action="删除" aria-label="删除王强" disabled>删除</button></div></td></tr></tbody></table>
+<div class="adm-foot"><span class="ts-message" role="status">数据表格已禁用</span><div class="ts-legend"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>升序</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>降序</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9 4-4 4 4m-8 6 4 4 4-4"/></svg>未排序</span></div></div>
+
+</div></div>
+</div>
+</section>
+</div>
+<script>
+document.querySelectorAll('.adm').forEach(root=>{
+
+const iconPaths={ascending:'<path d="M12 19V5m-6 6 6-6 6 6"/>',descending:'<path d="M12 5v14m-6-6 6 6 6-6"/>',none:'<path d="m8 9 4-4 4 4m-8 6 4 4 4-4"/>'};
+root.addEventListener('click',e=>{
+ const b=e.target.closest('[data-sort]');
+ const msg=root.querySelector('.ts-message');
+ if(b){
+  const key=b.dataset.sort, old=b.dataset.direction;
+  const next=old==='ascending'?'descending':old==='descending'?'none':'ascending';
+  root.querySelectorAll('[data-sort]').forEach(x=>{
+   const dir=x===b?next:'none';x.dataset.direction=dir;x.parentElement.setAttribute('aria-sort',dir);
+   x.querySelector('.ts-icon').innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+iconPaths[dir]+'</svg>';
+  });
+  const tb=root.querySelector('tbody'), rows=[...tb.rows];
+  rows.sort((a,c)=>{
+   if(next==='none')return a.dataset.original-c.dataset.original;
+   let v=key==='name'?a.dataset.name.localeCompare(c.dataset.name,'zh-CN'):Number(a.dataset[key])-Number(c.dataset[key]);
+   return next==='ascending'?v:-v;
+  });
+  rows.forEach(r=>tb.append(r));
+  msg.textContent=next==='none'?'已恢复默认顺序':'按'+b.textContent.trim()+(next==='ascending'?'升序排列':'降序排列');
+ }
+ const a=e.target.closest('[data-action]');
+ if(a){
+  const row=a.closest('tr'),name=row.dataset.name;
+  if(a.dataset.action==='删除'){
+   if(a.dataset.confirm==='yes'){row.remove();msg.textContent='已删除 '+name;root.querySelector('.adm-head .adm-badge').textContent='共 '+root.querySelectorAll('tbody tr').length+' 条记录';}
+   else{root.querySelectorAll('[data-action="删除"]').forEach(x=>{delete x.dataset.confirm;x.textContent='删除';});a.dataset.confirm='yes';a.textContent='确认';msg.textContent='再次点击确认删除 '+name;}
+  }else msg.textContent='已选择'+a.dataset.action+'：'+name;
+  root.dispatchEvent(new CustomEvent('ui-row-action',{bubbles:true,detail:{action:a.dataset.action,name}}));
+ }
+});
+[...root.querySelectorAll('tbody tr')].sort((a,b)=>a.dataset.name.localeCompare(b.dataset.name,'zh-CN')).forEach((r,i)=>r.dataset.original=i);
+
+});
+</script>
+</body></html>

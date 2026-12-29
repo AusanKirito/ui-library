@@ -1,0 +1,51 @@
+{
+  "name": "illustration_hero-collaboration_line_web_960x600",
+  "type": "illustration",
+  "style": "line",
+  "platform": "web",
+  "scene": [
+    "工具",
+    "营销",
+    "后台管理"
+  ],
+  "color": "currentColor",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "主视觉",
+    "落地页头图",
+    "团队协作",
+    "工作区",
+    "看板",
+    "SaaS",
+    "hero",
+    "collaboration",
+    "workspace",
+    "kanban",
+    "teamwork",
+    "landing"
+  ],
+  "file": "03-illustrations/hero/illustration_hero-collaboration_line_web_960x600.svg",
+  "size": "960x600",
+  "format": "svg",
+  "collected_at": "2026-12-29",
+  "stroke_width": 2,
+  "png": [
+    "03-illustrations/hero/png/illustration_hero-collaboration_line_web_960x600.png",
+    "03-illustrations/hero/png/illustration_hero-collaboration_line_web_960x600@2x.png",
+    "03-illustrations/hero/png/illustration_hero-collaboration_line_web_960x600@3x.png"
+  ],
+  "preview": "_previews/illustration_hero-collaboration_line_web_960x600.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "png_alpha_binary": true
+  },
+  "notes": "自创（2026-12-29 r2 轮转 illustrations）手写 SVG；描边 2px（icon-strong 令牌）currentColor，round 端点/拐角，圆角 8/12/16 取自 radius 令牌；无底板、无半透明、无颜色字面量，亮暗主题靠父元素 color 切换。PNG 1x/2x/3x 透明底，currentColor 烘焙为 #314158（neutral-700），抗锯齿边缘按 50% 阈值二值化，Alpha 只有 0 或 255。"
+}

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Team collaboration workspace hero</title>
+  <desc>A wide SaaS collaboration hero scene featuring a central kanban workspace browser window with sidebar and three task columns, flanked by floating team comment and live cursor cards on the left, and a progress ring and cloud sync badge on the right.</desc>
+  <path d="M120 532H840M170 548h80M710 548h80"/>
+  <rect x="210" y="100" width="490" height="350" rx="16"/>
+  <path d="M210 140H700M320 140V450"/>
+  <circle cx="234" cy="120" r="4" fill="currentColor" stroke="none"/>
+  <circle cx="252" cy="120" r="4" fill="currentColor" stroke="none"/>
+  <circle cx="270" cy="120" r="4" fill="currentColor" stroke="none"/>
+  <circle cx="630" cy="120" r="8"/>
+  <circle cx="652" cy="120" r="8"/>
+  <circle cx="674" cy="120" r="8"/>
+  <rect x="228" y="160" width="76" height="24" rx="8"/>
+  <path d="M242 172h48M236 204h56M236 228h64M236 252h48M236 276h58"/>
+  <rect x="228" y="376" width="76" height="54" rx="8"/>
+  <circle cx="246" cy="396" r="7"/>
+  <path d="M260 392h32M260 402h22M240 416h52"/>
+  <path d="M348 170h54"/>
+  <circle cx="432" cy="170" r="3" fill="currentColor" stroke="none"/>
+  <rect x="342" y="186" width="102" height="72" rx="12"/>
+  <rect x="354" y="198" width="38" height="16" rx="8"/>
+  <path d="M354 228h74M354 242h52"/>
+  <rect x="342" y="272" width="102" height="76" rx="12"/>
+  <path d="M354 292h76M354 308h58"/>
+  <circle cx="362" cy="330" r="7"/>
+  <path d="M378 330h48"/>
+  <rect x="342" y="362" width="102" height="64" rx="12" stroke-dasharray="5 5"/>
+  <path d="M393 386v16M385 394h16"/>
+  <path d="M466 170h60"/>
+  <circle cx="550" cy="170" r="3" fill="currentColor" stroke="none"/>
+  <rect x="460" y="186" width="102" height="104" rx="12"/>
+  <rect x="472" y="198" width="78" height="44" rx="8"/>
+  <path d="M482 232l14-14 12 10 18-18 14 14"/>
+  <path d="M472 258h74M472 274h48"/>
+  <rect x="460" y="304" width="102" height="86" rx="12"/>
+  <circle cx="478" cy="326" r="5"/>
+  <path d="M490 326h58"/>
+  <circle cx="478" cy="348" r="5"/>
+  <path d="M490 348h46"/>
+  <circle cx="478" cy="370" r="5"/>
+  <path d="M490 370h52"/>
+  <path d="M584 170h48"/>
+  <circle cx="668" cy="170" r="3" fill="currentColor" stroke="none"/>
+  <rect x="578" y="186" width="102" height="74" rx="12"/>
+  <circle cx="598" cy="210" r="9"/>
+  <path d="M594 210l3 3 6-6M616 206h50M616 218h36M590 240h76"/>
+  <rect x="578" y="274" width="102" height="74" rx="12"/>
+  <circle cx="598" cy="298" r="9"/>
+  <path d="M594 298l3 3 6-6M616 294h48M616 306h32M590 328h68"/>
+  <rect x="74" y="132" width="96" height="54" rx="12"/>
+  <path d="M92 152h60M92 166h40"/>
+  <rect x="56" y="216" width="134" height="132" rx="16"/>
+  <circle cx="82" cy="246" r="12"/>
+  <circle cx="82" cy="242" r="4"/>
+  <path d="M74 254a9 9 0 0 1 16 0"/>
+  <path d="M104 240h66M104 254h48M72 274h102M72 292h96M72 308h80M72 324h54"/>
+  <rect x="68" y="380" width="114" height="68" rx="12"/>
+  <path d="M88 398l18 9-8 3-3 8-7-20Z"/>
+  <path d="M118 408h48M118 424h36"/>
+  <rect x="726" y="216" width="154" height="260" rx="16"/>
+  <path d="M748 246h68"/>
+  <circle cx="858" cy="246" r="4" fill="currentColor" stroke="none"/>
+  <circle cx="803" cy="312" r="34"/>
+  <circle cx="803" cy="312" r="22"/>
+  <path d="M794 312l6 6 13-13"/>
+  <path d="M748 370h110M748 390h84"/>
+  <rect x="748" y="414" width="110" height="40" rx="12"/>
+  <circle cx="772" cy="434" r="8"/>
+  <circle cx="803" cy="434" r="8"/>
+  <circle cx="834" cy="434" r="8"/>
+  <circle cx="764" cy="144" r="24"/>
+  <path d="M754 152h21a7 7 0 0 0 1-14 9 9 0 0 0-17-2 6 6 0 0 0-5 16Z"/>
+  <path d="M880 142v12M874 148h12"/>
+  <path d="M144 86v12M138 92h12"/>
+  <path d="M560 50v12M554 56h12"/>
+  <circle cx="904" cy="310" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="430" cy="62" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="102" cy="488" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="860" cy="506" r="3" fill="currentColor" stroke="none"/>
+</svg>

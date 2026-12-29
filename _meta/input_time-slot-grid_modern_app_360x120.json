@@ -1,0 +1,53 @@
+{
+  "name": "input_time-slot-grid_modern_app_360x120",
+  "type": "input",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "通用",
+    "表单",
+    "医疗",
+    "餐饮",
+    "出行"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "时段选择",
+    "预约时段",
+    "时间网格",
+    "余号",
+    "time slot",
+    "grid",
+    "input",
+    "app"
+  ],
+  "file": "02-components/form/input_time-slot-grid_modern_app_360x120.html",
+  "size": "360x120",
+  "format": "html",
+  "collected_at": "2026-12-29",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/input_time-slot-grid_modern_app_360x120.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-29 轮转 components）；补缺口 P1 预约时段选择网格（gaps §5-4 / §7-3）：App 360x120 三列两行时段网格，含可选、已选（主色）、余号紧张（警示描边）与已满禁用四类时段，四态与亮暗双版完整，body 纯透明，只用 --ui-* 变量。"
+}

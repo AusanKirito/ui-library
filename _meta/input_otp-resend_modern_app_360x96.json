@@ -1,0 +1,52 @@
+{
+  "name": "input_otp-resend_modern_app_360x96",
+  "type": "input",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "通用",
+    "表单",
+    "金融",
+    "医疗"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "验证码",
+    "倒计时重发",
+    "重新发送",
+    "验证码错误",
+    "otp",
+    "resend",
+    "countdown",
+    "app"
+  ],
+  "file": "02-components/form/input_otp-resend_modern_app_360x96.html",
+  "size": "360x96",
+  "format": "html",
+  "collected_at": "2026-12-29",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/input_otp-resend_modern_app_360x96.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-29 轮转 components）；补缺口 P1 OTP 倒计时重发按钮（gaps §7-4）：为已收集的 input_otp-code_modern_app_360x56 补齐倒计时重发（59 秒后重发 / 重新发送）、错误提示与禁用态，含 6 位分段格；四态与亮暗双版完整，body 纯透明，只用 --ui-* 变量。"
+}

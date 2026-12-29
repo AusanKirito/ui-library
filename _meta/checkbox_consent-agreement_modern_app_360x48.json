@@ -1,0 +1,52 @@
+{
+  "name": "checkbox_consent-agreement_modern_app_360x48",
+  "type": "checkbox",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "通用",
+    "表单",
+    "金融",
+    "医疗"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "协议勾选",
+    "隐私政策",
+    "授权同意",
+    "提交前确认",
+    "consent",
+    "agreement",
+    "checkbox",
+    "app"
+  ],
+  "file": "02-components/form/checkbox_consent-agreement_modern_app_360x48.html",
+  "size": "360x48",
+  "format": "html",
+  "collected_at": "2026-12-29",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/checkbox_consent-agreement_modern_app_360x48.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-29 轮转 components）；补齐 App 表单流程提交前的协议勾选行（gaps §7-6 表单配套）：App 360x48 复选框 + 《用户服务协议》《隐私政策》链接与实名授权说明，四态与亮暗双版完整，body 纯透明，只用 --ui-* 变量。"
+}

@@ -1,0 +1,50 @@
+{
+  "name": "table_sortable_modern_web_auto",
+  "type": "table",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "后台管理",
+    "工具"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "可排序表格",
+    "客户订单",
+    "状态徽章",
+    "订单管理",
+    "sortable table",
+    "data table",
+    "admin",
+    "web"
+  ],
+  "file": "02-components/data-display/table_sortable_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2026-12-29",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/table_sortable_modern_web_auto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-29 轮转 components 第三轮）；补缺口 P0 Web 后台可排序数据表格（gaps-2026-12-29 §10，下期展示页为 Web 后台）：支持升序、降序及取消排序的表头，含客户状态徽章、右对齐数值与行内查看、编辑、删除操作；四态与亮暗双版完整，html/body 纯透明，只用 --ui-* 变量。"
+}

@@ -1,0 +1,41 @@
+{
+  "name": "icon_inbox_fill_both_24",
+  "type": "icon",
+  "style": "fill",
+  "platform": "both",
+  "scene": [
+    "通用",
+    "后台管理",
+    "社交"
+  ],
+  "color": "currentColor",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "tags": [
+    "收件箱",
+    "消息",
+    "待办",
+    "归档",
+    "inbox",
+    "tray",
+    "mail",
+    "solid"
+  ],
+  "file": "01-icons/fill/icon_inbox_fill_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "collected_at": "2026-12-29",
+  "grid": "24x24",
+  "padding": "2px",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparent": true,
+    "tokens_only": true
+  },
+  "notes": "自创（2026-12-29 轮转 icons r3）；24 网格、内边距 2px；实心 fill=currentColor（evenodd 透明镂空入口），纯透明底；补缺口 P1 inbox fill 配对"
+}

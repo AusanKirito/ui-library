@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>table selectable</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+html, body { background: transparent; }
+html,body{background:transparent}
+html,body{background:transparent}*,*::before,*::after{box-sizing:border-box}
+body{font-family:var(--ui-font);color:var(--ui-text)}
+.ui-item[data-state="default"]{color:var(--ui-text)}
+.ui-item:not([data-state="disabled"]):hover,.ui-item[data-state="hover"],.ui-item.is-hover{border-color:var(--ui-primary)!important;background:var(--ui-hover-bg)!important}
+.ui-item:not([data-state="disabled"]):active,.ui-item[data-state="pressed"],.ui-item.is-press{border-color:var(--ui-primary-press)!important;background:var(--ui-press-bg)!important}
+.primary-action{background:var(--ui-primary);color:var(--ui-on-primary)}
+.ui-item:not([data-state="disabled"]) .primary-action:hover,.ui-item[data-state="hover"] .primary-action,.ui-item.is-hover .primary-action{background:var(--ui-primary-hover)!important}
+.ui-item:not([data-state="disabled"]) .primary-action:active,.ui-item[data-state="pressed"] .primary-action,.ui-item.is-press .primary-action{background:var(--ui-primary-press)!important}
+.ui-item:not([data-state="disabled"]) .bulk-action:hover{background:var(--ui-primary-hover)!important}
+.ui-item:not([data-state="disabled"]) .bulk-action:active{background:var(--ui-primary-press)!important}
+.ui-item:not([data-state="disabled"]) .event:hover{background:var(--ui-hover-bg)}
+.ui-item :focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}
+.ui-item[data-state="disabled"],.ui-item[aria-disabled="true"],.ui-item[data-state="disabled"]:hover,.ui-item[data-state="disabled"]:active{background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important;color:var(--ui-disabled-fg)!important;cursor:not-allowed!important;pointer-events:none!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) *{color:var(--ui-disabled-fg)!important;cursor:not-allowed!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) :is([style*="background"],.bar,.primary-action,.avatar,.badge,.status,input){background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) :is(.bar,.event>div:nth-child(2)>div:first-child){background:var(--ui-disabled-border)!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) svg{stroke:var(--ui-disabled-fg)!important}
+.ui-item.faq{background:transparent}
+@media(max-width:420px){body{padding:8px!important}.pricing{padding:20px!important}}
+
+
+.table-scroll{width:100%;overflow-x:auto}
+.table-scroll table{min-width:640px}
+.bulk{flex-wrap:wrap;gap:var(--kit-space-2)}
+.ui-item input[type=checkbox]{appearance:none;width:18px;height:18px;margin:0;display:inline-block;vertical-align:middle;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);cursor:pointer;position:relative}
+.ui-item input[type=checkbox]:checked,.ui-item input[type=checkbox]:indeterminate{background:var(--ui-primary);border-color:var(--ui-primary)}
+.ui-item input[type=checkbox]:checked::after{content:"";position:absolute;left:5px;top:2px;width:4px;height:9px;border:solid var(--ui-on-primary);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ui-item input[type=checkbox]:indeterminate::after{content:"";position:absolute;left:3px;top:7px;width:10px;height:2px;background:var(--ui-on-primary)}
+.avatar{display:flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);font-size:var(--kit-text-xs);font-weight:var(--kit-font-medium);border:1px solid var(--ui-border)}.ui-item tr.selected .avatar{background:var(--ui-bg)}
+.ui-item tbody tr{cursor:pointer}
+.ui-item:not([data-state="disabled"]) tbody tr:hover{background:var(--ui-hover-bg)!important}
+.ui-item:not([data-state="disabled"]) tbody tr:active{background:var(--ui-press-bg)!important}
+
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) tr.selected .avatar{background:var(--ui-disabled-bg)!important}
+</style></head>
+<body style="margin:0;padding:16px;background:transparent"><div style="width:800px;max-width:100%">
+<!--
+  @name: Data Table — Selectable
+  @kit: web
+  @width: 800
+  @height: 360
+  @tags: table, data, selectable, checkbox
+-->
+<div class="ui-item" data-component="Data Table — Selectable" data-state="default" style="width:100%;box-sizing:border-box;background:var(--kit-bg);border:1px solid var(--kit-border);border-radius:var(--kit-radius-md);overflow:hidden;font-family:var(--kit-font);">
+<!-- Bulk action bar -->
+<div class="bulk" style="display:flex;align-items:center;justify-content:space-between;padding:var(--kit-space-3) var(--kit-space-4);background:var(--kit-primary);color:var(--ui-on-primary);">
+<span style="font-size:var(--kit-text-sm);font-weight:var(--kit-font-medium);">已选择 2 项</span>
+<div style="display:flex;align-items:center;gap:var(--kit-space-2);">
+<button class="bulk-action" style="padding:var(--kit-space-1) var(--kit-space-3);border:1px solid var(--ui-on-primary);border-radius:var(--kit-radius-sm);background:transparent;color:var(--ui-on-primary);font-size:var(--kit-text-xs);font-weight:var(--kit-font-medium);cursor:pointer;font-family:inherit;" type="button">导出</button>
+<button class="bulk-action danger-action" style="padding:var(--kit-space-1) var(--kit-space-3);border:1px solid var(--ui-on-primary);border-radius:var(--kit-radius-sm);background:transparent;color:var(--ui-on-primary);font-size:var(--kit-text-xs);font-weight:var(--kit-font-medium);cursor:pointer;font-family:inherit;" type="button">删除</button>
+</div>
+</div>
+<div class="table-scroll"><table style="width:100%;border-collapse:collapse;">
+<!-- Header -->
+<thead>
+<tr style="background:var(--kit-surface);border-bottom:1px solid var(--kit-border);">
+<th style="width:44px;padding:var(--kit-space-3) var(--kit-space-4);text-align:center;"><input aria-label="选择全部成员" class="select-all" type="checkbox"/></th>
+<th style="text-align:left;padding:var(--kit-space-3) var(--kit-space-4);font-size:var(--kit-text-xs);font-weight:var(--kit-font-bold);color:var(--kit-text-2);text-transform:uppercase;letter-spacing:0.05em;">姓名</th>
+<th style="text-align:left;padding:var(--kit-space-3) var(--kit-space-4);font-size:var(--kit-text-xs);font-weight:var(--kit-font-bold);color:var(--kit-text-2);text-transform:uppercase;letter-spacing:0.05em;">邮箱</th>
+<th style="text-align:left;padding:var(--kit-space-3) var(--kit-space-4);font-size:var(--kit-text-xs);font-weight:var(--kit-font-bold);color:var(--kit-text-2);text-transform:uppercase;letter-spacing:0.05em;">角色</th>
+<th style="text-align:left;padding:var(--kit-space-3) var(--kit-space-4);font-size:var(--kit-text-xs);font-weight:var(--kit-font-bold);color:var(--kit-text-2);text-transform:uppercase;letter-spacing:0.05em;">状态</th>
+</tr>
+</thead>
+<tbody>
+<!-- Row 1 — Selected -->
+<tr class="selected" style="border-bottom:1px solid var(--kit-border);background:var(--kit-secondary);">
+<td style="padding:var(--kit-space-3) var(--kit-space-4);text-align:center;"><input aria-label="选择 Olivia Chen" checked="" class="select-row" type="checkbox"/></td>
+<td style="padding:var(--kit-space-3) var(--kit-space-4);">
+<div style="display:flex;align-items:center;gap:var(--kit-space-3);">
+<div style="width:32px;height:32px;border-radius:var(--kit-radius-full);overflow:hidden;flex-shrink:0;"><span aria-hidden="true" class="avatar">OC</span></div>
+<span style="font-size:var(--kit-text-sm);font-weight:var(--kit-font-medium);color:var(--kit-text);">Olivia Chen</span>
+</div>
+</td>
+<td style="padding:var(--kit-space-3) var(--kit-space-4);font-size:var(--kit-text-sm);color:var(--kit-text-2);">olivia@team.io</td>
+<td style="padding:var(--kit-space-3) var(--kit-space-4);font-size:var(--kit-text-sm);color:var(--kit-text-2);">设计师</td>
+<td style="padding:var(--kit-space-3) var(--kit-space-4);">
+<span class="status" style="display:inline-flex;align-items:center;padding:2px 10px;border-radius:var(--kit-radius-full);background:var(--kit-surface-2);color:var(--kit-success);font-size:var(--kit-text-xs);font-weight:var(--kit-font-medium);">正常</span>
+</td>
+</tr>
+<!-- Row 2 — Not selected -->
+<tr style="border-bottom:1px solid var(--kit-border);">
+<td style="padding:var(--kit-space-3) var(--kit-space-4);text-align:center;"><input aria-label="选择 David Park" class="select-row" type="checkbox"/></td>
+<td style="padding:var(--kit-space-3) var(--kit-space-4);">
+<div style="display:flex;align-items:center;gap:var(--kit-space-3);">
+<div style="width:32px;height:32px;border-radius:var(--kit-radius-full);overflow:hidden;flex-shrink:0;"><span aria-hidden="true" class="avatar">DP</span></div>
+<span style="font-size:var(--kit-text-sm);font-weight:var(--kit-font-medium);color:var(--kit-text);">David Park</span>
+</div>
+</td>
+<td style="padding:var(--kit-space-3) var(--kit-space-4);font-size:var(--kit-text-sm);color:var(--kit-text-2);">david@team.io</td>
+<td style="padding:var(--kit-space-3) var(--kit-space-4);font-size:var(--kit-text-sm);color:var(--kit-text-2);">开发者</td>
+<td style="padding:var(--kit-space-3) var(--kit-space-4);">
+<span class="status" style="display:inline-flex;align-items:center;padding:2px 10px;border-radius:var(--kit-radius-full);background:var(--kit-surface-2);color:var(--kit-success);font-size:var(--kit-text-xs);font-weight:var(--kit-font-medium);">正常</span>
+</td>
+</tr>
+<!-- Row 3 — Selected -->
+<tr class="selected" style="border-bottom:1px solid var(--kit-border);background:var(--kit-secondary);">
+<td style="padding:var(--kit-space-3) var(--kit-space-4);text-align:center;"><input aria-label="选择 Nina Patel" checked="" class="select-row" type="checkbox"/></td>
+<td style="padding:var(--kit-space-3) var(--kit-space-4);">
+<div style="display:flex;align-items:center;gap:var(--kit-space-3);">
+<div style="width:32px;height:32px;border-radius:var(--kit-radius-full);overflow:hidden;flex-shrink:0;"><span aria-hidden="true" class="avatar">NP</span></div>
+<span style="font-size:var(--kit-text-sm);font-weight:var(--kit-font-medium);color:var(--kit-text);">Nina Patel</span>
+</div>
+</td>
+<td style="padding:var(--kit-space-3) var(--kit-space-4);font-size:var(--kit-text-sm);color:var(--kit-text-2);">nina@team.io</td>
+<td style="padding:var(--kit-space-3) var(--kit-space-4);font-size:var(--kit-text-sm);color:var(--kit-text-2);">经理</td>
+<td style="padding:var(--kit-space-3) var(--kit-space-4);">
+<span class="status" style="display:inline-flex;align-items:center;padding:2px 10px;border-radius:var(--kit-radius-full);background:var(--kit-surface-2);color:var(--kit-warning);font-size:var(--kit-text-xs);font-weight:var(--kit-font-medium);">待激活</span>
+</td>
+</tr>
+<!-- Row 4 — Not selected -->
+<tr style="border-bottom:1px solid var(--kit-border);">
+<td style="padding:var(--kit-space-3) var(--kit-space-4);text-align:center;"><input aria-label="选择 Tom Baker" class="select-row" type="checkbox"/></td>
+<td style="padding:var(--kit-space-3) var(--kit-space-4);">
+<div style="display:flex;align-items:center;gap:var(--kit-space-3);">
+<div style="width:32px;height:32px;border-radius:var(--kit-radius-full);overflow:hidden;flex-shrink:0;"><span aria-hidden="true" class="avatar">TB</span></div>
+<span style="font-size:var(--kit-text-sm);font-weight:var(--kit-font-medium);color:var(--kit-text);">Tom Baker</span>
+</div>
+</td>
+<td style="padding:var(--kit-space-3) var(--kit-space-4);font-size:var(--kit-text-sm);color:var(--kit-text-2);">tom@team.io</td>
+<td style="padding:var(--kit-space-3) var(--kit-space-4);font-size:var(--kit-text-sm);color:var(--kit-text-2);">开发者</td>
+<td style="padding:var(--kit-space-3) var(--kit-space-4);">
+<span class="status" style="display:inline-flex;align-items:center;padding:2px 10px;border-radius:var(--kit-radius-full);background:var(--kit-surface-2);color:var(--kit-success);font-size:var(--kit-text-xs);font-weight:var(--kit-font-medium);">正常</span>
+</td>
+</tr>
+<!-- Row 5 — Not selected -->
+<tr>
+<td style="padding:var(--kit-space-3) var(--kit-space-4);text-align:center;"><input aria-label="选择 Lisa Kim" class="select-row" type="checkbox"/></td>
+<td style="padding:var(--kit-space-3) var(--kit-space-4);">
+<div style="display:flex;align-items:center;gap:var(--kit-space-3);">
+<div style="width:32px;height:32px;border-radius:var(--kit-radius-full);overflow:hidden;flex-shrink:0;"><span aria-hidden="true" class="avatar">LK</span></div>
+<span style="font-size:var(--kit-text-sm);font-weight:var(--kit-font-medium);color:var(--kit-text);">Lisa Kim</span>
+</div>
+</td>
+<td style="padding:var(--kit-space-3) var(--kit-space-4);font-size:var(--kit-text-sm);color:var(--kit-text-2);">lisa@team.io</td>
+<td style="padding:var(--kit-space-3) var(--kit-space-4);font-size:var(--kit-text-sm);color:var(--kit-text-2);">设计师</td>
+<td style="padding:var(--kit-space-3) var(--kit-space-4);">
+<span class="status" style="display:inline-flex;align-items:center;padding:2px 10px;border-radius:var(--kit-radius-full);background:var(--kit-surface-2);color:var(--kit-danger);font-size:var(--kit-text-xs);font-weight:var(--kit-font-medium);">已停用</span>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div><script>
+(()=>{
+ const root=document.querySelector('.ui-item');
+ const controls=[...root.querySelectorAll('button,input,select,textarea')];
+ function sync(){
+  const off=root.dataset.state==='disabled';
+  root.toggleAttribute('inert',off);
+  controls.forEach(c=>c.disabled=off);
+  if(off) root.setAttribute('aria-disabled','true'); else root.removeAttribute('aria-disabled');
+ }
+ new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-state']});
+ sync();
+ const rows=[...root.querySelectorAll('.select-row')];
+ const all=root.querySelector('.select-all');
+ if(all){
+  function update(){
+   const n=rows.filter(r=>r.checked).length;
+   rows.forEach(r=>{const tr=r.closest('tr');tr.classList.toggle('selected',r.checked);if(r.checked)tr.style.background='var(--kit-secondary)';else tr.style.removeProperty('background');});
+   all.checked=n===rows.length;all.indeterminate=n>0&&n<rows.length;
+   root.querySelector('.bulk > span').textContent='已选择 '+n+' 项';
+  }
+  all.addEventListener('change',()=>{rows.forEach(r=>r.checked=all.checked);update();});
+  rows.forEach(r=>r.addEventListener('change',update));
+  update();
+ }
+})();
+</script>
+</body></html>

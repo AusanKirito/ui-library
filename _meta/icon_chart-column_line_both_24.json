@@ -1,0 +1,38 @@
+{
+  "name": "icon_chart-column_line_both_24",
+  "type": "icon",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "后台管理",
+    "金融",
+    "工具"
+  ],
+  "color": "currentColor",
+  "source": "Lucide",
+  "source_url": "https://github.com/lucide-icons/lucide/blob/89204a69c8cfa63369fdf300cd89540144ec69be/icons/chart-column.svg",
+  "license": "ISC",
+  "license_url": "https://github.com/lucide-icons/lucide/blob/89204a69c8cfa63369fdf300cd89540144ec69be/LICENSE",
+  "source_site": "https://lucide.dev",
+  "tags": [
+    "柱状图",
+    "数据分析",
+    "报表",
+    "chart",
+    "analytics",
+    "report",
+    "dashboard"
+  ],
+  "file": "01-icons/line/icon_chart-column_line_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "collected_at": "2026-12-29",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true
+  },
+  "notes": "2026-12-29 collect r2：补缺口 P0 下期 Web 后台数据分析图标。描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/chart-column.svg。",
+  "stroke_width": 1.5
+}

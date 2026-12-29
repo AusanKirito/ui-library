@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>App 首页轮播横幅</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>html, body { background: transparent; }
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:var(--kit-space-4);font-family:var(--ui-font);font-size:var(--kit-text-sm);color:var(--ui-text);line-height:1.45}
+.asset-wrap{width:360px;max-width:100%;background:transparent}
+[hidden]{display:none!important}
+h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+h2{font-size:var(--kit-text-md);font-weight:var(--kit-font-bold);line-height:1.4}
+h3{font-size:var(--kit-text-sm);font-weight:var(--kit-font-medium);line-height:1.4}
+button{font-family:var(--ui-font);font-size:var(--kit-text-sm);font-weight:var(--kit-font-medium);cursor:pointer;margin:0;padding:0;color:inherit;background:transparent;border:0}
+svg{display:block;flex-shrink:0}
+.ui-item{width:100%;min-width:0;background:transparent;border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);padding:var(--kit-space-4);font-family:var(--ui-font);color:var(--ui-text);display:flex;flex-direction:column;gap:var(--kit-space-3)}
+.ui-item[data-state="default"]{color:var(--ui-text)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:var(--kit-space-2)}
+.muted{font-size:var(--kit-text-xs);color:var(--ui-text-3)}
+.secondary{font-size:var(--kit-text-sm);color:var(--ui-text-2)}
+.link{color:var(--ui-primary);font-size:var(--kit-text-xs);display:inline-flex;align-items:center;gap:var(--kit-space-1);white-space:nowrap;border-radius:var(--ui-radius-sm)}
+.iconbox{width:40px;height:40px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:transparent;color:var(--ui-primary);position:relative}
+.iconbox svg{width:24px;height:24px}
+.badge{display:inline-flex;align-items:center;justify-content:center;gap:var(--kit-space-1);padding:0 var(--kit-space-2);border:1px solid var(--ui-border);border-radius:var(--ui-radius-full);font-size:var(--kit-text-xs);font-weight:var(--kit-font-medium);color:var(--ui-text-2);line-height:1.6;white-space:nowrap;background:transparent}
+.badge.active{background:var(--ui-primary-soft);border-color:var(--ui-primary-soft);color:var(--kit-secondary-fg)}
+.primary-action{display:inline-flex;align-items:center;justify-content:center;gap:var(--kit-space-1);min-height:36px;padding:var(--kit-space-1) var(--kit-space-3);border:1px solid var(--ui-primary);border-radius:var(--ui-radius-sm);background:var(--ui-primary);color:var(--ui-on-primary);flex-shrink:0}
+.control{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);flex-shrink:0;color:var(--ui-text-2);background:transparent}
+.control svg{width:16px;height:16px}
+.ui-item :focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.ui-item:not([data-state="disabled"]):hover,.ui-item[data-state="hover"],.ui-item.is-hover{border-color:var(--ui-primary);}
+.ui-item:not([data-state="disabled"]):active,.ui-item[data-state="pressed"],.ui-item.is-press{border-color:var(--ui-primary-press);outline:1px solid var(--ui-primary-press);outline-offset:-2px;}
+.ui-item[data-state="disabled"],.ui-item[aria-disabled="true"]{background:transparent;border-color:var(--ui-disabled-border);border-style:dashed;color:var(--ui-disabled-fg);cursor:not-allowed;pointer-events:none;outline:none;}.ui-item:not([data-state="disabled"]):hover .iconbox,.ui-item[data-state="hover"] .iconbox,.ui-item.is-hover .iconbox{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--kit-secondary-fg);}
+.ui-item:not([data-state="disabled"]):active .iconbox,.ui-item[data-state="pressed"] .iconbox,.ui-item.is-press .iconbox{background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary);}.ui-item:not([data-state="disabled"]):hover .primary-action,.ui-item[data-state="hover"] .primary-action,.ui-item.is-hover .primary-action{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);}
+.ui-item:not([data-state="disabled"]):active .primary-action,.ui-item[data-state="pressed"] .primary-action,.ui-item.is-press .primary-action{background:var(--ui-primary-press);border-color:var(--ui-primary-press);}.ui-item:not([data-state="disabled"]):hover .control,.ui-item[data-state="hover"] .control,.ui-item.is-hover .control{border-color:var(--ui-primary);color:var(--ui-primary);}
+.ui-item:not([data-state="disabled"]):active .control,.ui-item[data-state="pressed"] .control,.ui-item.is-press .control{background:var(--ui-primary-soft);border-color:var(--ui-primary-press);color:var(--kit-secondary-fg);}
+.slides{display:grid}
+.slide{grid-area:1/1;display:flex;align-items:center;justify-content:space-between;gap:var(--kit-space-3);min-width:0}
+.slide-copy{display:flex;flex-direction:column;align-items:flex-start;gap:var(--kit-space-2);min-width:0;flex:1}
+.slide-title{font-size:var(--kit-text-lg)}
+.slide-art.iconbox{width:72px;height:88px;border-radius:var(--ui-radius-lg)}
+.slide-art.iconbox svg{width:44px;height:44px}
+.carousel-controls{display:flex;align-items:center;gap:var(--kit-space-2);padding-top:var(--kit-space-3);border-top:1px solid var(--ui-border)}
+.dots{display:flex;align-items:center;justify-content:center;flex:1}
+.dot-button{height:32px;min-width:20px;padding:0 var(--kit-space-1);display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-sm)}
+.dot{display:block;width:8px;height:8px;border-radius:var(--ui-radius-full);background:var(--ui-border)}
+.dot-button[aria-current="true"] .dot{width:20px;background:var(--ui-primary)}
+@media(max-width:360px){.slide-art.iconbox{width:52px;height:64px}.slide-art.iconbox svg{width:32px;height:32px}}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) *{color:var(--ui-disabled-fg)!important;cursor:not-allowed!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) :is(.iconbox,.badge,.count,.primary-action,.control,.order,.track){background:transparent!important;border-color:var(--ui-disabled-border)!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) :is(.dot,.unread,.progress-fill){background:var(--ui-disabled-border)!important;border-color:var(--ui-disabled-border)!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) svg.chart :is(.line,.point){stroke:var(--ui-disabled-fg)!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:360px){body{padding:var(--kit-space-2)}.ui-item{padding:var(--kit-space-3)}}
+</style></head>
+<body><div class="asset-wrap">
+<!-- 来源：Pixeliro DesignKit（MIT）；https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/components/app-mobile/media/image-carousel.html -->
+<section class="ui-item" data-component="App 首页轮播横幅" data-state="default" aria-label="App 首页轮播横幅" role="region" aria-roledescription="轮播图">
+<div class="slides" aria-live="polite"><article class="slide" role="group" aria-roledescription="幻灯片" aria-label="1 / 3"><div class="slide-copy"><span class="badge active">周末出行</span><h2 class="slide-title">城市周边，说走就走</h2><p class="secondary">探索本周精选的短途行程</p><div><button type="button" class="primary-action" data-action="slide-1">查看行程</button></div></div><div class="slide-art iconbox"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1" /> <path d="m9 15-1-1" /> <path d="m15 15 1-1" /> <path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z" /> <path d="m8 19-2 3" /> <path d="m16 19 2 3" /></svg></div></article><article class="slide" role="group" aria-roledescription="幻灯片" aria-label="2 / 3" hidden><div class="slide-copy"><span class="badge active">本周好歌</span><h2 class="slide-title">把时间留给一段音乐</h2><p class="secondary">发现适合通勤路上收听的歌单</p><div><button type="button" class="primary-action" data-action="slide-2">开始收听</button></div></div><div class="slide-art iconbox"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 14v-2a8.5 8.5 0 0 1 17 0v2"/> <rect x="3" y="13.5" width="4" height="7" rx="1.5"/> <rect x="17" y="13.5" width="4" height="7" rx="1.5"/></svg></div></article><article class="slide" role="group" aria-roledescription="幻灯片" aria-label="3 / 3" hidden><div class="slide-copy"><span class="badge active">新人礼遇</span><h2 class="slide-title">你的第一份见面礼</h2><p class="secondary">领取专属优惠，开启新体验</p><div><button type="button" class="primary-action" data-action="slide-3">立即领取</button></div></div><div class="slide-art iconbox"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4" rx="1"/> <path d="M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7M12 8v12.5M12 8C10.5 4 7 3.5 7 6s3 2 5 2Zm0 0c1.5-4 5-4.5 5-2s-3 2-5 2Z"/></svg></div></article></div><div class="carousel-controls"><button type="button" class="control prev-slide" aria-label="上一张"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button><div class="dots"><button type="button" class="dot-button" data-slide="0" aria-label="切换到第 1 张" aria-current="true"><span class="dot"></span></button><button type="button" class="dot-button" data-slide="1" aria-label="切换到第 2 张" aria-current="false"><span class="dot"></span></button><button type="button" class="dot-button" data-slide="2" aria-label="切换到第 3 张" aria-current="false"><span class="dot"></span></button></div><span class="muted slide-number">1 / 3</span><button type="button" class="control next-slide" aria-label="下一张"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></button></div>
+</section>
+</div><script>
+(()=>{
+document.querySelectorAll('.ui-item').forEach(root=>{
+ const controls=[...root.querySelectorAll('button,input,select,textarea')];
+ function sync(){
+  const off=root.dataset.state==='disabled';
+  root.toggleAttribute('inert',off);
+  controls.forEach(c=>c.disabled=off);
+  if(off)root.setAttribute('aria-disabled','true');else root.removeAttribute('aria-disabled');
+ }
+ const q=new URLSearchParams(location.search);
+ if(['default','hover','pressed','disabled'].includes(q.get('state')))root.dataset.state=q.get('state');
+ if(q.get('theme')==='dark')document.documentElement.classList.add('dark');
+ root.addEventListener('click',e=>{
+  if(root.dataset.state==='disabled'){e.preventDefault();e.stopImmediatePropagation();return;}
+  const action=e.target.closest('[data-action]');
+  if(action)root.dispatchEvent(new CustomEvent('ui-action',{bubbles:true,detail:{action:action.dataset.action}}));
+ },true);
+ new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-state']});
+ sync();
+
+const slides=[...root.querySelectorAll('.slide')];
+if(slides.length){
+ let current=0;
+ const show=i=>{
+  current=(i+slides.length)%slides.length;
+  slides.forEach((s,j)=>s.hidden=j!==current);
+  root.querySelectorAll('[data-slide]').forEach((b,j)=>b.setAttribute('aria-current',String(j===current)));
+  root.querySelector('.slide-number').textContent=(current+1)+' / '+slides.length;
+ };
+ root.querySelector('.prev-slide').addEventListener('click',()=>show(current-1));
+ root.querySelector('.next-slide').addEventListener('click',()=>show(current+1));
+ root.querySelectorAll('[data-slide]').forEach((b,j)=>b.addEventListener('click',()=>show(j)));
+ root.addEventListener('keydown',e=>{
+  if(root.dataset.state==='disabled')return;
+  if(e.key==='ArrowLeft'){e.preventDefault();show(current-1);}
+  if(e.key==='ArrowRight'){e.preventDefault();show(current+1);}
+ });
+}
+
+});
+})();
+</script></body></html>

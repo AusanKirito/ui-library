@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>card stats-row</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+html, body { background: transparent; }
+html,body{background:transparent}
+html,body{background:transparent}*,*::before,*::after{box-sizing:border-box}
+body{font-family:var(--ui-font);color:var(--ui-text)}
+.ui-item[data-state="default"]{color:var(--ui-text)}
+.ui-item:not([data-state="disabled"]):hover,.ui-item[data-state="hover"],.ui-item.is-hover{border-color:var(--ui-primary)!important;background:var(--ui-hover-bg)!important}
+.ui-item:not([data-state="disabled"]):active,.ui-item[data-state="pressed"],.ui-item.is-press{border-color:var(--ui-primary-press)!important;background:var(--ui-press-bg)!important}
+.primary-action{background:var(--ui-primary);color:var(--ui-on-primary)}
+.ui-item:not([data-state="disabled"]) .primary-action:hover,.ui-item[data-state="hover"] .primary-action,.ui-item.is-hover .primary-action{background:var(--ui-primary-hover)!important}
+.ui-item:not([data-state="disabled"]) .primary-action:active,.ui-item[data-state="pressed"] .primary-action,.ui-item.is-press .primary-action{background:var(--ui-primary-press)!important}
+.ui-item:not([data-state="disabled"]) .bulk-action:hover{background:var(--ui-primary-hover)!important}
+.ui-item:not([data-state="disabled"]) .bulk-action:active{background:var(--ui-primary-press)!important}
+.ui-item:not([data-state="disabled"]) .event:hover{background:var(--ui-hover-bg)}
+.ui-item :focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}
+.ui-item[data-state="disabled"],.ui-item[aria-disabled="true"],.ui-item[data-state="disabled"]:hover,.ui-item[data-state="disabled"]:active{background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important;color:var(--ui-disabled-fg)!important;cursor:not-allowed!important;pointer-events:none!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) *{color:var(--ui-disabled-fg)!important;cursor:not-allowed!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) :is([style*="background"],.bar,.primary-action,.avatar,.badge,.status,input){background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) :is(.bar,.event>div:nth-child(2)>div:first-child){background:var(--ui-disabled-border)!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) svg{stroke:var(--ui-disabled-fg)!important}
+.ui-item.faq{background:transparent}
+@media(max-width:420px){body{padding:8px!important}.pricing{padding:20px!important}}
+
+
+.ui-item.stats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));padding:32px 24px!important;gap:24px!important}.ui-item.stats>div{min-width:0!important}
+@media(max-width:600px){.ui-item.stats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));padding:20px 12px!important;gap:20px!important}.ui-item.stats>div{min-width:0!important}}
+
+</style></head>
+<body style="margin:0;padding:16px;background:transparent"><div style="width:800px;max-width:100%">
+<!--
+  @name: Stats Row — 4 Numbers
+  @kit: web
+  @width: 1440
+  @height: 160
+  @tags: stats, numbers, metrics, social-proof, landing
+-->
+<div class="stats ui-item" data-component="Stats Row — 4 Numbers" data-state="default" style="width:100%;padding:48px 64px;box-sizing:border-box;font-family:var(--kit-font);display:flex;flex-wrap:wrap;justify-content:center;gap:48px;background:var(--kit-surface);border-radius:var(--ui-radius-lg);border:1px solid var(--ui-border);color:var(--ui-text)">
+<div style="text-align:center;min-width:140px;flex:1 1 120px"><div style="font-size:40px;font-weight:var(--kit-font-bold);color:var(--kit-primary)">10K+</div><div style="font-size:var(--kit-text-sm);color:var(--kit-text-2);margin-top:4px">活跃用户</div></div>
+<div style="text-align:center;min-width:140px;flex:1 1 120px"><div style="font-size:40px;font-weight:var(--kit-font-bold);color:var(--kit-primary)">99.9%</div><div style="font-size:var(--kit-text-sm);color:var(--kit-text-2);margin-top:4px">服务可用率</div></div>
+<div style="text-align:center;min-width:140px;flex:1 1 120px"><div style="font-size:40px;font-weight:var(--kit-font-bold);color:var(--kit-primary)">50M+</div><div style="font-size:var(--kit-text-sm);color:var(--kit-text-2);margin-top:4px">已创建设计</div></div>
+<div style="text-align:center;min-width:140px;flex:1 1 120px"><div style="font-size:40px;font-weight:var(--kit-font-bold);color:var(--kit-primary)">4.9</div><div style="font-size:var(--kit-text-sm);color:var(--kit-text-2);margin-top:4px">用户评分</div></div>
+</div>
+</div><script>
+(()=>{
+ const root=document.querySelector('.ui-item');
+ const controls=[...root.querySelectorAll('button,input,select,textarea')];
+ function sync(){
+  const off=root.dataset.state==='disabled';
+  root.toggleAttribute('inert',off);
+  controls.forEach(c=>c.disabled=off);
+  if(off) root.setAttribute('aria-disabled','true'); else root.removeAttribute('aria-disabled');
+ }
+ new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-state']});
+ sync();
+ const rows=[...root.querySelectorAll('.select-row')];
+ const all=root.querySelector('.select-all');
+ if(all){
+  function update(){
+   const n=rows.filter(r=>r.checked).length;
+   rows.forEach(r=>{const tr=r.closest('tr');tr.classList.toggle('selected',r.checked);if(r.checked)tr.style.background='var(--kit-secondary)';else tr.style.removeProperty('background');});
+   all.checked=n===rows.length;all.indeterminate=n>0&&n<rows.length;
+   root.querySelector('.bulk > span').textContent='已选择 '+n+' 项';
+  }
+  all.addEventListener('change',()=>{rows.forEach(r=>r.checked=all.checked);update();});
+  rows.forEach(r=>r.addEventListener('change',update));
+  update();
+ }
+})();
+</script>
+</body></html>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Course completed</title>
+  <desc>A course completion certificate card with a dashed inner frame and award seal ribbon, accompanied by a floating graduation cap on the top-left, a three-star achievement badge above center, and a success checkmark badge on the top-right.</desc>
+  <path d="M64 308H416M104 320h44M332 320h44"/>
+  <rect x="116" y="138" width="248" height="148" rx="16"/>
+  <rect x="130" y="152" width="220" height="120" rx="8" stroke-dasharray="5 5"/>
+  <path d="M152 178h104M152 198h84M152 216h96"/>
+  <path d="M152 250h68"/>
+  <path d="M156 242c6-6 12 4 18-2s12 4 18-2 10 4 16-2"/>
+  <circle cx="304" cy="208" r="22"/>
+  <circle cx="304" cy="208" r="13"/>
+  <path d="M298 208l4 4 9-9"/>
+  <path d="M294 228v32l10-7 10 7v-32"/>
+  <path d="M66 84l38-18 38 18-38 18-38-18Z"/>
+  <path d="M82 92v18c0 6 10 10 22 10s22-4 22-10V92"/>
+  <path d="M66 84v24"/>
+  <circle cx="66" cy="111" r="3" fill="currentColor" stroke="none"/>
+  <rect x="192" y="64" width="96" height="40" rx="12"/>
+  <path d="M216.0 76.5 L217.9 81.3 L223.1 81.7 L219.1 85.0 L220.4 90.1 L216.0 87.3 L211.6 90.1 L212.9 85.0 L208.9 81.7 L214.1 81.3 Z"/>
+  <path d="M240.0 76.5 L241.9 81.3 L247.1 81.7 L243.1 85.0 L244.4 90.1 L240.0 87.3 L235.6 90.1 L236.9 85.0 L232.9 81.7 L238.1 81.3 Z"/>
+  <path d="M264.0 76.5 L265.9 81.3 L271.1 81.7 L267.1 85.0 L268.4 90.1 L264.0 87.3 L259.6 90.1 L260.9 85.0 L256.9 81.7 L262.1 81.3 Z"/>
+  <circle cx="382" cy="90" r="26"/>
+  <path d="M371 90l7 7 15-16"/>
+  <path d="M382 54v6M418 90h-6M346 90h6"/>
+  <path d="M164 63v10M159 68h10"/>
+  <path d="M320 61v10M315 66h10"/>
+  <path d="M82 180v12M76 186h12"/>
+  <path d="M408 190v12M402 196h12"/>
+  <circle cx="72" cy="254" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="166" cy="116" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="404" cy="262" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="316" cy="116" r="3" fill="currentColor" stroke="none"/>
+</svg>

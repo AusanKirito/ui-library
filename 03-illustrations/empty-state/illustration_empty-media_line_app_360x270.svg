@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="360" height="270" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>No media yet</title>
+  <desc>A mobile media player card with a dashed empty video frame and play icon, scrubber bar below, surrounded by a floating music note badge, audio waveform card, and photo frame badge.</desc>
+  <path d="M48 232H312M76 242h32M252 242h32"/>
+  <rect x="82" y="84" width="170" height="136" rx="16"/>
+  <rect x="98" y="98" width="138" height="80" rx="12"/>
+  <rect x="129" y="113" width="76" height="50" rx="8" stroke-dasharray="4 4"/>
+  <path d="M162 128l15 10-15 10Z"/>
+  <path d="M100 194h24M132 194h64M210 194h24"/>
+  <circle cx="128" cy="194" r="4"/>
+  <path d="M100 206h40"/>
+  <circle cx="52" cy="118" r="20"/>
+  <path d="M50 125v-16l10-3v15"/>
+  <circle cx="46" cy="125" r="3.5"/>
+  <circle cx="56" cy="122" r="3.5"/>
+  <rect x="242" y="34" width="76" height="40" rx="12"/>
+  <path d="M258 54v0M266 46v16M274 42v24M282 48v12M290 44v20M298 50v8"/>
+  <circle cx="298" cy="172" r="20"/>
+  <path d="M287 179l6-7 5 4 5-7 6 10H287Z"/>
+  <circle cx="293" cy="165" r="2" fill="currentColor" stroke="none"/>
+  <path d="M96 47v10M91 52h10"/>
+  <path d="M314 108v12M308 114h12"/>
+  <path d="M52 173v10M47 178h10"/>
+  <circle cx="56" cy="74" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="212" cy="54" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="314" cy="212" r="3" fill="currentColor" stroke="none"/>
+</svg>

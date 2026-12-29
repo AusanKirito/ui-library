@@ -1,0 +1,50 @@
+{
+  "name": "card_role-permissions_modern_web_auto",
+  "type": "card",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "后台管理",
+    "工具"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "角色权限",
+    "权限管理",
+    "权限矩阵",
+    "用户管理",
+    "role permissions",
+    "permissions matrix",
+    "admin",
+    "web"
+  ],
+  "file": "02-components/card/card_role-permissions_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2026-12-29",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/card_role-permissions_modern_web_auto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-29 轮转 components 第三轮）；补缺口 P0 Web 后台角色权限管理（gaps-2026-12-29 §10，下期展示页为 Web 后台）：角色切换与成员数、模块化查看／编辑／导出／删除权限矩阵、超级管理员锁定状态及保存和撤销操作；四态与亮暗双版完整，html/body 纯透明，只用 --ui-* 变量。"
+}

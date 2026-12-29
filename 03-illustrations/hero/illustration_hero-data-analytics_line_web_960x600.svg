@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Web admin data analytics hero</title>
+  <desc>A desktop analytics monitor displaying KPI cards, a combined bar and trend chart, and a segmented distribution chart, connected to data control sliders and a database on the left and an insight magnifier and exported report on the right.</desc>
+  <path d="M104 540H856M164 556h92M704 556h92"/>
+  <rect x="226" y="78" width="508" height="370" rx="16"/>
+  <path d="M226 118H734"/>
+  <circle cx="250" cy="98" r="3.5" fill="currentColor" stroke="none"/>
+  <circle cx="268" cy="98" r="3.5" fill="currentColor" stroke="none"/>
+  <circle cx="286" cy="98" r="3.5" fill="currentColor" stroke="none"/>
+  <rect x="402" y="90" width="156" height="16" rx="8"/>
+  <circle cx="706" cy="98" r="7"/>
+  <circle cx="706" cy="98" r="2" fill="currentColor" stroke="none"/>
+  <path d="M660 92h24M666 98h12M670 104h4"/>
+  <rect x="246" y="136" width="148" height="64" rx="12"/>
+  <path d="M262 154h52M262 176h36"/>
+  <path d="M324 178l14-12 12 7 22-18M362 155h10v10"/>
+  <rect x="406" y="136" width="148" height="64" rx="12"/>
+  <path d="M422 154h52M422 176h36"/>
+  <path d="M490 184v-12M504 184v-22M518 184v-16M532 184v-30"/>
+  <rect x="566" y="136" width="148" height="64" rx="12"/>
+  <path d="M582 154h52M582 176h36"/>
+  <circle cx="678" cy="168" r="16"/>
+  <path d="M678 158v10l7 5"/>
+  <rect x="246" y="216" width="306" height="212" rx="12"/>
+  <path d="M264 238h82"/>
+  <circle cx="444" cy="238" r="4" fill="currentColor" stroke="none"/>
+  <path d="M454 238h24"/>
+  <circle cx="494" cy="238" r="4"/>
+  <path d="M504 238h28"/>
+  <path d="M268 260V404H530"/>
+  <path d="M260 282h8"/>
+  <path d="M260 322h8"/>
+  <path d="M260 362h8"/>
+  <path d="M286 404V370a8 8 0 0 1 8-8h8a8 8 0 0 1 8 8V404"/>
+  <path d="M298 414v4"/>
+  <path d="M326 404V350a8 8 0 0 1 8-8h8a8 8 0 0 1 8 8V404"/>
+  <path d="M332 362l12-8"/>
+  <path d="M332 374l12-8"/>
+  <path d="M332 386l12-8"/>
+  <path d="M332 398l12-8"/>
+  <path d="M338 414v4"/>
+  <path d="M366 404V362a8 8 0 0 1 8-8h8a8 8 0 0 1 8 8V404"/>
+  <path d="M378 414v4"/>
+  <path d="M406 404V336a8 8 0 0 1 8-8h8a8 8 0 0 1 8 8V404"/>
+  <path d="M412 348l12-8"/>
+  <path d="M412 360l12-8"/>
+  <path d="M412 372l12-8"/>
+  <path d="M412 384l12-8"/>
+  <path d="M412 396l12-8"/>
+  <path d="M418 414v4"/>
+  <path d="M446 404V346a8 8 0 0 1 8-8h8a8 8 0 0 1 8 8V404"/>
+  <path d="M458 414v4"/>
+  <path d="M486 404V318a8 8 0 0 1 8-8h8a8 8 0 0 1 8 8V404"/>
+  <path d="M492 330l12-8"/>
+  <path d="M492 342l12-8"/>
+  <path d="M492 354l12-8"/>
+  <path d="M492 366l12-8"/>
+  <path d="M492 378l12-8"/>
+  <path d="M492 390l12-8"/>
+  <path d="M498 414v4"/>
+  <path d="M301.58 336.21L334.42 319.79"/>
+  <path d="M341.83 319.15L374.17 328.85"/>
+  <path d="M381.28 327.71L414.72 304.29"/>
+  <path d="M421.83 303.15L454.17 312.85"/>
+  <path d="M460.90 311.25L495.10 278.75"/>
+  <circle cx="298" cy="338" r="4"/>
+  <circle cx="338" cy="318" r="4"/>
+  <circle cx="378" cy="330" r="4"/>
+  <circle cx="418" cy="302" r="4"/>
+  <circle cx="458" cy="314" r="4"/>
+  <circle cx="498" cy="276" r="4" fill="currentColor" stroke="none"/>
+  <rect x="568" y="216" width="146" height="212" rx="12"/>
+  <path d="M584 238h70"/>
+  <path d="M641.00 261.00A43 43 0 0 1 641.00 347.00"/>
+  <path d="M641.00 277.00A27 27 0 0 1 641.00 331.00"/>
+  <path d="M641.00 277.00L641.00 261.00"/>
+  <path d="M641.00 331.00L641.00 347.00"/>
+  <path d="M632.06 346.06A43 43 0 0 1 598.94 295.06"/>
+  <path d="M635.39 330.41A27 27 0 0 1 614.59 298.39"/>
+  <path d="M635.39 330.41L632.06 346.06"/>
+  <path d="M614.59 298.39L598.94 295.06"/>
+  <path d="M601.72 286.51A43 43 0 0 1 632.06 261.94"/>
+  <path d="M616.33 293.02A27 27 0 0 1 635.39 277.59"/>
+  <path d="M616.33 293.02L601.72 286.51"/>
+  <path d="M635.39 277.59L632.06 261.94"/>
+  <circle cx="590" cy="366" r="3.5" fill="currentColor" stroke="none"/>
+  <path d="M602 366h58M682 366h16"/>
+  <circle cx="590" cy="384" r="3.5"/>
+  <path d="M602 384h44M682 384h16"/>
+  <circle cx="590" cy="402" r="3.5"/>
+  <path d="M602 402h50M682 402h16"/>
+  <path d="M450 448l-8 44M510 448l8 44"/>
+  <path d="M404 508h152a8 8 0 0 0 0-16H404a8 8 0 0 0 0 16Z"/>
+  <rect x="62" y="110" width="132" height="142" rx="16"/>
+  <path d="M80 136h60"/>
+  <path d="M156 128h20l-8 10v9l-4 3v-12Z"/>
+  <path d="M80 166H106M118 166H176"/>
+  <circle cx="112" cy="166" r="6"/>
+  <path d="M80 194H140M152 194H176"/>
+  <circle cx="146" cy="194" r="6"/>
+  <path d="M80 222H94M106 222H176"/>
+  <circle cx="100" cy="222" r="6"/>
+  <ellipse cx="128" cy="352" rx="58" ry="18"/>
+  <path d="M70 352V484A58 18 0 0 0 186 484V352"/>
+  <path d="M70 396A58 18 0 0 0 186 396"/>
+  <path d="M70 440A58 18 0 0 0 186 440"/>
+  <circle cx="86" cy="385.7" r="2.5" fill="currentColor" stroke="none"/>
+  <path d="M98 390.2h37.7"/>
+  <circle cx="86" cy="429.7" r="2.5" fill="currentColor" stroke="none"/>
+  <path d="M98 434.2h37.7"/>
+  <circle cx="86" cy="473.7" r="2.5" fill="currentColor" stroke="none"/>
+  <path d="M98 478.2h37.7"/>
+  <path d="M128 266V312" stroke-dasharray="4 8"/>
+  <path d="M120 306l8 8 8-8"/>
+  <path d="M202 184h16"/>
+  <path d="M196 392h20"/>
+  <path d="M210 386l6 6-6 6"/>
+  <rect x="766" y="110" width="132" height="158" rx="16"/>
+  <path d="M784 132h64"/>
+  <circle cx="824" cy="184" r="30"/>
+  <circle cx="824" cy="184" r="23"/>
+  <path d="M812 190l8-9 7 6 10-13"/>
+  <path d="M842 208l23 23a5 5 0 0 0 7-7l-23-23"/>
+  <path d="M784 248h94"/>
+  <path d="M782 314h72l36 36v140a12 12 0 0 1-12 12h-96a12 12 0 0 1-12-12V326a12 12 0 0 1 12-12Z"/>
+  <path d="M854 314v28a8 8 0 0 0 8 8h28"/>
+  <path d="M788 340h44M788 356h28"/>
+  <path d="M788 438V380M788 438h84"/>
+  <path d="M800 438v-20h12v20M822 438v-34h12v34M844 438v-48h12v48"/>
+  <rect x="788" y="456" width="84" height="28" rx="8"/>
+  <path d="M804 464v12M799 472l5 5 5-5M820 470h36"/>
+  <path d="M742 190h16"/>
+  <path d="M742 400h20"/>
+  <path d="M756 394l6 6-6 6"/>
+  <path d="M314 510h40l-6 30h-28Z"/>
+  <path d="M334 510v-32"/>
+  <path d="M334 496c-22 0-30-12-30-26 18 0 30 10 30 26Z"/>
+  <path d="M334 486c20-2 30-14 30-28-18 0-30 12-30 28Z"/>
+  <path d="M606 510h40l-6 30h-28Z"/>
+  <path d="M626 510v-32"/>
+  <path d="M626 496c-22 0-30-12-30-26 18 0 30 10 30 26Z"/>
+  <path d="M626 486c20-2 30-14 30-28-18 0-30 12-30 28Z"/>
+  <path d="M480 41v14M473 48h14"/>
+  <path d="M210 47v10M205 52h10"/>
+  <path d="M750 47v10M745 52h10"/>
+  <path d="M62 295v10M57 300h10"/>
+  <path d="M914 287v10M909 292h10"/>
+  <path d="M44 463v10M39 468h10"/>
+  <path d="M914 461v10M909 466h10"/>
+  <circle cx="128" cy="78" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="832" cy="78" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="210" cy="486" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="748" cy="486" r="3" fill="currentColor" stroke="none"/>
+</svg>

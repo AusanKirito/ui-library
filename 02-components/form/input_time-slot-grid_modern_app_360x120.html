@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>input time-slot-grid (app 360x120)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:24px;font-family:var(--ui-font)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.ts-grid{display:grid;grid-template-columns:repeat(2,360px);gap:24px}
+.ts-block{display:grid;gap:8px}
+.ts-wrap{width:360px;display:grid;gap:8px}
+.ts-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.ts-title{font:700 14px/20px var(--ui-font);color:var(--ui-text)}
+.ts-date{font:400 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.ts-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ts-slot{height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0 4px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);color:var(--ui-text);cursor:pointer;font-family:var(--ui-font);transition:background-color .15s,border-color .15s,color .15s}
+.ts-time{font:500 14px/18px var(--ui-font)}
+.ts-sub{font:400 11px/14px var(--ui-font);color:var(--ui-text-3)}
+.ts-slot.is-few{border-color:var(--ui-warning)}
+.ts-slot.is-few .ts-sub{color:var(--ui-warning)}
+.ts-slot:hover:not(:disabled),.ts-slot.is-hover{background:var(--ui-hover-bg);border-color:var(--ui-primary)}
+.ts-slot:hover:not(:disabled) .ts-time,.ts-slot.is-hover .ts-time{color:var(--ui-primary)}
+.ts-slot:active:not(:disabled),.ts-slot.is-press{background:var(--ui-press-bg);border-color:var(--ui-primary)}
+.ts-slot:active:not(:disabled) .ts-time,.ts-slot.is-press .ts-time{color:var(--ui-primary)}
+.ts-slot.is-selected{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.ts-slot.is-selected .ts-sub{color:var(--ui-on-primary)}
+.ts-slot.is-selected:hover,.ts-slot.is-selected.is-hover{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover)}
+.ts-slot.is-selected:hover .ts-time,.ts-slot.is-selected.is-hover .ts-time{color:var(--ui-on-primary)}
+.ts-slot.is-selected:active,.ts-slot.is-selected.is-press{background:var(--ui-primary-press);border-color:var(--ui-primary-press)}
+.ts-slot.is-selected:active .ts-time,.ts-slot.is-selected.is-press .ts-time{color:var(--ui-on-primary)}
+.ts-slot:focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}
+.ts-slot:disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.ts-slot:disabled .ts-sub{color:var(--ui-disabled-fg)}
+.ts-slot:disabled .ts-time{text-decoration:line-through}
+</style></head>
+<body>
+<!-- 自创 App 预约时段选择网格（360x120：可选 / 已选 / 余号紧张 / 已满禁用）：纯透明 body，只用 --ui-* 令牌，无半透明阴影，亮暗两版与四态完整 -->
+<div class="board">
+<section class="theme">
+<div class="ttl">Light 亮色</div>
+<div class="ts-grid">
+<div class="ts-block"><span class="cap">Default 默认</span><div class="ts-wrap">
+  <div class="ts-head"><span class="ts-title">选择就诊时段</span><span class="ts-date">12月30日 周三 · 上午</span></div>
+  <div class="ts-slots" role="group" aria-label="预约时段">
+    <button type="button" class="ts-slot" aria-pressed="false"><span class="ts-time">08:30</span><span class="ts-sub">可约</span></button>
+    <button type="button" class="ts-slot is-selected" aria-pressed="true"><span class="ts-time">09:00</span><span class="ts-sub">已选</span></button>
+    <button type="button" class="ts-slot is-few" aria-pressed="false"><span class="ts-time">09:30</span><span class="ts-sub">余 2</span></button>
+    <button type="button" class="ts-slot" aria-pressed="false"><span class="ts-time">10:00</span><span class="ts-sub">可约</span></button>
+    <button type="button" class="ts-slot" aria-pressed="false" disabled><span class="ts-time">10:30</span><span class="ts-sub">已满</span></button>
+    <button type="button" class="ts-slot is-few" aria-pressed="false"><span class="ts-time">11:00</span><span class="ts-sub">余 1</span></button>
+  </div>
+</div></div>
+<div class="ts-block"><span class="cap">Hover 悬停</span><div class="ts-wrap">
+  <div class="ts-head"><span class="ts-title">选择就诊时段</span><span class="ts-date">12月30日 周三 · 上午</span></div>
+  <div class="ts-slots" role="group" aria-label="预约时段">
+    <button type="button" class="ts-slot is-hover" aria-pressed="false"><span class="ts-time">08:30</span><span class="ts-sub">可约</span></button>
+    <button type="button" class="ts-slot is-selected is-hover" aria-pressed="true"><span class="ts-time">09:00</span><span class="ts-sub">已选</span></button>
+    <button type="button" class="ts-slot is-few is-hover" aria-pressed="false"><span class="ts-time">09:30</span><span class="ts-sub">余 2</span></button>
+    <button type="button" class="ts-slot is-hover" aria-pressed="false"><span class="ts-time">10:00</span><span class="ts-sub">可约</span></button>
+    <button type="button" class="ts-slot" aria-pressed="false" disabled><span class="ts-time">10:30</span><span class="ts-sub">已满</span></button>
+    <button type="button" class="ts-slot is-few is-hover" aria-pressed="false"><span class="ts-time">11:00</span><span class="ts-sub">余 1</span></button>
+  </div>
+</div></div>
+<div class="ts-block"><span class="cap">Pressed 按下</span><div class="ts-wrap">
+  <div class="ts-head"><span class="ts-title">选择就诊时段</span><span class="ts-date">12月30日 周三 · 上午</span></div>
+  <div class="ts-slots" role="group" aria-label="预约时段">
+    <button type="button" class="ts-slot is-press" aria-pressed="false"><span class="ts-time">08:30</span><span class="ts-sub">可约</span></button>
+    <button type="button" class="ts-slot is-selected is-press" aria-pressed="true"><span class="ts-time">09:00</span><span class="ts-sub">已选</span></button>
+    <button type="button" class="ts-slot is-few is-press" aria-pressed="false"><span class="ts-time">09:30</span><span class="ts-sub">余 2</span></button>
+    <button type="button" class="ts-slot is-press" aria-pressed="false"><span class="ts-time">10:00</span><span class="ts-sub">可约</span></button>
+    <button type="button" class="ts-slot" aria-pressed="false" disabled><span class="ts-time">10:30</span><span class="ts-sub">已满</span></button>
+    <button type="button" class="ts-slot is-few is-press" aria-pressed="false"><span class="ts-time">11:00</span><span class="ts-sub">余 1</span></button>
+  </div>
+</div></div>
+<div class="ts-block"><span class="cap">Disabled 禁用</span><div class="ts-wrap">
+  <div class="ts-head"><span class="ts-title">选择就诊时段</span><span class="ts-date">12月30日 周三 · 上午</span></div>
+  <div class="ts-slots" role="group" aria-label="预约时段">
+    <button type="button" class="ts-slot" aria-pressed="false" disabled><span class="ts-time">08:30</span><span class="ts-sub">可约</span></button>
+    <button type="button" class="ts-slot is-selected" aria-pressed="true" disabled><span class="ts-time">09:00</span><span class="ts-sub">已选</span></button>
+    <button type="button" class="ts-slot is-few" aria-pressed="false" disabled><span class="ts-time">09:30</span><span class="ts-sub">余 2</span></button>
+    <button type="button" class="ts-slot" aria-pressed="false" disabled><span class="ts-time">10:00</span><span class="ts-sub">可约</span></button>
+    <button type="button" class="ts-slot" aria-pressed="false" disabled><span class="ts-time">10:30</span><span class="ts-sub">已满</span></button>
+    <button type="button" class="ts-slot is-few" aria-pressed="false" disabled><span class="ts-time">11:00</span><span class="ts-sub">余 1</span></button>
+  </div>
+</div></div>
+</div>
+</section>
+<section class="theme dark">
+<div class="ttl">Dark 暗色</div>
+<div class="ts-grid">
+<div class="ts-block"><span class="cap">Default 默认</span><div class="ts-wrap">
+  <div class="ts-head"><span class="ts-title">选择就诊时段</span><span class="ts-date">12月30日 周三 · 上午</span></div>
+  <div class="ts-slots" role="group" aria-label="预约时段">
+    <button type="button" class="ts-slot" aria-pressed="false"><span class="ts-time">08:30</span><span class="ts-sub">可约</span></button>
+    <button type="button" class="ts-slot is-selected" aria-pressed="true"><span class="ts-time">09:00</span><span class="ts-sub">已选</span></button>
+    <button type="button" class="ts-slot is-few" aria-pressed="false"><span class="ts-time">09:30</span><span class="ts-sub">余 2</span></button>
+    <button type="button" class="ts-slot" aria-pressed="false"><span class="ts-time">10:00</span><span class="ts-sub">可约</span></button>
+    <button type="button" class="ts-slot" aria-pressed="false" disabled><span class="ts-time">10:30</span><span class="ts-sub">已满</span></button>
+    <button type="button" class="ts-slot is-few" aria-pressed="false"><span class="ts-time">11:00</span><span class="ts-sub">余 1</span></button>
+  </div>
+</div></div>
+<div class="ts-block"><span class="cap">Hover 悬停</span><div class="ts-wrap">
+  <div class="ts-head"><span class="ts-title">选择就诊时段</span><span class="ts-date">12月30日 周三 · 上午</span></div>
+  <div class="ts-slots" role="group" aria-label="预约时段">
+    <button type="button" class="ts-slot is-hover" aria-pressed="false"><span class="ts-time">08:30</span><span class="ts-sub">可约</span></button>
+    <button type="button" class="ts-slot is-selected is-hover" aria-pressed="true"><span class="ts-time">09:00</span><span class="ts-sub">已选</span></button>
+    <button type="button" class="ts-slot is-few is-hover" aria-pressed="false"><span class="ts-time">09:30</span><span class="ts-sub">余 2</span></button>
+    <button type="button" class="ts-slot is-hover" aria-pressed="false"><span class="ts-time">10:00</span><span class="ts-sub">可约</span></button>
+    <button type="button" class="ts-slot" aria-pressed="false" disabled><span class="ts-time">10:30</span><span class="ts-sub">已满</span></button>
+    <button type="button" class="ts-slot is-few is-hover" aria-pressed="false"><span class="ts-time">11:00</span><span class="ts-sub">余 1</span></button>
+  </div>
+</div></div>
+<div class="ts-block"><span class="cap">Pressed 按下</span><div class="ts-wrap">
+  <div class="ts-head"><span class="ts-title">选择就诊时段</span><span class="ts-date">12月30日 周三 · 上午</span></div>
+  <div class="ts-slots" role="group" aria-label="预约时段">
+    <button type="button" class="ts-slot is-press" aria-pressed="false"><span class="ts-time">08:30</span><span class="ts-sub">可约</span></button>
+    <button type="button" class="ts-slot is-selected is-press" aria-pressed="true"><span class="ts-time">09:00</span><span class="ts-sub">已选</span></button>
+    <button type="button" class="ts-slot is-few is-press" aria-pressed="false"><span class="ts-time">09:30</span><span class="ts-sub">余 2</span></button>
+    <button type="button" class="ts-slot is-press" aria-pressed="false"><span class="ts-time">10:00</span><span class="ts-sub">可约</span></button>
+    <button type="button" class="ts-slot" aria-pressed="false" disabled><span class="ts-time">10:30</span><span class="ts-sub">已满</span></button>
+    <button type="button" class="ts-slot is-few is-press" aria-pressed="false"><span class="ts-time">11:00</span><span class="ts-sub">余 1</span></button>
+  </div>
+</div></div>
+<div class="ts-block"><span class="cap">Disabled 禁用</span><div class="ts-wrap">
+  <div class="ts-head"><span class="ts-title">选择就诊时段</span><span class="ts-date">12月30日 周三 · 上午</span></div>
+  <div class="ts-slots" role="group" aria-label="预约时段">
+    <button type="button" class="ts-slot" aria-pressed="false" disabled><span class="ts-time">08:30</span><span class="ts-sub">可约</span></button>
+    <button type="button" class="ts-slot is-selected" aria-pressed="true" disabled><span class="ts-time">09:00</span><span class="ts-sub">已选</span></button>
+    <button type="button" class="ts-slot is-few" aria-pressed="false" disabled><span class="ts-time">09:30</span><span class="ts-sub">余 2</span></button>
+    <button type="button" class="ts-slot" aria-pressed="false" disabled><span class="ts-time">10:00</span><span class="ts-sub">可约</span></button>
+    <button type="button" class="ts-slot" aria-pressed="false" disabled><span class="ts-time">10:30</span><span class="ts-sub">已满</span></button>
+    <button type="button" class="ts-slot is-few" aria-pressed="false" disabled><span class="ts-time">11:00</span><span class="ts-sub">余 1</span></button>
+  </div>
+</div></div>
+</div>
+</section>
+</div>
+</body></html>

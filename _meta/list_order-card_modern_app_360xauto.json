@@ -1,0 +1,48 @@
+{
+  "name": "list_order-card_modern_app_360xauto",
+  "type": "list",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "电商",
+    "出行",
+    "后台管理"
+  ],
+  "color": "design-tokens (CSS variables)",
+  "source": "Pixeliro DesignKit",
+  "source_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/components/app-mobile/logistics/shipment-row.html",
+  "license": "MIT",
+  "license_url": "https://github.com/pixeliro-sys/designkit-source-for-ai/blob/f8757913bcf5f9b5e60eb140a68f8a5ec1f72755/LICENSE",
+  "source_site": "https://github.com/pixeliro-sys/designkit-source-for-ai",
+  "tags": [
+    "运单列表",
+    "订单数据卡",
+    "物流状态",
+    "起止城市",
+    "order card list",
+    "shipment",
+    "tracking"
+  ],
+  "file": "02-components/data-display/list_order-card_modern_app_360xauto.html",
+  "size": "360xauto",
+  "format": "html",
+  "collected_at": "2026-12-29",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "2026-12-29 collect r3：补缺口 P1 §13-2 App 端运单 / 数据卡片列表。基于上游结构适配；中文默认文案；引用 00-tokens/tokens.css，颜色、圆角、字体、间距、字重统一为设计令牌，页面与容器纯透明，无半透明与阴影；支持 default / hover / pressed / disabled 四态及亮暗主题。上游文件：components/app-mobile/logistics/shipment-row.html。基于上游单行运单扩展为多张结构化卡片，包含运单号、状态、起止城市和送达摘要。"
+}
