@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>input address-field-error (app 360xauto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>/* shared-base */
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+svg{flex:none;display:block;background:transparent}
+button,input,select{margin:0;font-family:var(--ui-font)}
+h3,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+[hidden]{display:none!important}
+.adm-grid{display:grid;grid-template-columns:repeat(2,360px);gap:24px;align-items:stretch}
+.adm-block{display:flex;flex-direction:column;gap:8px;min-width:0}
+.adm{width:360px;max-width:100%;min-width:0;flex:1;display:flex;flex-direction:column;gap:14px;padding:16px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);color:var(--ui-text);font:400 14px/20px var(--ui-font)}
+.adm *{box-sizing:border-box}
+.adm-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.adm h3{font:700 16px/24px var(--ui-font);color:var(--ui-text)}
+.adm-sub{font:400 12px/16px var(--ui-font);color:var(--ui-text-3);margin-top:2px}
+.adm-badge{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:2px 8px;border:1px solid transparent;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--ui-text);font:500 12px/16px var(--ui-font)}
+.adm button:not(.adm-ctl){border:0;padding:0;background:transparent;color:inherit;cursor:pointer}
+.adm button.adm-ctl,.adm .adm-ctl{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);color:var(--ui-text-2);font:500 13px/20px var(--ui-font);cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.adm-btn{min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px;white-space:nowrap}
+.adm .adm-ctl.adm-primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.adm:not(.is-disabled) .adm-ctl:hover:not(:disabled),.adm.is-hover .adm-ctl.is-target:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl:active:not(:disabled),.adm.is-press .adm-ctl.is-target:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-text);outline:var(--ui-stroke) solid var(--ui-primary);outline-offset:-1px}
+.adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.adm.is-hover .adm-ctl.adm-primary.is-target:not(:disabled){background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled),.adm.is-press .adm-ctl.adm-primary.is-target:not(:disabled){background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary);outline-color:var(--ui-primary)}
+.dark .adm:not(.is-disabled) .adm-ctl.adm-primary{color:var(--ui-bg)}
+.dark .adm.is-hover .adm-ctl.adm-primary.is-target,.dark .adm.is-press .adm-ctl.adm-primary.is-target,.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled){color:var(--ui-on-primary)}
+.adm:not(.is-disabled).is-hover{border-color:var(--ui-primary)}
+.adm:not(.is-disabled).is-press{border-color:var(--ui-primary-press)}
+.adm input::placeholder{color:var(--ui-text-3);opacity:1}
+.adm .adm-ctl.app-chip{min-height:28px;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-full);font:500 12px/16px var(--ui-font);white-space:nowrap}
+.adm .adm-ctl.app-chip[aria-pressed="true"]{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text)}
+.app-muted{font:400 12px/18px var(--ui-font);color:var(--ui-text-3)}
+@media(min-width:1600px){.adm-grid{grid-template-columns:repeat(4,360px)}}
+@media(max-width:791px){.adm-grid{grid-template-columns:minmax(0,360px)}}
+@media(max-width:400px){body{padding:0}.adm{width:100%}}
+/* component-css */
+
+ul{list-style:none;margin:0;padding:0}
+.x-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.x-title{display:flex;align-items:center;gap:8px;min-width:0}
+.x-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--ui-primary)}
+.x-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--ui-border)}
+.x-price{font:700 16px/24px var(--ui-font);color:var(--ui-text);white-space:nowrap;font-variant-numeric:tabular-nums}
+.adm .adm-ctl.x-close{width:32px;height:32px;padding:0;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-full)}
+.adm .adm-ctl.x-link{border-color:transparent;background:transparent;padding:2px 0;min-height:28px;display:inline-flex;align-items:center;justify-content:center;gap:2px;color:var(--ui-primary);white-space:nowrap}
+.adm:not(.is-disabled) .adm-ctl.x-link:hover:not(:disabled),.adm:not(.is-disabled).is-hover .adm-ctl.x-link.is-target{border-color:transparent;color:var(--ui-primary)}
+.adm .app-chip{gap:4px}
+.x-tabs{display:flex;gap:8px}
+.x-status{font:400 12px/18px var(--ui-font);color:var(--ui-text-2)}
+.x-reopen{width:100%;min-height:44px}
+
+
+.af-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.af-label{display:flex;align-items:center;justify-content:space-between;gap:8px;font:500 13px/20px var(--ui-font);color:var(--ui-text)}
+.af-req{color:var(--ui-danger)}
+.adm .af-input{width:100%;min-width:0;min-height:40px;padding:8px 12px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text);font:400 14px/22px var(--ui-font);transition:background-color .15s,border-color .15s}
+.af-msg{display:flex;align-items:flex-start;gap:4px;font:400 12px/18px var(--ui-font);color:var(--ui-text-2)}
+.af-msg{align-items:center}
+.af-error{color:var(--ui-danger)}
+.dark .af-error{color:var(--ui-text)}
+.dark .af-error svg{color:var(--ui-danger)}
+.dark .af-req{color:var(--ui-text)}
+.af-ok svg{color:var(--ui-success)}
+.adm .af-input[aria-invalid="true"]{border-color:var(--ui-danger)}
+.adm:not(.is-disabled) .af-input:hover:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary)}
+.adm:not(.is-disabled) .af-input[aria-invalid="true"]:hover:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-danger)}
+.adm:not(.is-disabled) .af-input:focus{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:1px;background:var(--ui-bg)}
+.adm:not(.is-disabled).is-hover .af-input.is-target{background:var(--ui-primary-soft);border-color:var(--ui-danger)}
+.adm:not(.is-disabled) .af-input:active:not(:disabled),.adm:not(.is-disabled).is-press .af-input.is-target{background:var(--ui-press-bg);outline:var(--ui-stroke-strong) solid var(--ui-danger);outline-offset:-1px}
+.dark .af-error-icon{color:var(--ui-danger)}
+.af-summary{display:flex;align-items:center;justify-content:space-between;gap:12px}
+
+/* shared-disabled */
+.adm select:disabled,.adm button:disabled,.adm input:disabled{opacity:1}
+.adm.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.adm.is-disabled *, .adm.is-disabled *::before,.adm.is-disabled *::after{color:var(--ui-disabled-fg)!important;cursor:not-allowed!important}
+.adm.is-disabled .adm-ctl,.adm.is-disabled .adm-ctl:disabled,.adm.is-disabled .adm-badge,.adm.is-disabled input{background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important;color:var(--ui-disabled-fg)!important;outline:none!important}
+.adm.is-disabled input::placeholder{color:var(--ui-disabled-fg)!important}
+.adm.is-disabled svg{color:var(--ui-disabled-fg)!important}
+
+
+.adm.is-disabled .ci-thumb,.adm.is-disabled .ci-step,.adm.is-disabled .ci-step-btn,.adm.is-disabled .ci-service,
+.adm.is-disabled .cs-coupon,.adm.is-disabled .cs-value,.adm.is-disabled .cs-mark,.adm.is-disabled .cs-none,
+.adm.is-disabled .af-input,.adm.is-disabled .ba-count,.adm.is-disabled .np-top,.adm.is-disabled .np-popover,.adm.is-disabled .np-item,
+.adm.is-disabled .adm-ctl.x-link{background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important;outline:none!important}
+.adm.is-disabled .np-arrow{background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important}
+.adm.is-disabled .cs-handle{background:var(--ui-disabled-border)!important}
+.adm.is-disabled .x-foot,.adm.is-disabled .np-foot{border-color:var(--ui-disabled-border)!important}
+.adm.is-disabled input,.adm.is-disabled input::placeholder{color:var(--ui-disabled-fg)!important;-webkit-text-fill-color:var(--ui-disabled-fg);opacity:1}
+
+.x-content{display:contents}
+.x-content[hidden]{display:none!important}
+</style></head>
+<body><div class="board">
+<section class="theme"><div class="ttl">Light 亮色</div><div class="adm-grid">
+<div class="adm-block"><div class="cap">Default 默认</div>
+<article class="adm" data-state="default" data-new>
+<div class="adm-head"><h3>修正收货信息</h3><span class="adm-badge" data-error-count aria-live="polite">2 项待修改</span></div>
+<div class="af-field"><label class="af-label" for="address-field-error-light-default-recipient"><span><span class="af-req" aria-hidden="true">* </span>收件人</span></label>
+<input class="af-input" id="address-field-error-light-default-recipient" name="recipient" type="text" value="林小满" placeholder="请输入收件人姓名" aria-invalid="false" aria-describedby="address-field-error-light-default-recipient-msg" required maxlength="20" autocomplete="name">
+<p class="af-msg af-ok" id="address-field-error-light-default-recipient-msg" data-message="recipient" aria-live="polite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>收件人信息已填写</span></p></div>
+<div class="af-field"><label class="af-label" for="address-field-error-light-default-phone"><span><span class="af-req" aria-hidden="true">* </span>手机号码</span></label>
+<input class="af-input is-target" id="address-field-error-light-default-phone" name="phone" type="tel" value="1380013" placeholder="请输入 11 位手机号码" aria-invalid="true" aria-describedby="address-field-error-light-default-phone-msg" required inputmode="numeric" maxlength="11" autocomplete="tel">
+<p class="af-msg af-error" id="address-field-error-light-default-phone-msg" data-message="phone" aria-live="polite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg><span>手机号不足 11 位，请检查后重新输入</span></p></div>
+<div class="af-field"><label class="af-label" for="address-field-error-light-default-detail"><span><span class="af-req" aria-hidden="true">* </span>详细地址</span></label>
+<input class="af-input" id="address-field-error-light-default-detail" name="detail" type="text" value="文三路" placeholder="街道、小区、楼栋和门牌号" aria-invalid="true" aria-describedby="address-field-error-light-default-detail-msg" required maxlength="100" autocomplete="street-address">
+<p class="af-msg af-error" id="address-field-error-light-default-detail-msg" data-message="detail" aria-live="polite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg><span>请补充小区、楼栋及门牌号</span></p></div>
+<div class="x-foot"><span class="x-status" data-status role="status">仅用于配送，请放心填写</span><button type="button" class="adm-ctl adm-btn adm-primary" data-save>保存地址</button></div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Hover 悬停</div>
+<article class="adm is-hover" data-state="hover" data-new>
+<div class="adm-head"><h3>修正收货信息</h3><span class="adm-badge" data-error-count aria-live="polite">2 项待修改</span></div>
+<div class="af-field"><label class="af-label" for="address-field-error-light-hover-recipient"><span><span class="af-req" aria-hidden="true">* </span>收件人</span></label>
+<input class="af-input" id="address-field-error-light-hover-recipient" name="recipient" type="text" value="林小满" placeholder="请输入收件人姓名" aria-invalid="false" aria-describedby="address-field-error-light-hover-recipient-msg" required maxlength="20" autocomplete="name">
+<p class="af-msg af-ok" id="address-field-error-light-hover-recipient-msg" data-message="recipient" aria-live="polite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>收件人信息已填写</span></p></div>
+<div class="af-field"><label class="af-label" for="address-field-error-light-hover-phone"><span><span class="af-req" aria-hidden="true">* </span>手机号码</span></label>
+<input class="af-input is-target" id="address-field-error-light-hover-phone" name="phone" type="tel" value="1380013" placeholder="请输入 11 位手机号码" aria-invalid="true" aria-describedby="address-field-error-light-hover-phone-msg" required inputmode="numeric" maxlength="11" autocomplete="tel">
+<p class="af-msg af-error" id="address-field-error-light-hover-phone-msg" data-message="phone" aria-live="polite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg><span>手机号不足 11 位，请检查后重新输入</span></p></div>
+<div class="af-field"><label class="af-label" for="address-field-error-light-hover-detail"><span><span class="af-req" aria-hidden="true">* </span>详细地址</span></label>
+<input class="af-input" id="address-field-error-light-hover-detail" name="detail" type="text" value="文三路" placeholder="街道、小区、楼栋和门牌号" aria-invalid="true" aria-describedby="address-field-error-light-hover-detail-msg" required maxlength="100" autocomplete="street-address">
+<p class="af-msg af-error" id="address-field-error-light-hover-detail-msg" data-message="detail" aria-live="polite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg><span>请补充小区、楼栋及门牌号</span></p></div>
+<div class="x-foot"><span class="x-status" data-status role="status">仅用于配送，请放心填写</span><button type="button" class="adm-ctl adm-btn adm-primary" data-save>保存地址</button></div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Pressed 按下</div>
+<article class="adm is-press" data-state="pressed" data-new>
+<div class="adm-head"><h3>修正收货信息</h3><span class="adm-badge" data-error-count aria-live="polite">2 项待修改</span></div>
+<div class="af-field"><label class="af-label" for="address-field-error-light-press-recipient"><span><span class="af-req" aria-hidden="true">* </span>收件人</span></label>
+<input class="af-input" id="address-field-error-light-press-recipient" name="recipient" type="text" value="林小满" placeholder="请输入收件人姓名" aria-invalid="false" aria-describedby="address-field-error-light-press-recipient-msg" required maxlength="20" autocomplete="name">
+<p class="af-msg af-ok" id="address-field-error-light-press-recipient-msg" data-message="recipient" aria-live="polite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>收件人信息已填写</span></p></div>
+<div class="af-field"><label class="af-label" for="address-field-error-light-press-phone"><span><span class="af-req" aria-hidden="true">* </span>手机号码</span></label>
+<input class="af-input is-target" id="address-field-error-light-press-phone" name="phone" type="tel" value="1380013" placeholder="请输入 11 位手机号码" aria-invalid="true" aria-describedby="address-field-error-light-press-phone-msg" required inputmode="numeric" maxlength="11" autocomplete="tel">
+<p class="af-msg af-error" id="address-field-error-light-press-phone-msg" data-message="phone" aria-live="polite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg><span>手机号不足 11 位，请检查后重新输入</span></p></div>
+<div class="af-field"><label class="af-label" for="address-field-error-light-press-detail"><span><span class="af-req" aria-hidden="true">* </span>详细地址</span></label>
+<input class="af-input" id="address-field-error-light-press-detail" name="detail" type="text" value="文三路" placeholder="街道、小区、楼栋和门牌号" aria-invalid="true" aria-describedby="address-field-error-light-press-detail-msg" required maxlength="100" autocomplete="street-address">
+<p class="af-msg af-error" id="address-field-error-light-press-detail-msg" data-message="detail" aria-live="polite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg><span>请补充小区、楼栋及门牌号</span></p></div>
+<div class="x-foot"><span class="x-status" data-status role="status">仅用于配送，请放心填写</span><button type="button" class="adm-ctl adm-btn adm-primary" data-save>保存地址</button></div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Disabled 禁用</div>
+<article class="adm is-disabled" data-state="disabled" data-new aria-disabled="true">
+<div class="adm-head"><h3>修正收货信息</h3><span class="adm-badge" data-error-count aria-live="polite">2 项待修改</span></div>
+<div class="af-field"><label class="af-label" for="address-field-error-light-disabled-recipient"><span><span class="af-req" aria-hidden="true">* </span>收件人</span></label>
+<input class="af-input" id="address-field-error-light-disabled-recipient" name="recipient" type="text" value="林小满" placeholder="请输入收件人姓名" aria-invalid="false" aria-describedby="address-field-error-light-disabled-recipient-msg" required maxlength="20" autocomplete="name" disabled>
+<p class="af-msg af-ok" id="address-field-error-light-disabled-recipient-msg" data-message="recipient" aria-live="polite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>收件人信息已填写</span></p></div>
+<div class="af-field"><label class="af-label" for="address-field-error-light-disabled-phone"><span><span class="af-req" aria-hidden="true">* </span>手机号码</span></label>
+<input class="af-input is-target" id="address-field-error-light-disabled-phone" name="phone" type="tel" value="1380013" placeholder="请输入 11 位手机号码" aria-invalid="true" aria-describedby="address-field-error-light-disabled-phone-msg" required inputmode="numeric" maxlength="11" autocomplete="tel" disabled>
+<p class="af-msg af-error" id="address-field-error-light-disabled-phone-msg" data-message="phone" aria-live="polite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg><span>手机号不足 11 位，请检查后重新输入</span></p></div>
+<div class="af-field"><label class="af-label" for="address-field-error-light-disabled-detail"><span><span class="af-req" aria-hidden="true">* </span>详细地址</span></label>
+<input class="af-input" id="address-field-error-light-disabled-detail" name="detail" type="text" value="文三路" placeholder="街道、小区、楼栋和门牌号" aria-invalid="true" aria-describedby="address-field-error-light-disabled-detail-msg" required maxlength="100" autocomplete="street-address" disabled>
+<p class="af-msg af-error" id="address-field-error-light-disabled-detail-msg" data-message="detail" aria-live="polite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg><span>请补充小区、楼栋及门牌号</span></p></div>
+<div class="x-foot"><span class="x-status" data-status role="status">地址提交中，暂不可编辑</span><button type="button" class="adm-ctl adm-btn adm-primary" data-save disabled>保存地址</button></div>
+</article>
+</div>
+</div></section>
+<section class="theme dark"><div class="ttl">Dark 暗色</div><div class="adm-grid">
+<div class="adm-block"><div class="cap">Default 默认</div>
+<article class="adm" data-state="default" data-new>
+<div class="adm-head"><h3>修正收货信息</h3><span class="adm-badge" data-error-count aria-live="polite">2 项待修改</span></div>
+<div class="af-field"><label class="af-label" for="address-field-error-dark-default-recipient"><span><span class="af-req" aria-hidden="true">* </span>收件人</span></label>
+<input class="af-input" id="address-field-error-dark-default-recipient" name="recipient" type="text" value="林小满" placeholder="请输入收件人姓名" aria-invalid="false" aria-describedby="address-field-error-dark-default-recipient-msg" required maxlength="20" autocomplete="name">
+<p class="af-msg af-ok" id="address-field-error-dark-default-recipient-msg" data-message="recipient" aria-live="polite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>收件人信息已填写</span></p></div>
+<div class="af-field"><label class="af-label" for="address-field-error-dark-default-phone"><span><span class="af-req" aria-hidden="true">* </span>手机号码</span></label>
+<input class="af-input is-target" id="address-field-error-dark-default-phone" name="phone" type="tel" value="1380013" placeholder="请输入 11 位手机号码" aria-invalid="true" aria-describedby="address-field-error-dark-default-phone-msg" required inputmode="numeric" maxlength="11" autocomplete="tel">
+<p class="af-msg af-error" id="address-field-error-dark-default-phone-msg" data-message="phone" aria-live="polite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg><span>手机号不足 11 位，请检查后重新输入</span></p></div>
+<div class="af-field"><label class="af-label" for="address-field-error-dark-default-detail"><span><span class="af-req" aria-hidden="true">* </span>详细地址</span></label>
+<input class="af-input" id="address-field-error-dark-default-detail" name="detail" type="text" value="文三路" placeholder="街道、小区、楼栋和门牌号" aria-invalid="true" aria-describedby="address-field-error-dark-default-detail-msg" required maxlength="100" autocomplete="street-address">
+<p class="af-msg af-error" id="address-field-error-dark-default-detail-msg" data-message="detail" aria-live="polite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg><span>请补充小区、楼栋及门牌号</span></p></div>
+<div class="x-foot"><span class="x-status" data-status role="status">仅用于配送，请放心填写</span><button type="button" class="adm-ctl adm-btn adm-primary" data-save>保存地址</button></div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Hover 悬停</div>
+<article class="adm is-hover" data-state="hover" data-new>
+<div class="adm-head"><h3>修正收货信息</h3><span class="adm-badge" data-error-count aria-live="polite">2 项待修改</span></div>
+<div class="af-field"><label class="af-label" for="address-field-error-dark-hover-recipient"><span><span class="af-req" aria-hidden="true">* </span>收件人</span></label>
+<input class="af-input" id="address-field-error-dark-hover-recipient" name="recipient" type="text" value="林小满" placeholder="请输入收件人姓名" aria-invalid="false" aria-describedby="address-field-error-dark-hover-recipient-msg" required maxlength="20" autocomplete="name">
+<p class="af-msg af-ok" id="address-field-error-dark-hover-recipient-msg" data-message="recipient" aria-live="polite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>收件人信息已填写</span></p></div>
+<div class="af-field"><label class="af-label" for="address-field-error-dark-hover-phone"><span><span class="af-req" aria-hidden="true">* </span>手机号码</span></label>
+<input class="af-input is-target" id="address-field-error-dark-hover-phone" name="phone" type="tel" value="1380013" placeholder="请输入 11 位手机号码" aria-invalid="true" aria-describedby="address-field-error-dark-hover-phone-msg" required inputmode="numeric" maxlength="11" autocomplete="tel">
+<p class="af-msg af-error" id="address-field-error-dark-hover-phone-msg" data-message="phone" aria-live="polite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg><span>手机号不足 11 位，请检查后重新输入</span></p></div>
+<div class="af-field"><label class="af-label" for="address-field-error-dark-hover-detail"><span><span class="af-req" aria-hidden="true">* </span>详细地址</span></label>
+<input class="af-input" id="address-field-error-dark-hover-detail" name="detail" type="text" value="文三路" placeholder="街道、小区、楼栋和门牌号" aria-invalid="true" aria-describedby="address-field-error-dark-hover-detail-msg" required maxlength="100" autocomplete="street-address">
+<p class="af-msg af-error" id="address-field-error-dark-hover-detail-msg" data-message="detail" aria-live="polite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg><span>请补充小区、楼栋及门牌号</span></p></div>
+<div class="x-foot"><span class="x-status" data-status role="status">仅用于配送，请放心填写</span><button type="button" class="adm-ctl adm-btn adm-primary" data-save>保存地址</button></div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Pressed 按下</div>
+<article class="adm is-press" data-state="pressed" data-new>
+<div class="adm-head"><h3>修正收货信息</h3><span class="adm-badge" data-error-count aria-live="polite">2 项待修改</span></div>
+<div class="af-field"><label class="af-label" for="address-field-error-dark-press-recipient"><span><span class="af-req" aria-hidden="true">* </span>收件人</span></label>
+<input class="af-input" id="address-field-error-dark-press-recipient" name="recipient" type="text" value="林小满" placeholder="请输入收件人姓名" aria-invalid="false" aria-describedby="address-field-error-dark-press-recipient-msg" required maxlength="20" autocomplete="name">
+<p class="af-msg af-ok" id="address-field-error-dark-press-recipient-msg" data-message="recipient" aria-live="polite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>收件人信息已填写</span></p></div>
+<div class="af-field"><label class="af-label" for="address-field-error-dark-press-phone"><span><span class="af-req" aria-hidden="true">* </span>手机号码</span></label>
+<input class="af-input is-target" id="address-field-error-dark-press-phone" name="phone" type="tel" value="1380013" placeholder="请输入 11 位手机号码" aria-invalid="true" aria-describedby="address-field-error-dark-press-phone-msg" required inputmode="numeric" maxlength="11" autocomplete="tel">
+<p class="af-msg af-error" id="address-field-error-dark-press-phone-msg" data-message="phone" aria-live="polite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg><span>手机号不足 11 位，请检查后重新输入</span></p></div>
+<div class="af-field"><label class="af-label" for="address-field-error-dark-press-detail"><span><span class="af-req" aria-hidden="true">* </span>详细地址</span></label>
+<input class="af-input" id="address-field-error-dark-press-detail" name="detail" type="text" value="文三路" placeholder="街道、小区、楼栋和门牌号" aria-invalid="true" aria-describedby="address-field-error-dark-press-detail-msg" required maxlength="100" autocomplete="street-address">
+<p class="af-msg af-error" id="address-field-error-dark-press-detail-msg" data-message="detail" aria-live="polite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg><span>请补充小区、楼栋及门牌号</span></p></div>
+<div class="x-foot"><span class="x-status" data-status role="status">仅用于配送，请放心填写</span><button type="button" class="adm-ctl adm-btn adm-primary" data-save>保存地址</button></div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Disabled 禁用</div>
+<article class="adm is-disabled" data-state="disabled" data-new aria-disabled="true">
+<div class="adm-head"><h3>修正收货信息</h3><span class="adm-badge" data-error-count aria-live="polite">2 项待修改</span></div>
+<div class="af-field"><label class="af-label" for="address-field-error-dark-disabled-recipient"><span><span class="af-req" aria-hidden="true">* </span>收件人</span></label>
+<input class="af-input" id="address-field-error-dark-disabled-recipient" name="recipient" type="text" value="林小满" placeholder="请输入收件人姓名" aria-invalid="false" aria-describedby="address-field-error-dark-disabled-recipient-msg" required maxlength="20" autocomplete="name" disabled>
+<p class="af-msg af-ok" id="address-field-error-dark-disabled-recipient-msg" data-message="recipient" aria-live="polite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>收件人信息已填写</span></p></div>
+<div class="af-field"><label class="af-label" for="address-field-error-dark-disabled-phone"><span><span class="af-req" aria-hidden="true">* </span>手机号码</span></label>
+<input class="af-input is-target" id="address-field-error-dark-disabled-phone" name="phone" type="tel" value="1380013" placeholder="请输入 11 位手机号码" aria-invalid="true" aria-describedby="address-field-error-dark-disabled-phone-msg" required inputmode="numeric" maxlength="11" autocomplete="tel" disabled>
+<p class="af-msg af-error" id="address-field-error-dark-disabled-phone-msg" data-message="phone" aria-live="polite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg><span>手机号不足 11 位，请检查后重新输入</span></p></div>
+<div class="af-field"><label class="af-label" for="address-field-error-dark-disabled-detail"><span><span class="af-req" aria-hidden="true">* </span>详细地址</span></label>
+<input class="af-input" id="address-field-error-dark-disabled-detail" name="detail" type="text" value="文三路" placeholder="街道、小区、楼栋和门牌号" aria-invalid="true" aria-describedby="address-field-error-dark-disabled-detail-msg" required maxlength="100" autocomplete="street-address" disabled>
+<p class="af-msg af-error" id="address-field-error-dark-disabled-detail-msg" data-message="detail" aria-live="polite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg><span>请补充小区、楼栋及门牌号</span></p></div>
+<div class="x-foot"><span class="x-status" data-status role="status">地址提交中，暂不可编辑</span><button type="button" class="adm-ctl adm-btn adm-primary" data-save disabled>保存地址</button></div>
+</article>
+</div>
+</div></section>
+</div>
+<script>
+
+document.querySelectorAll('.adm[data-new]:not(.is-disabled)').forEach(root=>{
+ if(root.classList.contains('is-hover')||root.classList.contains('is-press'))return;
+ const rules={
+ recipient:v=>!v?'请填写收件人姓名':v.length<2?'收件人姓名至少需要 2 个字':'',
+ phone:v=>!v?'请填写手机号码':!/^1[3-9]\d{9}$/.test(v)?'请输入 11 位有效手机号码':'',
+ detail:v=>!v?'请填写详细地址':v.length<5||!/[0-9０-９一二三四五六七八九十]/.test(v)?'请补充小区、楼栋及门牌号':''
+ };
+ const ok={recipient:'收件人信息已填写',phone:'手机号码格式正确',detail:'详细地址已填写'};
+ const inputs=[...root.querySelectorAll('.af-input')];
+ const alertSvg=root.querySelector('[data-message="phone"] svg').outerHTML;
+ const checkSvg=root.querySelector('[data-message="recipient"] svg').outerHTML;
+ const validate=inp=>{const err=rules[inp.name](inp.value.trim());const p=document.getElementById(inp.id+'-msg');inp.setAttribute('aria-invalid',String(!!err));p.className='af-msg '+(err?'af-error':'af-ok');p.innerHTML=(err?alertSvg:checkSvg)+'<span></span>';p.lastElementChild.textContent=err||ok[inp.name];const n=root.querySelectorAll('.af-input[aria-invalid="true"]').length;root.querySelector('[data-error-count]').textContent=n?n+' 项待修改':'校验通过';root.querySelector('[data-status]').textContent=n?'请修改标出的字段':'信息完整，可以保存';return !err;};
+ inputs.forEach(inp=>{inp.addEventListener('blur',()=>validate(inp));inp.addEventListener('input',()=>{if(inp.getAttribute('aria-invalid')==='true')validate(inp);});inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();root.querySelector('[data-save]').click();}});});
+ root.querySelector('[data-save]').addEventListener('click',()=>{const results=inputs.map(validate);const bad=inputs.find((x,i)=>!results[i]);if(bad){bad.focus();return;}root.querySelector('[data-status]').textContent='收货地址已保存';});
+});
+
+</script>
+</body></html>

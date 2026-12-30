@@ -1,0 +1,52 @@
+{
+  "name": "illustration_coupon-promo_line_app_360x270",
+  "type": "illustration",
+  "style": "line",
+  "platform": "app",
+  "scene": [
+    "电商",
+    "营销",
+    "通用"
+  ],
+  "color": "currentColor",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "主视觉",
+    "优惠券",
+    "优惠活动",
+    "促销",
+    "满减",
+    "礼盒",
+    "领券中心",
+    "coupon",
+    "promo",
+    "discount",
+    "voucher",
+    "gift box",
+    "mobile app"
+  ],
+  "file": "03-illustrations/hero/illustration_coupon-promo_line_app_360x270.svg",
+  "size": "360x270",
+  "format": "svg",
+  "collected_at": "2026-12-30",
+  "stroke_width": 2,
+  "png": [
+    "03-illustrations/hero/png/illustration_coupon-promo_line_app_360x270.png",
+    "03-illustrations/hero/png/illustration_coupon-promo_line_app_360x270@2x.png",
+    "03-illustrations/hero/png/illustration_coupon-promo_line_app_360x270@3x.png"
+  ],
+  "preview": "_previews/illustration_coupon-promo_line_app_360x270.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "png_alpha_binary": true
+  },
+  "notes": "自创（2026-12-30 轮转 illustrations r3）手写 SVG；补缺口 P2 优惠券活动主题插画；描边 2px（icon-strong 令牌）currentColor，round 端点/拐角，圆角 8/12/16 取自 radius 令牌；无底板、无半透明、无颜色字面量，亮暗主题靠父元素 color 切换。PNG 1x/2x/3x 透明底，currentColor 烘焙为 #314158（neutral-700），抗锯齿边缘按 50% 阈值二值化，Alpha 只有 0 或 255。"
+}

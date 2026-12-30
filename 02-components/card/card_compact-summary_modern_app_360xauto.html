@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>card compact-summary (app 360xauto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>/* shared-base */
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+svg{flex:none;display:block;background:transparent}
+button,input,select{margin:0;font-family:var(--ui-font)}
+h3,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+[hidden]{display:none!important}
+.adm-grid{display:grid;grid-template-columns:repeat(2,360px);gap:24px;align-items:stretch}
+.adm-block{display:flex;flex-direction:column;gap:8px;min-width:0}
+.adm{width:360px;max-width:100%;min-width:0;flex:1;display:flex;flex-direction:column;gap:14px;padding:16px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);color:var(--ui-text);font:400 14px/20px var(--ui-font)}
+.adm *{box-sizing:border-box}
+.adm-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.adm h3{font:700 16px/24px var(--ui-font);color:var(--ui-text)}
+.adm-sub{font:400 12px/16px var(--ui-font);color:var(--ui-text-3);margin-top:2px}
+.adm-badge{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:2px 8px;border:1px solid transparent;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--ui-text);font:500 12px/16px var(--ui-font)}
+.adm button:not(.adm-ctl){border:0;padding:0;background:transparent;color:inherit;cursor:pointer}
+.adm button.adm-ctl,.adm .adm-ctl{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);color:var(--ui-text-2);font:500 13px/20px var(--ui-font);cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.adm-btn{min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px;white-space:nowrap}
+.adm .adm-ctl.adm-primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.adm:not(.is-disabled) .adm-ctl:hover:not(:disabled),.adm.is-hover .adm-ctl.is-target:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl:active:not(:disabled),.adm.is-press .adm-ctl.is-target:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-text);outline:var(--ui-stroke) solid var(--ui-primary);outline-offset:-1px}
+.adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.adm.is-hover .adm-ctl.adm-primary.is-target:not(:disabled){background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled),.adm.is-press .adm-ctl.adm-primary.is-target:not(:disabled){background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary);outline-color:var(--ui-primary)}
+.dark .adm:not(.is-disabled) .adm-ctl.adm-primary{color:var(--ui-bg)}
+.dark .adm.is-hover .adm-ctl.adm-primary.is-target,.dark .adm.is-press .adm-ctl.adm-primary.is-target,.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled){color:var(--ui-on-primary)}
+.adm:not(.is-disabled).is-hover{border-color:var(--ui-primary)}
+.adm:not(.is-disabled).is-press{border-color:var(--ui-primary-press)}
+.adm input::placeholder{color:var(--ui-text-3);opacity:1}
+.adm .adm-ctl.app-chip{min-height:28px;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-full);font:500 12px/16px var(--ui-font);white-space:nowrap}
+.adm .adm-ctl.app-chip[aria-pressed="true"]{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text)}
+.app-muted{font:400 12px/18px var(--ui-font);color:var(--ui-text-3)}
+@media(min-width:1600px){.adm-grid{grid-template-columns:repeat(4,360px)}}
+@media(max-width:791px){.adm-grid{grid-template-columns:minmax(0,360px)}}
+@media(max-width:400px){body{padding:0}.adm{width:100%}}
+/* component-css */
+
+.cs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.adm button.cs-tile{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-surface);text-align:left;transition:background-color .15s,border-color .15s}
+.adm button.cs-tile[aria-pressed="true"]{background:var(--ui-bg);border-color:var(--ui-primary)}
+.adm:not(.is-disabled) button.cs-tile:hover:not(:disabled),.adm.is-hover button.cs-tile.is-target:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary)}
+.adm:not(.is-disabled) button.cs-tile:active:not(:disabled),.adm.is-press button.cs-tile.is-target:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary-press);outline:var(--ui-stroke) solid var(--ui-primary);outline-offset:-1px}
+.cs-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.cs-label{font:500 12px/16px var(--ui-font);color:var(--ui-text-2)}
+.cs-val{font:700 20px/24px var(--ui-font);color:var(--ui-text);font-variant-numeric:tabular-nums}
+.cs-meta{font:400 11px/16px var(--ui-font);color:var(--ui-text-3);font-variant-numeric:tabular-nums}
+.cs-track{display:block;width:100%;height:6px;border-radius:var(--ui-radius-full);background:var(--ui-border);overflow:hidden}
+.cs-fill{display:block;height:100%;border-radius:var(--ui-radius-full);background:var(--ui-primary)}
+.cs-fill-ok{background:var(--ui-success)}
+.cs-ring-bg{stroke:var(--ui-border);stroke-width:4}
+.cs-ring-fg{stroke:var(--ui-primary);stroke-width:4;stroke-linecap:round}
+.cs-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--ui-border)}
+.adm.is-disabled .cs-tile{background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important}
+.adm.is-disabled .cs-track{background:var(--ui-disabled-border)!important}
+.adm.is-disabled .cs-fill,.adm.is-disabled .cs-fill-ok{background:var(--ui-disabled-fg)!important}
+.adm.is-disabled .cs-ring-bg{stroke:var(--ui-disabled-border)!important}
+.adm.is-disabled .cs-ring-fg{stroke:var(--ui-disabled-fg)!important}
+.adm.is-disabled .cs-foot{border-color:var(--ui-disabled-border)!important}
+
+/* shared-disabled */
+.adm select:disabled,.adm button:disabled,.adm input:disabled{opacity:1}
+.adm.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.adm.is-disabled *, .adm.is-disabled *::before,.adm.is-disabled *::after{color:var(--ui-disabled-fg)!important;cursor:not-allowed!important}
+.adm.is-disabled .adm-ctl,.adm.is-disabled .adm-ctl:disabled,.adm.is-disabled .adm-badge,.adm.is-disabled input{background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important;color:var(--ui-disabled-fg)!important;outline:none!important}
+.adm.is-disabled input::placeholder{color:var(--ui-disabled-fg)!important}
+.adm.is-disabled svg{color:var(--ui-disabled-fg)!important}
+</style></head>
+<body><div class="board">
+<section class="theme"><div class="ttl">Light 亮色</div><div class="adm-grid">
+<div class="adm-block"><div class="cap">Default 默认</div>
+<article class="adm" data-cs>
+  <div class="adm-head">
+    <div><h3>今日速览</h3><p class="adm-sub">目标进度与本月消费一屏掌握</p></div>
+    <span class="adm-badge">周三</span>
+  </div>
+  <div class="cs-grid" role="group" aria-label="紧凑摘要指标">
+    <button type="button" class="cs-tile" data-cs-tile="goal" aria-pressed="true">
+      <div class="cs-top">
+        <span class="cs-label">每日目标</span>
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle class="cs-ring-bg" cx="14" cy="14" r="10"/>
+          <circle class="cs-ring-fg" cx="14" cy="14" r="10" stroke-dasharray="62.83" stroke-dashoffset="17.59" transform="rotate(-90 14 14)"/>
+        </svg>
+      </div>
+      <div class="cs-val">72%</div>
+      <div class="cs-meta">步行 6,400 · 饮水 1.5L</div>
+      <span class="cs-track"><span class="cs-fill cs-fill-ok" style="width:72%"></span></span>
+    </button>
+    <button type="button" class="cs-tile" data-cs-tile="spend" aria-pressed="false">
+      <div class="cs-top">
+        <span class="cs-label">本月消费</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+      </div>
+      <div class="cs-val">¥2,480</div>
+      <div class="cs-meta">预算剩余 ¥520</div>
+      <span class="cs-track"><span class="cs-fill" style="width:83%"></span></span>
+    </button>
+  </div>
+  <div class="cs-foot">
+    <span class="app-muted" data-cs-note>已选中：每日目标 · 还差 1 项达成</span>
+    <button type="button" class="adm-ctl adm-btn" data-cs-action>查看详情</button>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Hover 悬停</div>
+<article class="adm is-hover" data-cs>
+  <div class="adm-head">
+    <div><h3>今日速览</h3><p class="adm-sub">目标进度与本月消费一屏掌握</p></div>
+    <span class="adm-badge">周三</span>
+  </div>
+  <div class="cs-grid" role="group" aria-label="紧凑摘要指标">
+    <button type="button" class="cs-tile is-target" data-cs-tile="goal" aria-pressed="true">
+      <div class="cs-top">
+        <span class="cs-label">每日目标</span>
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle class="cs-ring-bg" cx="14" cy="14" r="10"/>
+          <circle class="cs-ring-fg" cx="14" cy="14" r="10" stroke-dasharray="62.83" stroke-dashoffset="17.59" transform="rotate(-90 14 14)"/>
+        </svg>
+      </div>
+      <div class="cs-val">72%</div>
+      <div class="cs-meta">步行 6,400 · 饮水 1.5L</div>
+      <span class="cs-track"><span class="cs-fill cs-fill-ok" style="width:72%"></span></span>
+    </button>
+    <button type="button" class="cs-tile" data-cs-tile="spend" aria-pressed="false">
+      <div class="cs-top">
+        <span class="cs-label">本月消费</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+      </div>
+      <div class="cs-val">¥2,480</div>
+      <div class="cs-meta">预算剩余 ¥520</div>
+      <span class="cs-track"><span class="cs-fill" style="width:83%"></span></span>
+    </button>
+  </div>
+  <div class="cs-foot">
+    <span class="app-muted" data-cs-note>已选中：每日目标 · 还差 1 项达成</span>
+    <button type="button" class="adm-ctl adm-btn" data-cs-action>查看详情</button>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Pressed 按下</div>
+<article class="adm is-press" data-cs>
+  <div class="adm-head">
+    <div><h3>今日速览</h3><p class="adm-sub">目标进度与本月消费一屏掌握</p></div>
+    <span class="adm-badge">周三</span>
+  </div>
+  <div class="cs-grid" role="group" aria-label="紧凑摘要指标">
+    <button type="button" class="cs-tile is-target" data-cs-tile="goal" aria-pressed="true">
+      <div class="cs-top">
+        <span class="cs-label">每日目标</span>
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle class="cs-ring-bg" cx="14" cy="14" r="10"/>
+          <circle class="cs-ring-fg" cx="14" cy="14" r="10" stroke-dasharray="62.83" stroke-dashoffset="17.59" transform="rotate(-90 14 14)"/>
+        </svg>
+      </div>
+      <div class="cs-val">72%</div>
+      <div class="cs-meta">步行 6,400 · 饮水 1.5L</div>
+      <span class="cs-track"><span class="cs-fill cs-fill-ok" style="width:72%"></span></span>
+    </button>
+    <button type="button" class="cs-tile" data-cs-tile="spend" aria-pressed="false">
+      <div class="cs-top">
+        <span class="cs-label">本月消费</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+      </div>
+      <div class="cs-val">¥2,480</div>
+      <div class="cs-meta">预算剩余 ¥520</div>
+      <span class="cs-track"><span class="cs-fill" style="width:83%"></span></span>
+    </button>
+  </div>
+  <div class="cs-foot">
+    <span class="app-muted" data-cs-note>已选中：每日目标 · 还差 1 项达成</span>
+    <button type="button" class="adm-ctl adm-btn" data-cs-action>查看详情</button>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Disabled 禁用</div>
+<article class="adm is-disabled" data-cs aria-disabled="true">
+  <div class="adm-head">
+    <div><h3>今日速览</h3><p class="adm-sub">目标进度与本月消费一屏掌握</p></div>
+    <span class="adm-badge">周三</span>
+  </div>
+  <div class="cs-grid" role="group" aria-label="紧凑摘要指标">
+    <button type="button" class="cs-tile" data-cs-tile="goal" aria-pressed="true" disabled>
+      <div class="cs-top">
+        <span class="cs-label">每日目标</span>
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle class="cs-ring-bg" cx="14" cy="14" r="10"/>
+          <circle class="cs-ring-fg" cx="14" cy="14" r="10" stroke-dasharray="62.83" stroke-dashoffset="17.59" transform="rotate(-90 14 14)"/>
+        </svg>
+      </div>
+      <div class="cs-val">72%</div>
+      <div class="cs-meta">步行 6,400 · 饮水 1.5L</div>
+      <span class="cs-track"><span class="cs-fill cs-fill-ok" style="width:72%"></span></span>
+    </button>
+    <button type="button" class="cs-tile" data-cs-tile="spend" aria-pressed="false" disabled>
+      <div class="cs-top">
+        <span class="cs-label">本月消费</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+      </div>
+      <div class="cs-val">¥2,480</div>
+      <div class="cs-meta">预算剩余 ¥520</div>
+      <span class="cs-track"><span class="cs-fill" style="width:83%"></span></span>
+    </button>
+  </div>
+  <div class="cs-foot">
+    <span class="app-muted" data-cs-note>已选中：每日目标 · 还差 1 项达成</span>
+    <button type="button" class="adm-ctl adm-btn" data-cs-action disabled>查看详情</button>
+  </div>
+</article>
+</div>
+</div></section>
+<section class="theme dark"><div class="ttl">Dark 暗色</div><div class="adm-grid">
+<div class="adm-block"><div class="cap">Default 默认</div>
+<article class="adm" data-cs>
+  <div class="adm-head">
+    <div><h3>今日速览</h3><p class="adm-sub">目标进度与本月消费一屏掌握</p></div>
+    <span class="adm-badge">周三</span>
+  </div>
+  <div class="cs-grid" role="group" aria-label="紧凑摘要指标">
+    <button type="button" class="cs-tile" data-cs-tile="goal" aria-pressed="true">
+      <div class="cs-top">
+        <span class="cs-label">每日目标</span>
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle class="cs-ring-bg" cx="14" cy="14" r="10"/>
+          <circle class="cs-ring-fg" cx="14" cy="14" r="10" stroke-dasharray="62.83" stroke-dashoffset="17.59" transform="rotate(-90 14 14)"/>
+        </svg>
+      </div>
+      <div class="cs-val">72%</div>
+      <div class="cs-meta">步行 6,400 · 饮水 1.5L</div>
+      <span class="cs-track"><span class="cs-fill cs-fill-ok" style="width:72%"></span></span>
+    </button>
+    <button type="button" class="cs-tile" data-cs-tile="spend" aria-pressed="false">
+      <div class="cs-top">
+        <span class="cs-label">本月消费</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+      </div>
+      <div class="cs-val">¥2,480</div>
+      <div class="cs-meta">预算剩余 ¥520</div>
+      <span class="cs-track"><span class="cs-fill" style="width:83%"></span></span>
+    </button>
+  </div>
+  <div class="cs-foot">
+    <span class="app-muted" data-cs-note>已选中：每日目标 · 还差 1 项达成</span>
+    <button type="button" class="adm-ctl adm-btn" data-cs-action>查看详情</button>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Hover 悬停</div>
+<article class="adm is-hover" data-cs>
+  <div class="adm-head">
+    <div><h3>今日速览</h3><p class="adm-sub">目标进度与本月消费一屏掌握</p></div>
+    <span class="adm-badge">周三</span>
+  </div>
+  <div class="cs-grid" role="group" aria-label="紧凑摘要指标">
+    <button type="button" class="cs-tile is-target" data-cs-tile="goal" aria-pressed="true">
+      <div class="cs-top">
+        <span class="cs-label">每日目标</span>
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle class="cs-ring-bg" cx="14" cy="14" r="10"/>
+          <circle class="cs-ring-fg" cx="14" cy="14" r="10" stroke-dasharray="62.83" stroke-dashoffset="17.59" transform="rotate(-90 14 14)"/>
+        </svg>
+      </div>
+      <div class="cs-val">72%</div>
+      <div class="cs-meta">步行 6,400 · 饮水 1.5L</div>
+      <span class="cs-track"><span class="cs-fill cs-fill-ok" style="width:72%"></span></span>
+    </button>
+    <button type="button" class="cs-tile" data-cs-tile="spend" aria-pressed="false">
+      <div class="cs-top">
+        <span class="cs-label">本月消费</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+      </div>
+      <div class="cs-val">¥2,480</div>
+      <div class="cs-meta">预算剩余 ¥520</div>
+      <span class="cs-track"><span class="cs-fill" style="width:83%"></span></span>
+    </button>
+  </div>
+  <div class="cs-foot">
+    <span class="app-muted" data-cs-note>已选中：每日目标 · 还差 1 项达成</span>
+    <button type="button" class="adm-ctl adm-btn" data-cs-action>查看详情</button>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Pressed 按下</div>
+<article class="adm is-press" data-cs>
+  <div class="adm-head">
+    <div><h3>今日速览</h3><p class="adm-sub">目标进度与本月消费一屏掌握</p></div>
+    <span class="adm-badge">周三</span>
+  </div>
+  <div class="cs-grid" role="group" aria-label="紧凑摘要指标">
+    <button type="button" class="cs-tile is-target" data-cs-tile="goal" aria-pressed="true">
+      <div class="cs-top">
+        <span class="cs-label">每日目标</span>
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle class="cs-ring-bg" cx="14" cy="14" r="10"/>
+          <circle class="cs-ring-fg" cx="14" cy="14" r="10" stroke-dasharray="62.83" stroke-dashoffset="17.59" transform="rotate(-90 14 14)"/>
+        </svg>
+      </div>
+      <div class="cs-val">72%</div>
+      <div class="cs-meta">步行 6,400 · 饮水 1.5L</div>
+      <span class="cs-track"><span class="cs-fill cs-fill-ok" style="width:72%"></span></span>
+    </button>
+    <button type="button" class="cs-tile" data-cs-tile="spend" aria-pressed="false">
+      <div class="cs-top">
+        <span class="cs-label">本月消费</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+      </div>
+      <div class="cs-val">¥2,480</div>
+      <div class="cs-meta">预算剩余 ¥520</div>
+      <span class="cs-track"><span class="cs-fill" style="width:83%"></span></span>
+    </button>
+  </div>
+  <div class="cs-foot">
+    <span class="app-muted" data-cs-note>已选中：每日目标 · 还差 1 项达成</span>
+    <button type="button" class="adm-ctl adm-btn" data-cs-action>查看详情</button>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Disabled 禁用</div>
+<article class="adm is-disabled" data-cs aria-disabled="true">
+  <div class="adm-head">
+    <div><h3>今日速览</h3><p class="adm-sub">目标进度与本月消费一屏掌握</p></div>
+    <span class="adm-badge">周三</span>
+  </div>
+  <div class="cs-grid" role="group" aria-label="紧凑摘要指标">
+    <button type="button" class="cs-tile" data-cs-tile="goal" aria-pressed="true" disabled>
+      <div class="cs-top">
+        <span class="cs-label">每日目标</span>
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle class="cs-ring-bg" cx="14" cy="14" r="10"/>
+          <circle class="cs-ring-fg" cx="14" cy="14" r="10" stroke-dasharray="62.83" stroke-dashoffset="17.59" transform="rotate(-90 14 14)"/>
+        </svg>
+      </div>
+      <div class="cs-val">72%</div>
+      <div class="cs-meta">步行 6,400 · 饮水 1.5L</div>
+      <span class="cs-track"><span class="cs-fill cs-fill-ok" style="width:72%"></span></span>
+    </button>
+    <button type="button" class="cs-tile" data-cs-tile="spend" aria-pressed="false" disabled>
+      <div class="cs-top">
+        <span class="cs-label">本月消费</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+      </div>
+      <div class="cs-val">¥2,480</div>
+      <div class="cs-meta">预算剩余 ¥520</div>
+      <span class="cs-track"><span class="cs-fill" style="width:83%"></span></span>
+    </button>
+  </div>
+  <div class="cs-foot">
+    <span class="app-muted" data-cs-note>已选中：每日目标 · 还差 1 项达成</span>
+    <button type="button" class="adm-ctl adm-btn" data-cs-action disabled>查看详情</button>
+  </div>
+</article>
+</div>
+</div></section>
+</div>
+<script>
+document.querySelectorAll('.adm[data-cs]:not(.is-hover):not(.is-press):not(.is-disabled)').forEach(card=>{
+  const tiles=[...card.querySelectorAll('[data-cs-tile]')], note=card.querySelector('[data-cs-note]');
+  const copy={goal:'已选中：每日目标 · 还差 1 项达成',spend:'已选中：本月消费 · 预算使用 83%'};
+  tiles.forEach(t=>t.addEventListener('click',()=>{
+    tiles.forEach(x=>x.setAttribute('aria-pressed',String(x===t)));
+    note.textContent=copy[t.dataset.csTile]||'';
+  }));
+});
+</script>
+</body></html>

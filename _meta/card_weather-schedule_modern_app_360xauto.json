@@ -1,0 +1,48 @@
+{
+  "name": "card_weather-schedule_modern_app_360xauto",
+  "type": "card",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "出行",
+    "生活",
+    "通用"
+  ],
+  "color": "design-tokens (CSS variables)",
+  "source": "HyperUI",
+  "source_url": "https://github.com/markmead/hyperui/blob/01d8d6d95a86c2a854d1cec2818bdfd5890b2380/public/examples/application/timelines/1.html",
+  "license": "MIT",
+  "license_url": "https://github.com/markmead/hyperui/blob/01d8d6d95a86c2a854d1cec2818bdfd5890b2380/LICENSE",
+  "source_site": "https://www.hyperui.dev",
+  "tags": [
+    "天气卡",
+    "今日行程",
+    "日程时间线",
+    "首页概况",
+    "weather card",
+    "daily schedule",
+    "timeline"
+  ],
+  "file": "02-components/card/card_weather-schedule_modern_app_360xauto.html",
+  "size": "360xauto",
+  "format": "html",
+  "collected_at": "2026-12-30",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "2026-12-30 collect：补缺口 P1 App 首页天气与今日行程卡。基于 HyperUI Vertical Timelines 上游结构适配并结合天气概况栏；中文默认文案；引用 00-tokens/tokens.css，颜色、圆角、字体、间距、字重统一为设计令牌，页面与容器纯透明，无半透明与阴影；支持 default / hover / pressed / disabled 四态及亮暗主题。上游文件：public/examples/application/timelines/1.html。"
+}

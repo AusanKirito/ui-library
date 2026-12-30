@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>nav bulk-action-toolbar (web auto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+svg{flex:none;display:block;background:transparent}
+button,input{margin:0;font-family:var(--ui-font)}
+h3,h4,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+
+.stack{display:grid;gap:16px}
+.block{display:flex;flex-direction:column;gap:8px}
+.bat{width:100%;max-width:960px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 16px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);color:var(--ui-text)}
+.bat-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bat-check{width:20px;height:20px;border-radius:var(--ui-radius-sm);background:var(--ui-primary);color:var(--ui-on-primary);display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ui-primary)}
+.bat-count{font:700 14px/20px var(--ui-font);color:var(--ui-text)}
+.bat-pill{display:inline-flex;align-items:center;padding:2px 10px;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);font:500 12px/18px var(--ui-font)}
+.bat-divider{width:1px;height:20px;background:var(--ui-border)}
+.bat-link{border:0;background:transparent;color:var(--ui-primary);font:500 13px/20px var(--ui-font);cursor:pointer;padding:4px 8px;border-radius:var(--ui-radius-sm)}
+.bat-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bat-btn{min-height:36px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-surface);color:var(--ui-text-2);font:500 13px/20px var(--ui-font);cursor:pointer;white-space:nowrap}
+.bat-btn.is-primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.bat-btn.is-danger{background:var(--ui-bg);border-color:var(--ui-danger);color:var(--ui-danger)}
+.bat-icon-btn{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-3);cursor:pointer}
+.bat:not(.is-disabled) .bat-btn:hover:not(:disabled),.bat.is-hover .bat-btn.is-target{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.bat:not(.is-disabled) .bat-btn.is-primary:hover:not(:disabled),.bat.is-hover .bat-btn.is-primary.is-target{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.bat:not(.is-disabled) .bat-btn:active:not(:disabled),.bat.is-pressed .bat-btn.is-target{background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text)}
+.bat:not(.is-disabled) .bat-btn.is-primary:active:not(:disabled),.bat.is-pressed .bat-btn.is-primary.is-target{background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary)}
+.bat:not(.is-disabled) .bat-link:hover:not(:disabled),.bat.is-hover .bat-link.is-target{background:var(--ui-primary-soft)}
+.bat.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.bat.is-disabled .bat-check,.bat.is-disabled .bat-pill{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.bat.is-disabled .bat-count,.bat.is-disabled .bat-link{color:var(--ui-disabled-fg);cursor:not-allowed}
+.bat.is-disabled .bat-btn,.bat.is-disabled .bat-icon-btn{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+
+</style></head><body><main class="board"><section class="theme">
+    <div class="ttl">Light 亮色 · Web 全宽批量操作工具栏</div>
+    <div class="stack">
+      <div class="block">
+  <span class="cap">default 默认</span>
+  <div class="bat " role="toolbar" aria-label="表格全宽批量操作栏">
+    <div class="bat-left">
+      <span class="bat-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <span class="bat-count">已选 18 条订单</span>
+      <span class="bat-pill">跨页共 124 条</span>
+      <span class="bat-divider" aria-hidden="true"></span>
+      <button type="button" class="bat-link " >全选全部 124 条</button>
+    </div>
+    <div class="bat-actions">
+      <button type="button" class="bat-btn is-primary " ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>批量导出 CSV</button>
+      <button type="button" class="bat-btn " ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>修改状态</button>
+      <button type="button" class="bat-btn" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>分配负责人</button>
+      <button type="button" class="bat-btn is-danger" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>批量删除</button>
+      <button type="button" class="bat-icon-btn" aria-label="取消选择" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+  </div>
+</div>
+      <div class="block">
+  <span class="cap">hover 悬停</span>
+  <div class="bat is-hover" role="toolbar" aria-label="表格全宽批量操作栏">
+    <div class="bat-left">
+      <span class="bat-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <span class="bat-count">已选 18 条订单</span>
+      <span class="bat-pill">跨页共 124 条</span>
+      <span class="bat-divider" aria-hidden="true"></span>
+      <button type="button" class="bat-link is-target" >全选全部 124 条</button>
+    </div>
+    <div class="bat-actions">
+      <button type="button" class="bat-btn is-primary is-target" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>批量导出 CSV</button>
+      <button type="button" class="bat-btn is-target" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>修改状态</button>
+      <button type="button" class="bat-btn" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>分配负责人</button>
+      <button type="button" class="bat-btn is-danger" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>批量删除</button>
+      <button type="button" class="bat-icon-btn" aria-label="取消选择" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+  </div>
+</div>
+      <div class="block">
+  <span class="cap">pressed 按下</span>
+  <div class="bat is-pressed" role="toolbar" aria-label="表格全宽批量操作栏">
+    <div class="bat-left">
+      <span class="bat-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <span class="bat-count">已选 18 条订单</span>
+      <span class="bat-pill">跨页共 124 条</span>
+      <span class="bat-divider" aria-hidden="true"></span>
+      <button type="button" class="bat-link " >全选全部 124 条</button>
+    </div>
+    <div class="bat-actions">
+      <button type="button" class="bat-btn is-primary is-target" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>批量导出 CSV</button>
+      <button type="button" class="bat-btn is-target" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>修改状态</button>
+      <button type="button" class="bat-btn" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>分配负责人</button>
+      <button type="button" class="bat-btn is-danger" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>批量删除</button>
+      <button type="button" class="bat-icon-btn" aria-label="取消选择" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+  </div>
+</div>
+      <div class="block">
+  <span class="cap">disabled 禁用</span>
+  <div class="bat is-disabled" role="toolbar" aria-label="表格全宽批量操作栏">
+    <div class="bat-left">
+      <span class="bat-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <span class="bat-count">已选 18 条订单</span>
+      <span class="bat-pill">跨页共 124 条</span>
+      <span class="bat-divider" aria-hidden="true"></span>
+      <button type="button" class="bat-link " disabled>全选全部 124 条</button>
+    </div>
+    <div class="bat-actions">
+      <button type="button" class="bat-btn is-primary " disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>批量导出 CSV</button>
+      <button type="button" class="bat-btn " disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>修改状态</button>
+      <button type="button" class="bat-btn" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>分配负责人</button>
+      <button type="button" class="bat-btn is-danger" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>批量删除</button>
+      <button type="button" class="bat-icon-btn" aria-label="取消选择" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+  </div>
+</div>
+    </div>
+  </section><section class="theme dark">
+    <div class="ttl">Dark 暗色 · Web 全宽批量操作工具栏</div>
+    <div class="stack">
+      <div class="block">
+  <span class="cap">default 默认</span>
+  <div class="bat " role="toolbar" aria-label="表格全宽批量操作栏">
+    <div class="bat-left">
+      <span class="bat-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <span class="bat-count">已选 18 条订单</span>
+      <span class="bat-pill">跨页共 124 条</span>
+      <span class="bat-divider" aria-hidden="true"></span>
+      <button type="button" class="bat-link " >全选全部 124 条</button>
+    </div>
+    <div class="bat-actions">
+      <button type="button" class="bat-btn is-primary " ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>批量导出 CSV</button>
+      <button type="button" class="bat-btn " ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>修改状态</button>
+      <button type="button" class="bat-btn" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>分配负责人</button>
+      <button type="button" class="bat-btn is-danger" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>批量删除</button>
+      <button type="button" class="bat-icon-btn" aria-label="取消选择" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+  </div>
+</div>
+      <div class="block">
+  <span class="cap">hover 悬停</span>
+  <div class="bat is-hover" role="toolbar" aria-label="表格全宽批量操作栏">
+    <div class="bat-left">
+      <span class="bat-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <span class="bat-count">已选 18 条订单</span>
+      <span class="bat-pill">跨页共 124 条</span>
+      <span class="bat-divider" aria-hidden="true"></span>
+      <button type="button" class="bat-link is-target" >全选全部 124 条</button>
+    </div>
+    <div class="bat-actions">
+      <button type="button" class="bat-btn is-primary is-target" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>批量导出 CSV</button>
+      <button type="button" class="bat-btn is-target" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>修改状态</button>
+      <button type="button" class="bat-btn" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>分配负责人</button>
+      <button type="button" class="bat-btn is-danger" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>批量删除</button>
+      <button type="button" class="bat-icon-btn" aria-label="取消选择" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+  </div>
+</div>
+      <div class="block">
+  <span class="cap">pressed 按下</span>
+  <div class="bat is-pressed" role="toolbar" aria-label="表格全宽批量操作栏">
+    <div class="bat-left">
+      <span class="bat-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <span class="bat-count">已选 18 条订单</span>
+      <span class="bat-pill">跨页共 124 条</span>
+      <span class="bat-divider" aria-hidden="true"></span>
+      <button type="button" class="bat-link " >全选全部 124 条</button>
+    </div>
+    <div class="bat-actions">
+      <button type="button" class="bat-btn is-primary is-target" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>批量导出 CSV</button>
+      <button type="button" class="bat-btn is-target" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>修改状态</button>
+      <button type="button" class="bat-btn" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>分配负责人</button>
+      <button type="button" class="bat-btn is-danger" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>批量删除</button>
+      <button type="button" class="bat-icon-btn" aria-label="取消选择" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+  </div>
+</div>
+      <div class="block">
+  <span class="cap">disabled 禁用</span>
+  <div class="bat is-disabled" role="toolbar" aria-label="表格全宽批量操作栏">
+    <div class="bat-left">
+      <span class="bat-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <span class="bat-count">已选 18 条订单</span>
+      <span class="bat-pill">跨页共 124 条</span>
+      <span class="bat-divider" aria-hidden="true"></span>
+      <button type="button" class="bat-link " disabled>全选全部 124 条</button>
+    </div>
+    <div class="bat-actions">
+      <button type="button" class="bat-btn is-primary " disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>批量导出 CSV</button>
+      <button type="button" class="bat-btn " disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>修改状态</button>
+      <button type="button" class="bat-btn" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>分配负责人</button>
+      <button type="button" class="bat-btn is-danger" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>批量删除</button>
+      <button type="button" class="bat-icon-btn" aria-label="取消选择" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+  </div>
+</div>
+    </div>
+  </section></main></body></html>

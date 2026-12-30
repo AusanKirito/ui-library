@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Express checkout and same-city delivery hero</title>
+  <desc>A wide web landing-page hero illustration showing an e-commerce checkout dashboard in the center with order items, coupon strip, payment card, and delivery route map, flanked by a security shield badge and parcel boxes on the left and a flash delivery timer badge and express delivery scooter on the right.</desc>
+  <!-- Ground baseline -->
+  <path d="M64 524H896M148 542h84M728 542h84"/>
+
+  <!-- Center checkout browser window -->
+  <rect x="260" y="96" width="440" height="392" rx="16"/>
+  <path d="M260 144h440"/>
+  <circle cx="288" cy="120" r="5"/>
+  <circle cx="308" cy="120" r="5"/>
+  <circle cx="328" cy="120" r="5"/>
+  <rect x="356" y="110" width="212" height="20" rx="8"/>
+  <path d="M372 120h88"/>
+  <rect x="644" y="110" width="36" height="20" rx="8"/>
+  <path d="M656 120h12"/>
+
+  <!-- Left column inside window: order items + coupon + total + CTA -->
+  <rect x="284" y="168" width="204" height="54" rx="12"/>
+  <rect x="296" y="180" width="30" height="30" rx="8"/>
+  <path d="M304 195l5 5 9-10"/>
+  <path d="M338 189h72M338 203h48"/>
+  <rect x="430" y="186" width="46" height="18" rx="8"/>
+  <path d="M442 195h22"/>
+
+  <rect x="284" y="234" width="204" height="54" rx="12"/>
+  <rect x="296" y="246" width="30" height="30" rx="8"/>
+  <path d="M305 261h12M311 255v12"/>
+  <path d="M338 255h68M338 269h44"/>
+  <rect x="430" y="252" width="46" height="18" rx="8"/>
+  <path d="M442 261h22"/>
+
+  <!-- Coupon applied strip -->
+  <rect x="284" y="302" width="204" height="40" rx="8" stroke-dasharray="6 5"/>
+  <circle cx="304" cy="322" r="8"/>
+  <path d="M301 325l6-6"/>
+  <path d="M324 322h92"/>
+  <path d="M460 322l5 5 10-10"/>
+
+  <!-- Summary divider & CTA -->
+  <path d="M284 360h204" stroke-dasharray="4 5"/>
+  <path d="M284 380h64M432 380h56"/>
+  <path d="M284 402h82M420 402h68"/>
+  <rect x="284" y="424" width="204" height="40" rx="12"/>
+  <path d="M340 444h76M406 436l10 8-10 8"/>
+
+  <!-- Right column inside window: payment card + route map + ETA -->
+  <rect x="506" y="168" width="170" height="104" rx="12"/>
+  <path d="M506 196h170"/>
+  <rect x="522" y="210" width="28" height="20" rx="8"/>
+  <path d="M624 214a12 12 0 0 1 0 16M634 210a18 18 0 0 1 0 24"/>
+  <path d="M522 250h40M572 250h40M622 250h36"/>
+
+  <!-- Delivery route mini-map -->
+  <rect x="506" y="288" width="170" height="114" rx="12"/>
+  <path d="M532 372c18-38 42-20 62-42 14-16 32-18 54-16" stroke-dasharray="5 5"/>
+  <circle cx="532" cy="372" r="7"/>
+  <path d="M640 314c0-9 7-16 16-16s16 7 16 16c0 11-16 22-16 22s-16-11-16-22Z"/>
+  <circle cx="656" cy="314" r="5"/>
+  <circle cx="590" cy="336" r="10"/>
+  <path d="M586 336l3 3 6-6"/>
+  <path d="M522 386h44"/>
+
+  <!-- ETA badge -->
+  <rect x="506" y="418" width="170" height="46" rx="12"/>
+  <circle cx="532" cy="441" r="11"/>
+  <path d="M532 435v6l4 3"/>
+  <path d="M556 435h86M556 448h56"/>
+
+  <!-- Left top: Security shield card -->
+  <rect x="104" y="132" width="112" height="112" rx="16"/>
+  <path d="M160 156l32 12v22c0 19-13 34-32 40-19-6-32-21-32-40v-22l32-12Z"/>
+  <path d="M148 189l8 8 17-18"/>
+  <path d="M216 188h32" stroke-dasharray="4 5"/>
+
+  <!-- Left bottom: Express parcel boxes -->
+  <rect x="92" y="388" width="136" height="136" rx="12"/>
+  <path d="M92 424h136M146 388v36M174 388v36"/>
+  <rect x="112" y="446" width="56" height="42" rx="8"/>
+  <path d="M122 460h36M122 474h24"/>
+  <path d="M188 450v36M198 450v36M208 450v36"/>
+  <rect x="120" y="324" width="84" height="64" rx="12"/>
+  <path d="M150 324v22h24v-22"/>
+  <path d="M136 364h52"/>
+  <path d="M64 352h36M72 368h26"/>
+
+  <!-- Right top: Flash delivery timer card -->
+  <rect x="744" y="132" width="112" height="112" rx="16"/>
+  <circle cx="800" cy="188" r="32" stroke-dasharray="6 5"/>
+  <path d="M804 166l-16 24h14l-6 22 18-26h-14l4-20Z"/>
+  <path d="M712 188h32" stroke-dasharray="4 5"/>
+
+  <!-- Right bottom: Same-city express delivery scooter -->
+  <circle cx="766" cy="494" r="28"/>
+  <circle cx="766" cy="494" r="9"/>
+  <circle cx="856" cy="494" r="28"/>
+  <circle cx="856" cy="494" r="9"/>
+  <!-- Scooter frame & fairing -->
+  <path d="M766 494h54l16-44h-42c-16 0-28 12-28 28v16Z"/>
+  <path d="M836 450l14-44h18"/>
+  <path d="M846 420h26c8 0 14 6 14 14v12"/>
+  <path d="M856 494l-14-44"/>
+  <!-- Rear insulated delivery box -->
+  <rect x="734" y="394" width="66" height="56" rx="12"/>
+  <path d="M734 414h66"/>
+  <path d="M767 424l-7 10h7l-3 10 9-12h-7l1-8Z"/>
+  <!-- Speed lines -->
+  <path d="M708 412h16M700 432h24M712 452h18"/>
+
+  <!-- Decorative sparkles & dots -->
+  <path d="M160 88v14M153 95h14"/>
+  <path d="M800 84v14M793 91h14"/>
+  <path d="M480 54l4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10Z"/>
+  <path d="M226 276l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z"/>
+  <path d="M740 296l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z"/>
+  <circle cx="84" cy="276" r="4"/>
+  <circle cx="242" cy="108" r="3"/>
+  <circle cx="722" cy="104" r="3"/>
+  <circle cx="876" cy="296" r="4"/>
+</svg>

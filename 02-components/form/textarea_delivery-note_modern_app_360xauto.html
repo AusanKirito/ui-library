@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>App 配送备注与无法签收偏好</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>html, body { background: transparent; }
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:var(--kit-space-4);font-family:var(--ui-font);font-size:var(--kit-text-sm);color:var(--ui-text);line-height:1.45}
+.asset-wrap{width:360px;max-width:100%;background:transparent}
+[hidden]{display:none!important}
+h2,h3,p,ul,ol,dl,dt,dd,fieldset,legend{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+h2{font-size:var(--kit-text-md);font-weight:var(--kit-font-bold);line-height:1.4}
+h3{font-size:var(--kit-text-sm);font-weight:var(--kit-font-medium);line-height:1.4}
+button,input,textarea,select{font-family:var(--ui-font);font-size:var(--kit-text-sm);color:inherit}
+button{font-weight:var(--kit-font-medium);cursor:pointer;margin:0;padding:0;background:transparent;border:0}
+svg{display:block;flex-shrink:0}
+.ui-item{width:100%;min-width:0;background:transparent;border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);padding:var(--kit-space-4);font-family:var(--ui-font);color:var(--ui-text);display:flex;flex-direction:column;gap:var(--kit-space-3)}
+.ui-item :focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.ui-item:not([data-state="disabled"]):hover,.ui-item[data-state="hover"],.ui-item.is-hover{border-color:var(--ui-primary)}
+.ui-item:not([data-state="disabled"]):active,.ui-item[data-state="pressed"],.ui-item.is-press{border-color:var(--ui-primary-press);outline:1px solid var(--ui-primary-press);outline-offset:-2px}
+.ui-item[data-state="disabled"],.ui-item[aria-disabled="true"]{background:transparent;border-color:var(--ui-disabled-border);border-style:dashed;color:var(--ui-disabled-fg);cursor:not-allowed;pointer-events:none;outline:none}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) *{color:var(--ui-disabled-fg)!important;border-color:var(--ui-disabled-border)!important;cursor:not-allowed!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) .badge.active,.ui-item:is([data-state="disabled"],[aria-disabled="true"]) .radio-dot.checked,.ui-item:is([data-state="disabled"],[aria-disabled="true"]) .chip.active,.ui-item:is([data-state="disabled"],[aria-disabled="true"]) .btn-primary{background:var(--ui-disabled-bg)!important;color:var(--ui-disabled-fg)!important}
+.head{display:flex;align-items:center;justify-content:space-between;gap:var(--kit-space-2)}
+.muted{font-size:var(--kit-text-xs);color:var(--ui-text-3)}
+.secondary{font-size:var(--kit-text-sm);color:var(--ui-text-2)}
+.badge{display:inline-flex;align-items:center;justify-content:center;gap:var(--kit-space-1);padding:0 var(--kit-space-2);border:1px solid var(--ui-border);border-radius:var(--ui-radius-full);font-size:var(--kit-text-xs);font-weight:var(--kit-font-medium);color:var(--ui-text-2);line-height:1.6;white-space:nowrap;background:transparent}
+.badge.active{background:var(--ui-primary-soft);border-color:var(--ui-primary-soft);color:var(--kit-secondary-fg)}
+.badge.success{border-color:var(--ui-success);color:var(--ui-success);background:transparent}
+.iconbox{width:32px;height:32px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:transparent;color:var(--ui-primary)}
+.iconbox svg{width:18px;height:18px}
+.section-label{font-size:var(--kit-text-xs);font-weight:var(--kit-font-medium);color:var(--ui-text-2)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--kit-space-2)}
+.chip{display:inline-flex;align-items:center;padding:var(--kit-space-1) var(--kit-space-3);border:1px solid var(--ui-border);border-radius:var(--ui-radius-full);font-size:var(--kit-text-xs);font-weight:var(--kit-font-medium);color:var(--ui-text-2);background:transparent}
+.chip.active{border-color:var(--ui-primary);background:var(--ui-primary-soft);color:var(--kit-secondary-fg)}
+.field{display:flex;flex-direction:column;gap:var(--kit-space-1)}
+.textarea-box{width:100%;min-height:84px;padding:var(--kit-space-3);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:transparent;color:var(--ui-text);resize:vertical;line-height:1.5}
+.textarea-box::placeholder{color:var(--ui-text-3)}
+.field-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--kit-space-2);font-size:var(--kit-text-xs);color:var(--ui-text-3)}
+.ui-item:not([data-state="disabled"]):hover .textarea-box,.ui-item[data-state="hover"] .textarea-box{border-color:var(--ui-primary)}
+.ui-item:not([data-state="disabled"]):hover .chip:not(.active),.ui-item[data-state="hover"] .chip:not(.active){border-color:var(--ui-primary);background:var(--ui-hover-bg)}
+.ui-item:not([data-state="disabled"]):active .textarea-box,.ui-item[data-state="pressed"] .textarea-box{border-color:var(--ui-primary-press);background:var(--ui-press-bg)}
+</style></head>
+<body>
+<div class="asset-wrap">
+  <section class="ui-item" data-state="default" aria-label="配送备注与签收偏好">
+    <div class="head">
+      <div>
+        <h2>配送备注与签收偏好</h2>
+        <p class="muted">便于骑手在无人接听时快速处理</p>
+      </div>
+      <span class="badge">选填</span>
+    </div>
+
+    <div class="field">
+      <span class="section-label">联系不上时偏好</span>
+      <div class="chips" role="group" aria-label="无法签收时偏好">
+        <button type="button" class="chip active" aria-pressed="true">放快递柜</button>
+        <button type="button" class="chip" aria-pressed="false">门卫代收</button>
+        <button type="button" class="chip" aria-pressed="false">放门口拍照</button>
+        <button type="button" class="chip" aria-pressed="false">另约时间派送</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="section-label" for="delivery-note-input">补充留言给骑手</label>
+      <textarea id="delivery-note-input" class="textarea-box" rows="3" maxlength="100" placeholder="例如：请轻敲门不要按门铃，包裹易碎请轻放……">请优先放北门丰巢快递柜，到货短信通知即可，勿按门铃。</textarea>
+      <div class="field-foot">
+        <span>支持常用快捷短语，最长 100 字</span>
+        <span>26 / 100</span>
+      </div>
+    </div>
+  </section>
+</div>
+</body></html>

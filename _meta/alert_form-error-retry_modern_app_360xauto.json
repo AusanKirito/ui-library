@@ -1,0 +1,48 @@
+{
+  "name": "alert_form-error-retry_modern_app_360xauto",
+  "type": "alert",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "表单",
+    "反馈",
+    "通用"
+  ],
+  "color": "design-tokens (CSS variables)",
+  "source": "HyperUI",
+  "source_url": "https://github.com/markmead/hyperui/blob/01d8d6d95a86c2a854d1cec2818bdfd5890b2380/public/examples/application/toasts/2.html",
+  "license": "MIT",
+  "license_url": "https://github.com/markmead/hyperui/blob/01d8d6d95a86c2a854d1cec2818bdfd5890b2380/LICENSE",
+  "source_site": "https://www.hyperui.dev",
+  "tags": [
+    "表单错误汇总",
+    "提交失败",
+    "重试提示",
+    "错误反馈",
+    "form error summary",
+    "submit retry",
+    "error alert"
+  ],
+  "file": "02-components/feedback/alert_form-error-retry_modern_app_360xauto.html",
+  "size": "360xauto",
+  "format": "html",
+  "collected_at": "2026-12-30",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "2026-12-30 collect：补缺口 P0 下期 App 表单流程表单错误汇总与提交失败重试卡。基于 HyperUI Error with retry Toast 上游结构适配；中文默认文案；引用 00-tokens/tokens.css，颜色、圆角、字体、间距、字重统一为设计令牌，页面与容器纯透明，无半透明与阴影；支持 default / hover / pressed / disabled 四态及亮暗主题。上游文件：public/examples/application/toasts/2.html。 2026-12-30 质检：修复错误卡片边框覆盖按下与禁用状态的问题。"
+}

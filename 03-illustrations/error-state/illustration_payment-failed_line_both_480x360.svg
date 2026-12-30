@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Payment failed</title>
+  <desc>A payment card in the center with a magnetic stripe, EMV chip, and card number lines, accompanied by a circular error cross badge on the top-right, a warning signal card on the top-left, a transaction receipt stub on the bottom-left, and a circular retry arrow on the bottom-right.</desc>
+  <!-- Ground baseline -->
+  <path d="M64 308H416M104 320h44M332 320h44"/>
+
+  <!-- Center payment card -->
+  <rect x="132" y="130" width="216" height="142" rx="16"/>
+  <path d="M132 166h216M132 184h216"/>
+  <!-- EMV chip -->
+  <rect x="156" y="200" width="36" height="28" rx="8"/>
+  <path d="M156 214h36M174 200v28"/>
+  <!-- Card number segments & meta -->
+  <path d="M210 210h34M256 210h34M302 210h24"/>
+  <path d="M156 248h68M268 248h58"/>
+
+  <!-- Top-right error cross badge -->
+  <circle cx="382" cy="96" r="28"/>
+  <path d="M370 84l24 24M394 84l-24 24"/>
+  <path d="M382 56v6M422 96h-6M382 136v-6"/>
+
+  <!-- Top-left warning signal card -->
+  <rect x="70" y="72" width="60" height="48" rx="12"/>
+  <path d="M100 84v14"/>
+  <circle cx="100" cy="107" r="2"/>
+  <path d="M130 96h24" stroke-dasharray="4 5"/>
+
+  <!-- Bottom-left transaction receipt stub -->
+  <rect x="66" y="202" width="48" height="70" rx="8"/>
+  <path d="M78 220h24M78 234h24M78 248h16"/>
+  <path d="M98 254l6 6M104 254l-6 6"/>
+
+  <!-- Bottom-right retry circular arrow -->
+  <path d="M398 214a22 22 0 1 0 10 28"/>
+  <path d="M398 202v14h-14"/>
+
+  <!-- Decorative sparkles & dots -->
+  <path d="M240 62l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8Z"/>
+  <path d="M180 80v10M175 85h10"/>
+  <path d="M312 68v10M307 73h10"/>
+  <circle cx="88" cy="160" r="3"/>
+  <circle cx="416" cy="168" r="3"/>
+  <circle cx="290" cy="96" r="2"/>
+</svg>

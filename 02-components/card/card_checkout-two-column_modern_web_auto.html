@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web 桌面双栏结算组件</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+html, body { background: transparent; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: var(--kit-space-4); font-family: var(--ui-font); font-size: var(--kit-text-sm); color: var(--ui-text); line-height: 1.5; background: transparent; }
+h2, h3, h4, p, ul, ol, dl, dt, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input { font-family: var(--ui-font); font-size: var(--kit-text-sm); color: inherit; }
+svg { display: block; flex-shrink: 0; }
+.ui-item { width: 100%; max-width: 960px; margin: 0 auto; background: transparent; border: var(--ui-stroke) solid var(--ui-border); border-radius: var(--ui-radius-lg); padding: 24px; color: var(--ui-text); }
+.ui-item :focus-visible { outline: var(--ui-stroke-strong) solid var(--ui-focus); outline-offset: 2px; }
+.ui-item:not([data-state="disabled"]):hover, .ui-item[data-state="hover"], .ui-item.is-hover { border-color: var(--ui-primary); }
+.ui-item:not([data-state="disabled"]):active, .ui-item[data-state="pressed"], .ui-item.is-press { border-color: var(--ui-primary-press); outline: 1px solid var(--ui-primary-press); outline-offset: -2px; }
+.ui-item[data-state="disabled"], .ui-item[aria-disabled="true"] { border-color: var(--ui-disabled-border); border-style: dashed; color: var(--ui-disabled-fg); cursor: not-allowed; pointer-events: none; outline: none; }
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) * { color: var(--ui-disabled-fg) !important; border-color: var(--ui-disabled-border) !important; cursor: not-allowed !important; }
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .btn-primary,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .btn-secondary,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .pill-badge,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .col-featured,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .qr-box,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .panel-soft,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .field-input { background: var(--ui-disabled-bg) !important; }
+.btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: var(--kit-space-2); padding: 10px 18px; border-radius: var(--ui-radius-sm); border: var(--ui-stroke) solid var(--ui-primary); background: var(--ui-primary); color: var(--ui-on-primary); font-weight: var(--kit-font-medium); cursor: pointer; text-decoration: none; }
+.ui-item:not([data-state="disabled"]) .btn-primary:hover, .ui-item[data-state="hover"] .btn-primary, .ui-item.is-hover .btn-primary { background: var(--ui-primary-hover); border-color: var(--ui-primary-hover); }
+.ui-item:not([data-state="disabled"]) .btn-primary:active, .ui-item[data-state="pressed"] .btn-primary, .ui-item.is-press .btn-primary { background: var(--ui-primary-press); border-color: var(--ui-primary-press); }
+.btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: var(--kit-space-2); padding: 10px 16px; border-radius: var(--ui-radius-sm); border: var(--ui-stroke) solid var(--ui-border); background: transparent; color: var(--ui-text); font-weight: var(--kit-font-medium); cursor: pointer; text-decoration: none; }
+.ui-item:not([data-state="disabled"]) .btn-secondary:hover, .ui-item[data-state="hover"] .btn-secondary, .ui-item.is-hover .btn-secondary { background: var(--ui-hover-bg); border-color: var(--ui-primary); color: var(--ui-primary); }
+.ui-item:not([data-state="disabled"]) .btn-secondary:active, .ui-item[data-state="pressed"] .btn-secondary, .ui-item.is-press .btn-secondary { background: var(--ui-press-bg); border-color: var(--ui-primary-press); }
+.pill-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--ui-radius-full); background: var(--ui-primary-soft); color: var(--kit-secondary-fg); font-size: var(--kit-text-xs); font-weight: var(--kit-font-medium); }
+.chk-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 24px; align-items: start; }
+.panel-soft { border: var(--ui-stroke) solid var(--ui-border); border-radius: var(--ui-radius-md); padding: var(--kit-space-4); background: var(--ui-surface); display: flex; flex-direction: column; gap: var(--kit-space-3); }
+.section-hd { display: flex; justify-content: space-between; align-items: center; gap: var(--kit-space-2); }
+.section-title { font-size: var(--kit-text-md); font-weight: var(--kit-font-bold); color: var(--ui-text); display: inline-flex; align-items: center; gap: var(--kit-space-2); }
+.link-btn { background: transparent; border: 0; color: var(--ui-primary); font-size: var(--kit-text-xs); font-weight: var(--kit-font-medium); cursor: pointer; padding: 2px 4px; }
+.addr-line { font-size: var(--kit-text-sm); color: var(--ui-text); font-weight: var(--kit-font-medium); }
+.addr-sub { font-size: var(--kit-text-xs); color: var(--ui-text-2); margin-top: 2px; }
+.item-list { display: flex; flex-direction: column; gap: var(--kit-space-3); }
+.cart-row { display: flex; justify-content: space-between; align-items: center; gap: var(--kit-space-3); padding-top: var(--kit-space-3); border-top: 1px solid var(--ui-border); }
+.cart-row:first-child { padding-top: 0; border-top: 0; }
+.cart-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cart-name { font-size: var(--kit-text-sm); font-weight: var(--kit-font-medium); color: var(--ui-text); }
+.cart-meta { font-size: var(--kit-text-xs); color: var(--ui-text-3); }
+.cart-price { font-size: var(--kit-text-sm); font-weight: var(--kit-font-bold); color: var(--ui-text); white-space: nowrap; }
+.sum-rows { display: flex; flex-direction: column; gap: var(--kit-space-2); }
+.sum-row { display: flex; justify-content: space-between; font-size: var(--kit-text-sm); color: var(--ui-text-2); }
+.sum-row.discount span:last-child { color: var(--ui-success); font-weight: var(--kit-font-medium); }
+.sum-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: var(--kit-space-3); border-top: 1px solid var(--ui-border); }
+.sum-total-label { font-size: var(--kit-text-sm); font-weight: var(--kit-font-bold); color: var(--ui-text); }
+.sum-total-val { font-size: var(--kit-text-lg); font-weight: var(--kit-font-bold); color: var(--ui-primary); }
+.chk-left { display: flex; flex-direction: column; gap: var(--kit-space-4); }
+.full-btn { width: 100%; }
+.safe-tip { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: var(--kit-text-xs); color: var(--ui-text-3); }
+@media (max-width: 760px) { .chk-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<section class="ui-item" data-state="default" aria-label="桌面双栏结算">
+  <div class="chk-grid">
+    <div class="chk-left">
+      <div class="panel-soft">
+        <div class="section-hd">
+          <h3 class="section-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            收货地址与同城配送
+          </h3>
+          <button type="button" class="link-btn">更换地址</button>
+        </div>
+        <div>
+          <div class="addr-line">林清扬 · 138****6219</div>
+          <div class="addr-sub">上海市徐汇区漕河泾开发区桂平路 391 号 A 座 1204 室 · 预计 35 分钟送达</div>
+        </div>
+      </div>
+      <div class="panel-soft">
+        <div class="section-hd">
+          <h3 class="section-title">商品清单（2 件）</h3>
+          <span class="pill-badge">满减已生效</span>
+        </div>
+        <ul class="item-list">
+          <li class="cart-row">
+            <div class="cart-info">
+              <span class="cart-name">精品冷萃咖啡礼盒（6 瓶装）</span>
+              <span class="cart-meta">规格：浅烘果香 · ×1</span>
+            </div>
+            <span class="cart-price">¥128.00</span>
+          </li>
+          <li class="cart-row">
+            <div class="cart-info">
+              <span class="cart-name">燕麦拿铁随行杯套装</span>
+              <span class="cart-meta">规格：350ml 陶瓷内胆 · ×1</span>
+            </div>
+            <span class="cart-price">¥89.00</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <aside class="panel-soft" aria-label="费用摘要">
+      <div class="section-hd">
+        <h3 class="section-title">费用摘要</h3>
+      </div>
+      <div class="sum-rows">
+        <div class="sum-row"><span>商品总额</span><span>¥217.00</span></div>
+        <div class="sum-row"><span>同城极速配送</span><span>¥6.00</span></div>
+        <div class="sum-row discount"><span>新客满减券</span><span>-¥30.00</span></div>
+      </div>
+      <div class="sum-total">
+        <span class="sum-total-label">实付金额</span>
+        <span class="sum-total-val">¥193.00</span>
+      </div>
+      <button type="button" class="btn-primary full-btn">提交订单并支付</button>
+      <p class="safe-tip">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        全链路加密支付 · 支持开具电子发票
+      </p>
+    </aside>
+  </div>
+</section>
+</body>
+</html>

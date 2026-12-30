@@ -1,0 +1,42 @@
+{
+  "name": "icon_bike_line_both_24",
+  "type": "icon",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "电商",
+    "物流",
+    "生活"
+  ],
+  "color": "currentColor",
+  "source": "Tabler Icons",
+  "source_url": "https://github.com/tabler/tabler-icons/blob/main/icons/outline/bike.svg",
+  "license": "MIT",
+  "license_url": "https://github.com/tabler/tabler-icons/blob/main/LICENSE",
+  "source_site": "https://tabler.io/icons",
+  "tags": [
+    "骑手",
+    "同城配送",
+    "自行车",
+    "闪送",
+    "bike",
+    "delivery",
+    "rider"
+  ],
+  "file": "01-icons/line/icon_bike_line_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "collected_at": "2026-12-30",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "grid_24x24": true,
+    "margin_2px": true,
+    "stroke_1_5px": true,
+    "round_cap_join": true
+  },
+  "notes": "2026-12-30 collect r2：补缺口 P2 同城骑手/配送图标 bike。描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/outline/bike.svg。为满足 24 网格四周 2px 留白，使用居中 0.9 缩放并补偿描边为 1.5px。",
+  "stroke_width": 1.5
+}

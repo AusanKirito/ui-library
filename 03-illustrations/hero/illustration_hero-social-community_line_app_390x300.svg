@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 300" width="390" height="300" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Mobile app social community hero</title>
+  <desc>A mobile social community hero illustration: a central phone feed with stories and a shared photo, surrounded by conversation bubbles, a group of community members, a heart reaction and a member invitation card.</desc>
+  <path d="M32 266H352M70 276h40M280 276h40"/>
+  <rect x="130" y="34" width="130" height="220" rx="16"/>
+  <path d="M179 46h32"/>
+  <circle cx="152" cy="66" r="9"/>
+  <circle cx="195" cy="66" r="9"/>
+  <circle cx="238" cy="66" r="9"/>
+  <path d="M152 62.5v7.0M148.5 66h7.0"/>
+  <circle cx="195" cy="63.5" r="2.5"/>
+  <path d="M190 72c1-5 9-5 10 0"/>
+  <circle cx="238" cy="63.5" r="2.5"/>
+  <path d="M233 72c1-5 9-5 10 0"/>
+  <path d="M144 82h102"/>
+  <circle cx="153" cy="101" r="9"/>
+  <circle cx="153" cy="98.5" r="3"/>
+  <path d="M147.5 107.5c1-5 10-5 11 0"/>
+  <path d="M169 97h43M169 105h28"/>
+  <circle cx="232" cy="101" r="1.4" fill="currentColor" stroke="none"/>
+  <circle cx="239" cy="101" r="1.4" fill="currentColor" stroke="none"/>
+  <circle cx="246" cy="101" r="1.4" fill="currentColor" stroke="none"/>
+  <rect x="142" y="119" width="106" height="65" rx="8"/>
+  <path d="M143 169l29-29 22 23 17-15 36 29"/>
+  <circle cx="222" cy="137" r="8"/>
+  <path d="M153.00 207.40C150.00 205.00 145.80 202.00 145.80 199.00C145.80 194.80 151.20 193.60 153.00 197.80C154.80 193.60 160.20 194.80 160.20 199.00C160.20 202.00 156.00 205.00 153.00 207.40Z"/>
+  <path d="M176 194h18a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-9l-6 4v-4h-3a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4Z"/>
+  <path d="M234 193h12v16l-6-4-6 4Z"/>
+  <path d="M143 221h91M143 231h58"/>
+  <path d="M183 244h24"/>
+  <path d="M48 55h57a12 12 0 0 1 12 12v32a12 12 0 0 1-12 12H70l-18 14v-14h-4a12 12 0 0 1-12-12V67a12 12 0 0 1 12-12Z"/>
+  <circle cx="59" cy="83" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="76" cy="83" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="93" cy="83" r="3" fill="currentColor" stroke="none"/>
+  <path d="M72 132h37a10 10 0 0 1 10 10v17a10 10 0 0 1-10 10v10l-14-10H72a10 10 0 0 1-10-10v-17a10 10 0 0 1 10-10Z"/>
+  <path d="M74 146h33M74 156h22"/>
+  <circle cx="75" cy="198" r="11"/>
+  <path d="M55 254v-16a20 20 0 0 1 40 0v16Z"/>
+  <circle cx="46" cy="211" r="8"/>
+  <path d="M44 229c-8 2-12 8-12 17v8h14"/>
+  <circle cx="104" cy="211" r="8"/>
+  <path d="M106 229c8 2 12 8 12 17v8h-14"/>
+  <path d="M67 232l8 8 8-8"/>
+  <path d="M286 55h54a12 12 0 0 1 12 12v30a12 12 0 0 1-12 12h-36l-16 13v-13h-2a12 12 0 0 1-12-12V67a12 12 0 0 1 12-12Z"/>
+  <path d="M313.00 94.15C306.25 88.75 296.80 82.00 296.80 75.25C296.80 65.80 308.95 63.10 313.00 72.55C317.05 63.10 329.20 65.80 329.20 75.25C329.20 82.00 319.75 88.75 313.00 94.15Z"/>
+  <rect x="274" y="143" width="78" height="111" rx="12"/>
+  <circle cx="313" cy="169" r="13"/>
+  <circle cx="313" cy="165" r="4.5"/>
+  <path d="M304 178c2-8 16-8 18 0"/>
+  <path d="M293 191h40M301 200h24"/>
+  <rect x="285" y="215" width="56" height="25" rx="8"/>
+  <path d="M297 223.5v8M293 227.5h8"/>
+  <path d="M308 227.5h22"/>
+  <path d="M48 28Q49.5 32.5 54 34Q49.5 35.5 48 40Q46.5 35.5 42 34Q46.5 32.5 48 28Z"/>
+  <path d="M343 30v10M338 35h10"/>
+  <path d="M43 151v10M38 156h10"/>
+  <circle cx="116" cy="40" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="274" cy="132" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="116" cy="197" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="349" cy="128" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="116" cy="119" r="2.5" fill="currentColor" stroke="none"/>
+</svg>

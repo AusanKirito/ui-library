@@ -1,0 +1,42 @@
+{
+  "name": "icon_laptop_line_both_24",
+  "type": "icon",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "落地页",
+    "通用",
+    "后台"
+  ],
+  "color": "currentColor",
+  "source": "Lucide",
+  "source_url": "https://github.com/lucide-icons/lucide/blob/main/icons/laptop.svg",
+  "license": "ISC",
+  "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+  "source_site": "https://lucide.dev",
+  "tags": [
+    "电脑",
+    "桌面端",
+    "Web端",
+    "跨端",
+    "laptop",
+    "desktop",
+    "computer"
+  ],
+  "file": "01-icons/line/icon_laptop_line_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "collected_at": "2026-12-30",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "grid_24x24": true,
+    "margin_2px": true,
+    "stroke_1_5px": true,
+    "round_cap_join": true
+  },
+  "notes": "2026-12-30 collect r3：补缺口 P1 Web 桌面端跨端展示图标 laptop。描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/laptop.svg。",
+  "stroke_width": 1.5
+}

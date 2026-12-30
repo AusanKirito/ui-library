@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>modal payment-status (both auto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+svg{flex:none;display:block;background:transparent}
+button,input{margin:0;font-family:var(--ui-font)}
+h3,h4,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+
+.grid2{display:grid;grid-template-columns:repeat(2,420px);gap:20px;align-items:stretch}
+.block{display:flex;flex-direction:column;gap:8px}
+.pay{width:420px;max-width:100%;display:flex;flex-direction:column;gap:14px;padding:20px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);color:var(--ui-text)}
+.pay-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.pay-title-wrap{display:flex;align-items:center;gap:10px}
+.pay-badge-ico{width:38px;height:38px;border-radius:var(--ui-radius-full);display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ui-danger);background:var(--ui-surface);color:var(--ui-danger)}
+.pay-title-wrap h3{font:700 16px/22px var(--ui-font);color:var(--ui-text)}
+.pay-title-wrap p{font:400 12px/18px var(--ui-font);color:var(--ui-text-3);margin-top:2px}
+.pay-close{width:32px;height:32px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-3);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.pay-status-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:var(--ui-radius-sm);background:var(--ui-surface);border:1px solid var(--ui-border)}
+.pay-status-left{display:flex;align-items:center;gap:8px;font:500 12px/18px var(--ui-font);color:var(--ui-text-2)}
+.pay-step{padding:2px 8px;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);font:500 11px/16px var(--ui-font);white-space:nowrap}
+.pay-meta{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:12px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-bg);font:400 13px/18px var(--ui-font)}
+.pay-meta span{color:var(--ui-text-3)}
+.pay-meta strong{color:var(--ui-text);font-weight:600;text-align:right}
+.pay-meta .is-err{color:var(--ui-danger)}
+.pay-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay-btn{min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-surface);color:var(--ui-text-2);font:500 13px/20px var(--ui-font);cursor:pointer;white-space:nowrap}
+.pay-btn.is-primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.pay-foot{display:flex;align-items:center;justify-content:space-between;font:400 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.pay-link{border:0;background:transparent;color:var(--ui-text-3);font:500 12px/16px var(--ui-font);cursor:pointer;padding:2px 4px;border-radius:var(--ui-radius-sm)}
+.pay:not(.is-disabled) .pay-btn.is-primary:hover:not(:disabled),.pay.is-hover .pay-btn.is-primary{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover)}
+.pay:not(.is-disabled) .pay-btn.is-primary:active:not(:disabled),.pay.is-pressed .pay-btn.is-primary{background:var(--ui-primary-press);border-color:var(--ui-primary-press)}
+.pay:not(.is-disabled) .pay-btn:not(.is-primary):hover:not(:disabled),.pay.is-hover .pay-btn:not(.is-primary){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.pay:not(.is-disabled) .pay-btn:not(.is-primary):active:not(:disabled),.pay.is-pressed .pay-btn:not(.is-primary){background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text)}
+.pay.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border)}
+.pay.is-disabled .pay-badge-ico,.pay.is-disabled .pay-step,.pay.is-disabled .pay-btn,.pay.is-disabled .pay-close{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.pay.is-disabled h3,.pay.is-disabled strong,.pay.is-disabled .is-err,.pay.is-disabled .pay-link{color:var(--ui-disabled-fg);cursor:not-allowed}
+
+</style></head><body><main class="board"><section class="theme">
+    <div class="ttl">Light 亮色 · 支付处理中与失败重试弹窗</div>
+    <div class="grid2">
+      <div class="block">
+  <span class="cap">default 默认</span>
+  <div class="pay " role="dialog" aria-label="支付状态与失败重试弹窗">
+    <div class="pay-head">
+      <div class="pay-title-wrap">
+        <span class="pay-badge-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span>
+        <div>
+          <h3>支付未完成，请重试</h3>
+          <p>银行通道响应超时，未产生重复扣款</p>
+        </div>
+      </div>
+      <button type="button" class="pay-close" aria-label="关闭" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="pay-status-bar">
+      <div class="pay-status-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>正在核验支付通道回执（预计 10 秒）</span></div>
+      <span class="pay-step">通道确认中</span>
+    </div>
+    <div class="pay-meta">
+      <span>订单编号</span><strong>ORD-20261230-8942</strong>
+      <span>应付金额</span><strong>¥128.50</strong>
+      <span>异常代码</span><strong class="is-err">ERR_BANK_TIMEOUT</strong>
+    </div>
+    <div class="pay-actions">
+      <button type="button" class="pay-btn is-primary" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>重新支付</button>
+      <button type="button" class="pay-btn" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg>更换支付方式</button>
+    </div>
+    <div class="pay-foot">
+      <span>订单保留 14:32，超时自动关闭</span>
+      <button type="button" class="pay-link" >取消订单</button>
+    </div>
+  </div>
+</div>
+      <div class="block">
+  <span class="cap">hover 悬停</span>
+  <div class="pay is-hover" role="dialog" aria-label="支付状态与失败重试弹窗">
+    <div class="pay-head">
+      <div class="pay-title-wrap">
+        <span class="pay-badge-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span>
+        <div>
+          <h3>支付未完成，请重试</h3>
+          <p>银行通道响应超时，未产生重复扣款</p>
+        </div>
+      </div>
+      <button type="button" class="pay-close" aria-label="关闭" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="pay-status-bar">
+      <div class="pay-status-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>正在核验支付通道回执（预计 10 秒）</span></div>
+      <span class="pay-step">通道确认中</span>
+    </div>
+    <div class="pay-meta">
+      <span>订单编号</span><strong>ORD-20261230-8942</strong>
+      <span>应付金额</span><strong>¥128.50</strong>
+      <span>异常代码</span><strong class="is-err">ERR_BANK_TIMEOUT</strong>
+    </div>
+    <div class="pay-actions">
+      <button type="button" class="pay-btn is-primary" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>重新支付</button>
+      <button type="button" class="pay-btn" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg>更换支付方式</button>
+    </div>
+    <div class="pay-foot">
+      <span>订单保留 14:32，超时自动关闭</span>
+      <button type="button" class="pay-link" >取消订单</button>
+    </div>
+  </div>
+</div>
+      <div class="block">
+  <span class="cap">pressed 按下</span>
+  <div class="pay is-pressed" role="dialog" aria-label="支付状态与失败重试弹窗">
+    <div class="pay-head">
+      <div class="pay-title-wrap">
+        <span class="pay-badge-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span>
+        <div>
+          <h3>支付未完成，请重试</h3>
+          <p>银行通道响应超时，未产生重复扣款</p>
+        </div>
+      </div>
+      <button type="button" class="pay-close" aria-label="关闭" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="pay-status-bar">
+      <div class="pay-status-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>正在核验支付通道回执（预计 10 秒）</span></div>
+      <span class="pay-step">通道确认中</span>
+    </div>
+    <div class="pay-meta">
+      <span>订单编号</span><strong>ORD-20261230-8942</strong>
+      <span>应付金额</span><strong>¥128.50</strong>
+      <span>异常代码</span><strong class="is-err">ERR_BANK_TIMEOUT</strong>
+    </div>
+    <div class="pay-actions">
+      <button type="button" class="pay-btn is-primary" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>重新支付</button>
+      <button type="button" class="pay-btn" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg>更换支付方式</button>
+    </div>
+    <div class="pay-foot">
+      <span>订单保留 14:32，超时自动关闭</span>
+      <button type="button" class="pay-link" >取消订单</button>
+    </div>
+  </div>
+</div>
+      <div class="block">
+  <span class="cap">disabled 禁用</span>
+  <div class="pay is-disabled" role="dialog" aria-label="支付状态与失败重试弹窗">
+    <div class="pay-head">
+      <div class="pay-title-wrap">
+        <span class="pay-badge-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span>
+        <div>
+          <h3>支付未完成，请重试</h3>
+          <p>银行通道响应超时，未产生重复扣款</p>
+        </div>
+      </div>
+      <button type="button" class="pay-close" aria-label="关闭" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="pay-status-bar">
+      <div class="pay-status-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>正在核验支付通道回执（预计 10 秒）</span></div>
+      <span class="pay-step">通道确认中</span>
+    </div>
+    <div class="pay-meta">
+      <span>订单编号</span><strong>ORD-20261230-8942</strong>
+      <span>应付金额</span><strong>¥128.50</strong>
+      <span>异常代码</span><strong class="is-err">ERR_BANK_TIMEOUT</strong>
+    </div>
+    <div class="pay-actions">
+      <button type="button" class="pay-btn is-primary" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>重新支付</button>
+      <button type="button" class="pay-btn" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg>更换支付方式</button>
+    </div>
+    <div class="pay-foot">
+      <span>订单保留 14:32，超时自动关闭</span>
+      <button type="button" class="pay-link" disabled>取消订单</button>
+    </div>
+  </div>
+</div>
+    </div>
+  </section><section class="theme dark">
+    <div class="ttl">Dark 暗色 · 支付处理中与失败重试弹窗</div>
+    <div class="grid2">
+      <div class="block">
+  <span class="cap">default 默认</span>
+  <div class="pay " role="dialog" aria-label="支付状态与失败重试弹窗">
+    <div class="pay-head">
+      <div class="pay-title-wrap">
+        <span class="pay-badge-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span>
+        <div>
+          <h3>支付未完成，请重试</h3>
+          <p>银行通道响应超时，未产生重复扣款</p>
+        </div>
+      </div>
+      <button type="button" class="pay-close" aria-label="关闭" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="pay-status-bar">
+      <div class="pay-status-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>正在核验支付通道回执（预计 10 秒）</span></div>
+      <span class="pay-step">通道确认中</span>
+    </div>
+    <div class="pay-meta">
+      <span>订单编号</span><strong>ORD-20261230-8942</strong>
+      <span>应付金额</span><strong>¥128.50</strong>
+      <span>异常代码</span><strong class="is-err">ERR_BANK_TIMEOUT</strong>
+    </div>
+    <div class="pay-actions">
+      <button type="button" class="pay-btn is-primary" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>重新支付</button>
+      <button type="button" class="pay-btn" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg>更换支付方式</button>
+    </div>
+    <div class="pay-foot">
+      <span>订单保留 14:32，超时自动关闭</span>
+      <button type="button" class="pay-link" >取消订单</button>
+    </div>
+  </div>
+</div>
+      <div class="block">
+  <span class="cap">hover 悬停</span>
+  <div class="pay is-hover" role="dialog" aria-label="支付状态与失败重试弹窗">
+    <div class="pay-head">
+      <div class="pay-title-wrap">
+        <span class="pay-badge-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span>
+        <div>
+          <h3>支付未完成，请重试</h3>
+          <p>银行通道响应超时，未产生重复扣款</p>
+        </div>
+      </div>
+      <button type="button" class="pay-close" aria-label="关闭" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="pay-status-bar">
+      <div class="pay-status-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>正在核验支付通道回执（预计 10 秒）</span></div>
+      <span class="pay-step">通道确认中</span>
+    </div>
+    <div class="pay-meta">
+      <span>订单编号</span><strong>ORD-20261230-8942</strong>
+      <span>应付金额</span><strong>¥128.50</strong>
+      <span>异常代码</span><strong class="is-err">ERR_BANK_TIMEOUT</strong>
+    </div>
+    <div class="pay-actions">
+      <button type="button" class="pay-btn is-primary" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>重新支付</button>
+      <button type="button" class="pay-btn" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg>更换支付方式</button>
+    </div>
+    <div class="pay-foot">
+      <span>订单保留 14:32，超时自动关闭</span>
+      <button type="button" class="pay-link" >取消订单</button>
+    </div>
+  </div>
+</div>
+      <div class="block">
+  <span class="cap">pressed 按下</span>
+  <div class="pay is-pressed" role="dialog" aria-label="支付状态与失败重试弹窗">
+    <div class="pay-head">
+      <div class="pay-title-wrap">
+        <span class="pay-badge-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span>
+        <div>
+          <h3>支付未完成，请重试</h3>
+          <p>银行通道响应超时，未产生重复扣款</p>
+        </div>
+      </div>
+      <button type="button" class="pay-close" aria-label="关闭" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="pay-status-bar">
+      <div class="pay-status-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>正在核验支付通道回执（预计 10 秒）</span></div>
+      <span class="pay-step">通道确认中</span>
+    </div>
+    <div class="pay-meta">
+      <span>订单编号</span><strong>ORD-20261230-8942</strong>
+      <span>应付金额</span><strong>¥128.50</strong>
+      <span>异常代码</span><strong class="is-err">ERR_BANK_TIMEOUT</strong>
+    </div>
+    <div class="pay-actions">
+      <button type="button" class="pay-btn is-primary" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>重新支付</button>
+      <button type="button" class="pay-btn" ><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg>更换支付方式</button>
+    </div>
+    <div class="pay-foot">
+      <span>订单保留 14:32，超时自动关闭</span>
+      <button type="button" class="pay-link" >取消订单</button>
+    </div>
+  </div>
+</div>
+      <div class="block">
+  <span class="cap">disabled 禁用</span>
+  <div class="pay is-disabled" role="dialog" aria-label="支付状态与失败重试弹窗">
+    <div class="pay-head">
+      <div class="pay-title-wrap">
+        <span class="pay-badge-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span>
+        <div>
+          <h3>支付未完成，请重试</h3>
+          <p>银行通道响应超时，未产生重复扣款</p>
+        </div>
+      </div>
+      <button type="button" class="pay-close" aria-label="关闭" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="pay-status-bar">
+      <div class="pay-status-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>正在核验支付通道回执（预计 10 秒）</span></div>
+      <span class="pay-step">通道确认中</span>
+    </div>
+    <div class="pay-meta">
+      <span>订单编号</span><strong>ORD-20261230-8942</strong>
+      <span>应付金额</span><strong>¥128.50</strong>
+      <span>异常代码</span><strong class="is-err">ERR_BANK_TIMEOUT</strong>
+    </div>
+    <div class="pay-actions">
+      <button type="button" class="pay-btn is-primary" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>重新支付</button>
+      <button type="button" class="pay-btn" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg>更换支付方式</button>
+    </div>
+    <div class="pay-foot">
+      <span>订单保留 14:32，超时自动关闭</span>
+      <button type="button" class="pay-link" disabled>取消订单</button>
+    </div>
+  </div>
+</div>
+    </div>
+  </section></main></body></html>

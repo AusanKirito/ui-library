@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>card horizontal-recommend (app 360xauto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>/* shared-base */
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+svg{flex:none;display:block;background:transparent}
+button,input,select{margin:0;font-family:var(--ui-font)}
+h3,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+[hidden]{display:none!important}
+.adm-grid{display:grid;grid-template-columns:repeat(2,360px);gap:24px;align-items:stretch}
+.adm-block{display:flex;flex-direction:column;gap:8px;min-width:0}
+.adm{width:360px;max-width:100%;min-width:0;flex:1;display:flex;flex-direction:column;gap:14px;padding:16px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);color:var(--ui-text);font:400 14px/20px var(--ui-font)}
+.adm *{box-sizing:border-box}
+.adm-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.adm h3{font:700 16px/24px var(--ui-font);color:var(--ui-text)}
+.adm-sub{font:400 12px/16px var(--ui-font);color:var(--ui-text-3);margin-top:2px}
+.adm-badge{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:2px 8px;border:1px solid transparent;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--ui-text);font:500 12px/16px var(--ui-font)}
+.adm button:not(.adm-ctl){border:0;padding:0;background:transparent;color:inherit;cursor:pointer}
+.adm button.adm-ctl,.adm .adm-ctl{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);color:var(--ui-text-2);font:500 13px/20px var(--ui-font);cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.adm-btn{min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px;white-space:nowrap}
+.adm .adm-ctl.adm-primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.adm:not(.is-disabled) .adm-ctl:hover:not(:disabled),.adm.is-hover .adm-ctl.is-target:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl:active:not(:disabled),.adm.is-press .adm-ctl.is-target:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-text);outline:var(--ui-stroke) solid var(--ui-primary);outline-offset:-1px}
+.adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.adm.is-hover .adm-ctl.adm-primary.is-target:not(:disabled){background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled),.adm.is-press .adm-ctl.adm-primary.is-target:not(:disabled){background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary);outline-color:var(--ui-primary)}
+.dark .adm:not(.is-disabled) .adm-ctl.adm-primary{color:var(--ui-bg)}
+.dark .adm.is-hover .adm-ctl.adm-primary.is-target,.dark .adm.is-press .adm-ctl.adm-primary.is-target,.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled){color:var(--ui-on-primary)}
+.adm:not(.is-disabled).is-hover{border-color:var(--ui-primary)}
+.adm:not(.is-disabled).is-press{border-color:var(--ui-primary-press)}
+.adm input::placeholder{color:var(--ui-text-3);opacity:1}
+.adm .adm-ctl.app-chip{min-height:28px;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-full);font:500 12px/16px var(--ui-font);white-space:nowrap}
+.adm .adm-ctl.app-chip[aria-pressed="true"]{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text)}
+.app-muted{font:400 12px/18px var(--ui-font);color:var(--ui-text-3)}
+@media(min-width:1600px){.adm-grid{grid-template-columns:repeat(4,360px)}}
+@media(max-width:791px){.adm-grid{grid-template-columns:minmax(0,360px)}}
+@media(max-width:400px){body{padding:0}.adm{width:100%}}
+/* component-css */
+
+.hr-tabs{display:flex;align-items:center;gap:8px}
+.hr-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hr-item{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-surface);min-width:0}
+.hr-thumb{height:76px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hr-thumb svg{width:100%;height:100%}
+.hr-pill{position:absolute;top:6px;left:6px;padding:2px 6px;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--ui-text);font:500 10px/14px var(--ui-font)}
+.hr-name{font:700 13px/18px var(--ui-font);color:var(--ui-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hr-sub{font:400 11px/16px var(--ui-font);color:var(--ui-text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hr-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto}
+.hr-meta{font:500 11px/16px var(--ui-font);color:var(--ui-text-2);font-variant-numeric:tabular-nums}
+.adm .adm-ctl.hr-act{min-height:28px;padding:2px 8px;font-size:12px;border-radius:var(--ui-radius-full)}
+.adm.is-disabled .hr-item,.adm.is-disabled .hr-thumb,.adm.is-disabled .hr-pill{background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important}
+.adm.is-disabled .hr-thumb svg *{stroke:var(--ui-disabled-fg)!important;fill:var(--ui-disabled-bg)!important}
+
+/* shared-disabled */
+.adm select:disabled,.adm button:disabled,.adm input:disabled{opacity:1}
+.adm.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.adm.is-disabled *, .adm.is-disabled *::before,.adm.is-disabled *::after{color:var(--ui-disabled-fg)!important;cursor:not-allowed!important}
+.adm.is-disabled .adm-ctl,.adm.is-disabled .adm-ctl:disabled,.adm.is-disabled .adm-badge,.adm.is-disabled input{background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important;color:var(--ui-disabled-fg)!important;outline:none!important}
+.adm.is-disabled input::placeholder{color:var(--ui-disabled-fg)!important}
+.adm.is-disabled svg{color:var(--ui-disabled-fg)!important}
+</style></head>
+<body><div class="board">
+<section class="theme"><div class="ttl">Light 亮色</div><div class="adm-grid">
+<div class="adm-block"><div class="cap">Default 默认</div>
+<article class="adm" data-hr>
+  <div class="adm-head">
+    <div><h3>探索推荐</h3><p class="adm-sub">横滑浏览城市目的地与精选播客</p></div>
+    <button type="button" class="adm-ctl hr-act">全部</button>
+  </div>
+  <div class="hr-tabs" role="group" aria-label="推荐分类">
+    <button type="button" class="adm-ctl app-chip" data-hr-tab="city" aria-pressed="true">城市目的地</button>
+    <button type="button" class="adm-ctl app-chip" data-hr-tab="podcast" aria-pressed="false">精选播客</button>
+  </div>
+  <div class="hr-rail">
+    <div class="hr-item">
+      <div class="hr-thumb"><span class="hr-pill" data-hr-p1>4.9 分</span><svg viewBox="0 0 140 76" fill="none" aria-hidden="true">
+  <rect x="0" y="0" width="140" height="76" fill="var(--ui-primary-soft)"/>
+  <path d="M12 62 L46 30 L72 52 L96 26 L128 62 Z" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="110" cy="20" r="7" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5"/>
+</svg></div>
+      <div class="hr-name" data-hr-t1>杭州 · 西湖骑行线</div>
+      <div class="hr-sub" data-hr-s1>全程 14km · 春秋皆宜</div>
+      <div class="hr-row">
+        <span class="hr-meta" data-hr-m1>1.2w 收藏</span>
+        <button type="button" class="adm-ctl adm-primary hr-act" data-hr-save="0" aria-pressed="false">收藏</button>
+      </div>
+    </div>
+    <div class="hr-item">
+      <div class="hr-thumb"><span class="hr-pill" data-hr-p2>24 分钟</span><svg viewBox="0 0 140 76" fill="none" aria-hidden="true">
+  <rect x="0" y="0" width="140" height="76" fill="var(--ui-primary-soft)"/>
+  <rect x="28" y="20" width="84" height="36" rx="8" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5"/>
+  <path d="M56 30 L56 46 M66 26 L66 50 M76 32 L76 44 M86 28 L86 48" stroke="var(--ui-primary)" stroke-width="1.5" stroke-linecap="round"/>
+</svg></div>
+      <div class="hr-name" data-hr-t2>苏州 · 平江路漫步</div>
+      <div class="hr-sub" data-hr-s2>茶馆与古巷语音导览</div>
+      <div class="hr-row">
+        <span class="hr-meta" data-hr-m2>8.6k 收藏</span>
+        <button type="button" class="adm-ctl hr-act" data-hr-save="1" aria-pressed="false">收听</button>
+      </div>
+    </div>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Hover 悬停</div>
+<article class="adm is-hover" data-hr>
+  <div class="adm-head">
+    <div><h3>探索推荐</h3><p class="adm-sub">横滑浏览城市目的地与精选播客</p></div>
+    <button type="button" class="adm-ctl hr-act">全部</button>
+  </div>
+  <div class="hr-tabs" role="group" aria-label="推荐分类">
+    <button type="button" class="adm-ctl app-chip" data-hr-tab="city" aria-pressed="true">城市目的地</button>
+    <button type="button" class="adm-ctl app-chip" data-hr-tab="podcast" aria-pressed="false">精选播客</button>
+  </div>
+  <div class="hr-rail">
+    <div class="hr-item">
+      <div class="hr-thumb"><span class="hr-pill" data-hr-p1>4.9 分</span><svg viewBox="0 0 140 76" fill="none" aria-hidden="true">
+  <rect x="0" y="0" width="140" height="76" fill="var(--ui-primary-soft)"/>
+  <path d="M12 62 L46 30 L72 52 L96 26 L128 62 Z" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="110" cy="20" r="7" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5"/>
+</svg></div>
+      <div class="hr-name" data-hr-t1>杭州 · 西湖骑行线</div>
+      <div class="hr-sub" data-hr-s1>全程 14km · 春秋皆宜</div>
+      <div class="hr-row">
+        <span class="hr-meta" data-hr-m1>1.2w 收藏</span>
+        <button type="button" class="adm-ctl adm-primary hr-act is-target" data-hr-save="0" aria-pressed="false">收藏</button>
+      </div>
+    </div>
+    <div class="hr-item">
+      <div class="hr-thumb"><span class="hr-pill" data-hr-p2>24 分钟</span><svg viewBox="0 0 140 76" fill="none" aria-hidden="true">
+  <rect x="0" y="0" width="140" height="76" fill="var(--ui-primary-soft)"/>
+  <rect x="28" y="20" width="84" height="36" rx="8" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5"/>
+  <path d="M56 30 L56 46 M66 26 L66 50 M76 32 L76 44 M86 28 L86 48" stroke="var(--ui-primary)" stroke-width="1.5" stroke-linecap="round"/>
+</svg></div>
+      <div class="hr-name" data-hr-t2>苏州 · 平江路漫步</div>
+      <div class="hr-sub" data-hr-s2>茶馆与古巷语音导览</div>
+      <div class="hr-row">
+        <span class="hr-meta" data-hr-m2>8.6k 收藏</span>
+        <button type="button" class="adm-ctl hr-act" data-hr-save="1" aria-pressed="false">收听</button>
+      </div>
+    </div>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Pressed 按下</div>
+<article class="adm is-press" data-hr>
+  <div class="adm-head">
+    <div><h3>探索推荐</h3><p class="adm-sub">横滑浏览城市目的地与精选播客</p></div>
+    <button type="button" class="adm-ctl hr-act">全部</button>
+  </div>
+  <div class="hr-tabs" role="group" aria-label="推荐分类">
+    <button type="button" class="adm-ctl app-chip" data-hr-tab="city" aria-pressed="true">城市目的地</button>
+    <button type="button" class="adm-ctl app-chip" data-hr-tab="podcast" aria-pressed="false">精选播客</button>
+  </div>
+  <div class="hr-rail">
+    <div class="hr-item">
+      <div class="hr-thumb"><span class="hr-pill" data-hr-p1>4.9 分</span><svg viewBox="0 0 140 76" fill="none" aria-hidden="true">
+  <rect x="0" y="0" width="140" height="76" fill="var(--ui-primary-soft)"/>
+  <path d="M12 62 L46 30 L72 52 L96 26 L128 62 Z" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="110" cy="20" r="7" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5"/>
+</svg></div>
+      <div class="hr-name" data-hr-t1>杭州 · 西湖骑行线</div>
+      <div class="hr-sub" data-hr-s1>全程 14km · 春秋皆宜</div>
+      <div class="hr-row">
+        <span class="hr-meta" data-hr-m1>1.2w 收藏</span>
+        <button type="button" class="adm-ctl adm-primary hr-act is-target" data-hr-save="0" aria-pressed="false">收藏</button>
+      </div>
+    </div>
+    <div class="hr-item">
+      <div class="hr-thumb"><span class="hr-pill" data-hr-p2>24 分钟</span><svg viewBox="0 0 140 76" fill="none" aria-hidden="true">
+  <rect x="0" y="0" width="140" height="76" fill="var(--ui-primary-soft)"/>
+  <rect x="28" y="20" width="84" height="36" rx="8" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5"/>
+  <path d="M56 30 L56 46 M66 26 L66 50 M76 32 L76 44 M86 28 L86 48" stroke="var(--ui-primary)" stroke-width="1.5" stroke-linecap="round"/>
+</svg></div>
+      <div class="hr-name" data-hr-t2>苏州 · 平江路漫步</div>
+      <div class="hr-sub" data-hr-s2>茶馆与古巷语音导览</div>
+      <div class="hr-row">
+        <span class="hr-meta" data-hr-m2>8.6k 收藏</span>
+        <button type="button" class="adm-ctl hr-act" data-hr-save="1" aria-pressed="false">收听</button>
+      </div>
+    </div>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Disabled 禁用</div>
+<article class="adm is-disabled" data-hr aria-disabled="true">
+  <div class="adm-head">
+    <div><h3>探索推荐</h3><p class="adm-sub">横滑浏览城市目的地与精选播客</p></div>
+    <button type="button" class="adm-ctl hr-act" disabled>全部</button>
+  </div>
+  <div class="hr-tabs" role="group" aria-label="推荐分类">
+    <button type="button" class="adm-ctl app-chip" data-hr-tab="city" aria-pressed="true" disabled>城市目的地</button>
+    <button type="button" class="adm-ctl app-chip" data-hr-tab="podcast" aria-pressed="false" disabled>精选播客</button>
+  </div>
+  <div class="hr-rail">
+    <div class="hr-item">
+      <div class="hr-thumb"><span class="hr-pill" data-hr-p1>4.9 分</span><svg viewBox="0 0 140 76" fill="none" aria-hidden="true">
+  <rect x="0" y="0" width="140" height="76" fill="var(--ui-primary-soft)"/>
+  <path d="M12 62 L46 30 L72 52 L96 26 L128 62 Z" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="110" cy="20" r="7" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5"/>
+</svg></div>
+      <div class="hr-name" data-hr-t1>杭州 · 西湖骑行线</div>
+      <div class="hr-sub" data-hr-s1>全程 14km · 春秋皆宜</div>
+      <div class="hr-row">
+        <span class="hr-meta" data-hr-m1>1.2w 收藏</span>
+        <button type="button" class="adm-ctl adm-primary hr-act" data-hr-save="0" aria-pressed="false" disabled>收藏</button>
+      </div>
+    </div>
+    <div class="hr-item">
+      <div class="hr-thumb"><span class="hr-pill" data-hr-p2>24 分钟</span><svg viewBox="0 0 140 76" fill="none" aria-hidden="true">
+  <rect x="0" y="0" width="140" height="76" fill="var(--ui-primary-soft)"/>
+  <rect x="28" y="20" width="84" height="36" rx="8" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5"/>
+  <path d="M56 30 L56 46 M66 26 L66 50 M76 32 L76 44 M86 28 L86 48" stroke="var(--ui-primary)" stroke-width="1.5" stroke-linecap="round"/>
+</svg></div>
+      <div class="hr-name" data-hr-t2>苏州 · 平江路漫步</div>
+      <div class="hr-sub" data-hr-s2>茶馆与古巷语音导览</div>
+      <div class="hr-row">
+        <span class="hr-meta" data-hr-m2>8.6k 收藏</span>
+        <button type="button" class="adm-ctl hr-act" data-hr-save="1" aria-pressed="false" disabled>收听</button>
+      </div>
+    </div>
+  </div>
+</article>
+</div>
+</div></section>
+<section class="theme dark"><div class="ttl">Dark 暗色</div><div class="adm-grid">
+<div class="adm-block"><div class="cap">Default 默认</div>
+<article class="adm" data-hr>
+  <div class="adm-head">
+    <div><h3>探索推荐</h3><p class="adm-sub">横滑浏览城市目的地与精选播客</p></div>
+    <button type="button" class="adm-ctl hr-act">全部</button>
+  </div>
+  <div class="hr-tabs" role="group" aria-label="推荐分类">
+    <button type="button" class="adm-ctl app-chip" data-hr-tab="city" aria-pressed="true">城市目的地</button>
+    <button type="button" class="adm-ctl app-chip" data-hr-tab="podcast" aria-pressed="false">精选播客</button>
+  </div>
+  <div class="hr-rail">
+    <div class="hr-item">
+      <div class="hr-thumb"><span class="hr-pill" data-hr-p1>4.9 分</span><svg viewBox="0 0 140 76" fill="none" aria-hidden="true">
+  <rect x="0" y="0" width="140" height="76" fill="var(--ui-primary-soft)"/>
+  <path d="M12 62 L46 30 L72 52 L96 26 L128 62 Z" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="110" cy="20" r="7" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5"/>
+</svg></div>
+      <div class="hr-name" data-hr-t1>杭州 · 西湖骑行线</div>
+      <div class="hr-sub" data-hr-s1>全程 14km · 春秋皆宜</div>
+      <div class="hr-row">
+        <span class="hr-meta" data-hr-m1>1.2w 收藏</span>
+        <button type="button" class="adm-ctl adm-primary hr-act" data-hr-save="0" aria-pressed="false">收藏</button>
+      </div>
+    </div>
+    <div class="hr-item">
+      <div class="hr-thumb"><span class="hr-pill" data-hr-p2>24 分钟</span><svg viewBox="0 0 140 76" fill="none" aria-hidden="true">
+  <rect x="0" y="0" width="140" height="76" fill="var(--ui-primary-soft)"/>
+  <rect x="28" y="20" width="84" height="36" rx="8" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5"/>
+  <path d="M56 30 L56 46 M66 26 L66 50 M76 32 L76 44 M86 28 L86 48" stroke="var(--ui-primary)" stroke-width="1.5" stroke-linecap="round"/>
+</svg></div>
+      <div class="hr-name" data-hr-t2>苏州 · 平江路漫步</div>
+      <div class="hr-sub" data-hr-s2>茶馆与古巷语音导览</div>
+      <div class="hr-row">
+        <span class="hr-meta" data-hr-m2>8.6k 收藏</span>
+        <button type="button" class="adm-ctl hr-act" data-hr-save="1" aria-pressed="false">收听</button>
+      </div>
+    </div>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Hover 悬停</div>
+<article class="adm is-hover" data-hr>
+  <div class="adm-head">
+    <div><h3>探索推荐</h3><p class="adm-sub">横滑浏览城市目的地与精选播客</p></div>
+    <button type="button" class="adm-ctl hr-act">全部</button>
+  </div>
+  <div class="hr-tabs" role="group" aria-label="推荐分类">
+    <button type="button" class="adm-ctl app-chip" data-hr-tab="city" aria-pressed="true">城市目的地</button>
+    <button type="button" class="adm-ctl app-chip" data-hr-tab="podcast" aria-pressed="false">精选播客</button>
+  </div>
+  <div class="hr-rail">
+    <div class="hr-item">
+      <div class="hr-thumb"><span class="hr-pill" data-hr-p1>4.9 分</span><svg viewBox="0 0 140 76" fill="none" aria-hidden="true">
+  <rect x="0" y="0" width="140" height="76" fill="var(--ui-primary-soft)"/>
+  <path d="M12 62 L46 30 L72 52 L96 26 L128 62 Z" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="110" cy="20" r="7" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5"/>
+</svg></div>
+      <div class="hr-name" data-hr-t1>杭州 · 西湖骑行线</div>
+      <div class="hr-sub" data-hr-s1>全程 14km · 春秋皆宜</div>
+      <div class="hr-row">
+        <span class="hr-meta" data-hr-m1>1.2w 收藏</span>
+        <button type="button" class="adm-ctl adm-primary hr-act is-target" data-hr-save="0" aria-pressed="false">收藏</button>
+      </div>
+    </div>
+    <div class="hr-item">
+      <div class="hr-thumb"><span class="hr-pill" data-hr-p2>24 分钟</span><svg viewBox="0 0 140 76" fill="none" aria-hidden="true">
+  <rect x="0" y="0" width="140" height="76" fill="var(--ui-primary-soft)"/>
+  <rect x="28" y="20" width="84" height="36" rx="8" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5"/>
+  <path d="M56 30 L56 46 M66 26 L66 50 M76 32 L76 44 M86 28 L86 48" stroke="var(--ui-primary)" stroke-width="1.5" stroke-linecap="round"/>
+</svg></div>
+      <div class="hr-name" data-hr-t2>苏州 · 平江路漫步</div>
+      <div class="hr-sub" data-hr-s2>茶馆与古巷语音导览</div>
+      <div class="hr-row">
+        <span class="hr-meta" data-hr-m2>8.6k 收藏</span>
+        <button type="button" class="adm-ctl hr-act" data-hr-save="1" aria-pressed="false">收听</button>
+      </div>
+    </div>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Pressed 按下</div>
+<article class="adm is-press" data-hr>
+  <div class="adm-head">
+    <div><h3>探索推荐</h3><p class="adm-sub">横滑浏览城市目的地与精选播客</p></div>
+    <button type="button" class="adm-ctl hr-act">全部</button>
+  </div>
+  <div class="hr-tabs" role="group" aria-label="推荐分类">
+    <button type="button" class="adm-ctl app-chip" data-hr-tab="city" aria-pressed="true">城市目的地</button>
+    <button type="button" class="adm-ctl app-chip" data-hr-tab="podcast" aria-pressed="false">精选播客</button>
+  </div>
+  <div class="hr-rail">
+    <div class="hr-item">
+      <div class="hr-thumb"><span class="hr-pill" data-hr-p1>4.9 分</span><svg viewBox="0 0 140 76" fill="none" aria-hidden="true">
+  <rect x="0" y="0" width="140" height="76" fill="var(--ui-primary-soft)"/>
+  <path d="M12 62 L46 30 L72 52 L96 26 L128 62 Z" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="110" cy="20" r="7" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5"/>
+</svg></div>
+      <div class="hr-name" data-hr-t1>杭州 · 西湖骑行线</div>
+      <div class="hr-sub" data-hr-s1>全程 14km · 春秋皆宜</div>
+      <div class="hr-row">
+        <span class="hr-meta" data-hr-m1>1.2w 收藏</span>
+        <button type="button" class="adm-ctl adm-primary hr-act is-target" data-hr-save="0" aria-pressed="false">收藏</button>
+      </div>
+    </div>
+    <div class="hr-item">
+      <div class="hr-thumb"><span class="hr-pill" data-hr-p2>24 分钟</span><svg viewBox="0 0 140 76" fill="none" aria-hidden="true">
+  <rect x="0" y="0" width="140" height="76" fill="var(--ui-primary-soft)"/>
+  <rect x="28" y="20" width="84" height="36" rx="8" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5"/>
+  <path d="M56 30 L56 46 M66 26 L66 50 M76 32 L76 44 M86 28 L86 48" stroke="var(--ui-primary)" stroke-width="1.5" stroke-linecap="round"/>
+</svg></div>
+      <div class="hr-name" data-hr-t2>苏州 · 平江路漫步</div>
+      <div class="hr-sub" data-hr-s2>茶馆与古巷语音导览</div>
+      <div class="hr-row">
+        <span class="hr-meta" data-hr-m2>8.6k 收藏</span>
+        <button type="button" class="adm-ctl hr-act" data-hr-save="1" aria-pressed="false">收听</button>
+      </div>
+    </div>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Disabled 禁用</div>
+<article class="adm is-disabled" data-hr aria-disabled="true">
+  <div class="adm-head">
+    <div><h3>探索推荐</h3><p class="adm-sub">横滑浏览城市目的地与精选播客</p></div>
+    <button type="button" class="adm-ctl hr-act" disabled>全部</button>
+  </div>
+  <div class="hr-tabs" role="group" aria-label="推荐分类">
+    <button type="button" class="adm-ctl app-chip" data-hr-tab="city" aria-pressed="true" disabled>城市目的地</button>
+    <button type="button" class="adm-ctl app-chip" data-hr-tab="podcast" aria-pressed="false" disabled>精选播客</button>
+  </div>
+  <div class="hr-rail">
+    <div class="hr-item">
+      <div class="hr-thumb"><span class="hr-pill" data-hr-p1>4.9 分</span><svg viewBox="0 0 140 76" fill="none" aria-hidden="true">
+  <rect x="0" y="0" width="140" height="76" fill="var(--ui-primary-soft)"/>
+  <path d="M12 62 L46 30 L72 52 L96 26 L128 62 Z" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="110" cy="20" r="7" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5"/>
+</svg></div>
+      <div class="hr-name" data-hr-t1>杭州 · 西湖骑行线</div>
+      <div class="hr-sub" data-hr-s1>全程 14km · 春秋皆宜</div>
+      <div class="hr-row">
+        <span class="hr-meta" data-hr-m1>1.2w 收藏</span>
+        <button type="button" class="adm-ctl adm-primary hr-act" data-hr-save="0" aria-pressed="false" disabled>收藏</button>
+      </div>
+    </div>
+    <div class="hr-item">
+      <div class="hr-thumb"><span class="hr-pill" data-hr-p2>24 分钟</span><svg viewBox="0 0 140 76" fill="none" aria-hidden="true">
+  <rect x="0" y="0" width="140" height="76" fill="var(--ui-primary-soft)"/>
+  <rect x="28" y="20" width="84" height="36" rx="8" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5"/>
+  <path d="M56 30 L56 46 M66 26 L66 50 M76 32 L76 44 M86 28 L86 48" stroke="var(--ui-primary)" stroke-width="1.5" stroke-linecap="round"/>
+</svg></div>
+      <div class="hr-name" data-hr-t2>苏州 · 平江路漫步</div>
+      <div class="hr-sub" data-hr-s2>茶馆与古巷语音导览</div>
+      <div class="hr-row">
+        <span class="hr-meta" data-hr-m2>8.6k 收藏</span>
+        <button type="button" class="adm-ctl hr-act" data-hr-save="1" aria-pressed="false" disabled>收听</button>
+      </div>
+    </div>
+  </div>
+</article>
+</div>
+</div></section>
+</div>
+<script>
+const data={
+  city:[{p:'4.9 分',t:'杭州 · 西湖骑行线',s:'全程 14km · 春秋皆宜',m:'1.2w 收藏',b:'收藏'},{p:'24 分钟',t:'苏州 · 平江路漫步',s:'茶馆与古巷语音导览',m:'8.6k 收藏',b:'收听'}],
+  podcast:[{p:'EP.42',t:'设计系统演进录',s:'从令牌到多端组件规范',m:'32 分钟',b:'播放'},{p:'EP.41',t:'城市慢行电台',s:'听建筑师聊老街更新',m:'26 分钟',b:'播放'}]
+};
+document.querySelectorAll('.adm[data-hr]:not(.is-hover):not(.is-press):not(.is-disabled)').forEach(card=>{
+  const tabs=[...card.querySelectorAll('[data-hr-tab]')];
+  tabs.forEach(tb=>tb.addEventListener('click',()=>{
+    tabs.forEach(x=>x.setAttribute('aria-pressed',String(x===tb)));
+    const list=data[tb.dataset.hrTab];
+    card.querySelector('[data-hr-p1]').textContent=list[0].p;card.querySelector('[data-hr-t1]').textContent=list[0].t;card.querySelector('[data-hr-s1]').textContent=list[0].s;card.querySelector('[data-hr-m1]').textContent=list[0].m;card.querySelector('[data-hr-save="0"]').textContent=list[0].b;
+    card.querySelector('[data-hr-p2]').textContent=list[1].p;card.querySelector('[data-hr-t2]').textContent=list[1].t;card.querySelector('[data-hr-s2]').textContent=list[1].s;card.querySelector('[data-hr-m2]').textContent=list[1].m;card.querySelector('[data-hr-save="1"]').textContent=list[1].b;
+  }));
+  card.querySelectorAll('[data-hr-save]').forEach(btn=>btn.addEventListener('click',()=>{
+    const on=btn.getAttribute('aria-pressed')==='true';
+    btn.setAttribute('aria-pressed',String(!on));
+    btn.textContent=!on?'已操作':'收藏';
+  }));
+});
+</script>
+</body></html>

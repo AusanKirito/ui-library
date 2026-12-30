@@ -1,0 +1,50 @@
+{
+  "name": "card_trust-banner_modern_web_auto",
+  "type": "card",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "落地页",
+    "营销",
+    "企业服务"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "信任背书",
+    "安全合规",
+    "横幅",
+    "落地页",
+    "trust",
+    "security",
+    "banner"
+  ],
+  "file": "02-components/card/card_trust-banner_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2026-12-30",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/card_trust-banner_modern_web_auto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-30 轮转 components r3）；补缺口 P2 Web 落地页信任背书横幅，展示 ISO 27001/等保三级/PCI-DSS/SLA 合规徽章及预约顾问与安全白皮书入口；四态及亮暗双版完整，纯透明底无阴影，仅用 00-tokens 变量。"
+}

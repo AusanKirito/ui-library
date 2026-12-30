@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>card hero-metrics-strip (web auto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+svg{flex:none;display:block;background:transparent}
+button,input{margin:0;font-family:var(--ui-font)}
+h3,h4,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+
+.stack{display:grid;gap:16px}
+.block{display:flex;flex-direction:column;gap:8px}
+.hms{width:100%;max-width:960px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 16px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-full);color:var(--ui-text)}
+.hms-tag{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);font:600 12px/16px var(--ui-font);white-space:nowrap}
+.hms-items{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.hms-item{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.hms-item strong{font:700 16px/20px var(--ui-font);color:var(--ui-text)}
+.hms-item span{font:400 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.hms-dot{width:4px;height:4px;border-radius:var(--ui-radius-full);background:var(--ui-border)}
+.hms-cta{min-height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 16px;border-radius:var(--ui-radius-full);border:1px solid var(--ui-primary);background:var(--ui-primary);color:var(--ui-on-primary);font:500 13px/20px var(--ui-font);cursor:pointer;white-space:nowrap}
+.hms:not(.is-disabled) .hms-cta:hover:not(:disabled),.hms.is-hover .hms-cta{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover)}
+.hms:not(.is-disabled) .hms-cta:active:not(:disabled),.hms.is-pressed .hms-cta{background:var(--ui-primary-press);border-color:var(--ui-primary-press)}
+.hms.is-hover{border-color:var(--ui-primary);background:var(--ui-hover-bg)}
+.hms.is-pressed{border-color:var(--ui-primary-press);background:var(--ui-press-bg)}
+.hms.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border)}
+.hms.is-disabled .hms-tag,.hms.is-disabled .hms-cta{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.hms.is-disabled .hms-item strong,.hms.is-disabled .hms-item span{color:var(--ui-disabled-fg)}
+
+</style></head><body><main class="board"><section class="theme">
+    <div class="ttl">Light 亮色 · Web 落地页 Hero 指标胶囊条</div>
+    <div class="stack">
+      <div class="block">
+  <span class="cap">default 默认</span>
+  <div class="hms ">
+    <span class="hms-tag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>2026 极速达 3.0 已上线</span>
+    <div class="hms-items">
+      <div class="hms-item"><strong>99.98%</strong><span>准时履约率</span></div>
+      <span class="hms-dot" aria-hidden="true"></span>
+      <div class="hms-item"><strong>30 分钟</strong><span>同城平均送达</span></div>
+      <span class="hms-dot" aria-hidden="true"></span>
+      <div class="hms-item"><strong>120 万+</strong><span>活跃认证商户</span></div>
+      <span class="hms-dot" aria-hidden="true"></span>
+      <div class="hms-item"><strong>4.9 / 5</strong><span>企业客户满意度</span></div>
+    </div>
+    <button type="button" class="hms-cta" >查看实测报告<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+  </div>
+</div>
+      <div class="block">
+  <span class="cap">hover 悬停</span>
+  <div class="hms is-hover">
+    <span class="hms-tag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>2026 极速达 3.0 已上线</span>
+    <div class="hms-items">
+      <div class="hms-item"><strong>99.98%</strong><span>准时履约率</span></div>
+      <span class="hms-dot" aria-hidden="true"></span>
+      <div class="hms-item"><strong>30 分钟</strong><span>同城平均送达</span></div>
+      <span class="hms-dot" aria-hidden="true"></span>
+      <div class="hms-item"><strong>120 万+</strong><span>活跃认证商户</span></div>
+      <span class="hms-dot" aria-hidden="true"></span>
+      <div class="hms-item"><strong>4.9 / 5</strong><span>企业客户满意度</span></div>
+    </div>
+    <button type="button" class="hms-cta" >查看实测报告<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+  </div>
+</div>
+      <div class="block">
+  <span class="cap">pressed 按下</span>
+  <div class="hms is-pressed">
+    <span class="hms-tag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>2026 极速达 3.0 已上线</span>
+    <div class="hms-items">
+      <div class="hms-item"><strong>99.98%</strong><span>准时履约率</span></div>
+      <span class="hms-dot" aria-hidden="true"></span>
+      <div class="hms-item"><strong>30 分钟</strong><span>同城平均送达</span></div>
+      <span class="hms-dot" aria-hidden="true"></span>
+      <div class="hms-item"><strong>120 万+</strong><span>活跃认证商户</span></div>
+      <span class="hms-dot" aria-hidden="true"></span>
+      <div class="hms-item"><strong>4.9 / 5</strong><span>企业客户满意度</span></div>
+    </div>
+    <button type="button" class="hms-cta" >查看实测报告<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+  </div>
+</div>
+      <div class="block">
+  <span class="cap">disabled 禁用</span>
+  <div class="hms is-disabled">
+    <span class="hms-tag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>2026 极速达 3.0 已上线</span>
+    <div class="hms-items">
+      <div class="hms-item"><strong>99.98%</strong><span>准时履约率</span></div>
+      <span class="hms-dot" aria-hidden="true"></span>
+      <div class="hms-item"><strong>30 分钟</strong><span>同城平均送达</span></div>
+      <span class="hms-dot" aria-hidden="true"></span>
+      <div class="hms-item"><strong>120 万+</strong><span>活跃认证商户</span></div>
+      <span class="hms-dot" aria-hidden="true"></span>
+      <div class="hms-item"><strong>4.9 / 5</strong><span>企业客户满意度</span></div>
+    </div>
+    <button type="button" class="hms-cta" disabled>查看实测报告<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+  </div>
+</div>
+    </div>
+  </section><section class="theme dark">
+    <div class="ttl">Dark 暗色 · Web 落地页 Hero 指标胶囊条</div>
+    <div class="stack">
+      <div class="block">
+  <span class="cap">default 默认</span>
+  <div class="hms ">
+    <span class="hms-tag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>2026 极速达 3.0 已上线</span>
+    <div class="hms-items">
+      <div class="hms-item"><strong>99.98%</strong><span>准时履约率</span></div>
+      <span class="hms-dot" aria-hidden="true"></span>
+      <div class="hms-item"><strong>30 分钟</strong><span>同城平均送达</span></div>
+      <span class="hms-dot" aria-hidden="true"></span>
+      <div class="hms-item"><strong>120 万+</strong><span>活跃认证商户</span></div>
+      <span class="hms-dot" aria-hidden="true"></span>
+      <div class="hms-item"><strong>4.9 / 5</strong><span>企业客户满意度</span></div>
+    </div>
+    <button type="button" class="hms-cta" >查看实测报告<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+  </div>
+</div>
+      <div class="block">
+  <span class="cap">hover 悬停</span>
+  <div class="hms is-hover">
+    <span class="hms-tag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>2026 极速达 3.0 已上线</span>
+    <div class="hms-items">
+      <div class="hms-item"><strong>99.98%</strong><span>准时履约率</span></div>
+      <span class="hms-dot" aria-hidden="true"></span>
+      <div class="hms-item"><strong>30 分钟</strong><span>同城平均送达</span></div>
+      <span class="hms-dot" aria-hidden="true"></span>
+      <div class="hms-item"><strong>120 万+</strong><span>活跃认证商户</span></div>
+      <span class="hms-dot" aria-hidden="true"></span>
+      <div class="hms-item"><strong>4.9 / 5</strong><span>企业客户满意度</span></div>
+    </div>
+    <button type="button" class="hms-cta" >查看实测报告<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+  </div>
+</div>
+      <div class="block">
+  <span class="cap">pressed 按下</span>
+  <div class="hms is-pressed">
+    <span class="hms-tag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>2026 极速达 3.0 已上线</span>
+    <div class="hms-items">
+      <div class="hms-item"><strong>99.98%</strong><span>准时履约率</span></div>
+      <span class="hms-dot" aria-hidden="true"></span>
+      <div class="hms-item"><strong>30 分钟</strong><span>同城平均送达</span></div>
+      <span class="hms-dot" aria-hidden="true"></span>
+      <div class="hms-item"><strong>120 万+</strong><span>活跃认证商户</span></div>
+      <span class="hms-dot" aria-hidden="true"></span>
+      <div class="hms-item"><strong>4.9 / 5</strong><span>企业客户满意度</span></div>
+    </div>
+    <button type="button" class="hms-cta" >查看实测报告<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+  </div>
+</div>
+      <div class="block">
+  <span class="cap">disabled 禁用</span>
+  <div class="hms is-disabled">
+    <span class="hms-tag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>2026 极速达 3.0 已上线</span>
+    <div class="hms-items">
+      <div class="hms-item"><strong>99.98%</strong><span>准时履约率</span></div>
+      <span class="hms-dot" aria-hidden="true"></span>
+      <div class="hms-item"><strong>30 分钟</strong><span>同城平均送达</span></div>
+      <span class="hms-dot" aria-hidden="true"></span>
+      <div class="hms-item"><strong>120 万+</strong><span>活跃认证商户</span></div>
+      <span class="hms-dot" aria-hidden="true"></span>
+      <div class="hms-item"><strong>4.9 / 5</strong><span>企业客户满意度</span></div>
+    </div>
+    <button type="button" class="hms-cta" disabled>查看实测报告<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+  </div>
+</div>
+    </div>
+  </section></main></body></html>

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>tooltip notification-popover (web 360xauto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>/* shared-base */
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+svg{flex:none;display:block;background:transparent}
+button,input,select{margin:0;font-family:var(--ui-font)}
+h3,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+[hidden]{display:none!important}
+.adm-grid{display:grid;grid-template-columns:repeat(2,360px);gap:24px;align-items:stretch}
+.adm-block{display:flex;flex-direction:column;gap:8px;min-width:0}
+.adm{width:360px;max-width:100%;min-width:0;flex:1;display:flex;flex-direction:column;gap:14px;padding:16px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);color:var(--ui-text);font:400 14px/20px var(--ui-font)}
+.adm *{box-sizing:border-box}
+.adm-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.adm h3{font:700 16px/24px var(--ui-font);color:var(--ui-text)}
+.adm-sub{font:400 12px/16px var(--ui-font);color:var(--ui-text-3);margin-top:2px}
+.adm-badge{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:2px 8px;border:1px solid transparent;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--ui-text);font:500 12px/16px var(--ui-font)}
+.adm button:not(.adm-ctl){border:0;padding:0;background:transparent;color:inherit;cursor:pointer}
+.adm button.adm-ctl,.adm .adm-ctl{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);color:var(--ui-text-2);font:500 13px/20px var(--ui-font);cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.adm-btn{min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px;white-space:nowrap}
+.adm .adm-ctl.adm-primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.adm:not(.is-disabled) .adm-ctl:hover:not(:disabled),.adm.is-hover .adm-ctl.is-target:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl:active:not(:disabled),.adm.is-press .adm-ctl.is-target:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-text);outline:var(--ui-stroke) solid var(--ui-primary);outline-offset:-1px}
+.adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.adm.is-hover .adm-ctl.adm-primary.is-target:not(:disabled){background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled),.adm.is-press .adm-ctl.adm-primary.is-target:not(:disabled){background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary);outline-color:var(--ui-primary)}
+.dark .adm:not(.is-disabled) .adm-ctl.adm-primary{color:var(--ui-bg)}
+.dark .adm.is-hover .adm-ctl.adm-primary.is-target,.dark .adm.is-press .adm-ctl.adm-primary.is-target,.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled){color:var(--ui-on-primary)}
+.adm:not(.is-disabled).is-hover{border-color:var(--ui-primary)}
+.adm:not(.is-disabled).is-press{border-color:var(--ui-primary-press)}
+.adm input::placeholder{color:var(--ui-text-3);opacity:1}
+.adm .adm-ctl.app-chip{min-height:28px;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-full);font:500 12px/16px var(--ui-font);white-space:nowrap}
+.adm .adm-ctl.app-chip[aria-pressed="true"]{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text)}
+.app-muted{font:400 12px/18px var(--ui-font);color:var(--ui-text-3)}
+@media(min-width:1600px){.adm-grid{grid-template-columns:repeat(4,360px)}}
+@media(max-width:791px){.adm-grid{grid-template-columns:minmax(0,360px)}}
+@media(max-width:400px){body{padding:0}.adm{width:100%}}
+/* component-css */
+
+ul{list-style:none;margin:0;padding:0}
+.x-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.x-title{display:flex;align-items:center;gap:8px;min-width:0}
+.x-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--ui-primary)}
+.x-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--ui-border)}
+.x-price{font:700 16px/24px var(--ui-font);color:var(--ui-text);white-space:nowrap;font-variant-numeric:tabular-nums}
+.adm .adm-ctl.x-close{width:32px;height:32px;padding:0;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-full)}
+.adm .adm-ctl.x-link{border-color:transparent;background:transparent;padding:2px 0;min-height:28px;display:inline-flex;align-items:center;justify-content:center;gap:2px;color:var(--ui-primary);white-space:nowrap}
+.adm:not(.is-disabled) .adm-ctl.x-link:hover:not(:disabled),.adm:not(.is-disabled).is-hover .adm-ctl.x-link.is-target{border-color:transparent;color:var(--ui-primary)}
+.adm .app-chip{gap:4px}
+.x-tabs{display:flex;gap:8px}
+.x-status{font:400 12px/18px var(--ui-font);color:var(--ui-text-2)}
+.x-reopen{width:100%;min-height:44px}
+
+
+.adm.note{padding:0;gap:0;background:transparent;border:0;overflow:visible}
+.np-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md)}
+.np-bell-wrap{display:flex;align-items:center;gap:8px}
+.np-popover{position:relative;margin-top:8px;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md)}
+.np-arrow{position:absolute;top:-7px;right:20px;width:12px;height:12px;background:var(--ui-bg);border-left:1px solid var(--ui-border);border-top:1px solid var(--ui-border);transform:rotate(45deg)}
+.adm .adm-ctl.np-bell{width:36px;height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-full)}
+.adm .adm-ctl.np-bell[aria-expanded="true"]{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl.np-bell:hover:not(:disabled),.adm:not(.is-disabled).is-hover .adm-ctl.np-bell.is-target{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.adm:not(.is-disabled) .adm-ctl.np-bell:active:not(:disabled),.adm:not(.is-disabled).is-press .adm-ctl.np-bell.is-target{background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text);outline:var(--ui-stroke) solid var(--ui-primary-press);outline-offset:-1px}
+.adm:not(.is-disabled) .note{border:0}
+.np-list{display:flex;flex-direction:column;gap:6px}
+.adm button.np-item{width:100%;display:flex;align-items:flex-start;gap:10px;text-align:left;padding:10px 8px;border:1px solid transparent;border-radius:var(--ui-radius-sm);background:var(--ui-bg);cursor:pointer}
+.adm button.np-item[data-unread="true"]{background:var(--ui-surface);border-color:var(--ui-border)}
+.adm:not(.is-disabled) button.np-item:hover:not(:disabled){background:var(--ui-primary-soft);border-color:var(--ui-primary)}
+.adm:not(.is-disabled) button.np-item:active:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary-press)}
+.np-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.np-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;font:500 13px/20px var(--ui-font)}
+.np-time{font:400 11px/16px var(--ui-font);color:var(--ui-text-3);white-space:nowrap}
+.np-desc{font:400 12px/18px var(--ui-font);color:var(--ui-text-2)}
+.np-dot{width:6px;height:6px;flex:none;margin-top:9px;border-radius:var(--ui-radius-full);background:transparent}
+.np-item[data-unread="true"] .np-dot{background:var(--ui-primary)}
+.np-foot{padding-top:10px;border-top:1px solid var(--ui-border);display:flex;justify-content:center}
+.adm.is-disabled{border:0}
+.adm:not(.is-disabled).note.is-hover .np-popover{border-color:var(--ui-primary)}
+.adm:not(.is-disabled).note.is-press .np-popover{border-color:var(--ui-primary-press)}
+.adm.note.is-disabled{background:transparent}
+.np-dot-disabled{display:none}
+.adm.is-disabled .np-item[data-unread="true"] .np-dot{background:var(--ui-disabled-fg)}
+
+/* shared-disabled */
+.adm select:disabled,.adm button:disabled,.adm input:disabled{opacity:1}
+.adm.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.adm.is-disabled *, .adm.is-disabled *::before,.adm.is-disabled *::after{color:var(--ui-disabled-fg)!important;cursor:not-allowed!important}
+.adm.is-disabled .adm-ctl,.adm.is-disabled .adm-ctl:disabled,.adm.is-disabled .adm-badge,.adm.is-disabled input{background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important;color:var(--ui-disabled-fg)!important;outline:none!important}
+.adm.is-disabled input::placeholder{color:var(--ui-disabled-fg)!important}
+.adm.is-disabled svg{color:var(--ui-disabled-fg)!important}
+
+
+.adm.is-disabled .ci-thumb,.adm.is-disabled .ci-step,.adm.is-disabled .ci-step-btn,.adm.is-disabled .ci-service,
+.adm.is-disabled .cs-coupon,.adm.is-disabled .cs-value,.adm.is-disabled .cs-mark,.adm.is-disabled .cs-none,
+.adm.is-disabled .af-input,.adm.is-disabled .ba-count,.adm.is-disabled .np-top,.adm.is-disabled .np-popover,.adm.is-disabled .np-item,
+.adm.is-disabled .adm-ctl.x-link{background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important;outline:none!important}
+.adm.is-disabled .np-arrow{background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important}
+.adm.is-disabled .cs-handle{background:var(--ui-disabled-border)!important}
+.adm.is-disabled .x-foot,.adm.is-disabled .np-foot{border-color:var(--ui-disabled-border)!important}
+.adm.is-disabled input,.adm.is-disabled input::placeholder{color:var(--ui-disabled-fg)!important;-webkit-text-fill-color:var(--ui-disabled-fg);opacity:1}
+
+.x-content{display:contents}
+.x-content[hidden]{display:none!important}
+</style></head>
+<body><div class="board">
+<section class="theme"><div class="ttl">Light 亮色</div><div class="adm-grid">
+<div class="adm-block"><div class="cap">Default 默认</div>
+<article class="adm note" data-state="default" data-new>
+<div class="np-top"><div class="x-title"><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><strong>运营管理后台</strong></div><button type="button" class="adm-ctl np-bell is-target" data-bell aria-label="通知中心，2 条未读" aria-expanded="true" aria-controls="notification-popover-light-default-panel"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button></div>
+<div class="np-popover" id="notification-popover-light-default-panel" role="region" aria-label="通知中心浮层" data-panel>
+<div class="np-arrow" aria-hidden="true"></div>
+<div class="adm-head"><div class="x-title"><h3>通知中心</h3><span class="adm-badge" data-unread-count>2 条未读</span></div><button type="button" class="adm-ctl x-link" data-readall>全部已读</button></div>
+<div class="x-tabs" role="group" aria-label="筛选通知"><button type="button" class="adm-ctl app-chip" data-filter="all" aria-pressed="true">全部</button><button type="button" class="adm-ctl app-chip" data-filter="unread" aria-pressed="false">未读</button></div>
+<ul class="np-list"><li><button type="button" class="np-item" data-unread="true"><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg></span><span class="np-copy"><span class="np-heading"><span>有新的报销单待审批</span><span class="np-time">5 分钟前</span></span><span class="np-desc">陈晨提交了差旅费用报销，请及时处理。</span></span><span class="np-dot" aria-hidden="true"></span></button></li><li><button type="button" class="np-item" data-unread="true"><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg></span><span class="np-copy"><span class="np-heading"><span>系统维护通知</span><span class="np-time">1 小时前</span></span><span class="np-desc">今晚 23:00 进行例行维护，预计 30 分钟。</span></span><span class="np-dot" aria-hidden="true"></span></button></li><li><button type="button" class="np-item" data-unread="false"><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span><span class="np-copy"><span class="np-heading"><span>月度报表已生成</span><span class="np-time">昨天</span></span><span class="np-desc">12 月运营报表可前往数据中心下载。</span></span><span class="np-dot" aria-hidden="true"></span></button></li></ul>
+<p class="app-muted" data-empty hidden>暂无未读通知</p>
+<p class="x-status" data-status role="status" hidden></p>
+<div class="np-foot"><button type="button" class="adm-ctl x-link" data-viewall>查看全部通知<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+</div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Hover 悬停</div>
+<article class="adm note is-hover" data-state="hover" data-new>
+<div class="np-top"><div class="x-title"><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><strong>运营管理后台</strong></div><button type="button" class="adm-ctl np-bell is-target" data-bell aria-label="通知中心，2 条未读" aria-expanded="true" aria-controls="notification-popover-light-hover-panel"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button></div>
+<div class="np-popover" id="notification-popover-light-hover-panel" role="region" aria-label="通知中心浮层" data-panel>
+<div class="np-arrow" aria-hidden="true"></div>
+<div class="adm-head"><div class="x-title"><h3>通知中心</h3><span class="adm-badge" data-unread-count>2 条未读</span></div><button type="button" class="adm-ctl x-link" data-readall>全部已读</button></div>
+<div class="x-tabs" role="group" aria-label="筛选通知"><button type="button" class="adm-ctl app-chip" data-filter="all" aria-pressed="true">全部</button><button type="button" class="adm-ctl app-chip" data-filter="unread" aria-pressed="false">未读</button></div>
+<ul class="np-list"><li><button type="button" class="np-item" data-unread="true"><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg></span><span class="np-copy"><span class="np-heading"><span>有新的报销单待审批</span><span class="np-time">5 分钟前</span></span><span class="np-desc">陈晨提交了差旅费用报销，请及时处理。</span></span><span class="np-dot" aria-hidden="true"></span></button></li><li><button type="button" class="np-item" data-unread="true"><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg></span><span class="np-copy"><span class="np-heading"><span>系统维护通知</span><span class="np-time">1 小时前</span></span><span class="np-desc">今晚 23:00 进行例行维护，预计 30 分钟。</span></span><span class="np-dot" aria-hidden="true"></span></button></li><li><button type="button" class="np-item" data-unread="false"><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span><span class="np-copy"><span class="np-heading"><span>月度报表已生成</span><span class="np-time">昨天</span></span><span class="np-desc">12 月运营报表可前往数据中心下载。</span></span><span class="np-dot" aria-hidden="true"></span></button></li></ul>
+<p class="app-muted" data-empty hidden>暂无未读通知</p>
+<p class="x-status" data-status role="status" hidden></p>
+<div class="np-foot"><button type="button" class="adm-ctl x-link" data-viewall>查看全部通知<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+</div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Pressed 按下</div>
+<article class="adm note is-press" data-state="pressed" data-new>
+<div class="np-top"><div class="x-title"><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><strong>运营管理后台</strong></div><button type="button" class="adm-ctl np-bell is-target" data-bell aria-label="通知中心，2 条未读" aria-expanded="true" aria-controls="notification-popover-light-press-panel"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button></div>
+<div class="np-popover" id="notification-popover-light-press-panel" role="region" aria-label="通知中心浮层" data-panel>
+<div class="np-arrow" aria-hidden="true"></div>
+<div class="adm-head"><div class="x-title"><h3>通知中心</h3><span class="adm-badge" data-unread-count>2 条未读</span></div><button type="button" class="adm-ctl x-link" data-readall>全部已读</button></div>
+<div class="x-tabs" role="group" aria-label="筛选通知"><button type="button" class="adm-ctl app-chip" data-filter="all" aria-pressed="true">全部</button><button type="button" class="adm-ctl app-chip" data-filter="unread" aria-pressed="false">未读</button></div>
+<ul class="np-list"><li><button type="button" class="np-item" data-unread="true"><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg></span><span class="np-copy"><span class="np-heading"><span>有新的报销单待审批</span><span class="np-time">5 分钟前</span></span><span class="np-desc">陈晨提交了差旅费用报销，请及时处理。</span></span><span class="np-dot" aria-hidden="true"></span></button></li><li><button type="button" class="np-item" data-unread="true"><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg></span><span class="np-copy"><span class="np-heading"><span>系统维护通知</span><span class="np-time">1 小时前</span></span><span class="np-desc">今晚 23:00 进行例行维护，预计 30 分钟。</span></span><span class="np-dot" aria-hidden="true"></span></button></li><li><button type="button" class="np-item" data-unread="false"><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span><span class="np-copy"><span class="np-heading"><span>月度报表已生成</span><span class="np-time">昨天</span></span><span class="np-desc">12 月运营报表可前往数据中心下载。</span></span><span class="np-dot" aria-hidden="true"></span></button></li></ul>
+<p class="app-muted" data-empty hidden>暂无未读通知</p>
+<p class="x-status" data-status role="status" hidden></p>
+<div class="np-foot"><button type="button" class="adm-ctl x-link" data-viewall>查看全部通知<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+</div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Disabled 禁用</div>
+<article class="adm note is-disabled" data-state="disabled" data-new aria-disabled="true">
+<div class="np-top"><div class="x-title"><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><strong>运营管理后台</strong></div><button type="button" class="adm-ctl np-bell is-target" data-bell aria-label="通知中心，2 条未读" aria-expanded="true" aria-controls="notification-popover-light-disabled-panel" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button></div>
+<div class="np-popover" id="notification-popover-light-disabled-panel" role="region" aria-label="通知中心浮层" data-panel>
+<div class="np-arrow" aria-hidden="true"></div>
+<div class="adm-head"><div class="x-title"><h3>通知中心</h3><span class="adm-badge" data-unread-count>2 条未读</span></div><button type="button" class="adm-ctl x-link" data-readall disabled>全部已读</button></div>
+<div class="x-tabs" role="group" aria-label="筛选通知"><button type="button" class="adm-ctl app-chip" data-filter="all" aria-pressed="true" disabled>全部</button><button type="button" class="adm-ctl app-chip" data-filter="unread" aria-pressed="false" disabled>未读</button></div>
+<ul class="np-list"><li><button type="button" class="np-item" data-unread="true" disabled><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg></span><span class="np-copy"><span class="np-heading"><span>有新的报销单待审批</span><span class="np-time">5 分钟前</span></span><span class="np-desc">陈晨提交了差旅费用报销，请及时处理。</span></span><span class="np-dot" aria-hidden="true"></span></button></li><li><button type="button" class="np-item" data-unread="true" disabled><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg></span><span class="np-copy"><span class="np-heading"><span>系统维护通知</span><span class="np-time">1 小时前</span></span><span class="np-desc">今晚 23:00 进行例行维护，预计 30 分钟。</span></span><span class="np-dot" aria-hidden="true"></span></button></li><li><button type="button" class="np-item" data-unread="false" disabled><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span><span class="np-copy"><span class="np-heading"><span>月度报表已生成</span><span class="np-time">昨天</span></span><span class="np-desc">12 月运营报表可前往数据中心下载。</span></span><span class="np-dot" aria-hidden="true"></span></button></li></ul>
+<p class="app-muted" data-empty hidden>暂无未读通知</p>
+<p class="x-status" data-status role="status">通知功能已停用，请联系管理员</p>
+<div class="np-foot"><button type="button" class="adm-ctl x-link" data-viewall disabled>查看全部通知<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+</div>
+</article>
+</div>
+</div></section>
+<section class="theme dark"><div class="ttl">Dark 暗色</div><div class="adm-grid">
+<div class="adm-block"><div class="cap">Default 默认</div>
+<article class="adm note" data-state="default" data-new>
+<div class="np-top"><div class="x-title"><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><strong>运营管理后台</strong></div><button type="button" class="adm-ctl np-bell is-target" data-bell aria-label="通知中心，2 条未读" aria-expanded="true" aria-controls="notification-popover-dark-default-panel"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button></div>
+<div class="np-popover" id="notification-popover-dark-default-panel" role="region" aria-label="通知中心浮层" data-panel>
+<div class="np-arrow" aria-hidden="true"></div>
+<div class="adm-head"><div class="x-title"><h3>通知中心</h3><span class="adm-badge" data-unread-count>2 条未读</span></div><button type="button" class="adm-ctl x-link" data-readall>全部已读</button></div>
+<div class="x-tabs" role="group" aria-label="筛选通知"><button type="button" class="adm-ctl app-chip" data-filter="all" aria-pressed="true">全部</button><button type="button" class="adm-ctl app-chip" data-filter="unread" aria-pressed="false">未读</button></div>
+<ul class="np-list"><li><button type="button" class="np-item" data-unread="true"><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg></span><span class="np-copy"><span class="np-heading"><span>有新的报销单待审批</span><span class="np-time">5 分钟前</span></span><span class="np-desc">陈晨提交了差旅费用报销，请及时处理。</span></span><span class="np-dot" aria-hidden="true"></span></button></li><li><button type="button" class="np-item" data-unread="true"><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg></span><span class="np-copy"><span class="np-heading"><span>系统维护通知</span><span class="np-time">1 小时前</span></span><span class="np-desc">今晚 23:00 进行例行维护，预计 30 分钟。</span></span><span class="np-dot" aria-hidden="true"></span></button></li><li><button type="button" class="np-item" data-unread="false"><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span><span class="np-copy"><span class="np-heading"><span>月度报表已生成</span><span class="np-time">昨天</span></span><span class="np-desc">12 月运营报表可前往数据中心下载。</span></span><span class="np-dot" aria-hidden="true"></span></button></li></ul>
+<p class="app-muted" data-empty hidden>暂无未读通知</p>
+<p class="x-status" data-status role="status" hidden></p>
+<div class="np-foot"><button type="button" class="adm-ctl x-link" data-viewall>查看全部通知<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+</div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Hover 悬停</div>
+<article class="adm note is-hover" data-state="hover" data-new>
+<div class="np-top"><div class="x-title"><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><strong>运营管理后台</strong></div><button type="button" class="adm-ctl np-bell is-target" data-bell aria-label="通知中心，2 条未读" aria-expanded="true" aria-controls="notification-popover-dark-hover-panel"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button></div>
+<div class="np-popover" id="notification-popover-dark-hover-panel" role="region" aria-label="通知中心浮层" data-panel>
+<div class="np-arrow" aria-hidden="true"></div>
+<div class="adm-head"><div class="x-title"><h3>通知中心</h3><span class="adm-badge" data-unread-count>2 条未读</span></div><button type="button" class="adm-ctl x-link" data-readall>全部已读</button></div>
+<div class="x-tabs" role="group" aria-label="筛选通知"><button type="button" class="adm-ctl app-chip" data-filter="all" aria-pressed="true">全部</button><button type="button" class="adm-ctl app-chip" data-filter="unread" aria-pressed="false">未读</button></div>
+<ul class="np-list"><li><button type="button" class="np-item" data-unread="true"><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg></span><span class="np-copy"><span class="np-heading"><span>有新的报销单待审批</span><span class="np-time">5 分钟前</span></span><span class="np-desc">陈晨提交了差旅费用报销，请及时处理。</span></span><span class="np-dot" aria-hidden="true"></span></button></li><li><button type="button" class="np-item" data-unread="true"><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg></span><span class="np-copy"><span class="np-heading"><span>系统维护通知</span><span class="np-time">1 小时前</span></span><span class="np-desc">今晚 23:00 进行例行维护，预计 30 分钟。</span></span><span class="np-dot" aria-hidden="true"></span></button></li><li><button type="button" class="np-item" data-unread="false"><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span><span class="np-copy"><span class="np-heading"><span>月度报表已生成</span><span class="np-time">昨天</span></span><span class="np-desc">12 月运营报表可前往数据中心下载。</span></span><span class="np-dot" aria-hidden="true"></span></button></li></ul>
+<p class="app-muted" data-empty hidden>暂无未读通知</p>
+<p class="x-status" data-status role="status" hidden></p>
+<div class="np-foot"><button type="button" class="adm-ctl x-link" data-viewall>查看全部通知<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+</div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Pressed 按下</div>
+<article class="adm note is-press" data-state="pressed" data-new>
+<div class="np-top"><div class="x-title"><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><strong>运营管理后台</strong></div><button type="button" class="adm-ctl np-bell is-target" data-bell aria-label="通知中心，2 条未读" aria-expanded="true" aria-controls="notification-popover-dark-press-panel"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button></div>
+<div class="np-popover" id="notification-popover-dark-press-panel" role="region" aria-label="通知中心浮层" data-panel>
+<div class="np-arrow" aria-hidden="true"></div>
+<div class="adm-head"><div class="x-title"><h3>通知中心</h3><span class="adm-badge" data-unread-count>2 条未读</span></div><button type="button" class="adm-ctl x-link" data-readall>全部已读</button></div>
+<div class="x-tabs" role="group" aria-label="筛选通知"><button type="button" class="adm-ctl app-chip" data-filter="all" aria-pressed="true">全部</button><button type="button" class="adm-ctl app-chip" data-filter="unread" aria-pressed="false">未读</button></div>
+<ul class="np-list"><li><button type="button" class="np-item" data-unread="true"><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg></span><span class="np-copy"><span class="np-heading"><span>有新的报销单待审批</span><span class="np-time">5 分钟前</span></span><span class="np-desc">陈晨提交了差旅费用报销，请及时处理。</span></span><span class="np-dot" aria-hidden="true"></span></button></li><li><button type="button" class="np-item" data-unread="true"><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg></span><span class="np-copy"><span class="np-heading"><span>系统维护通知</span><span class="np-time">1 小时前</span></span><span class="np-desc">今晚 23:00 进行例行维护，预计 30 分钟。</span></span><span class="np-dot" aria-hidden="true"></span></button></li><li><button type="button" class="np-item" data-unread="false"><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span><span class="np-copy"><span class="np-heading"><span>月度报表已生成</span><span class="np-time">昨天</span></span><span class="np-desc">12 月运营报表可前往数据中心下载。</span></span><span class="np-dot" aria-hidden="true"></span></button></li></ul>
+<p class="app-muted" data-empty hidden>暂无未读通知</p>
+<p class="x-status" data-status role="status" hidden></p>
+<div class="np-foot"><button type="button" class="adm-ctl x-link" data-viewall>查看全部通知<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+</div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Disabled 禁用</div>
+<article class="adm note is-disabled" data-state="disabled" data-new aria-disabled="true">
+<div class="np-top"><div class="x-title"><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><strong>运营管理后台</strong></div><button type="button" class="adm-ctl np-bell is-target" data-bell aria-label="通知中心，2 条未读" aria-expanded="true" aria-controls="notification-popover-dark-disabled-panel" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button></div>
+<div class="np-popover" id="notification-popover-dark-disabled-panel" role="region" aria-label="通知中心浮层" data-panel>
+<div class="np-arrow" aria-hidden="true"></div>
+<div class="adm-head"><div class="x-title"><h3>通知中心</h3><span class="adm-badge" data-unread-count>2 条未读</span></div><button type="button" class="adm-ctl x-link" data-readall disabled>全部已读</button></div>
+<div class="x-tabs" role="group" aria-label="筛选通知"><button type="button" class="adm-ctl app-chip" data-filter="all" aria-pressed="true" disabled>全部</button><button type="button" class="adm-ctl app-chip" data-filter="unread" aria-pressed="false" disabled>未读</button></div>
+<ul class="np-list"><li><button type="button" class="np-item" data-unread="true" disabled><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg></span><span class="np-copy"><span class="np-heading"><span>有新的报销单待审批</span><span class="np-time">5 分钟前</span></span><span class="np-desc">陈晨提交了差旅费用报销，请及时处理。</span></span><span class="np-dot" aria-hidden="true"></span></button></li><li><button type="button" class="np-item" data-unread="true" disabled><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg></span><span class="np-copy"><span class="np-heading"><span>系统维护通知</span><span class="np-time">1 小时前</span></span><span class="np-desc">今晚 23:00 进行例行维护，预计 30 分钟。</span></span><span class="np-dot" aria-hidden="true"></span></button></li><li><button type="button" class="np-item" data-unread="false" disabled><span class="x-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span><span class="np-copy"><span class="np-heading"><span>月度报表已生成</span><span class="np-time">昨天</span></span><span class="np-desc">12 月运营报表可前往数据中心下载。</span></span><span class="np-dot" aria-hidden="true"></span></button></li></ul>
+<p class="app-muted" data-empty hidden>暂无未读通知</p>
+<p class="x-status" data-status role="status">通知功能已停用，请联系管理员</p>
+<div class="np-foot"><button type="button" class="adm-ctl x-link" data-viewall disabled>查看全部通知<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+</div>
+</article>
+</div>
+</div></section>
+</div>
+<script>
+
+document.querySelectorAll('.adm[data-new]:not(.is-disabled)').forEach(root=>{
+ if(root.classList.contains('is-hover')||root.classList.contains('is-press'))return;
+ const bell=root.querySelector('[data-bell]'),panel=root.querySelector('[data-panel]');
+ let filter='all';
+ const items=[...root.querySelectorAll('.np-item')];
+ const update=()=>{const n=items.filter(i=>i.dataset.unread==='true').length;root.querySelector('[data-unread-count]').textContent=n+' 条未读';bell.setAttribute('aria-label','通知中心，'+n+' 条未读');items.forEach(i=>i.parentElement.hidden=filter==='unread'&&i.dataset.unread!=='true');root.querySelector('[data-empty]').hidden=!(filter==='unread'&&n===0);root.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));};
+ const setOpen=o=>{panel.hidden=!o;bell.setAttribute('aria-expanded',String(o));};
+ bell.addEventListener('click',()=>setOpen(panel.hidden));
+ root.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;update();}));
+ items.forEach(i=>i.addEventListener('click',()=>{i.dataset.unread='false';update();}));
+ root.querySelector('[data-readall]').addEventListener('click',()=>{items.forEach(i=>i.dataset.unread='false');update();});
+ root.querySelector('[data-viewall]').addEventListener('click',()=>{filter='all';update();const s=root.querySelector('[data-status]');s.hidden=false;s.textContent='已显示全部 3 条通知';});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden&&root.contains(document.activeElement)){setOpen(false);bell.focus();}});
+ document.addEventListener('click',e=>{if(!root.contains(e.target)&&!panel.hidden)setOpen(false);});
+});
+
+</script>
+</body></html>

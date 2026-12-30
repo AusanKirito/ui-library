@@ -1,0 +1,48 @@
+{
+  "name": "textarea_delivery-note_modern_app_360xauto",
+  "type": "textarea",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "电商",
+    "物流",
+    "表单"
+  ],
+  "color": "design-tokens (CSS variables)",
+  "source": "HyperUI",
+  "source_url": "https://github.com/markmead/hyperui/blob/main/public/examples/application/inputs/2.html",
+  "license": "MIT",
+  "license_url": "https://github.com/markmead/hyperui/blob/main/LICENSE",
+  "source_site": "https://www.hyperui.dev",
+  "tags": [
+    "配送备注",
+    "签收偏好",
+    "快递柜",
+    "门卫代收",
+    "delivery note",
+    "textarea",
+    "app form"
+  ],
+  "file": "02-components/form/textarea_delivery-note_modern_app_360xauto.html",
+  "size": "360xauto",
+  "format": "html",
+  "collected_at": "2026-12-30",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "2026-12-30 collect r2：补缺口 P2 专用配送备注与无法签收偏好。基于 HyperUI Inputs 上游结构适配；结合无法签收快捷标签（放快递柜/门卫代收/放门口拍照/另约时间）与 100 字备注输入域；中文默认文案；引用 00-tokens/tokens.css，纯透明底、无半透明与阴影；支持 default / hover / pressed / disabled 四态及亮暗主题。上游文件：public/examples/application/inputs/2.html。"
+}

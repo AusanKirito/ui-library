@@ -2,32 +2,32 @@
   "name": "Private UI Asset Library",
   "version": "0.1.0",
   "phase": "1-sourcing",
-  "generated": "2026-12-29",
-  "count": 343,
+  "generated": "2026-12-30",
+  "count": 460,
   "counts_by_type": {
-    "icon": 206,
+    "icon": 284,
     "button": 5,
-    "card": 20,
-    "alert": 4,
+    "card": 30,
+    "alert": 5,
     "badge": 3,
-    "modal": 2,
+    "modal": 5,
     "checkbox": 3,
-    "input": 13,
+    "input": 17,
     "toggle": 2,
-    "nav": 14,
-    "illustration": 30,
+    "nav": 16,
+    "illustration": 42,
     "template": 8,
-    "radio": 2,
+    "radio": 4,
     "select": 2,
-    "textarea": 2,
-    "list": 3,
+    "textarea": 3,
+    "list": 5,
     "avatar": 2,
     "pagination": 3,
     "slider": 1,
-    "table": 3,
+    "table": 4,
     "footer": 1,
     "progress": 2,
-    "tooltip": 2,
+    "tooltip": 3,
     "skeleton": 2,
     "accordion": 1,
     "chart": 6,
@@ -35,14 +35,14 @@
   },
   "counts_by_source": {
     "Heroicons": 10,
-    "Lucide": 30,
-    "Tabler Icons": 5,
+    "Lucide": 46,
+    "Tabler Icons": 7,
     "IconPark (Iconify)": 1,
     "Pixeliro DesignKit": 49,
-    "HyperUI": 19,
+    "HyperUI": 31,
     "Stack Vectors (hugocxl)": 9,
     "Codex Design UI Templates (Wallet)": 4,
-    "self-made": 216
+    "self-made": 303
   },
   "assets": [
     {
@@ -13922,7 +13922,5227 @@
         ]
       },
       "notes": "自创（2026-12-29 轮转 components 第四轮）；补缺口 P0 App 首页组件（gaps-2026-12-29 §16）：作者头像、昵称与发布时间、关注按钮、中文正文、话题标签及点赞／评论／分享互动栏；四态与亮暗双版完整，适配 360px 窄屏，html/body 纯透明，只用 --ui-* 变量。"
+    },
+    {
+      "name": "illustration_hero-city-travel_line_app_390x300",
+      "type": "illustration",
+      "style": "line",
+      "platform": "app",
+      "scene": [
+        "出行",
+        "生活",
+        "通用",
+        "营销"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "tags": [
+        "主视觉",
+        "App首页",
+        "城市出行",
+        "出行推荐",
+        "城市生活",
+        "路线规划",
+        "公共交通",
+        "hero",
+        "city travel",
+        "urban life",
+        "mobile app",
+        "transit"
+      ],
+      "file": "03-illustrations/hero/illustration_hero-city-travel_line_app_390x300.svg",
+      "size": "390x300",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "stroke_width": 2,
+      "png": [
+        "03-illustrations/hero/png/illustration_hero-city-travel_line_app_390x300.png",
+        "03-illustrations/hero/png/illustration_hero-city-travel_line_app_390x300@2x.png",
+        "03-illustrations/hero/png/illustration_hero-city-travel_line_app_390x300@3x.png"
+      ],
+      "preview": "_previews/illustration_hero-city-travel_line_app_390x300.png",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "png_alpha_binary": true
+      },
+      "notes": "自创（2026-12-30 轮转 illustrations）手写 SVG；描边 2px（icon-strong 令牌）currentColor，round 端点/拐角，圆角 8/12/16 取自 radius 令牌；无底板、无半透明、无颜色字面量，亮暗主题靠父元素 color 切换。PNG 1x/2x/3x 透明底，currentColor 烘焙为 #314158（neutral-700），抗锯齿边缘按 50% 阈值二值化，Alpha 只有 0 或 255。"
+    },
+    {
+      "name": "illustration_hero-media-player_line_app_390x300",
+      "type": "illustration",
+      "style": "line",
+      "platform": "app",
+      "scene": [
+        "媒体",
+        "娱乐",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "tags": [
+        "主视觉",
+        "媒体播放",
+        "继续收听",
+        "音乐播放",
+        "播客",
+        "耳机",
+        "音频",
+        "hero",
+        "media player",
+        "podcast",
+        "music",
+        "audio",
+        "mobile app"
+      ],
+      "file": "03-illustrations/hero/illustration_hero-media-player_line_app_390x300.svg",
+      "size": "390x300",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "stroke_width": 2,
+      "png": [
+        "03-illustrations/hero/png/illustration_hero-media-player_line_app_390x300.png",
+        "03-illustrations/hero/png/illustration_hero-media-player_line_app_390x300@2x.png",
+        "03-illustrations/hero/png/illustration_hero-media-player_line_app_390x300@3x.png"
+      ],
+      "preview": "_previews/illustration_hero-media-player_line_app_390x300.png",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "png_alpha_binary": true
+      },
+      "notes": "自创（2026-12-30 轮转 illustrations）手写 SVG；描边 2px（icon-strong 令牌）currentColor，round 端点/拐角，圆角 8/12/16 取自 radius 令牌；无底板、无半透明、无颜色字面量，亮暗主题靠父元素 color 切换。PNG 1x/2x/3x 透明底，currentColor 烘焙为 #314158（neutral-700），抗锯齿边缘按 50% 阈值二值化，Alpha 只有 0 或 255。"
+    },
+    {
+      "name": "illustration_delivery-issue_line_app_360x270",
+      "type": "illustration",
+      "style": "line",
+      "platform": "app",
+      "scene": [
+        "电商",
+        "出行",
+        "物流",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "tags": [
+        "错误状态",
+        "物流异常",
+        "取件异常",
+        "快递异常",
+        "配送延迟",
+        "包裹",
+        "自提柜",
+        "error state",
+        "delivery issue",
+        "logistics",
+        "parcel",
+        "pickup locker"
+      ],
+      "file": "03-illustrations/error-state/illustration_delivery-issue_line_app_360x270.svg",
+      "size": "360x270",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "stroke_width": 2,
+      "png": [
+        "03-illustrations/error-state/png/illustration_delivery-issue_line_app_360x270.png",
+        "03-illustrations/error-state/png/illustration_delivery-issue_line_app_360x270@2x.png",
+        "03-illustrations/error-state/png/illustration_delivery-issue_line_app_360x270@3x.png"
+      ],
+      "preview": "_previews/illustration_delivery-issue_line_app_360x270.png",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "png_alpha_binary": true
+      },
+      "notes": "自创（2026-12-30 轮转 illustrations）手写 SVG；描边 2px（icon-strong 令牌）currentColor，round 端点/拐角，圆角 8/12/16 取自 radius 令牌；无底板、无半透明、无颜色字面量，亮暗主题靠父元素 color 切换。PNG 1x/2x/3x 透明底，currentColor 烘焙为 #314158（neutral-700），抗锯齿边缘按 50% 阈值二值化，Alpha 只有 0 或 255。"
+    },
+    {
+      "name": "input_shipping-address_modern_app_360xauto",
+      "type": "input",
+      "style": "modern",
+      "platform": "app",
+      "scene": [
+        "电商",
+        "表单",
+        "通用"
+      ],
+      "color": "design-tokens (CSS variables)",
+      "source": "HyperUI",
+      "source_url": "https://github.com/markmead/hyperui/blob/01d8d6d95a86c2a854d1cec2818bdfd5890b2380/public/examples/application/selects/2.html",
+      "license": "MIT",
+      "license_url": "https://github.com/markmead/hyperui/blob/01d8d6d95a86c2a854d1cec2818bdfd5890b2380/LICENSE",
+      "source_site": "https://www.hyperui.dev",
+      "tags": [
+        "收货地址",
+        "省市区选择",
+        "地址表单",
+        "三级联动",
+        "shipping address",
+        "region select",
+        "app form"
+      ],
+      "file": "02-components/form/input_shipping-address_modern_app_360xauto.html",
+      "size": "360xauto",
+      "format": "html",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "states": [
+          "default",
+          "hover",
+          "pressed",
+          "disabled"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ]
+      },
+      "notes": "2026-12-30 collect：补缺口 P0 下期 App 表单流程收货地址表单（省市区三级选择）。基于 HyperUI Option groups Selects 上游结构适配；中文默认文案；引用 00-tokens/tokens.css，颜色、圆角、字体、间距、字重统一为设计令牌，页面与容器纯透明，无半透明与阴影；支持 default / hover / pressed / disabled 四态及亮暗主题。上游文件：public/examples/application/selects/2.html。"
+    },
+    {
+      "name": "radio_delivery-method_modern_app_360xauto",
+      "type": "radio",
+      "style": "modern",
+      "platform": "app",
+      "scene": [
+        "电商",
+        "表单",
+        "出行"
+      ],
+      "color": "design-tokens (CSS variables)",
+      "source": "HyperUI",
+      "source_url": "https://github.com/markmead/hyperui/blob/01d8d6d95a86c2a854d1cec2818bdfd5890b2380/public/examples/application/radio-groups/2.html",
+      "license": "MIT",
+      "license_url": "https://github.com/markmead/hyperui/blob/01d8d6d95a86c2a854d1cec2818bdfd5890b2380/LICENSE",
+      "source_site": "https://www.hyperui.dev",
+      "tags": [
+        "配送方式",
+        "单选列表",
+        "物流选项",
+        "城市配送",
+        "delivery method",
+        "radio group",
+        "shipping options"
+      ],
+      "file": "02-components/form/radio_delivery-method_modern_app_360xauto.html",
+      "size": "360xauto",
+      "format": "html",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "states": [
+          "default",
+          "hover",
+          "pressed",
+          "disabled"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ]
+      },
+      "notes": "2026-12-30 collect：补缺口 P0 下期 App 表单流程配送方式 / 城市单选列表。基于 HyperUI Radio Groups (Delivery) 上游结构适配；中文默认文案；引用 00-tokens/tokens.css，颜色、圆角、字体、间距、字重统一为设计令牌，页面与容器纯透明，无半透明与阴影；支持 default / hover / pressed / disabled 四态及亮暗主题。上游文件：public/examples/application/radio-groups/2.html。"
+    },
+    {
+      "name": "alert_form-error-retry_modern_app_360xauto",
+      "type": "alert",
+      "style": "modern",
+      "platform": "app",
+      "scene": [
+        "表单",
+        "反馈",
+        "通用"
+      ],
+      "color": "design-tokens (CSS variables)",
+      "source": "HyperUI",
+      "source_url": "https://github.com/markmead/hyperui/blob/01d8d6d95a86c2a854d1cec2818bdfd5890b2380/public/examples/application/toasts/2.html",
+      "license": "MIT",
+      "license_url": "https://github.com/markmead/hyperui/blob/01d8d6d95a86c2a854d1cec2818bdfd5890b2380/LICENSE",
+      "source_site": "https://www.hyperui.dev",
+      "tags": [
+        "表单错误汇总",
+        "提交失败",
+        "重试提示",
+        "错误反馈",
+        "form error summary",
+        "submit retry",
+        "error alert"
+      ],
+      "file": "02-components/feedback/alert_form-error-retry_modern_app_360xauto.html",
+      "size": "360xauto",
+      "format": "html",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "states": [
+          "default",
+          "hover",
+          "pressed",
+          "disabled"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ]
+      },
+      "notes": "2026-12-30 collect：补缺口 P0 下期 App 表单流程表单错误汇总与提交失败重试卡。基于 HyperUI Error with retry Toast 上游结构适配；中文默认文案；引用 00-tokens/tokens.css，颜色、圆角、字体、间距、字重统一为设计令牌，页面与容器纯透明，无半透明与阴影；支持 default / hover / pressed / disabled 四态及亮暗主题。上游文件：public/examples/application/toasts/2.html。 2026-12-30 质检：修复错误卡片边框覆盖按下与禁用状态的问题。"
+    },
+    {
+      "name": "card_weather-schedule_modern_app_360xauto",
+      "type": "card",
+      "style": "modern",
+      "platform": "app",
+      "scene": [
+        "出行",
+        "生活",
+        "通用"
+      ],
+      "color": "design-tokens (CSS variables)",
+      "source": "HyperUI",
+      "source_url": "https://github.com/markmead/hyperui/blob/01d8d6d95a86c2a854d1cec2818bdfd5890b2380/public/examples/application/timelines/1.html",
+      "license": "MIT",
+      "license_url": "https://github.com/markmead/hyperui/blob/01d8d6d95a86c2a854d1cec2818bdfd5890b2380/LICENSE",
+      "source_site": "https://www.hyperui.dev",
+      "tags": [
+        "天气卡",
+        "今日行程",
+        "日程时间线",
+        "首页概况",
+        "weather card",
+        "daily schedule",
+        "timeline"
+      ],
+      "file": "02-components/card/card_weather-schedule_modern_app_360xauto.html",
+      "size": "360xauto",
+      "format": "html",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "states": [
+          "default",
+          "hover",
+          "pressed",
+          "disabled"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ]
+      },
+      "notes": "2026-12-30 collect：补缺口 P1 App 首页天气与今日行程卡。基于 HyperUI Vertical Timelines 上游结构适配并结合天气概况栏；中文默认文案；引用 00-tokens/tokens.css，颜色、圆角、字体、间距、字重统一为设计令牌，页面与容器纯透明，无半透明与阴影；支持 default / hover / pressed / disabled 四态及亮暗主题。上游文件：public/examples/application/timelines/1.html。"
+    },
+    {
+      "name": "icon_cloud-sun_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "出行",
+        "生活",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "Lucide",
+      "source_url": "https://github.com/lucide-icons/lucide/blob/4af018d9c1fca83157ecc79ecc74da629bce4071/icons/cloud-sun.svg",
+      "license": "ISC",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/4af018d9c1fca83157ecc79ecc74da629bce4071/LICENSE",
+      "source_site": "https://lucide.dev",
+      "tags": [
+        "天气",
+        "多云",
+        "晴转多云",
+        "气象",
+        "cloud-sun",
+        "weather",
+        "forecast"
+      ],
+      "file": "01-icons/line/icon_cloud-sun_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true
+      },
+      "notes": "2026-12-30 collect：补缺口 P1 生活与出行天气图标 cloud-sun。描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/cloud-sun.svg。为满足 24 网格四周 2px 留白，使用居中 0.9 缩放并补偿描边为 1.5px。",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_footprints_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "健康",
+        "出行",
+        "生活"
+      ],
+      "color": "currentColor",
+      "source": "Lucide",
+      "source_url": "https://github.com/lucide-icons/lucide/blob/4af018d9c1fca83157ecc79ecc74da629bce4071/icons/footprints.svg",
+      "license": "ISC",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/4af018d9c1fca83157ecc79ecc74da629bce4071/LICENSE",
+      "source_site": "https://lucide.dev",
+      "tags": [
+        "步行",
+        "步数",
+        "运动",
+        "脚印",
+        "footprints",
+        "steps",
+        "walking",
+        "health"
+      ],
+      "file": "01-icons/line/icon_footprints_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true
+      },
+      "notes": "2026-12-30 collect：补缺口 P1 生活与出行步行图标 footprints。描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/footprints.svg。为满足 24 网格四周 2px 留白，使用居中 0.9 缩放并补偿描边为 1.5px。",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_droplet_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "健康",
+        "生活",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "Lucide",
+      "source_url": "https://github.com/lucide-icons/lucide/blob/4af018d9c1fca83157ecc79ecc74da629bce4071/icons/droplet.svg",
+      "license": "ISC",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/4af018d9c1fca83157ecc79ecc74da629bce4071/LICENSE",
+      "source_site": "https://lucide.dev",
+      "tags": [
+        "饮水",
+        "水滴",
+        "湿度",
+        "健康打卡",
+        "droplet",
+        "water",
+        "hydration",
+        "humidity"
+      ],
+      "file": "01-icons/line/icon_droplet_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true
+      },
+      "notes": "2026-12-30 collect：补缺口 P1 生活与出行饮水图标 droplet。描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/droplet.svg。为满足 24 网格四周 2px 留白，使用居中 0.9 缩放并补偿描边为 1.5px。",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_map-pin-house_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "电商",
+        "表单",
+        "出行"
+      ],
+      "color": "currentColor",
+      "source": "Lucide",
+      "source_url": "https://github.com/lucide-icons/lucide/blob/4af018d9c1fca83157ecc79ecc74da629bce4071/icons/map-pin-house.svg",
+      "license": "ISC",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/4af018d9c1fca83157ecc79ecc74da629bce4071/LICENSE",
+      "source_site": "https://lucide.dev",
+      "tags": [
+        "收货地址",
+        "家庭定位",
+        "地址薄",
+        "配送定位",
+        "map-pin-house",
+        "address",
+        "location",
+        "shipping"
+      ],
+      "file": "01-icons/line/icon_map-pin-house_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true
+      },
+      "notes": "2026-12-30 collect：补缺口 P0 App 表单流程收货地址定位图标 map-pin-house。描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/map-pin-house.svg。为满足 24 网格四周 2px 留白，使用居中 0.9 缩放并补偿描边为 1.5px。",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_rotate-ccw_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "通用",
+        "表单",
+        "反馈"
+      ],
+      "color": "currentColor",
+      "source": "Lucide",
+      "source_url": "https://github.com/lucide-icons/lucide/blob/4af018d9c1fca83157ecc79ecc74da629bce4071/icons/rotate-ccw.svg",
+      "license": "ISC",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/4af018d9c1fca83157ecc79ecc74da629bce4071/LICENSE",
+      "source_site": "https://lucide.dev",
+      "tags": [
+        "重试",
+        "撤销",
+        "重新提交",
+        "重置",
+        "rotate-ccw",
+        "retry",
+        "undo",
+        "reset"
+      ],
+      "file": "01-icons/line/icon_rotate-ccw_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true
+      },
+      "notes": "2026-12-30 collect：补缺口 P0 App 表单流程提交失败重试图标 rotate-ccw。描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/rotate-ccw.svg。为满足 24 网格四周 2px 留白，使用居中 0.9 缩放并补偿描边为 1.5px。",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_send_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "社交",
+        "表单",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "Tabler Icons",
+      "source_url": "https://github.com/tabler/tabler-icons/blob/8f13ff6ee8b01794b4a0605833e091a18f612f43/icons/filled/send.svg",
+      "license": "MIT",
+      "license_url": "https://github.com/tabler/tabler-icons/blob/8f13ff6ee8b01794b4a0605833e091a18f612f43/LICENSE",
+      "source_site": "https://tabler.io/icons",
+      "tags": [
+        "发送",
+        "提交",
+        "纸飞机",
+        "消息",
+        "send",
+        "submit",
+        "paper-plane",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_send_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true
+      },
+      "notes": "2026-12-30 collect：补缺口 P2 fill 配对 send 图标。填充统一为 currentColor，保留上游路径；上游文件：icons/filled/send.svg。使用居中 0.9 缩放确保 24 网格四周 2px 留白。"
+    },
+    {
+      "name": "icon_cloud-sun_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "生活",
+        "出行",
+        "工具"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "天气",
+        "多云",
+        "晴转多云",
+        "气象",
+        "weather",
+        "cloud-sun",
+        "forecast",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_cloud-sun_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons）；24 网格、内边距 2px；实心多云晴天 fill=currentColor，纯透明底；补缺口 P1 生活与出行 cloud-sun fill 配对 2026-12-30 质检：为描边路径补充 stroke-linejoin=\"round\"。"
+    },
+    {
+      "name": "icon_footprints_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "健康",
+        "生活",
+        "出行"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "步行",
+        "步数",
+        "足迹",
+        "运动",
+        "footprints",
+        "steps",
+        "walk",
+        "health",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_footprints_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons）；24 网格、内边距 2px；实心双足迹 fill=currentColor，纯透明底；补缺口 P1 生活与出行 footprints fill 配对"
+    },
+    {
+      "name": "icon_droplet_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "健康",
+        "生活"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "饮水",
+        "水滴",
+        "补水",
+        "健康",
+        "droplet",
+        "water",
+        "hydration",
+        "health",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_droplet_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons）；24 网格、内边距 2px；实心水滴带反光镂空 fill=currentColor，纯透明底；补缺口 P1 生活与出行 droplet fill 配对"
+    },
+    {
+      "name": "icon_map-pin-house_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "电商",
+        "出行",
+        "表单"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "收货地址",
+        "定位",
+        "家庭地址",
+        "地址",
+        "map-pin-house",
+        "address",
+        "location",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_map-pin-house_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons）；24 网格、内边距 2px；实心定位针与小屋 fill=currentColor，纯透明底；补缺口 P0 App 表单流程 map-pin-house fill 配对"
+    },
+    {
+      "name": "icon_rotate-ccw_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "通用",
+        "表单",
+        "工具"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "重试",
+        "撤销",
+        "逆时针",
+        "恢复",
+        "rotate-ccw",
+        "retry",
+        "undo",
+        "reset",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_rotate-ccw_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons）；24 网格、内边距 2px；实心圆形徽章与逆时针重试箭头镂空 fill=currentColor，纯透明底；补缺口 P0 App 表单流程 rotate-ccw fill 配对"
+    },
+    {
+      "name": "icon_arrow-up-down_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "通用",
+        "后台管理",
+        "工具"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "排序",
+        "上下切换",
+        "升降序",
+        "交换",
+        "arrow-up-down",
+        "sort",
+        "order",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_arrow-up-down_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons）；24 网格、内边距 2px；实心三角箭头配加粗箭杆 fill=currentColor，纯透明底；补缺口 P2 arrow-up-down fill 配对"
+    },
+    {
+      "name": "icon_badge-percent_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "营销",
+        "电商"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "优惠",
+        "折扣",
+        "百分比",
+        "促销徽章",
+        "badge-percent",
+        "discount",
+        "coupon",
+        "promo",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_badge-percent_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons）；24 网格、内边距 2px；实心花边折扣徽章与百分比镂空 fill=currentColor，纯透明底；补缺口 P2 badge-percent fill 配对"
+    },
+    {
+      "name": "icon_chevron-down_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "导航",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "下拉",
+        "展开",
+        "向下箭头",
+        "折叠",
+        "chevron-down",
+        "dropdown",
+        "expand",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_chevron-down_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons）；24 网格、内边距 2px；实心圆角向下展开三角 fill=currentColor，纯透明底；补缺口 P2 chevron-down fill 配对"
+    },
+    {
+      "name": "icon_history_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "通用",
+        "工具",
+        "后台管理"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "历史",
+        "记录",
+        "时间回溯",
+        "最近",
+        "history",
+        "recent",
+        "clock",
+        "log",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_history_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons）；24 网格、内边距 2px；实心历史时钟与回溯箭头 fill=currentColor，纯透明底；补缺口 P2 history fill 配对"
+    },
+    {
+      "name": "icon_list-music_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "媒体",
+        "内容"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "歌单",
+        "播放列表",
+        "音频列表",
+        "音乐",
+        "list-music",
+        "playlist",
+        "audio",
+        "music",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_list-music_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons）；24 网格、内边距 2px；实心列表条与音符 fill=currentColor，纯透明底；补缺口 P2 list-music fill 配对"
+    },
+    {
+      "name": "icon_calendar-clock_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "生活",
+        "工具",
+        "表单"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "行程",
+        "日程",
+        "预约时间",
+        "日历时钟",
+        "calendar-clock",
+        "schedule",
+        "appointment",
+        "agenda"
+      ],
+      "file": "01-icons/line/icon_calendar-clock_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons）；24 网格、内边距 2px；线性描边 1.5px（icon-default 令牌），round 端点/拐角；补缺口 P1 今日行程/日程卡片",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_calendar-clock_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "生活",
+        "工具",
+        "表单"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "行程",
+        "日程",
+        "预约时间",
+        "日历时钟",
+        "calendar-clock",
+        "schedule",
+        "appointment",
+        "agenda",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_calendar-clock_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons）；24 网格、内边距 2px；实心日历与时钟 fill=currentColor，纯透明底；补缺口 P1 今日行程/日程卡片 fill 配对"
+    },
+    {
+      "name": "icon_message-square-plus_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "社交",
+        "内容"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "评论",
+        "发表评论",
+        "新增留言",
+        "回复",
+        "message-square-plus",
+        "comment",
+        "reply",
+        "social"
+      ],
+      "file": "01-icons/line/icon_message-square-plus_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons）；24 网格、内边距 2px；线性描边 1.5px（icon-default 令牌），round 端点/拐角；补缺口 P2 App 评论输入栏",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_message-square-plus_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "社交",
+        "内容"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "评论",
+        "发表评论",
+        "新增留言",
+        "回复",
+        "message-square-plus",
+        "comment",
+        "reply",
+        "social",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_message-square-plus_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons）；24 网格、内边距 2px；实心评论气泡与加号镂空 fill=currentColor，纯透明底；补缺口 P2 App 评论输入栏 fill 配对"
+    },
+    {
+      "name": "icon_ticket-check_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "营销",
+        "电商"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "优惠券",
+        "已领取",
+        "核销",
+        "票券成功",
+        "ticket-check",
+        "coupon",
+        "voucher",
+        "claimed"
+      ],
+      "file": "01-icons/line/icon_ticket-check_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons）；24 网格、内边距 2px；线性描边 1.5px（icon-default 令牌），round 端点/拐角；补缺口 P2 优惠券领取成功弹层",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_ticket-check_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "营销",
+        "电商"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "优惠券",
+        "已领取",
+        "核销",
+        "票券成功",
+        "ticket-check",
+        "coupon",
+        "voucher",
+        "claimed",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_ticket-check_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons）；24 网格、内边距 2px；实心票券与对勾镂空 fill=currentColor，纯透明底；补缺口 P2 优惠券领取成功弹层 fill 配对"
+    },
+    {
+      "name": "icon_flame_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "健康",
+        "生活",
+        "营销"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "火焰",
+        "热量",
+        "卡路里",
+        "热门",
+        "每日目标",
+        "flame",
+        "calories",
+        "streak",
+        "hot"
+      ],
+      "file": "01-icons/line/icon_flame_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons）；24 网格、内边距 2px；线性描边 1.5px（icon-default 令牌），round 端点/拐角；补缺口 P1 每日目标与健康主题",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_flame_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "健康",
+        "生活",
+        "营销"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "火焰",
+        "热量",
+        "卡路里",
+        "热门",
+        "每日目标",
+        "flame",
+        "calories",
+        "streak",
+        "hot",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_flame_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons）；24 网格、内边距 2px；实心火焰带内焰镂空 fill=currentColor，纯透明底；补缺口 P1 每日目标与健康主题 fill 配对"
+    },
+    {
+      "name": "icon_compass_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "出行",
+        "导航",
+        "生活"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "指南针",
+        "探索",
+        "发现",
+        "目的地",
+        "compass",
+        "explore",
+        "discover",
+        "destination"
+      ],
+      "file": "01-icons/line/icon_compass_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons）；24 网格、内边距 2px；线性描边 1.5px（icon-default 令牌），round 端点/拐角；补缺口 P1 App 首页城市目的地横向推荐卡",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_compass_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "出行",
+        "导航",
+        "生活"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "指南针",
+        "探索",
+        "发现",
+        "目的地",
+        "compass",
+        "explore",
+        "discover",
+        "destination",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_compass_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons）；24 网格、内边距 2px；实心指南针圆盘与指针镂空 fill=currentColor，纯透明底；补缺口 P1 App 首页城市目的地横向推荐卡 fill 配对"
+    },
+    {
+      "name": "card_carousel-banner-visual_modern_app_360xauto",
+      "type": "card",
+      "style": "modern",
+      "platform": "app",
+      "scene": [
+        "App 首页",
+        "营销",
+        "出行"
+      ],
+      "color": "design-tokens (var(--ui-*))",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "tags": [
+        "轮播",
+        "横幅",
+        "插画插槽",
+        "主视觉",
+        "banner",
+        "carousel",
+        "mobile"
+      ],
+      "file": "02-components/card/card_carousel-banner-visual_modern_app_360xauto.html",
+      "size": "360xauto",
+      "format": "html",
+      "collected_at": "2026-12-30",
+      "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+      "preview": "_previews/card_carousel-banner-visual_modern_app_360xauto.png",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "states": [
+          "default",
+          "hover",
+          "pressed",
+          "disabled"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ]
+      },
+      "notes": "自创（2026-12-30 轮转 components）；补缺口 P1 App 首页支持插画插槽的轮播 Banner：内置 118×96 主视觉插画容器、标签与文案区、圆点指示器、前后切换与主 CTA 按钮；四态与亮暗双版完整，纯透明底，仅用 --ui-* 变量。"
+    },
+    {
+      "name": "card_compact-summary_modern_app_360xauto",
+      "type": "card",
+      "style": "modern",
+      "platform": "app",
+      "scene": [
+        "App 首页",
+        "健康",
+        "消费"
+      ],
+      "color": "design-tokens (var(--ui-*))",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "tags": [
+        "紧凑摘要",
+        "每日目标",
+        "消费摘要",
+        "双栏",
+        "summary",
+        "mobile"
+      ],
+      "file": "02-components/card/card_compact-summary_modern_app_360xauto.html",
+      "size": "360xauto",
+      "format": "html",
+      "collected_at": "2026-12-30",
+      "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+      "preview": "_previews/card_compact-summary_modern_app_360xauto.png",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "states": [
+          "default",
+          "hover",
+          "pressed",
+          "disabled"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ]
+      },
+      "notes": "自创（2026-12-30 轮转 components）；补缺口 P1 App 首页紧凑版每日目标与消费摘要卡：双列并排展示今日目标环形/条形进度与本月消费预算余量，支持点选切换摘要提示，压缩首页纵向高度；四态与亮暗双版完整，纯透明底。"
+    },
+    {
+      "name": "card_horizontal-recommend_modern_app_360xauto",
+      "type": "card",
+      "style": "modern",
+      "platform": "app",
+      "scene": [
+        "App 首页",
+        "出行",
+        "内容"
+      ],
+      "color": "design-tokens (var(--ui-*))",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "tags": [
+        "横向推荐",
+        "城市目的地",
+        "播客",
+        "横滑列表",
+        "recommend",
+        "mobile"
+      ],
+      "file": "02-components/card/card_horizontal-recommend_modern_app_360xauto.html",
+      "size": "360xauto",
+      "format": "html",
+      "collected_at": "2026-12-30",
+      "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+      "preview": "_previews/card_horizontal-recommend_modern_app_360xauto.png",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "states": [
+          "default",
+          "hover",
+          "pressed",
+          "disabled"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ]
+      },
+      "notes": "自创（2026-12-30 轮转 components）；补缺口 P1 App 首页横向推荐卡：支持城市目的地 / 精选播客双分类切换、双列并排推荐卡片（含视觉缩略图、角标、收藏/播放按钮）；四态与亮暗双版完整，纯透明底，仅用 --ui-* 变量。"
+    },
+    {
+      "name": "input_comment-bar_modern_app_360xauto",
+      "type": "input",
+      "style": "modern",
+      "platform": "app",
+      "scene": [
+        "社交",
+        "社区",
+        "移动端"
+      ],
+      "color": "design-tokens (var(--ui-*))",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "tags": [
+        "评论输入栏",
+        "快捷短语",
+        "社交",
+        "输入框",
+        "comment",
+        "mobile"
+      ],
+      "file": "02-components/form/input_comment-bar_modern_app_360xauto.html",
+      "size": "360xauto",
+      "format": "html",
+      "collected_at": "2026-12-30",
+      "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+      "preview": "_previews/input_comment-bar_modern_app_360xauto.png",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "states": [
+          "default",
+          "hover",
+          "pressed",
+          "disabled"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ]
+      },
+      "notes": "自创（2026-12-30 轮转 components）；补缺口 P2 社交与营销 App 评论输入栏：包含快捷回复胶囊、圆角输入栏、表情与图片图标按钮、主发送按钮及实时字数统计；四态与亮暗双版完整，纯透明底，仅用 --ui-* 变量。"
+    },
+    {
+      "name": "modal_coupon-claimed_modern_app_360xauto",
+      "type": "modal",
+      "style": "modern",
+      "platform": "app",
+      "scene": [
+        "营销",
+        "电商",
+        "移动端"
+      ],
+      "color": "design-tokens (var(--ui-*))",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "tags": [
+        "优惠券",
+        "领取成功",
+        "弹层",
+        "营销",
+        "modal",
+        "coupon",
+        "mobile"
+      ],
+      "file": "02-components/feedback/modal_coupon-claimed_modern_app_360xauto.html",
+      "size": "360xauto",
+      "format": "html",
+      "collected_at": "2026-12-30",
+      "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+      "preview": "_previews/modal_coupon-claimed_modern_app_360xauto.png",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "states": [
+          "default",
+          "hover",
+          "pressed",
+          "disabled"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ]
+      },
+      "notes": "自创（2026-12-30 轮转 components）；补缺口 P2 社交与营销优惠券领取成功弹层：无半透明遮罩与阴影，包含成功状态图标、关闭按钮、虚线分割票券卡面（面额/门槛/有效期）及双操作按钮；四态与亮暗双版完整，纯透明底。"
+    },
+    {
+      "name": "illustration_empty-address_line_app_360x270",
+      "type": "illustration",
+      "style": "line",
+      "platform": "app",
+      "scene": [
+        "表单",
+        "电商",
+        "出行",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "tags": [
+        "空状态",
+        "地址未填写",
+        "收货地址",
+        "添加地址",
+        "表单",
+        "定位",
+        "empty state",
+        "empty address",
+        "shipping address",
+        "mobile form",
+        "location"
+      ],
+      "file": "03-illustrations/empty-state/illustration_empty-address_line_app_360x270.svg",
+      "size": "360x270",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "stroke_width": 2,
+      "png": [
+        "03-illustrations/empty-state/png/illustration_empty-address_line_app_360x270.png",
+        "03-illustrations/empty-state/png/illustration_empty-address_line_app_360x270@2x.png",
+        "03-illustrations/empty-state/png/illustration_empty-address_line_app_360x270@3x.png"
+      ],
+      "preview": "_previews/illustration_empty-address_line_app_360x270.png",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "png_alpha_binary": true
+      },
+      "notes": "自创（2026-12-30 轮转 illustrations）手写 SVG；描边 2px（icon-strong 令牌）currentColor，round 端点/拐角，圆角 8/12/16 取自 radius 令牌；无底板、无半透明、无颜色字面量，亮暗主题靠父元素 color 切换。PNG 1x/2x/3x 透明底，currentColor 烘焙为 #314158（neutral-700），抗锯齿边缘按 50% 阈值二值化，Alpha 只有 0 或 255。"
+    },
+    {
+      "name": "illustration_form-submit-failed_line_app_360x270",
+      "type": "illustration",
+      "style": "line",
+      "platform": "app",
+      "scene": [
+        "表单",
+        "通用",
+        "工具"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "tags": [
+        "错误状态",
+        "表单提交失败",
+        "提交失败",
+        "错误汇总",
+        "重试",
+        "草稿",
+        "修改表单",
+        "error state",
+        "form submission failed",
+        "retry",
+        "draft",
+        "mobile form"
+      ],
+      "file": "03-illustrations/error-state/illustration_form-submit-failed_line_app_360x270.svg",
+      "size": "360x270",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "stroke_width": 2,
+      "png": [
+        "03-illustrations/error-state/png/illustration_form-submit-failed_line_app_360x270.png",
+        "03-illustrations/error-state/png/illustration_form-submit-failed_line_app_360x270@2x.png",
+        "03-illustrations/error-state/png/illustration_form-submit-failed_line_app_360x270@3x.png"
+      ],
+      "preview": "_previews/illustration_form-submit-failed_line_app_360x270.png",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "png_alpha_binary": true
+      },
+      "notes": "自创（2026-12-30 轮转 illustrations）手写 SVG；描边 2px（icon-strong 令牌）currentColor，round 端点/拐角，圆角 8/12/16 取自 radius 令牌；无底板、无半透明、无颜色字面量，亮暗主题靠父元素 color 切换。PNG 1x/2x/3x 透明底，currentColor 烘焙为 #314158（neutral-700），抗锯齿边缘按 50% 阈值二值化，Alpha 只有 0 或 255。"
+    },
+    {
+      "name": "illustration_hero-social-community_line_app_390x300",
+      "type": "illustration",
+      "style": "line",
+      "platform": "app",
+      "scene": [
+        "社交",
+        "内容",
+        "生活",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "tags": [
+        "主视觉",
+        "社交社区",
+        "社区动态",
+        "好友",
+        "交流",
+        "互动",
+        "App首页",
+        "hero",
+        "social community",
+        "social feed",
+        "chat",
+        "members",
+        "mobile app"
+      ],
+      "file": "03-illustrations/hero/illustration_hero-social-community_line_app_390x300.svg",
+      "size": "390x300",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "stroke_width": 2,
+      "png": [
+        "03-illustrations/hero/png/illustration_hero-social-community_line_app_390x300.png",
+        "03-illustrations/hero/png/illustration_hero-social-community_line_app_390x300@2x.png",
+        "03-illustrations/hero/png/illustration_hero-social-community_line_app_390x300@3x.png"
+      ],
+      "preview": "_previews/illustration_hero-social-community_line_app_390x300.png",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "png_alpha_binary": true
+      },
+      "notes": "自创（2026-12-30 轮转 illustrations）手写 SVG；描边 2px（icon-strong 令牌）currentColor，round 端点/拐角，圆角 8/12/16 取自 radius 令牌；无底板、无半透明、无颜色字面量，亮暗主题靠父元素 color 切换。PNG 1x/2x/3x 透明底，currentColor 烘焙为 #314158（neutral-700），抗锯齿边缘按 50% 阈值二值化，Alpha 只有 0 或 255。"
+    },
+    {
+      "name": "icon_bike_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "电商",
+        "物流",
+        "生活"
+      ],
+      "color": "currentColor",
+      "source": "Tabler Icons",
+      "source_url": "https://github.com/tabler/tabler-icons/blob/main/icons/outline/bike.svg",
+      "license": "MIT",
+      "license_url": "https://github.com/tabler/tabler-icons/blob/main/LICENSE",
+      "source_site": "https://tabler.io/icons",
+      "tags": [
+        "骑手",
+        "同城配送",
+        "自行车",
+        "闪送",
+        "bike",
+        "delivery",
+        "rider"
+      ],
+      "file": "01-icons/line/icon_bike_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "grid_24x24": true,
+        "margin_2px": true,
+        "stroke_1_5px": true,
+        "round_cap_join": true
+      },
+      "notes": "2026-12-30 collect r2：补缺口 P2 同城骑手/配送图标 bike。描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/outline/bike.svg。为满足 24 网格四周 2px 留白，使用居中 0.9 缩放并补偿描边为 1.5px。",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_package-check_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "电商",
+        "物流",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "Lucide",
+      "source_url": "https://github.com/lucide-icons/lucide/blob/main/icons/package-check.svg",
+      "license": "ISC",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "source_site": "https://lucide.dev",
+      "tags": [
+        "包裹签收",
+        "已送达",
+        "核验",
+        "快递",
+        "package-check",
+        "delivered",
+        "parcel"
+      ],
+      "file": "01-icons/line/icon_package-check_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "grid_24x24": true,
+        "margin_2px": true,
+        "stroke_1_5px": true,
+        "round_cap_join": true
+      },
+      "notes": "2026-12-30 collect r2：补缺口 P2 包裹签收/核验图标 package-check。描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/package-check.svg。为满足 24 网格四周 2px 留白，使用居中 0.9 缩放并补偿描边为 1.5px。",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_credit-card_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "电商",
+        "支付",
+        "金融"
+      ],
+      "color": "currentColor",
+      "source": "Lucide",
+      "source_url": "https://github.com/lucide-icons/lucide/blob/main/icons/credit-card.svg",
+      "license": "ISC",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "source_site": "https://lucide.dev",
+      "tags": [
+        "银行卡",
+        "信用卡",
+        "支付方式",
+        "结算",
+        "credit-card",
+        "payment",
+        "checkout"
+      ],
+      "file": "01-icons/line/icon_credit-card_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "grid_24x24": true,
+        "margin_2px": true,
+        "stroke_1_5px": true,
+        "round_cap_join": true
+      },
+      "notes": "2026-12-30 collect r2：补缺口 P1 支付方式图标 credit-card。描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/credit-card.svg。为满足 24 网格四周 2px 留白，使用居中 0.9 缩放并补偿描边为 1.5px。",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_banknote_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "电商",
+        "支付",
+        "金融"
+      ],
+      "color": "currentColor",
+      "source": "Lucide",
+      "source_url": "https://github.com/lucide-icons/lucide/blob/main/icons/banknote.svg",
+      "license": "ISC",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "source_site": "https://lucide.dev",
+      "tags": [
+        "现金",
+        "货到付款",
+        "纸币",
+        "支付方式",
+        "banknote",
+        "cash",
+        "cod"
+      ],
+      "file": "01-icons/line/icon_banknote_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "grid_24x24": true,
+        "margin_2px": true,
+        "stroke_1_5px": true,
+        "round_cap_join": true
+      },
+      "notes": "2026-12-30 collect r2：补缺口 P1 货到付款/现金支付图标 banknote。描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/banknote.svg。为满足 24 网格四周 2px 留白，使用居中 0.9 缩放并补偿描边为 1.5px。",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_landmark_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "支付",
+        "金融",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "Lucide",
+      "source_url": "https://github.com/lucide-icons/lucide/blob/main/icons/landmark.svg",
+      "license": "ISC",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "source_site": "https://lucide.dev",
+      "tags": [
+        "银行",
+        "对公转账",
+        "金融机构",
+        "支付",
+        "landmark",
+        "bank",
+        "transfer"
+      ],
+      "file": "01-icons/line/icon_landmark_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "grid_24x24": true,
+        "margin_2px": true,
+        "stroke_1_5px": true,
+        "round_cap_join": true
+      },
+      "notes": "2026-12-30 collect r2：补缺口 P1 银行/转账支付图标 landmark。描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/landmark.svg。为满足 24 网格四周 2px 留白，使用居中 0.9 缩放并补偿描边为 1.5px。",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_receipt-text_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "电商",
+        "支付",
+        "表单"
+      ],
+      "color": "currentColor",
+      "source": "Lucide",
+      "source_url": "https://github.com/lucide-icons/lucide/blob/main/icons/receipt-text.svg",
+      "license": "ISC",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "source_site": "https://lucide.dev",
+      "tags": [
+        "费用明细",
+        "账单",
+        "小票",
+        "结算",
+        "receipt-text",
+        "invoice",
+        "breakdown"
+      ],
+      "file": "01-icons/line/icon_receipt-text_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "grid_24x24": true,
+        "margin_2px": true,
+        "stroke_1_5px": true,
+        "round_cap_join": true
+      },
+      "notes": "2026-12-30 collect r2：补缺口 P1 结算费用明细/账单图标 receipt-text。描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/receipt-text.svg。为满足 24 网格四周 2px 留白，使用居中 0.9 缩放并补偿描边为 1.5px。",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "list_saved-addresses_modern_app_360xauto",
+      "type": "list",
+      "style": "modern",
+      "platform": "app",
+      "scene": [
+        "电商",
+        "表单",
+        "通用"
+      ],
+      "color": "design-tokens (CSS variables)",
+      "source": "HyperUI",
+      "source_url": "https://github.com/markmead/hyperui/blob/main/public/examples/application/radio-groups/2.html",
+      "license": "MIT",
+      "license_url": "https://github.com/markmead/hyperui/blob/main/LICENSE",
+      "source_site": "https://www.hyperui.dev",
+      "tags": [
+        "已保存地址",
+        "地址簿",
+        "收货地址列表",
+        "默认地址",
+        "saved addresses",
+        "address list",
+        "app checkout"
+      ],
+      "file": "02-components/data-display/list_saved-addresses_modern_app_360xauto.html",
+      "size": "360xauto",
+      "format": "html",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "states": [
+          "default",
+          "hover",
+          "pressed",
+          "disabled"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ]
+      },
+      "notes": "2026-12-30 collect r2：补缺口 P1 已保存地址选择列表。基于 HyperUI Radio Groups 上游结构适配；支持切换已保存地址、默认与标签标识、编辑/删除及新增地址入口；中文默认文案；引用 00-tokens/tokens.css，纯透明底、无半透明与阴影；支持 default / hover / pressed / disabled 四态及亮暗主题。上游文件：public/examples/application/radio-groups/2.html。"
+    },
+    {
+      "name": "card_checkout-price-breakdown_modern_app_360xauto",
+      "type": "card",
+      "style": "modern",
+      "platform": "app",
+      "scene": [
+        "电商",
+        "支付",
+        "表单"
+      ],
+      "color": "design-tokens (CSS variables)",
+      "source": "HyperUI",
+      "source_url": "https://github.com/markmead/hyperui/blob/main/public/examples/application/details-list/1.html",
+      "license": "MIT",
+      "license_url": "https://github.com/markmead/hyperui/blob/main/LICENSE",
+      "source_site": "https://www.hyperui.dev",
+      "tags": [
+        "费用明细",
+        "结算卡",
+        "实付金额",
+        "优惠抵扣",
+        "price breakdown",
+        "checkout summary",
+        "order total"
+      ],
+      "file": "02-components/card/card_checkout-price-breakdown_modern_app_360xauto.html",
+      "size": "360xauto",
+      "format": "html",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "states": [
+          "default",
+          "hover",
+          "pressed",
+          "disabled"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ]
+      },
+      "notes": "2026-12-30 collect r2：补缺口 P1 结算费用明细卡。基于 HyperUI Details Lists 上游结构适配；逐项展示商品总额、配送费、满减与优惠券抵扣及实付金额；中文默认文案；引用 00-tokens/tokens.css，纯透明底、无半透明与阴影；支持 default / hover / pressed / disabled 四态及亮暗主题。上游文件：public/examples/application/details-list/1.html。"
+    },
+    {
+      "name": "radio_payment-method_modern_app_360xauto",
+      "type": "radio",
+      "style": "modern",
+      "platform": "app",
+      "scene": [
+        "电商",
+        "支付",
+        "表单"
+      ],
+      "color": "design-tokens (CSS variables)",
+      "source": "HyperUI",
+      "source_url": "https://github.com/markmead/hyperui/blob/main/public/examples/application/radio-groups/1.html",
+      "license": "MIT",
+      "license_url": "https://github.com/markmead/hyperui/blob/main/LICENSE",
+      "source_site": "https://www.hyperui.dev",
+      "tags": [
+        "支付方式",
+        "微信支付",
+        "支付宝",
+        "银行卡",
+        "货到付款",
+        "payment method",
+        "radio group"
+      ],
+      "file": "02-components/form/radio_payment-method_modern_app_360xauto.html",
+      "size": "360xauto",
+      "format": "html",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "states": [
+          "default",
+          "hover",
+          "pressed",
+          "disabled"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ]
+      },
+      "notes": "2026-12-30 collect r2：补缺口 P1 支付方式选择。基于 HyperUI Radio Groups 上游结构适配；覆盖微信支付、支付宝、银行卡快捷支付、货到付款四种选项；中文默认文案；引用 00-tokens/tokens.css，纯透明底、无半透明与阴影；支持 default / hover / pressed / disabled 四态及亮暗主题。上游文件：public/examples/application/radio-groups/1.html。"
+    },
+    {
+      "name": "textarea_delivery-note_modern_app_360xauto",
+      "type": "textarea",
+      "style": "modern",
+      "platform": "app",
+      "scene": [
+        "电商",
+        "物流",
+        "表单"
+      ],
+      "color": "design-tokens (CSS variables)",
+      "source": "HyperUI",
+      "source_url": "https://github.com/markmead/hyperui/blob/main/public/examples/application/inputs/2.html",
+      "license": "MIT",
+      "license_url": "https://github.com/markmead/hyperui/blob/main/LICENSE",
+      "source_site": "https://www.hyperui.dev",
+      "tags": [
+        "配送备注",
+        "签收偏好",
+        "快递柜",
+        "门卫代收",
+        "delivery note",
+        "textarea",
+        "app form"
+      ],
+      "file": "02-components/form/textarea_delivery-note_modern_app_360xauto.html",
+      "size": "360xauto",
+      "format": "html",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "states": [
+          "default",
+          "hover",
+          "pressed",
+          "disabled"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ]
+      },
+      "notes": "2026-12-30 collect r2：补缺口 P2 专用配送备注与无法签收偏好。基于 HyperUI Inputs 上游结构适配；结合无法签收快捷标签（放快递柜/门卫代收/放门口拍照/另约时间）与 100 字备注输入域；中文默认文案；引用 00-tokens/tokens.css，纯透明底、无半透明与阴影；支持 default / hover / pressed / disabled 四态及亮暗主题。上游文件：public/examples/application/inputs/2.html。"
+    },
+    {
+      "name": "icon_bike_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "物流",
+        "出行",
+        "电商"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "骑手",
+        "同城配送",
+        "自行车",
+        "快递",
+        "bike",
+        "delivery",
+        "courier",
+        "cycling",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_bike_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r2）；24 网格、内边距 2px；实心车轮镂空轴心与骑手轮廓 fill/stroke=currentColor，纯透明底；补缺口 collect r2 bike fill 配对"
+    },
+    {
+      "name": "icon_package-check_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "物流",
+        "电商",
+        "表单"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "包裹",
+        "签收",
+        "核验",
+        "已送达",
+        "package",
+        "check",
+        "delivered",
+        "parcel",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_package-check_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r2）；24 网格、内边距 2px；实心立体包裹与右下签收对勾 fill=currentColor，纯透明底；补缺口 collect r2 package-check fill 配对"
+    },
+    {
+      "name": "icon_credit-card_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "支付",
+        "电商",
+        "金融"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "银行卡",
+        "信用卡",
+        "支付",
+        "结算",
+        "credit card",
+        "payment",
+        "card",
+        "checkout",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_credit-card_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r2）；24 网格、内边距 2px；实心银行卡与磁条/卡号镂空 fill=currentColor，纯透明底；补缺口 collect r2 credit-card fill 配对"
+    },
+    {
+      "name": "icon_banknote_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "支付",
+        "电商",
+        "金融"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "现金",
+        "纸币",
+        "货到付款",
+        "支付",
+        "banknote",
+        "cash",
+        "money",
+        "payment",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_banknote_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r2）；24 网格、内边距 2px；实心纸币与中心面额圆及两侧圆点镂空 fill=currentColor，纯透明底；补缺口 collect r2 banknote fill 配对"
+    },
+    {
+      "name": "icon_landmark_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "金融",
+        "支付",
+        "电商"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "银行",
+        "转账",
+        "金融机构",
+        "地标",
+        "landmark",
+        "bank",
+        "transfer",
+        "finance",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_landmark_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r2）；24 网格、内边距 2px；实心三角屋檐、四柱与底座 fill=currentColor，纯透明底；补缺口 collect r2 landmark fill 配对"
+    },
+    {
+      "name": "icon_receipt-text_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "支付",
+        "电商",
+        "金融"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "账单",
+        "费用明细",
+        "小票",
+        "发票",
+        "receipt",
+        "bill",
+        "invoice",
+        "detail",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_receipt-text_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r2）；24 网格、内边距 2px；实心锯齿小票与三行明细镂空 fill=currentColor，纯透明底；补缺口 collect r2 receipt-text fill 配对"
+    },
+    {
+      "name": "icon_locker_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "物流",
+        "电商",
+        "生活"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "快递柜",
+        "自提柜",
+        "代收",
+        "储物柜",
+        "locker",
+        "parcel locker",
+        "pickup",
+        "delivery"
+      ],
+      "file": "01-icons/line/icon_locker_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r2）；24 网格、内边距 2px；线性描边 1.5px（icon-default 令牌），round 端点/拐角；补缺口同城配送快递柜图标",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_locker_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "物流",
+        "电商",
+        "生活"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "快递柜",
+        "自提柜",
+        "代收",
+        "储物柜",
+        "locker",
+        "parcel locker",
+        "pickup",
+        "delivery",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_locker_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r2）；24 网格、内边距 2px；四格实心快递柜门与操作屏/拉手镂空 fill=currentColor，纯透明底；补缺口同城配送快递柜 fill 配对"
+    },
+    {
+      "name": "icon_store_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "电商",
+        "物流",
+        "生活"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "门店",
+        "自提",
+        "商铺",
+        "零售",
+        "store",
+        "shop",
+        "pickup",
+        "retail"
+      ],
+      "file": "01-icons/line/icon_store_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r2）；24 网格、内边距 2px；线性描边 1.5px（icon-default 令牌），round 端点/拐角；补缺口门店自提图标",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_store_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "电商",
+        "物流",
+        "生活"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "门店",
+        "自提",
+        "商铺",
+        "零售",
+        "store",
+        "shop",
+        "pickup",
+        "retail",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_store_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r2）；24 网格、内边距 2px；实心波浪雨棚与门洞镂空商铺主体 fill=currentColor，纯透明底；补缺口门店自提 fill 配对"
+    },
+    {
+      "name": "icon_shield-alert_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "安全",
+        "支付",
+        "系统"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "风控",
+        "安全警告",
+        "风险提示",
+        "盾牌",
+        "shield",
+        "alert",
+        "risk",
+        "security"
+      ],
+      "file": "01-icons/line/icon_shield-alert_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r2）；24 网格、内边距 2px；线性描边 1.5px（icon-default 令牌），round 端点/拐角；补缺口结算风控提示图标",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_shield-alert_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "安全",
+        "支付",
+        "系统"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "风控",
+        "安全警告",
+        "风险提示",
+        "盾牌",
+        "shield",
+        "alert",
+        "risk",
+        "security",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_shield-alert_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r2）；24 网格、内边距 2px；实心盾牌与感叹号镂空 fill=currentColor，纯透明底；补缺口结算风控提示 fill 配对 2026-12-30 r3 质检：盾牌底部原为 22.29px，已微调缩放并居中，恢复四周 2px 留白。"
+    },
+    {
+      "name": "icon_percent_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "电商",
+        "营销",
+        "金融"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "折扣",
+        "百分比",
+        "优惠",
+        "满减",
+        "percent",
+        "discount",
+        "sale",
+        "rate"
+      ],
+      "file": "01-icons/line/icon_percent_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r2）；24 网格、内边距 2px；线性描边 1.5px（icon-default 令牌），round 端点/拐角；补缺口电商结算折扣图标",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_percent_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "电商",
+        "营销",
+        "金融"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "折扣",
+        "百分比",
+        "优惠",
+        "满减",
+        "percent",
+        "discount",
+        "sale",
+        "rate",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_percent_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r2）；24 网格、内边距 2px；实心百分比圆点与粗斜杠 fill=currentColor，纯透明底；补缺口电商结算折扣 fill 配对"
+    },
+    {
+      "name": "icon_coins_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "电商",
+        "金融",
+        "营销"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "积分",
+        "金币",
+        "抵扣",
+        "余额",
+        "coins",
+        "points",
+        "credits",
+        "money"
+      ],
+      "file": "01-icons/line/icon_coins_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r2）；24 网格、内边距 2px；线性描边 1.5px（icon-default 令牌），round 端点/拐角；补缺口电商结算积分/金币图标",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_coins_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "电商",
+        "金融",
+        "营销"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "积分",
+        "金币",
+        "抵扣",
+        "余额",
+        "coins",
+        "points",
+        "credits",
+        "money",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_coins_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r2）；24 网格、内边距 2px；双叠实心金币与币面竖纹镂空 fill=currentColor，纯透明底；补缺口电商结算积分/金币 fill 配对"
+    },
+    {
+      "name": "icon_tag_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "电商",
+        "营销",
+        "内容"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "标签",
+        "优惠标签",
+        "价格牌",
+        "分类",
+        "tag",
+        "label",
+        "price",
+        "coupon"
+      ],
+      "file": "01-icons/line/icon_tag_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r2）；24 网格、内边距 2px；线性描边 1.5px（icon-default 令牌），round 端点/拐角；补缺口电商优惠标签图标",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_tag_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "电商",
+        "营销",
+        "内容"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "标签",
+        "优惠标签",
+        "价格牌",
+        "分类",
+        "tag",
+        "label",
+        "price",
+        "coupon",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_tag_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r2）；24 网格、内边距 2px；实心吊牌与圆孔镂空 fill=currentColor，纯透明底；补缺口电商优惠标签 fill 配对"
+    },
+    {
+      "name": "icon_scan-line_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "支付",
+        "电商",
+        "物流"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "扫码",
+        "扫码支付",
+        "扫描",
+        "核销",
+        "scan",
+        "scan line",
+        "qr",
+        "payment"
+      ],
+      "file": "01-icons/line/icon_scan-line_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r2）；24 网格、内边距 2px；线性描边 1.5px（icon-default 令牌），round 端点/拐角；补缺口扫码支付/核销图标",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_scan-line_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "支付",
+        "电商",
+        "物流"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "扫码",
+        "扫码支付",
+        "扫描",
+        "核销",
+        "scan",
+        "scan line",
+        "qr",
+        "payment",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_scan-line_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r2）；24 网格、内边距 2px；加粗实心四角取景框与水平激光扫描条 fill=currentColor，纯透明底；补缺口扫码支付/核销 fill 配对"
+    },
+    {
+      "name": "list_checkout-items_modern_app_360xauto",
+      "type": "list",
+      "style": "modern",
+      "platform": "app",
+      "scene": [
+        "电商",
+        "移动端"
+      ],
+      "color": "design-tokens (var(--ui-*))",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "tags": [
+        "结算商品清单",
+        "商品规格",
+        "数量调整",
+        "商品小计",
+        "checkout",
+        "order items"
+      ],
+      "file": "02-components/data-display/list_checkout-items_modern_app_360xauto.html",
+      "size": "360xauto",
+      "format": "html",
+      "collected_at": "2026-12-30",
+      "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+      "preview": "_previews/list_checkout-items_modern_app_360xauto.png",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "states": [
+          "default",
+          "hover",
+          "pressed",
+          "disabled"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ]
+      },
+      "notes": "自创（2026-12-30 轮转 components r2）；补缺口 P1 App 商品清单组件：展示店铺、商品图占位、规格、单价、数量增减、售后说明与商品小计，配合结算费用明细卡使用；四态与亮暗双版完整，纯透明底，仅用 --ui-* 变量。"
+    },
+    {
+      "name": "modal_coupon-selector_modern_app_360xauto",
+      "type": "modal",
+      "style": "modern",
+      "platform": "app",
+      "scene": [
+        "电商",
+        "营销",
+        "移动端"
+      ],
+      "color": "design-tokens (var(--ui-*))",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "tags": [
+        "选择优惠券",
+        "多优惠券",
+        "不可用优惠券",
+        "结算",
+        "coupon",
+        "selector"
+      ],
+      "file": "02-components/feedback/modal_coupon-selector_modern_app_360xauto.html",
+      "size": "360xauto",
+      "format": "html",
+      "collected_at": "2026-12-30",
+      "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+      "preview": "_previews/modal_coupon-selector_modern_app_360xauto.png",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "states": [
+          "default",
+          "hover",
+          "pressed",
+          "disabled"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ]
+      },
+      "notes": "自创（2026-12-30 轮转 components r2）；补缺口 P2 多优惠券选择与不可用状态：结算弹层支持单选多张优惠券、不使用优惠券及不可用原因说明，实时计算优惠后金额；四态与亮暗双版完整，纯透明底，仅用 --ui-* 变量。"
+    },
+    {
+      "name": "input_address-field-error_modern_app_360xauto",
+      "type": "input",
+      "style": "modern",
+      "platform": "app",
+      "scene": [
+        "电商",
+        "表单",
+        "移动端"
+      ],
+      "color": "design-tokens (var(--ui-*))",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "tags": [
+        "地址表单",
+        "字段错误",
+        "收件人",
+        "手机号",
+        "详细地址",
+        "validation",
+        "address"
+      ],
+      "file": "02-components/form/input_address-field-error_modern_app_360xauto.html",
+      "size": "360xauto",
+      "format": "html",
+      "collected_at": "2026-12-30",
+      "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+      "preview": "_previews/input_address-field-error_modern_app_360xauto.png",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "states": [
+          "default",
+          "hover",
+          "pressed",
+          "disabled"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ]
+      },
+      "notes": "自创（2026-12-30 轮转 components r2）；补缺口 P2 地址表单字段级错误提示：收件人、手机号和详细地址下方展示关联的错误或成功文案，失焦及保存时实时校验；四态与亮暗双版完整，纯透明底，仅用 --ui-* 变量。"
+    },
+    {
+      "name": "nav_bulk-action-bar_modern_web_360xauto",
+      "type": "nav",
+      "style": "modern",
+      "platform": "web",
+      "scene": [
+        "后台管理",
+        "电商"
+      ],
+      "color": "design-tokens (var(--ui-*))",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "tags": [
+        "批量操作",
+        "浮动操作条",
+        "批量导出",
+        "批量删除",
+        "bulk actions",
+        "admin"
+      ],
+      "file": "02-components/navigation/nav_bulk-action-bar_modern_web_360xauto.html",
+      "size": "360xauto",
+      "format": "html",
+      "collected_at": "2026-12-30",
+      "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+      "preview": "_previews/nav_bulk-action-bar_modern_web_360xauto.png",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "states": [
+          "default",
+          "hover",
+          "pressed",
+          "disabled"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ]
+      },
+      "notes": "自创（2026-12-30 轮转 components r2）；补缺口 P2 Web 后台独立浮动批量操作条：显示已选数量，支持全选、导出、分配、取消选择及删除前确认，可与任意多选表格独立搭配；四态与亮暗双版完整，纯透明底，仅用 --ui-* 变量。"
+    },
+    {
+      "name": "tooltip_notification-popover_modern_web_360xauto",
+      "type": "tooltip",
+      "style": "modern",
+      "platform": "web",
+      "scene": [
+        "后台管理",
+        "导航"
+      ],
+      "color": "design-tokens (var(--ui-*))",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "tags": [
+        "通知中心",
+        "顶部通知",
+        "弹出浮层",
+        "未读消息",
+        "notification",
+        "popover",
+        "admin"
+      ],
+      "file": "02-components/feedback/tooltip_notification-popover_modern_web_360xauto.html",
+      "size": "360xauto",
+      "format": "html",
+      "collected_at": "2026-12-30",
+      "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+      "preview": "_previews/tooltip_notification-popover_modern_web_360xauto.png",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "states": [
+          "default",
+          "hover",
+          "pressed",
+          "disabled"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ]
+      },
+      "notes": "自创（2026-12-30 轮转 components r2）；补缺口 P2 Web 后台顶部通知中心 Popover：由顶部铃铛展开，支持全部与未读筛选、单条及全部标记已读，点击外部或按 Esc 关闭；四态与亮暗双版完整，纯透明底，仅用 --ui-* 变量。"
+    },
+    {
+      "name": "illustration_hero-daily-health_line_app_390x300",
+      "type": "illustration",
+      "style": "line",
+      "platform": "app",
+      "scene": [
+        "生活",
+        "健康",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "tags": [
+        "主视觉",
+        "每日健康",
+        "运动目标",
+        "喝水打卡",
+        "心率监测",
+        "睡眠",
+        "App首页",
+        "hero",
+        "daily health",
+        "wellness",
+        "fitness",
+        "activity rings",
+        "mobile app"
+      ],
+      "file": "03-illustrations/hero/illustration_hero-daily-health_line_app_390x300.svg",
+      "size": "390x300",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "stroke_width": 2,
+      "png": [
+        "03-illustrations/hero/png/illustration_hero-daily-health_line_app_390x300.png",
+        "03-illustrations/hero/png/illustration_hero-daily-health_line_app_390x300@2x.png",
+        "03-illustrations/hero/png/illustration_hero-daily-health_line_app_390x300@3x.png"
+      ],
+      "preview": "_previews/illustration_hero-daily-health_line_app_390x300.png",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "png_alpha_binary": true
+      },
+      "notes": "自创（2026-12-30 轮转 illustrations r3）手写 SVG；补缺口 P1 每日健康主题插画；描边 2px（icon-strong 令牌）currentColor，round 端点/拐角，圆角 8/12/16 取自 radius 令牌；无底板、无半透明、无颜色字面量，亮暗主题靠父元素 color 切换。PNG 1x/2x/3x 透明底，currentColor 烘焙为 #314158（neutral-700），抗锯齿边缘按 50% 阈值二值化，Alpha 只有 0 或 255。"
+    },
+    {
+      "name": "illustration_coupon-promo_line_app_360x270",
+      "type": "illustration",
+      "style": "line",
+      "platform": "app",
+      "scene": [
+        "电商",
+        "营销",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "tags": [
+        "主视觉",
+        "优惠券",
+        "优惠活动",
+        "促销",
+        "满减",
+        "礼盒",
+        "领券中心",
+        "coupon",
+        "promo",
+        "discount",
+        "voucher",
+        "gift box",
+        "mobile app"
+      ],
+      "file": "03-illustrations/hero/illustration_coupon-promo_line_app_360x270.svg",
+      "size": "360x270",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "stroke_width": 2,
+      "png": [
+        "03-illustrations/hero/png/illustration_coupon-promo_line_app_360x270.png",
+        "03-illustrations/hero/png/illustration_coupon-promo_line_app_360x270@2x.png",
+        "03-illustrations/hero/png/illustration_coupon-promo_line_app_360x270@3x.png"
+      ],
+      "preview": "_previews/illustration_coupon-promo_line_app_360x270.png",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "png_alpha_binary": true
+      },
+      "notes": "自创（2026-12-30 轮转 illustrations r3）手写 SVG；补缺口 P2 优惠券活动主题插画；描边 2px（icon-strong 令牌）currentColor，round 端点/拐角，圆角 8/12/16 取自 radius 令牌；无底板、无半透明、无颜色字面量，亮暗主题靠父元素 color 切换。PNG 1x/2x/3x 透明底，currentColor 烘焙为 #314158（neutral-700），抗锯齿边缘按 50% 阈值二值化，Alpha 只有 0 或 255。"
+    },
+    {
+      "name": "illustration_card-destination-thumb_line_app_320x240",
+      "type": "illustration",
+      "style": "line",
+      "platform": "app",
+      "scene": [
+        "出行",
+        "电商",
+        "内容",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "tags": [
+        "横向卡片",
+        "4:3占位插画",
+        "目的地推荐",
+        "商品占位",
+        "出行",
+        "行李箱",
+        "App首页",
+        "thumbnail",
+        "destination",
+        "placeholder",
+        "horizontal card",
+        "4:3",
+        "mobile app"
+      ],
+      "file": "03-illustrations/hero/illustration_card-destination-thumb_line_app_320x240.svg",
+      "size": "320x240",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "stroke_width": 2,
+      "png": [
+        "03-illustrations/hero/png/illustration_card-destination-thumb_line_app_320x240.png",
+        "03-illustrations/hero/png/illustration_card-destination-thumb_line_app_320x240@2x.png",
+        "03-illustrations/hero/png/illustration_card-destination-thumb_line_app_320x240@3x.png"
+      ],
+      "preview": "_previews/illustration_card-destination-thumb_line_app_320x240.png",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "png_alpha_binary": true
+      },
+      "notes": "自创（2026-12-30 轮转 illustrations r3）手写 SVG；补缺口 P2 横向小卡片 4:3 目的地/商品占位插画；描边 2px（icon-strong 令牌）currentColor，round 端点/拐角，圆角 8/12/16 取自 radius 令牌；无底板、无半透明、无颜色字面量，亮暗主题靠父元素 color 切换。PNG 1x/2x/3x 透明底，currentColor 烘焙为 #314158（neutral-700），抗锯齿边缘按 50% 阈值二值化，Alpha 只有 0 或 255。"
+    },
+    {
+      "name": "icon_smartphone_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "落地页",
+        "通用",
+        "App"
+      ],
+      "color": "currentColor",
+      "source": "Lucide",
+      "source_url": "https://github.com/lucide-icons/lucide/blob/main/icons/smartphone.svg",
+      "license": "ISC",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "source_site": "https://lucide.dev",
+      "tags": [
+        "手机",
+        "移动端",
+        "App下载",
+        "设备",
+        "smartphone",
+        "mobile",
+        "device"
+      ],
+      "file": "01-icons/line/icon_smartphone_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "grid_24x24": true,
+        "margin_2px": true,
+        "stroke_1_5px": true,
+        "round_cap_join": true
+      },
+      "notes": "2026-12-30 collect r3：补缺口 P1 Web 落地页 App 下载入口与跨端展示图标 smartphone。描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/smartphone.svg。",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_laptop_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "落地页",
+        "通用",
+        "后台"
+      ],
+      "color": "currentColor",
+      "source": "Lucide",
+      "source_url": "https://github.com/lucide-icons/lucide/blob/main/icons/laptop.svg",
+      "license": "ISC",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "source_site": "https://lucide.dev",
+      "tags": [
+        "电脑",
+        "桌面端",
+        "Web端",
+        "跨端",
+        "laptop",
+        "desktop",
+        "computer"
+      ],
+      "file": "01-icons/line/icon_laptop_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "grid_24x24": true,
+        "margin_2px": true,
+        "stroke_1_5px": true,
+        "round_cap_join": true
+      },
+      "notes": "2026-12-30 collect r3：补缺口 P1 Web 桌面端跨端展示图标 laptop。描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/laptop.svg。",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_rocket_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "落地页",
+        "营销",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "Lucide",
+      "source_url": "https://github.com/lucide-icons/lucide/blob/main/icons/rocket.svg",
+      "license": "ISC",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "source_site": "https://lucide.dev",
+      "tags": [
+        "发布",
+        "上线",
+        "快速开始",
+        "增长",
+        "rocket",
+        "launch",
+        "startup"
+      ],
+      "file": "01-icons/line/icon_rocket_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "grid_24x24": true,
+        "margin_2px": true,
+        "stroke_1_5px": true,
+        "round_cap_join": true
+      },
+      "notes": "2026-12-30 collect r3：补缺口 P1 Web 落地页主视觉与启动 CTA 图标 rocket。描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/rocket.svg。",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_sparkles_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "落地页",
+        "营销",
+        "电商"
+      ],
+      "color": "currentColor",
+      "source": "Lucide",
+      "source_url": "https://github.com/lucide-icons/lucide/blob/main/icons/sparkles.svg",
+      "license": "ISC",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "source_site": "https://lucide.dev",
+      "tags": [
+        "亮点",
+        "智能",
+        "新品",
+        "特惠",
+        "sparkles",
+        "featured",
+        "ai"
+      ],
+      "file": "01-icons/line/icon_sparkles_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "grid_24x24": true,
+        "margin_2px": true,
+        "stroke_1_5px": true,
+        "round_cap_join": true
+      },
+      "notes": "2026-12-30 collect r3：补缺口 P1 Web 落地页促销与特性亮点图标 sparkles。描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/sparkles.svg。",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_zap_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "落地页",
+        "电商",
+        "物流"
+      ],
+      "color": "currentColor",
+      "source": "Lucide",
+      "source_url": "https://github.com/lucide-icons/lucide/blob/main/icons/zap.svg",
+      "license": "ISC",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "source_site": "https://lucide.dev",
+      "tags": [
+        "极速",
+        "闪送",
+        "高效",
+        "性能",
+        "zap",
+        "fast",
+        "lightning"
+      ],
+      "file": "01-icons/line/icon_zap_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "grid_24x24": true,
+        "margin_2px": true,
+        "stroke_1_5px": true,
+        "round_cap_join": true
+      },
+      "notes": "2026-12-30 collect r3：补缺口 P1 Web 落地页极速体验与同城闪送图标 zap。描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/zap.svg。",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_globe_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "落地页",
+        "通用",
+        "后台"
+      ],
+      "color": "currentColor",
+      "source": "Lucide",
+      "source_url": "https://github.com/lucide-icons/lucide/blob/main/icons/globe.svg",
+      "license": "ISC",
+      "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "source_site": "https://lucide.dev",
+      "tags": [
+        "全球",
+        "多语言",
+        "官网",
+        "地区",
+        "globe",
+        "web",
+        "world"
+      ],
+      "file": "01-icons/line/icon_globe_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "grid_24x24": true,
+        "margin_2px": true,
+        "stroke_1_5px": true,
+        "round_cap_join": true
+      },
+      "notes": "2026-12-30 collect r3：补缺口 P1 Web 落地页多语言与全球服务图标 globe。描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/globe.svg。",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "card_app-download-cta_modern_web_auto",
+      "type": "card",
+      "style": "modern",
+      "platform": "web",
+      "scene": [
+        "落地页",
+        "营销",
+        "电商"
+      ],
+      "color": "design-tokens (CSS variables)",
+      "source": "HyperUI",
+      "source_url": "https://github.com/markmead/hyperui/blob/main/public/examples/marketing/ctas/1.html",
+      "license": "MIT",
+      "license_url": "https://github.com/markmead/hyperui/blob/main/LICENSE",
+      "source_site": "https://www.hyperui.dev",
+      "tags": [
+        "应用下载",
+        "促销CTA",
+        "二维码",
+        "落地页",
+        "app download",
+        "cta",
+        "qr code",
+        "landing page"
+      ],
+      "file": "02-components/card/card_app-download-cta_modern_web_auto.html",
+      "size": "auto",
+      "format": "html",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "states": [
+          "default",
+          "hover",
+          "pressed",
+          "disabled"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ]
+      },
+      "notes": "2026-12-30 collect r3：补缺口 P1 Web 落地页下载与促销 CTA。基于 HyperUI Marketing CTAs 上游结构适配；组合限时优惠标签、App Store/Android 入口与扫码下载区；中文默认文案；引用 00-tokens/tokens.css，纯透明底、无半透明与阴影；支持 default / hover / pressed / disabled 四态及亮暗主题。上游文件：public/examples/marketing/ctas/1.html。"
+    },
+    {
+      "name": "input_newsletter-demo_modern_web_auto",
+      "type": "input",
+      "style": "modern",
+      "platform": "web",
+      "scene": [
+        "落地页",
+        "营销",
+        "表单"
+      ],
+      "color": "design-tokens (CSS variables)",
+      "source": "HyperUI",
+      "source_url": "https://github.com/markmead/hyperui/blob/main/public/examples/marketing/ctas/2.html",
+      "license": "MIT",
+      "license_url": "https://github.com/markmead/hyperui/blob/main/LICENSE",
+      "source_site": "https://www.hyperui.dev",
+      "tags": [
+        "邮箱订阅",
+        "预约演示",
+        "获客表单",
+        "落地页",
+        "newsletter",
+        "book demo",
+        "lead form"
+      ],
+      "file": "02-components/input/input_newsletter-demo_modern_web_auto.html",
+      "size": "auto",
+      "format": "html",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "states": [
+          "default",
+          "hover",
+          "pressed",
+          "disabled"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ]
+      },
+      "notes": "2026-12-30 collect r3：补缺口 P1 Web 邮箱订阅 / 预约演示表单。基于 HyperUI Marketing CTAs 上游结构适配；支持预约演示与订阅周报切换、邮箱输入与提交按钮；中文默认文案；引用 00-tokens/tokens.css，纯透明底、无半透明与阴影；支持 default / hover / pressed / disabled 四态及亮暗主题。上游文件：public/examples/marketing/ctas/2.html。"
+    },
+    {
+      "name": "table_feature-comparison_modern_web_auto",
+      "type": "table",
+      "style": "modern",
+      "platform": "web",
+      "scene": [
+        "落地页",
+        "营销",
+        "SaaS"
+      ],
+      "color": "design-tokens (CSS variables)",
+      "source": "HyperUI",
+      "source_url": "https://github.com/markmead/hyperui/blob/main/public/examples/application/tables/1.html",
+      "license": "MIT",
+      "license_url": "https://github.com/markmead/hyperui/blob/main/LICENSE",
+      "source_site": "https://www.hyperui.dev",
+      "tags": [
+        "功能对比表",
+        "价格对比",
+        "版本矩阵",
+        "落地页",
+        "feature comparison",
+        "pricing table",
+        "matrix"
+      ],
+      "file": "02-components/table/table_feature-comparison_modern_web_auto.html",
+      "size": "auto",
+      "format": "html",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "states": [
+          "default",
+          "hover",
+          "pressed",
+          "disabled"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ]
+      },
+      "notes": "2026-12-30 collect r3：补缺口 P2 适合 Web 落地页的宽屏功能对比表。基于 HyperUI Application Tables 上游结构适配；对比基础版、专业版（高亮推荐列）与企业版核心能力；中文默认文案；引用 00-tokens/tokens.css，纯透明底、无半透明与阴影；支持 default / hover / pressed / disabled 四态及亮暗主题。上游文件：public/examples/application/tables/1.html。"
+    },
+    {
+      "name": "card_checkout-two-column_modern_web_auto",
+      "type": "card",
+      "style": "modern",
+      "platform": "web",
+      "scene": [
+        "电商",
+        "支付",
+        "落地页"
+      ],
+      "color": "design-tokens (CSS variables)",
+      "source": "HyperUI",
+      "source_url": "https://github.com/markmead/hyperui/blob/main/public/examples/marketing/carts/1.html",
+      "license": "MIT",
+      "license_url": "https://github.com/markmead/hyperui/blob/main/LICENSE",
+      "source_site": "https://www.hyperui.dev",
+      "tags": [
+        "双栏结算",
+        "桌面结算",
+        "订单摘要",
+        "购物车",
+        "two-column checkout",
+        "desktop checkout",
+        "order summary"
+      ],
+      "file": "02-components/card/card_checkout-two-column_modern_web_auto.html",
+      "size": "auto",
+      "format": "html",
+      "collected_at": "2026-12-30",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "states": [
+          "default",
+          "hover",
+          "pressed",
+          "disabled"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ]
+      },
+      "notes": "2026-12-30 collect r3：补缺口 P1 Web 桌面宽屏双栏结算组件。基于 HyperUI Marketing Carts 上游结构适配；左栏展示收货地址与商品清单、右栏展示费用摘要与提交支付；中文默认文案；引用 00-tokens/tokens.css，纯透明底、无半透明与阴影；支持 default / hover / pressed / disabled 四态及亮暗主题。上游文件：public/examples/marketing/carts/1.html。"
+    },
+    {
+      "name": "icon_smartphone_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "落地页",
+        "营销",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "智能手机",
+        "手机",
+        "移动端",
+        "跨端",
+        "落地页",
+        "SaaS",
+        "smartphone",
+        "mobile",
+        "phone",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_smartphone_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r3）；24 网格、内边距 2px；实心造型 fill=currentColor，纯透明底；补缺口 collect r3 smartphone fill 配对"
+    },
+    {
+      "name": "icon_laptop_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "落地页",
+        "营销",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "笔记本电脑",
+        "电脑",
+        "桌面端",
+        "跨端",
+        "落地页",
+        "SaaS",
+        "laptop",
+        "computer",
+        "desktop",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_laptop_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r3）；24 网格、内边距 2px；实心造型 fill=currentColor，纯透明底；补缺口 collect r3 laptop fill 配对"
+    },
+    {
+      "name": "icon_rocket_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "落地页",
+        "营销",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "发布",
+        "上线",
+        "快速开始",
+        "增长",
+        "落地页",
+        "SaaS",
+        "rocket",
+        "launch",
+        "startup",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_rocket_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r3）；24 网格、内边距 2px；实心造型 fill=currentColor，纯透明底；补缺口 collect r3 rocket fill 配对"
+    },
+    {
+      "name": "icon_sparkles_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "落地页",
+        "营销",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "亮点",
+        "新功能",
+        "智能",
+        "特色",
+        "落地页",
+        "SaaS",
+        "sparkles",
+        "features",
+        "new",
+        "magic",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_sparkles_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r3）；24 网格、内边距 2px；实心造型 fill=currentColor，纯透明底；补缺口 collect r3 sparkles fill 配对"
+    },
+    {
+      "name": "icon_zap_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "落地页",
+        "营销",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "闪电",
+        "极速",
+        "高性能",
+        "效率",
+        "落地页",
+        "SaaS",
+        "zap",
+        "lightning",
+        "fast",
+        "performance",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_zap_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r3）；24 网格、内边距 2px；实心造型 fill=currentColor，纯透明底；补缺口 collect r3 zap fill 配对"
+    },
+    {
+      "name": "icon_globe_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "落地页",
+        "营销",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "全球",
+        "国际化",
+        "多语言",
+        "互联网",
+        "落地页",
+        "SaaS",
+        "globe",
+        "world",
+        "international",
+        "global",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_globe_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r3）；24 网格、内边距 2px；实心造型 fill=currentColor，纯透明底；补缺口 collect r3 globe fill 配对"
+    },
+    {
+      "name": "icon_code_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "落地页",
+        "营销",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "代码",
+        "开发",
+        "API",
+        "集成",
+        "落地页",
+        "SaaS",
+        "code",
+        "development",
+        "api",
+        "integration"
+      ],
+      "file": "01-icons/line/icon_code_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r3）；24 网格、内边距 2px；线性描边 1.5px（icon-default 令牌），round 端点/拐角；补充 Web 落地页与 SaaS 常用图标 code",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_code_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "落地页",
+        "营销",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "代码",
+        "开发",
+        "API",
+        "集成",
+        "落地页",
+        "SaaS",
+        "code",
+        "development",
+        "api",
+        "integration",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_code_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r3）；24 网格、内边距 2px；实心造型 fill=currentColor，纯透明底；补充 Web 落地页与 SaaS 常用图标 code"
+    },
+    {
+      "name": "icon_terminal_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "落地页",
+        "营销",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "终端",
+        "命令行",
+        "开发工具",
+        "控制台",
+        "落地页",
+        "SaaS",
+        "terminal",
+        "console",
+        "command-line",
+        "developer"
+      ],
+      "file": "01-icons/line/icon_terminal_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r3）；24 网格、内边距 2px；线性描边 1.5px（icon-default 令牌），round 端点/拐角；补充 Web 落地页与 SaaS 常用图标 terminal",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_terminal_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "落地页",
+        "营销",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "终端",
+        "命令行",
+        "开发工具",
+        "控制台",
+        "落地页",
+        "SaaS",
+        "terminal",
+        "console",
+        "command-line",
+        "developer",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_terminal_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r3）；24 网格、内边距 2px；实心造型 fill=currentColor，纯透明底；补充 Web 落地页与 SaaS 常用图标 terminal"
+    },
+    {
+      "name": "icon_cpu_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "落地页",
+        "营销",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "芯片",
+        "处理器",
+        "算力",
+        "性能",
+        "落地页",
+        "SaaS",
+        "cpu",
+        "processor",
+        "chip",
+        "computing"
+      ],
+      "file": "01-icons/line/icon_cpu_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r3）；24 网格、内边距 2px；线性描边 1.5px（icon-default 令牌），round 端点/拐角；补充 Web 落地页与 SaaS 常用图标 cpu",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_cpu_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "落地页",
+        "营销",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "芯片",
+        "处理器",
+        "算力",
+        "性能",
+        "落地页",
+        "SaaS",
+        "cpu",
+        "processor",
+        "chip",
+        "computing",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_cpu_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r3）；24 网格、内边距 2px；实心造型 fill=currentColor，纯透明底；补充 Web 落地页与 SaaS 常用图标 cpu"
+    },
+    {
+      "name": "icon_layers_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "落地页",
+        "营销",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "图层",
+        "架构",
+        "模块化",
+        "技术栈",
+        "落地页",
+        "SaaS",
+        "layers",
+        "stack",
+        "architecture",
+        "modules"
+      ],
+      "file": "01-icons/line/icon_layers_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r3）；24 网格、内边距 2px；线性描边 1.5px（icon-default 令牌），round 端点/拐角；补充 Web 落地页与 SaaS 常用图标 layers",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_layers_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "落地页",
+        "营销",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "图层",
+        "架构",
+        "模块化",
+        "技术栈",
+        "落地页",
+        "SaaS",
+        "layers",
+        "stack",
+        "architecture",
+        "modules",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_layers_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r3）；24 网格、内边距 2px；实心造型 fill=currentColor，纯透明底；补充 Web 落地页与 SaaS 常用图标 layers"
+    },
+    {
+      "name": "icon_cloud_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "落地页",
+        "营销",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "云服务",
+        "云存储",
+        "同步",
+        "托管",
+        "落地页",
+        "SaaS",
+        "cloud",
+        "storage",
+        "sync",
+        "hosting"
+      ],
+      "file": "01-icons/line/icon_cloud_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r3）；24 网格、内边距 2px；线性描边 1.5px（icon-default 令牌），round 端点/拐角；补充 Web 落地页与 SaaS 常用图标 cloud",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_cloud_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "落地页",
+        "营销",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "云服务",
+        "云存储",
+        "同步",
+        "托管",
+        "落地页",
+        "SaaS",
+        "cloud",
+        "storage",
+        "sync",
+        "hosting",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_cloud_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r3）；24 网格、内边距 2px；实心造型 fill=currentColor，纯透明底；补充 Web 落地页与 SaaS 常用图标 cloud"
+    },
+    {
+      "name": "icon_bar-chart-2_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "落地页",
+        "营销",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "柱状图",
+        "数据统计",
+        "增长",
+        "分析",
+        "落地页",
+        "SaaS",
+        "bar-chart",
+        "analytics",
+        "statistics",
+        "growth"
+      ],
+      "file": "01-icons/line/icon_bar-chart-2_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r3）；24 网格、内边距 2px；线性描边 1.5px（icon-default 令牌），round 端点/拐角；补充 Web 落地页与 SaaS 常用图标 bar-chart-2",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_bar-chart-2_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "落地页",
+        "营销",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "柱状图",
+        "数据统计",
+        "增长",
+        "分析",
+        "落地页",
+        "SaaS",
+        "bar-chart",
+        "analytics",
+        "statistics",
+        "growth",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_bar-chart-2_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r3）；24 网格、内边距 2px；实心造型 fill=currentColor，纯透明底；补充 Web 落地页与 SaaS 常用图标 bar-chart-2"
+    },
+    {
+      "name": "icon_pie-chart_line_both_24",
+      "type": "icon",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "落地页",
+        "营销",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "饼图",
+        "占比",
+        "数据分布",
+        "报表",
+        "落地页",
+        "SaaS",
+        "pie-chart",
+        "distribution",
+        "share",
+        "report"
+      ],
+      "file": "01-icons/line/icon_pie-chart_line_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r3）；24 网格、内边距 2px；线性描边 1.5px（icon-default 令牌），round 端点/拐角；补充 Web 落地页与 SaaS 常用图标 pie-chart",
+      "stroke_width": 1.5
+    },
+    {
+      "name": "icon_pie-chart_fill_both_24",
+      "type": "icon",
+      "style": "fill",
+      "platform": "both",
+      "scene": [
+        "落地页",
+        "营销",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "tags": [
+        "饼图",
+        "占比",
+        "数据分布",
+        "报表",
+        "落地页",
+        "SaaS",
+        "pie-chart",
+        "distribution",
+        "share",
+        "report",
+        "solid"
+      ],
+      "file": "01-icons/fill/icon_pie-chart_fill_both_24.svg",
+      "size": "24",
+      "format": "svg",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "collected_at": "2026-12-30",
+      "grid": "24x24",
+      "padding": "2px",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparent": true,
+        "tokens_only": true
+      },
+      "notes": "自创（2026-12-30 轮转 icons r3）；24 网格、内边距 2px；实心造型 fill=currentColor，纯透明底；补充 Web 落地页与 SaaS 常用图标 pie-chart"
+    },
+    {
+      "name": "nav_bulk-action-toolbar_modern_web_auto",
+      "type": "nav",
+      "style": "modern",
+      "platform": "web",
+      "scene": [
+        "后台管理",
+        "电商",
+        "SaaS"
+      ],
+      "color": "design-tokens (var(--ui-*))",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "tags": [
+        "全宽批量操作",
+        "表格工具栏",
+        "批量导出",
+        "批量删除",
+        "bulk toolbar",
+        "web",
+        "admin"
+      ],
+      "file": "02-components/navigation/nav_bulk-action-toolbar_modern_web_auto.html",
+      "size": "auto",
+      "format": "html",
+      "collected_at": "2026-12-30",
+      "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+      "preview": "_previews/nav_bulk-action-toolbar_modern_web_auto.png",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "states": [
+          "default",
+          "hover",
+          "pressed",
+          "disabled"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ]
+      },
+      "notes": "自创（2026-12-30 轮转 components r3）；补缺口 P2 Web 全宽批量操作工具栏，适配桌面宽屏表格多选场景，含已选计数、跨页全选、导出/改状态/分配/删除与取消选择；四态及亮暗双版完整，纯透明底无阴影，仅用 00-tokens 变量。"
+    },
+    {
+      "name": "card_coupon-empty-expired_modern_app_360xauto",
+      "type": "card",
+      "style": "modern",
+      "platform": "app",
+      "scene": [
+        "电商",
+        "营销",
+        "结算"
+      ],
+      "color": "design-tokens (var(--ui-*))",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "tags": [
+        "优惠券",
+        "无可用优惠券",
+        "已过期优惠券",
+        "兑换码",
+        "异常状态",
+        "coupon",
+        "empty"
+      ],
+      "file": "02-components/card/card_coupon-empty-expired_modern_app_360xauto.html",
+      "size": "360xauto",
+      "format": "html",
+      "collected_at": "2026-12-30",
+      "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+      "preview": "_previews/card_coupon-empty-expired_modern_app_360xauto.png",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "states": [
+          "default",
+          "hover",
+          "pressed",
+          "disabled"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ]
+      },
+      "notes": "自创（2026-12-30 轮转 components r3）；补缺口 P2 优惠券异常状态卡，覆盖无可用优惠券空态、兑换码即时激活、已过期不可用券展示与领券中心跳转；四态及亮暗双版完整，纯透明底无阴影，仅用 00-tokens 变量。"
+    },
+    {
+      "name": "modal_payment-status_modern_both_auto",
+      "type": "modal",
+      "style": "modern",
+      "platform": "both",
+      "scene": [
+        "电商",
+        "支付",
+        "结算"
+      ],
+      "color": "design-tokens (var(--ui-*))",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "tags": [
+        "支付失败",
+        "支付处理中",
+        "重试弹窗",
+        "异常状态",
+        "payment",
+        "retry",
+        "modal"
+      ],
+      "file": "02-components/feedback/modal_payment-status_modern_both_auto.html",
+      "size": "auto",
+      "format": "html",
+      "collected_at": "2026-12-30",
+      "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+      "preview": "_previews/modal_payment-status_modern_both_auto.png",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "states": [
+          "default",
+          "hover",
+          "pressed",
+          "disabled"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ]
+      },
+      "notes": "自创（2026-12-30 轮转 components r3）；补缺口 P2 支付处理中/支付失败重试弹窗，含通道核验状态条、订单与错误码明细、重新支付/更换支付方式/取消订单操作；四态及亮暗双版完整，纯透明底无阴影，仅用 00-tokens 变量。"
+    },
+    {
+      "name": "card_hero-metrics-strip_modern_web_auto",
+      "type": "card",
+      "style": "modern",
+      "platform": "web",
+      "scene": [
+        "落地页",
+        "营销",
+        "SaaS"
+      ],
+      "color": "design-tokens (var(--ui-*))",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "tags": [
+        "Hero指标条",
+        "胶囊条",
+        "核心数据",
+        "落地页",
+        "hero",
+        "metrics",
+        "kpi"
+      ],
+      "file": "02-components/card/card_hero-metrics-strip_modern_web_auto.html",
+      "size": "auto",
+      "format": "html",
+      "collected_at": "2026-12-30",
+      "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+      "preview": "_previews/card_hero-metrics-strip_modern_web_auto.png",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "states": [
+          "default",
+          "hover",
+          "pressed",
+          "disabled"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ]
+      },
+      "notes": "自创（2026-12-30 轮转 components r3）；补缺口 P2 Web 落地页 Hero 指标胶囊条，整合版本公告标签、4 项核心履约 KPI 指标与行动按钮；四态及亮暗双版完整，纯透明底无阴影，仅用 00-tokens 变量。"
+    },
+    {
+      "name": "card_trust-banner_modern_web_auto",
+      "type": "card",
+      "style": "modern",
+      "platform": "web",
+      "scene": [
+        "落地页",
+        "营销",
+        "企业服务"
+      ],
+      "color": "design-tokens (var(--ui-*))",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "tags": [
+        "信任背书",
+        "安全合规",
+        "横幅",
+        "落地页",
+        "trust",
+        "security",
+        "banner"
+      ],
+      "file": "02-components/card/card_trust-banner_modern_web_auto.html",
+      "size": "auto",
+      "format": "html",
+      "collected_at": "2026-12-30",
+      "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+      "preview": "_previews/card_trust-banner_modern_web_auto.png",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "states": [
+          "default",
+          "hover",
+          "pressed",
+          "disabled"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ]
+      },
+      "notes": "自创（2026-12-30 轮转 components r3）；补缺口 P2 Web 落地页信任背书横幅，展示 ISO 27001/等保三级/PCI-DSS/SLA 合规徽章及预约顾问与安全白皮书入口；四态及亮暗双版完整，纯透明底无阴影，仅用 00-tokens 变量。"
+    },
+    {
+      "name": "illustration_hero-express-checkout_line_web_960x600",
+      "type": "illustration",
+      "style": "line",
+      "platform": "web",
+      "scene": [
+        "电商",
+        "落地页",
+        "物流"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "tags": [
+        "主视觉",
+        "电商结算",
+        "同城配送",
+        "极速达",
+        "Web落地页",
+        "快递",
+        "结算面板",
+        "hero",
+        "express checkout",
+        "same-city delivery",
+        "ecommerce",
+        "landing page",
+        "courier"
+      ],
+      "file": "03-illustrations/hero/illustration_hero-express-checkout_line_web_960x600.svg",
+      "size": "960x600",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "stroke_width": 2,
+      "png": [
+        "03-illustrations/hero/png/illustration_hero-express-checkout_line_web_960x600.png",
+        "03-illustrations/hero/png/illustration_hero-express-checkout_line_web_960x600@2x.png",
+        "03-illustrations/hero/png/illustration_hero-express-checkout_line_web_960x600@3x.png"
+      ],
+      "preview": "_previews/illustration_hero-express-checkout_line_web_960x600.png",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "png_alpha_binary": true
+      },
+      "notes": "自创（2026-12-30 轮转 illustrations r4）手写 SVG；补缺口 P1 Web 落地页主视觉宽幅插画（电商结算 / 同城极速配送主题）；描边 2px（icon-strong 令牌）currentColor，round 端点/拐角，圆角 8/12/16 取自 radius 令牌；无底板、无半透明、无颜色字面量，亮暗主题靠父元素 color 切换。PNG 1x/2x/3x 透明底，currentColor 烘焙为 #314158（neutral-700），抗锯齿边缘二值化，Alpha 只有 0 或 255。"
+    },
+    {
+      "name": "illustration_payment-failed_line_both_480x360",
+      "type": "illustration",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "电商",
+        "金融",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "tags": [
+        "支付失败",
+        "交易异常",
+        "重新支付",
+        "银行卡",
+        "异常状态",
+        "payment failed",
+        "transaction error",
+        "checkout error",
+        "retry payment",
+        "error state"
+      ],
+      "file": "03-illustrations/error-state/illustration_payment-failed_line_both_480x360.svg",
+      "size": "480x360",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "stroke_width": 2,
+      "png": [
+        "03-illustrations/error-state/png/illustration_payment-failed_line_both_480x360.png",
+        "03-illustrations/error-state/png/illustration_payment-failed_line_both_480x360@2x.png",
+        "03-illustrations/error-state/png/illustration_payment-failed_line_both_480x360@3x.png"
+      ],
+      "preview": "_previews/illustration_payment-failed_line_both_480x360.png",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "png_alpha_binary": true
+      },
+      "notes": "自创（2026-12-30 轮转 illustrations r4）手写 SVG；补缺口 P2 支付失败状态插画；描边 2px（icon-strong 令牌）currentColor，round 端点/拐角，圆角 8/12/16 取自 radius 令牌；无底板、无半透明、无颜色字面量，亮暗主题靠父元素 color 切换。PNG 1x/2x/3x 透明底，currentColor 烘焙为 #314158（neutral-700），抗锯齿边缘二值化，Alpha 只有 0 或 255。"
+    },
+    {
+      "name": "illustration_empty-coupons_line_both_480x360",
+      "type": "illustration",
+      "style": "line",
+      "platform": "both",
+      "scene": [
+        "电商",
+        "营销",
+        "通用"
+      ],
+      "color": "currentColor",
+      "source": "self-made",
+      "source_url": "",
+      "license": "MIT",
+      "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+      "source_site": "",
+      "tags": [
+        "无可用优惠券",
+        "空状态",
+        "卡券过期",
+        "优惠券",
+        "促销",
+        "empty coupons",
+        "no vouchers",
+        "empty state",
+        "expired coupon",
+        "ecommerce"
+      ],
+      "file": "03-illustrations/empty-state/illustration_empty-coupons_line_both_480x360.svg",
+      "size": "480x360",
+      "format": "svg",
+      "collected_at": "2026-12-30",
+      "stroke_width": 2,
+      "png": [
+        "03-illustrations/empty-state/png/illustration_empty-coupons_line_both_480x360.png",
+        "03-illustrations/empty-state/png/illustration_empty-coupons_line_both_480x360@2x.png",
+        "03-illustrations/empty-state/png/illustration_empty-coupons_line_both_480x360@3x.png"
+      ],
+      "preview": "_previews/illustration_empty-coupons_line_both_480x360.png",
+      "checks": {
+        "transparent_background": true,
+        "no_opaque_bg_rect": true,
+        "currentColor": true,
+        "no_semi_transparency": true,
+        "tokens_only": true,
+        "png_alpha_binary": true
+      },
+      "notes": "自创（2026-12-30 轮转 illustrations r4）手写 SVG；补缺口 P2 无可用优惠券空状态插画；描边 2px（icon-strong 令牌）currentColor，round 端点/拐角，圆角 8/12/16 取自 radius 令牌；无底板、无半透明、无颜色字面量，亮暗主题靠父元素 color 切换。PNG 1x/2x/3x 透明底，currentColor 烘焙为 #314158（neutral-700），抗锯齿边缘二值化，Alpha 只有 0 或 255。"
     }
   ],
-  "updated": "2026-12-29"
+  "updated": "2026-12-30",
+  "updated_at": "2026-12-30T23:36:00+0800"
 }

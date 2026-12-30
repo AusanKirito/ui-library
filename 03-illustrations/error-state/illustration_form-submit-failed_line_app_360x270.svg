@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="360" height="270" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Mobile app form submission failed</title>
+  <desc>A failed mobile form submission state: a clipboard form with an error summary and an invalid field, alongside a returned paper plane, a saved draft, a retry symbol and an editing card.</desc>
+  <path d="M34 236H326M66 246h36M258 246h36"/>
+  <path d="M158 42h-29a12 12 0 0 0-12 12v160a12 12 0 0 0 12 12h102a12 12 0 0 0 12-12V54a12 12 0 0 0-12-12h-29"/>
+  <rect x="158" y="32" width="44" height="22" rx="8"/>
+  <path d="M172 43h16"/>
+  <rect x="129" y="66" width="102" height="42" rx="8"/>
+  <circle cx="146" cy="87" r="10"/>
+  <path d="M146 82v6"/>
+  <circle cx="146" cy="92" r="1.3" fill="currentColor" stroke="none"/>
+  <path d="M164 80h54M164 92h36"/>
+  <path d="M130 121h30"/>
+  <rect x="129" y="128" width="102" height="23" rx="8"/>
+  <path d="M139 139.5h40"/>
+  <path d="M211 139.5l4 4 7-8"/>
+  <path d="M130 163h38"/>
+  <rect x="129" y="170" width="102" height="23" rx="8"/>
+  <path d="M139 181.5h24"/>
+  <path d="M211 177.5l8 8M219 177.5l-8 8"/>
+  <rect x="129" y="201" width="102" height="17" rx="8"/>
+  <path d="M158 209.5h44"/>
+  <path d="M34 79l68-27-22 65-17-27Z"/>
+  <path d="M63 90l39-38M63 90l-1 23 10-13"/>
+  <path d="M43 126c-5 13 9 20 21 14" stroke-dasharray="3 5"/>
+  <path d="M82 126l8 8M90 126l-8 8"/>
+  <rect x="36" y="151" width="66" height="75" rx="12"/>
+  <path d="M49 166h30M49 177h41M49 188h24"/>
+  <rect x="49" y="201" width="40" height="14" rx="8"/>
+  <path d="M58 208l4 3 8-7"/>
+  <path d="M262.7 77.4A28 28 0 0 1 317 87"/>
+  <path d="M309 79l8 8 8-8"/>
+  <path d="M315.3 96.6A28 28 0 0 1 261 87"/>
+  <path d="M253 95l8-8 8 8"/>
+  <circle cx="289" cy="86" r="12"/>
+  <path d="M289 80v7"/>
+  <circle cx="289" cy="92" r="1.3" fill="currentColor" stroke="none"/>
+  <rect x="256" y="151" width="66" height="75" rx="12"/>
+  <path d="M267 167h15M267 207h43M267 216h28"/>
+  <g transform="rotate(40 296 181)">
+  <path d="M289 197v-30a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v30l-7 12Z"/>
+  <path d="M289 172h14M289 197h14"/>
+  </g>
+  <path d="M44 30v10M39 35h10"/>
+  <circle cx="100" cy="139" r="2.5" fill="currentColor" stroke="none"/>
+  <path d="M326 35v10M321 40h10"/>
+  <path d="M326 128v10M321 133h10"/>
+  <circle cx="254" cy="47" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="256" cy="137" r="2.5" fill="currentColor" stroke="none"/>
+</svg>

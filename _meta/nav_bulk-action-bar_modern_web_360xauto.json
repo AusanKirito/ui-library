@@ -1,0 +1,48 @@
+{
+  "name": "nav_bulk-action-bar_modern_web_360xauto",
+  "type": "nav",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "后台管理",
+    "电商"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "批量操作",
+    "浮动操作条",
+    "批量导出",
+    "批量删除",
+    "bulk actions",
+    "admin"
+  ],
+  "file": "02-components/navigation/nav_bulk-action-bar_modern_web_360xauto.html",
+  "size": "360xauto",
+  "format": "html",
+  "collected_at": "2026-12-30",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/nav_bulk-action-bar_modern_web_360xauto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-30 轮转 components r2）；补缺口 P2 Web 后台独立浮动批量操作条：显示已选数量，支持全选、导出、分配、取消选择及删除前确认，可与任意多选表格独立搭配；四态与亮暗双版完整，纯透明底，仅用 --ui-* 变量。"
+}

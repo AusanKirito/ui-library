@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>App 已保存地址选择列表</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>html, body { background: transparent; }
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:var(--kit-space-4);font-family:var(--ui-font);font-size:var(--kit-text-sm);color:var(--ui-text);line-height:1.45}
+.asset-wrap{width:360px;max-width:100%;background:transparent}
+[hidden]{display:none!important}
+h2,h3,p,ul,ol,dl,dt,dd,fieldset,legend{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+h2{font-size:var(--kit-text-md);font-weight:var(--kit-font-bold);line-height:1.4}
+h3{font-size:var(--kit-text-sm);font-weight:var(--kit-font-medium);line-height:1.4}
+button,input,textarea,select{font-family:var(--ui-font);font-size:var(--kit-text-sm);color:inherit}
+button{font-weight:var(--kit-font-medium);cursor:pointer;margin:0;padding:0;background:transparent;border:0}
+svg{display:block;flex-shrink:0}
+.ui-item{width:100%;min-width:0;background:transparent;border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);padding:var(--kit-space-4);font-family:var(--ui-font);color:var(--ui-text);display:flex;flex-direction:column;gap:var(--kit-space-3)}
+.ui-item :focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.ui-item:not([data-state="disabled"]):hover,.ui-item[data-state="hover"],.ui-item.is-hover{border-color:var(--ui-primary)}
+.ui-item:not([data-state="disabled"]):active,.ui-item[data-state="pressed"],.ui-item.is-press{border-color:var(--ui-primary-press);outline:1px solid var(--ui-primary-press);outline-offset:-2px}
+.ui-item[data-state="disabled"],.ui-item[aria-disabled="true"]{background:transparent;border-color:var(--ui-disabled-border);border-style:dashed;color:var(--ui-disabled-fg);cursor:not-allowed;pointer-events:none;outline:none}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) *{color:var(--ui-disabled-fg)!important;border-color:var(--ui-disabled-border)!important;cursor:not-allowed!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) .badge.active,.ui-item:is([data-state="disabled"],[aria-disabled="true"]) .radio-dot.checked,.ui-item:is([data-state="disabled"],[aria-disabled="true"]) .chip.active,.ui-item:is([data-state="disabled"],[aria-disabled="true"]) .btn-primary{background:var(--ui-disabled-bg)!important;color:var(--ui-disabled-fg)!important}
+.head{display:flex;align-items:center;justify-content:space-between;gap:var(--kit-space-2)}
+.muted{font-size:var(--kit-text-xs);color:var(--ui-text-3)}
+.secondary{font-size:var(--kit-text-sm);color:var(--ui-text-2)}
+.badge{display:inline-flex;align-items:center;justify-content:center;gap:var(--kit-space-1);padding:0 var(--kit-space-2);border:1px solid var(--ui-border);border-radius:var(--ui-radius-full);font-size:var(--kit-text-xs);font-weight:var(--kit-font-medium);color:var(--ui-text-2);line-height:1.6;white-space:nowrap;background:transparent}
+.badge.active{background:var(--ui-primary-soft);border-color:var(--ui-primary-soft);color:var(--kit-secondary-fg)}
+.badge.success{border-color:var(--ui-success);color:var(--ui-success);background:transparent}
+.iconbox{width:32px;height:32px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:transparent;color:var(--ui-primary)}
+.iconbox svg{width:18px;height:18px}
+.addr-list{display:flex;flex-direction:column;gap:var(--kit-space-2)}
+.addr-card{display:flex;flex-direction:column;gap:var(--kit-space-2);padding:var(--kit-space-3);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:transparent;cursor:pointer}
+.addr-card.selected{border-color:var(--ui-primary);background:var(--ui-primary-soft)}
+.addr-top{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--kit-space-2)}
+.addr-left{display:flex;align-items:flex-start;gap:var(--kit-space-2);min-width:0;flex:1}
+.radio-dot{width:18px;height:18px;margin-top:2px;flex-shrink:0;border:1.5px solid var(--ui-border);border-radius:var(--ui-radius-full);display:inline-flex;align-items:center;justify-content:center;background:transparent}
+.radio-dot.checked{border-color:var(--ui-primary);background:var(--ui-primary)}
+.radio-dot.checked::after{content:"";width:6px;height:6px;border-radius:var(--ui-radius-full);background:var(--ui-on-primary)}
+.addr-info{display:flex;flex-direction:column;gap:var(--kit-space-1);min-width:0;flex:1}
+.addr-person{display:flex;align-items:center;flex-wrap:wrap;gap:var(--kit-space-2);font-size:var(--kit-text-sm);font-weight:var(--kit-font-bold);color:var(--ui-text)}
+.addr-card.selected .addr-person{color:var(--kit-secondary-fg)}
+.addr-phone{font-size:var(--kit-text-xs);font-weight:var(--kit-font-medium);color:var(--ui-text-3)}
+.addr-detail{font-size:var(--kit-text-xs);color:var(--ui-text-2);line-height:1.45}
+.addr-actions{display:flex;align-items:center;justify-content:flex-end;gap:var(--kit-space-3);padding-top:var(--kit-space-2);border-top:1px solid var(--ui-border)}
+.link-btn{display:inline-flex;align-items:center;gap:var(--kit-space-1);font-size:var(--kit-text-xs);color:var(--ui-text-2)}
+.link-btn.primary{color:var(--ui-primary)}
+.link-btn.danger{color:var(--ui-danger)}
+.add-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--kit-space-1);width:100%;padding:var(--kit-space-2) var(--kit-space-3);border:1px dashed var(--ui-border);border-radius:var(--ui-radius-md);font-size:var(--kit-text-sm);font-weight:var(--kit-font-medium);color:var(--ui-primary);background:transparent}
+.ui-item:not([data-state="disabled"]):hover .addr-card:not(.selected),.ui-item[data-state="hover"] .addr-card:not(.selected){border-color:var(--ui-primary)}
+.ui-item:not([data-state="disabled"]):hover .add-btn,.ui-item[data-state="hover"] .add-btn{border-color:var(--ui-primary);background:var(--ui-hover-bg)}
+.ui-item:not([data-state="disabled"]):active .addr-card.selected,.ui-item[data-state="pressed"] .addr-card.selected{border-color:var(--ui-primary-press)}
+.ui-item:not([data-state="disabled"]):active .add-btn,.ui-item[data-state="pressed"] .add-btn{background:var(--ui-press-bg);border-color:var(--ui-primary-press)}
+</style></head>
+<body>
+<div class="asset-wrap">
+  <section class="ui-item" data-state="default" aria-label="已保存收货地址列表">
+    <div class="head">
+      <div>
+        <h2>选择收货地址</h2>
+        <p class="muted">已保存 2 个常用地址</p>
+      </div>
+      <span class="badge">地址簿</span>
+    </div>
+
+    <div class="addr-list" role="radiogroup" aria-label="已保存地址">
+      <article class="addr-card selected" role="radio" aria-checked="true">
+        <div class="addr-top">
+          <div class="addr-left">
+            <span class="radio-dot checked" aria-hidden="true"></span>
+            <div class="addr-info">
+              <div class="addr-person">
+                <span>林知遥</span>
+                <span class="addr-phone">138****6021</span>
+                <span class="badge active">默认</span>
+                <span class="badge">家</span>
+              </div>
+              <p class="addr-detail">浙江省杭州市西湖区文三路 398 号 东方通信大厦 2 幢 1402 室</p>
+            </div>
+          </div>
+        </div>
+        <div class="addr-actions">
+          <button type="button" class="link-btn primary">编辑</button>
+          <button type="button" class="link-btn danger">删除</button>
+        </div>
+      </article>
+
+      <article class="addr-card" role="radio" aria-checked="false">
+        <div class="addr-top">
+          <div class="addr-left">
+            <span class="radio-dot" aria-hidden="true"></span>
+            <div class="addr-info">
+              <div class="addr-person">
+                <span>林知遥</span>
+                <span class="addr-phone">138****6021</span>
+                <span class="badge">公司</span>
+              </div>
+              <p class="addr-detail">浙江省杭州市余杭区文一西路 969 号 未来科技城南区 5 号楼前台</p>
+            </div>
+          </div>
+        </div>
+        <div class="addr-actions">
+          <button type="button" class="link-btn">设为默认</button>
+          <button type="button" class="link-btn primary">编辑</button>
+          <button type="button" class="link-btn danger">删除</button>
+        </div>
+      </article>
+    </div>
+
+    <button type="button" class="add-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <span>新增收货地址</span>
+    </button>
+  </section>
+</div>
+</body></html>

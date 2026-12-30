@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>modal coupon-claimed (app 360xauto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>/* shared-base */
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+svg{flex:none;display:block;background:transparent}
+button,input,select{margin:0;font-family:var(--ui-font)}
+h3,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+[hidden]{display:none!important}
+.adm-grid{display:grid;grid-template-columns:repeat(2,360px);gap:24px;align-items:stretch}
+.adm-block{display:flex;flex-direction:column;gap:8px;min-width:0}
+.adm{width:360px;max-width:100%;min-width:0;flex:1;display:flex;flex-direction:column;gap:14px;padding:16px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);color:var(--ui-text);font:400 14px/20px var(--ui-font)}
+.adm *{box-sizing:border-box}
+.adm-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.adm h3{font:700 16px/24px var(--ui-font);color:var(--ui-text)}
+.adm-sub{font:400 12px/16px var(--ui-font);color:var(--ui-text-3);margin-top:2px}
+.adm-badge{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:2px 8px;border:1px solid transparent;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--ui-text);font:500 12px/16px var(--ui-font)}
+.adm button:not(.adm-ctl){border:0;padding:0;background:transparent;color:inherit;cursor:pointer}
+.adm button.adm-ctl,.adm .adm-ctl{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);color:var(--ui-text-2);font:500 13px/20px var(--ui-font);cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.adm-btn{min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px;white-space:nowrap}
+.adm .adm-ctl.adm-primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.adm:not(.is-disabled) .adm-ctl:hover:not(:disabled),.adm.is-hover .adm-ctl.is-target:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl:active:not(:disabled),.adm.is-press .adm-ctl.is-target:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-text);outline:var(--ui-stroke) solid var(--ui-primary);outline-offset:-1px}
+.adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.adm.is-hover .adm-ctl.adm-primary.is-target:not(:disabled){background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled),.adm.is-press .adm-ctl.adm-primary.is-target:not(:disabled){background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary);outline-color:var(--ui-primary)}
+.dark .adm:not(.is-disabled) .adm-ctl.adm-primary{color:var(--ui-bg)}
+.dark .adm.is-hover .adm-ctl.adm-primary.is-target,.dark .adm.is-press .adm-ctl.adm-primary.is-target,.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled){color:var(--ui-on-primary)}
+.adm:not(.is-disabled).is-hover{border-color:var(--ui-primary)}
+.adm:not(.is-disabled).is-press{border-color:var(--ui-primary-press)}
+.adm input::placeholder{color:var(--ui-text-3);opacity:1}
+.adm .adm-ctl.app-chip{min-height:28px;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-full);font:500 12px/16px var(--ui-font);white-space:nowrap}
+.adm .adm-ctl.app-chip[aria-pressed="true"]{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text)}
+.app-muted{font:400 12px/18px var(--ui-font);color:var(--ui-text-3)}
+@media(min-width:1600px){.adm-grid{grid-template-columns:repeat(4,360px)}}
+@media(max-width:791px){.adm-grid{grid-template-columns:minmax(0,360px)}}
+@media(max-width:400px){body{padding:0}.adm{width:100%}}
+/* component-css */
+
+.mc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.mc-hero{display:flex;align-items:center;gap:12px}
+.mc-icon{width:40px;height:40px;border-radius:var(--ui-radius-full);background:var(--ui-surface);border:1.5px solid var(--ui-success);color:var(--ui-success);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.adm .adm-ctl.mc-close{width:30px;height:30px;border-radius:var(--ui-radius-full);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.mc-ticket{display:grid;grid-template-columns:104px minmax(0,1fr);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:var(--ui-surface);overflow:hidden}
+.mc-amt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12px 8px;background:var(--ui-primary-soft);border-right:1.5px dashed var(--ui-border)}
+.mc-num{font:700 22px/26px var(--ui-font);color:var(--ui-primary);font-variant-numeric:tabular-nums}
+.mc-cond{font:500 11px/16px var(--ui-font);color:var(--ui-text-2)}
+.mc-info{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:12px}
+.mc-name{font:700 14px/20px var(--ui-font);color:var(--ui-text)}
+.mc-exp{font:400 12px/16px var(--ui-font);color:var(--ui-text-3);font-variant-numeric:tabular-nums}
+.mc-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.adm.is-disabled .mc-icon,.adm.is-disabled .mc-ticket,.adm.is-disabled .mc-amt{background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important}
+
+/* shared-disabled */
+.adm select:disabled,.adm button:disabled,.adm input:disabled{opacity:1}
+.adm.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.adm.is-disabled *, .adm.is-disabled *::before,.adm.is-disabled *::after{color:var(--ui-disabled-fg)!important;cursor:not-allowed!important}
+.adm.is-disabled .adm-ctl,.adm.is-disabled .adm-ctl:disabled,.adm.is-disabled .adm-badge,.adm.is-disabled input{background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important;color:var(--ui-disabled-fg)!important;outline:none!important}
+.adm.is-disabled input::placeholder{color:var(--ui-disabled-fg)!important}
+.adm.is-disabled svg{color:var(--ui-disabled-fg)!important}
+</style></head>
+<body><div class="board">
+<section class="theme"><div class="ttl">Light 亮色</div><div class="adm-grid">
+<div class="adm-block"><div class="cap">Default 默认</div>
+<article class="adm" role="dialog" aria-modal="false" aria-label="优惠券领取成功" data-mc>
+  <div class="mc-head">
+    <div class="mc-hero">
+      <span class="mc-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <div><h3>优惠券领取成功</h3><p class="adm-sub" data-mc-sub>已自动放入「我的卡包」，下单可用</p></div>
+    </div>
+    <button type="button" class="adm-ctl mc-close" data-mc-close aria-label="关闭弹层"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="mc-ticket">
+    <div class="mc-amt"><span class="mc-num">¥30</span><span class="mc-cond">满 199 可用</span></div>
+    <div class="mc-info">
+      <span class="mc-name">全品类通用立减券</span>
+      <span class="mc-exp">有效期至 2027-01-15 23:59</span>
+    </div>
+  </div>
+  <div class="mc-actions">
+    <button type="button" class="adm-ctl adm-btn" data-mc-later>稍后查看</button>
+    <button type="button" class="adm-ctl adm-btn adm-primary" data-mc-use>立即使用</button>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Hover 悬停</div>
+<article class="adm is-hover" role="dialog" aria-modal="false" aria-label="优惠券领取成功" data-mc>
+  <div class="mc-head">
+    <div class="mc-hero">
+      <span class="mc-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <div><h3>优惠券领取成功</h3><p class="adm-sub" data-mc-sub>已自动放入「我的卡包」，下单可用</p></div>
+    </div>
+    <button type="button" class="adm-ctl mc-close" data-mc-close aria-label="关闭弹层"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="mc-ticket">
+    <div class="mc-amt"><span class="mc-num">¥30</span><span class="mc-cond">满 199 可用</span></div>
+    <div class="mc-info">
+      <span class="mc-name">全品类通用立减券</span>
+      <span class="mc-exp">有效期至 2027-01-15 23:59</span>
+    </div>
+  </div>
+  <div class="mc-actions">
+    <button type="button" class="adm-ctl adm-btn" data-mc-later>稍后查看</button>
+    <button type="button" class="adm-ctl adm-btn adm-primary is-target" data-mc-use>立即使用</button>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Pressed 按下</div>
+<article class="adm is-press" role="dialog" aria-modal="false" aria-label="优惠券领取成功" data-mc>
+  <div class="mc-head">
+    <div class="mc-hero">
+      <span class="mc-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <div><h3>优惠券领取成功</h3><p class="adm-sub" data-mc-sub>已自动放入「我的卡包」，下单可用</p></div>
+    </div>
+    <button type="button" class="adm-ctl mc-close" data-mc-close aria-label="关闭弹层"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="mc-ticket">
+    <div class="mc-amt"><span class="mc-num">¥30</span><span class="mc-cond">满 199 可用</span></div>
+    <div class="mc-info">
+      <span class="mc-name">全品类通用立减券</span>
+      <span class="mc-exp">有效期至 2027-01-15 23:59</span>
+    </div>
+  </div>
+  <div class="mc-actions">
+    <button type="button" class="adm-ctl adm-btn" data-mc-later>稍后查看</button>
+    <button type="button" class="adm-ctl adm-btn adm-primary is-target" data-mc-use>立即使用</button>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Disabled 禁用</div>
+<article class="adm is-disabled" role="dialog" aria-modal="false" aria-label="优惠券领取成功" data-mc aria-disabled="true">
+  <div class="mc-head">
+    <div class="mc-hero">
+      <span class="mc-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <div><h3>优惠券领取成功</h3><p class="adm-sub" data-mc-sub>已自动放入「我的卡包」，下单可用</p></div>
+    </div>
+    <button type="button" class="adm-ctl mc-close" data-mc-close aria-label="关闭弹层" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="mc-ticket">
+    <div class="mc-amt"><span class="mc-num">¥30</span><span class="mc-cond">满 199 可用</span></div>
+    <div class="mc-info">
+      <span class="mc-name">全品类通用立减券</span>
+      <span class="mc-exp">有效期至 2027-01-15 23:59</span>
+    </div>
+  </div>
+  <div class="mc-actions">
+    <button type="button" class="adm-ctl adm-btn" data-mc-later disabled>稍后查看</button>
+    <button type="button" class="adm-ctl adm-btn adm-primary" data-mc-use disabled>立即使用</button>
+  </div>
+</article>
+</div>
+</div></section>
+<section class="theme dark"><div class="ttl">Dark 暗色</div><div class="adm-grid">
+<div class="adm-block"><div class="cap">Default 默认</div>
+<article class="adm" role="dialog" aria-modal="false" aria-label="优惠券领取成功" data-mc>
+  <div class="mc-head">
+    <div class="mc-hero">
+      <span class="mc-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <div><h3>优惠券领取成功</h3><p class="adm-sub" data-mc-sub>已自动放入「我的卡包」，下单可用</p></div>
+    </div>
+    <button type="button" class="adm-ctl mc-close" data-mc-close aria-label="关闭弹层"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="mc-ticket">
+    <div class="mc-amt"><span class="mc-num">¥30</span><span class="mc-cond">满 199 可用</span></div>
+    <div class="mc-info">
+      <span class="mc-name">全品类通用立减券</span>
+      <span class="mc-exp">有效期至 2027-01-15 23:59</span>
+    </div>
+  </div>
+  <div class="mc-actions">
+    <button type="button" class="adm-ctl adm-btn" data-mc-later>稍后查看</button>
+    <button type="button" class="adm-ctl adm-btn adm-primary" data-mc-use>立即使用</button>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Hover 悬停</div>
+<article class="adm is-hover" role="dialog" aria-modal="false" aria-label="优惠券领取成功" data-mc>
+  <div class="mc-head">
+    <div class="mc-hero">
+      <span class="mc-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <div><h3>优惠券领取成功</h3><p class="adm-sub" data-mc-sub>已自动放入「我的卡包」，下单可用</p></div>
+    </div>
+    <button type="button" class="adm-ctl mc-close" data-mc-close aria-label="关闭弹层"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="mc-ticket">
+    <div class="mc-amt"><span class="mc-num">¥30</span><span class="mc-cond">满 199 可用</span></div>
+    <div class="mc-info">
+      <span class="mc-name">全品类通用立减券</span>
+      <span class="mc-exp">有效期至 2027-01-15 23:59</span>
+    </div>
+  </div>
+  <div class="mc-actions">
+    <button type="button" class="adm-ctl adm-btn" data-mc-later>稍后查看</button>
+    <button type="button" class="adm-ctl adm-btn adm-primary is-target" data-mc-use>立即使用</button>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Pressed 按下</div>
+<article class="adm is-press" role="dialog" aria-modal="false" aria-label="优惠券领取成功" data-mc>
+  <div class="mc-head">
+    <div class="mc-hero">
+      <span class="mc-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <div><h3>优惠券领取成功</h3><p class="adm-sub" data-mc-sub>已自动放入「我的卡包」，下单可用</p></div>
+    </div>
+    <button type="button" class="adm-ctl mc-close" data-mc-close aria-label="关闭弹层"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="mc-ticket">
+    <div class="mc-amt"><span class="mc-num">¥30</span><span class="mc-cond">满 199 可用</span></div>
+    <div class="mc-info">
+      <span class="mc-name">全品类通用立减券</span>
+      <span class="mc-exp">有效期至 2027-01-15 23:59</span>
+    </div>
+  </div>
+  <div class="mc-actions">
+    <button type="button" class="adm-ctl adm-btn" data-mc-later>稍后查看</button>
+    <button type="button" class="adm-ctl adm-btn adm-primary is-target" data-mc-use>立即使用</button>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Disabled 禁用</div>
+<article class="adm is-disabled" role="dialog" aria-modal="false" aria-label="优惠券领取成功" data-mc aria-disabled="true">
+  <div class="mc-head">
+    <div class="mc-hero">
+      <span class="mc-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <div><h3>优惠券领取成功</h3><p class="adm-sub" data-mc-sub>已自动放入「我的卡包」，下单可用</p></div>
+    </div>
+    <button type="button" class="adm-ctl mc-close" data-mc-close aria-label="关闭弹层" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="mc-ticket">
+    <div class="mc-amt"><span class="mc-num">¥30</span><span class="mc-cond">满 199 可用</span></div>
+    <div class="mc-info">
+      <span class="mc-name">全品类通用立减券</span>
+      <span class="mc-exp">有效期至 2027-01-15 23:59</span>
+    </div>
+  </div>
+  <div class="mc-actions">
+    <button type="button" class="adm-ctl adm-btn" data-mc-later disabled>稍后查看</button>
+    <button type="button" class="adm-ctl adm-btn adm-primary" data-mc-use disabled>立即使用</button>
+  </div>
+</article>
+</div>
+</div></section>
+</div>
+<script>
+document.querySelectorAll('.adm[data-mc]:not(.is-hover):not(.is-press):not(.is-disabled)').forEach(card=>{
+  const sub=card.querySelector('[data-mc-sub]');
+  card.querySelector('[data-mc-use]').addEventListener('click',()=>{sub.textContent='正在前往适用商品专区…';});
+  card.querySelector('[data-mc-later]').addEventListener('click',()=>{sub.textContent='已保留在「我的卡包」中';});
+  card.querySelector('[data-mc-close]').addEventListener('click',()=>{sub.textContent='已关闭提示（可随时在卡包使用）';});
+});
+</script>
+</body></html>

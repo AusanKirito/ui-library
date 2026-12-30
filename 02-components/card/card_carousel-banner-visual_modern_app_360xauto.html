@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>card carousel-banner-visual (app 360xauto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>/* shared-base */
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+svg{flex:none;display:block;background:transparent}
+button,input,select{margin:0;font-family:var(--ui-font)}
+h3,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+[hidden]{display:none!important}
+.adm-grid{display:grid;grid-template-columns:repeat(2,360px);gap:24px;align-items:stretch}
+.adm-block{display:flex;flex-direction:column;gap:8px;min-width:0}
+.adm{width:360px;max-width:100%;min-width:0;flex:1;display:flex;flex-direction:column;gap:14px;padding:16px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);color:var(--ui-text);font:400 14px/20px var(--ui-font)}
+.adm *{box-sizing:border-box}
+.adm-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.adm h3{font:700 16px/24px var(--ui-font);color:var(--ui-text)}
+.adm-sub{font:400 12px/16px var(--ui-font);color:var(--ui-text-3);margin-top:2px}
+.adm-badge{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:2px 8px;border:1px solid transparent;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--ui-text);font:500 12px/16px var(--ui-font)}
+.adm button:not(.adm-ctl){border:0;padding:0;background:transparent;color:inherit;cursor:pointer}
+.adm button.adm-ctl,.adm .adm-ctl{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);color:var(--ui-text-2);font:500 13px/20px var(--ui-font);cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.adm-btn{min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px;white-space:nowrap}
+.adm .adm-ctl.adm-primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.adm:not(.is-disabled) .adm-ctl:hover:not(:disabled),.adm.is-hover .adm-ctl.is-target:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl:active:not(:disabled),.adm.is-press .adm-ctl.is-target:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-text);outline:var(--ui-stroke) solid var(--ui-primary);outline-offset:-1px}
+.adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.adm.is-hover .adm-ctl.adm-primary.is-target:not(:disabled){background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled),.adm.is-press .adm-ctl.adm-primary.is-target:not(:disabled){background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary);outline-color:var(--ui-primary)}
+.dark .adm:not(.is-disabled) .adm-ctl.adm-primary{color:var(--ui-bg)}
+.dark .adm.is-hover .adm-ctl.adm-primary.is-target,.dark .adm.is-press .adm-ctl.adm-primary.is-target,.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled){color:var(--ui-on-primary)}
+.adm:not(.is-disabled).is-hover{border-color:var(--ui-primary)}
+.adm:not(.is-disabled).is-press{border-color:var(--ui-primary-press)}
+.adm input::placeholder{color:var(--ui-text-3);opacity:1}
+.adm .adm-ctl.app-chip{min-height:28px;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-full);font:500 12px/16px var(--ui-font);white-space:nowrap}
+.adm .adm-ctl.app-chip[aria-pressed="true"]{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text)}
+.app-muted{font:400 12px/18px var(--ui-font);color:var(--ui-text-3)}
+@media(min-width:1600px){.adm-grid{grid-template-columns:repeat(4,360px)}}
+@media(max-width:791px){.adm-grid{grid-template-columns:minmax(0,360px)}}
+@media(max-width:400px){body{padding:0}.adm{width:100%}}
+/* component-css */
+
+.cbv-stage{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:var(--ui-surface);overflow:hidden}
+.cbv-copy{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1}
+.cbv-tag{display:inline-flex;align-items:center;align-self:flex-start;gap:4px;padding:2px 8px;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--ui-text);font:500 11px/16px var(--ui-font)}
+.cbv-title{font:700 16px/22px var(--ui-font);color:var(--ui-text)}
+.cbv-desc{font:400 12px/18px var(--ui-font);color:var(--ui-text-2)}
+.cbv-slot{width:118px;height:96px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg)}
+.cbv-slot svg{width:104px;height:84px}
+.cbv-bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cbv-dots{display:inline-flex;align-items:center;gap:6px}
+.adm button.cbv-dot{width:8px;height:8px;border-radius:var(--ui-radius-full);background:var(--ui-border);border:1px solid transparent;transition:width .15s,background-color .15s}
+.adm button.cbv-dot[aria-current="true"]{width:20px;background:var(--ui-primary)}
+.cbv-nav{display:inline-flex;align-items:center;gap:6px}
+.adm .adm-ctl.cbv-arrow{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-full)}
+.adm.is-disabled .cbv-stage,.adm.is-disabled .cbv-slot,.adm.is-disabled .cbv-tag{background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important}
+.adm.is-disabled .cbv-dot{background:var(--ui-disabled-border)!important}
+.adm.is-disabled .cbv-dot[aria-current="true"]{background:var(--ui-disabled-fg)!important}
+.adm.is-disabled .cbv-slot svg *{stroke:var(--ui-disabled-fg)!important}
+.adm.is-disabled .cbv-slot svg .cbv-fill-soft{fill:var(--ui-disabled-bg)!important}
+.adm.is-disabled .cbv-slot svg .cbv-fill-accent{fill:var(--ui-disabled-border)!important}
+
+/* shared-disabled */
+.adm select:disabled,.adm button:disabled,.adm input:disabled{opacity:1}
+.adm.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.adm.is-disabled *, .adm.is-disabled *::before,.adm.is-disabled *::after{color:var(--ui-disabled-fg)!important;cursor:not-allowed!important}
+.adm.is-disabled .adm-ctl,.adm.is-disabled .adm-ctl:disabled,.adm.is-disabled .adm-badge,.adm.is-disabled input{background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important;color:var(--ui-disabled-fg)!important;outline:none!important}
+.adm.is-disabled input::placeholder{color:var(--ui-disabled-fg)!important}
+.adm.is-disabled svg{color:var(--ui-disabled-fg)!important}
+</style></head>
+<body><div class="board">
+<section class="theme"><div class="ttl">Light 亮色</div><div class="adm-grid">
+<div class="adm-block"><div class="cap">Default 默认</div>
+<article class="adm" data-cbv>
+  <div class="cbv-stage">
+    <div class="cbv-copy">
+      <span class="cbv-tag" data-cbv-tag>城市出行</span>
+      <h3 class="cbv-title" data-cbv-title>周末短途轻出行</h3>
+      <p class="cbv-desc" data-cbv-desc>精选 12 条高口碑近郊线路，即刻出发享立减。</p>
+    </div>
+    <div class="cbv-slot" aria-label="主视觉插画插槽"><svg viewBox="0 0 104 84" fill="none" aria-hidden="true">
+  <rect class="cbv-fill-soft" x="8" y="14" width="88" height="56" rx="10" fill="var(--ui-primary-soft)" stroke="var(--ui-border)" stroke-width="1.5"/>
+  <path d="M16 58 L36 38 L52 50 L68 30 L88 58 Z" class="cbv-fill-accent" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="32" cy="28" r="6" class="cbv-fill-accent" fill="var(--ui-primary)" stroke="var(--ui-primary)" stroke-width="1.5"/>
+  <path d="M22 64 H82" stroke="var(--ui-border)" stroke-width="1.5" stroke-linecap="round"/>
+</svg></div>
+  </div>
+  <div class="cbv-bar">
+    <div class="cbv-dots" role="tablist" aria-label="轮播指示器">
+      <button type="button" class="cbv-dot" data-cbv-dot="0" aria-current="true" aria-label="第 1 张"></button>
+      <button type="button" class="cbv-dot" data-cbv-dot="1" aria-current="false" aria-label="第 2 张"></button>
+      <button type="button" class="cbv-dot" data-cbv-dot="2" aria-current="false" aria-label="第 3 张"></button>
+    </div>
+    <div class="cbv-nav">
+      <button type="button" class="adm-ctl cbv-arrow" data-cbv-prev aria-label="上一张"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button type="button" class="adm-ctl cbv-arrow" data-cbv-next aria-label="下一张"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button type="button" class="adm-ctl adm-btn adm-primary" data-cbv-cta>立即探索</button>
+    </div>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Hover 悬停</div>
+<article class="adm is-hover" data-cbv>
+  <div class="cbv-stage">
+    <div class="cbv-copy">
+      <span class="cbv-tag" data-cbv-tag>城市出行</span>
+      <h3 class="cbv-title" data-cbv-title>周末短途轻出行</h3>
+      <p class="cbv-desc" data-cbv-desc>精选 12 条高口碑近郊线路，即刻出发享立减。</p>
+    </div>
+    <div class="cbv-slot" aria-label="主视觉插画插槽"><svg viewBox="0 0 104 84" fill="none" aria-hidden="true">
+  <rect class="cbv-fill-soft" x="8" y="14" width="88" height="56" rx="10" fill="var(--ui-primary-soft)" stroke="var(--ui-border)" stroke-width="1.5"/>
+  <path d="M16 58 L36 38 L52 50 L68 30 L88 58 Z" class="cbv-fill-accent" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="32" cy="28" r="6" class="cbv-fill-accent" fill="var(--ui-primary)" stroke="var(--ui-primary)" stroke-width="1.5"/>
+  <path d="M22 64 H82" stroke="var(--ui-border)" stroke-width="1.5" stroke-linecap="round"/>
+</svg></div>
+  </div>
+  <div class="cbv-bar">
+    <div class="cbv-dots" role="tablist" aria-label="轮播指示器">
+      <button type="button" class="cbv-dot" data-cbv-dot="0" aria-current="true" aria-label="第 1 张"></button>
+      <button type="button" class="cbv-dot" data-cbv-dot="1" aria-current="false" aria-label="第 2 张"></button>
+      <button type="button" class="cbv-dot" data-cbv-dot="2" aria-current="false" aria-label="第 3 张"></button>
+    </div>
+    <div class="cbv-nav">
+      <button type="button" class="adm-ctl cbv-arrow" data-cbv-prev aria-label="上一张"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button type="button" class="adm-ctl cbv-arrow" data-cbv-next aria-label="下一张"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button type="button" class="adm-ctl adm-btn adm-primary is-target" data-cbv-cta>立即探索</button>
+    </div>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Pressed 按下</div>
+<article class="adm is-press" data-cbv>
+  <div class="cbv-stage">
+    <div class="cbv-copy">
+      <span class="cbv-tag" data-cbv-tag>城市出行</span>
+      <h3 class="cbv-title" data-cbv-title>周末短途轻出行</h3>
+      <p class="cbv-desc" data-cbv-desc>精选 12 条高口碑近郊线路，即刻出发享立减。</p>
+    </div>
+    <div class="cbv-slot" aria-label="主视觉插画插槽"><svg viewBox="0 0 104 84" fill="none" aria-hidden="true">
+  <rect class="cbv-fill-soft" x="8" y="14" width="88" height="56" rx="10" fill="var(--ui-primary-soft)" stroke="var(--ui-border)" stroke-width="1.5"/>
+  <path d="M16 58 L36 38 L52 50 L68 30 L88 58 Z" class="cbv-fill-accent" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="32" cy="28" r="6" class="cbv-fill-accent" fill="var(--ui-primary)" stroke="var(--ui-primary)" stroke-width="1.5"/>
+  <path d="M22 64 H82" stroke="var(--ui-border)" stroke-width="1.5" stroke-linecap="round"/>
+</svg></div>
+  </div>
+  <div class="cbv-bar">
+    <div class="cbv-dots" role="tablist" aria-label="轮播指示器">
+      <button type="button" class="cbv-dot" data-cbv-dot="0" aria-current="true" aria-label="第 1 张"></button>
+      <button type="button" class="cbv-dot" data-cbv-dot="1" aria-current="false" aria-label="第 2 张"></button>
+      <button type="button" class="cbv-dot" data-cbv-dot="2" aria-current="false" aria-label="第 3 张"></button>
+    </div>
+    <div class="cbv-nav">
+      <button type="button" class="adm-ctl cbv-arrow" data-cbv-prev aria-label="上一张"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button type="button" class="adm-ctl cbv-arrow" data-cbv-next aria-label="下一张"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button type="button" class="adm-ctl adm-btn adm-primary is-target" data-cbv-cta>立即探索</button>
+    </div>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Disabled 禁用</div>
+<article class="adm is-disabled" data-cbv aria-disabled="true">
+  <div class="cbv-stage">
+    <div class="cbv-copy">
+      <span class="cbv-tag" data-cbv-tag>城市出行</span>
+      <h3 class="cbv-title" data-cbv-title>周末短途轻出行</h3>
+      <p class="cbv-desc" data-cbv-desc>精选 12 条高口碑近郊线路，即刻出发享立减。</p>
+    </div>
+    <div class="cbv-slot" aria-label="主视觉插画插槽"><svg viewBox="0 0 104 84" fill="none" aria-hidden="true">
+  <rect class="cbv-fill-soft" x="8" y="14" width="88" height="56" rx="10" fill="var(--ui-primary-soft)" stroke="var(--ui-border)" stroke-width="1.5"/>
+  <path d="M16 58 L36 38 L52 50 L68 30 L88 58 Z" class="cbv-fill-accent" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="32" cy="28" r="6" class="cbv-fill-accent" fill="var(--ui-primary)" stroke="var(--ui-primary)" stroke-width="1.5"/>
+  <path d="M22 64 H82" stroke="var(--ui-border)" stroke-width="1.5" stroke-linecap="round"/>
+</svg></div>
+  </div>
+  <div class="cbv-bar">
+    <div class="cbv-dots" role="tablist" aria-label="轮播指示器">
+      <button type="button" class="cbv-dot" data-cbv-dot="0" aria-current="true" aria-label="第 1 张" disabled></button>
+      <button type="button" class="cbv-dot" data-cbv-dot="1" aria-current="false" aria-label="第 2 张" disabled></button>
+      <button type="button" class="cbv-dot" data-cbv-dot="2" aria-current="false" aria-label="第 3 张" disabled></button>
+    </div>
+    <div class="cbv-nav">
+      <button type="button" class="adm-ctl cbv-arrow" data-cbv-prev aria-label="上一张" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button type="button" class="adm-ctl cbv-arrow" data-cbv-next aria-label="下一张" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button type="button" class="adm-ctl adm-btn adm-primary" data-cbv-cta disabled>立即探索</button>
+    </div>
+  </div>
+</article>
+</div>
+</div></section>
+<section class="theme dark"><div class="ttl">Dark 暗色</div><div class="adm-grid">
+<div class="adm-block"><div class="cap">Default 默认</div>
+<article class="adm" data-cbv>
+  <div class="cbv-stage">
+    <div class="cbv-copy">
+      <span class="cbv-tag" data-cbv-tag>城市出行</span>
+      <h3 class="cbv-title" data-cbv-title>周末短途轻出行</h3>
+      <p class="cbv-desc" data-cbv-desc>精选 12 条高口碑近郊线路，即刻出发享立减。</p>
+    </div>
+    <div class="cbv-slot" aria-label="主视觉插画插槽"><svg viewBox="0 0 104 84" fill="none" aria-hidden="true">
+  <rect class="cbv-fill-soft" x="8" y="14" width="88" height="56" rx="10" fill="var(--ui-primary-soft)" stroke="var(--ui-border)" stroke-width="1.5"/>
+  <path d="M16 58 L36 38 L52 50 L68 30 L88 58 Z" class="cbv-fill-accent" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="32" cy="28" r="6" class="cbv-fill-accent" fill="var(--ui-primary)" stroke="var(--ui-primary)" stroke-width="1.5"/>
+  <path d="M22 64 H82" stroke="var(--ui-border)" stroke-width="1.5" stroke-linecap="round"/>
+</svg></div>
+  </div>
+  <div class="cbv-bar">
+    <div class="cbv-dots" role="tablist" aria-label="轮播指示器">
+      <button type="button" class="cbv-dot" data-cbv-dot="0" aria-current="true" aria-label="第 1 张"></button>
+      <button type="button" class="cbv-dot" data-cbv-dot="1" aria-current="false" aria-label="第 2 张"></button>
+      <button type="button" class="cbv-dot" data-cbv-dot="2" aria-current="false" aria-label="第 3 张"></button>
+    </div>
+    <div class="cbv-nav">
+      <button type="button" class="adm-ctl cbv-arrow" data-cbv-prev aria-label="上一张"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button type="button" class="adm-ctl cbv-arrow" data-cbv-next aria-label="下一张"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button type="button" class="adm-ctl adm-btn adm-primary" data-cbv-cta>立即探索</button>
+    </div>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Hover 悬停</div>
+<article class="adm is-hover" data-cbv>
+  <div class="cbv-stage">
+    <div class="cbv-copy">
+      <span class="cbv-tag" data-cbv-tag>城市出行</span>
+      <h3 class="cbv-title" data-cbv-title>周末短途轻出行</h3>
+      <p class="cbv-desc" data-cbv-desc>精选 12 条高口碑近郊线路，即刻出发享立减。</p>
+    </div>
+    <div class="cbv-slot" aria-label="主视觉插画插槽"><svg viewBox="0 0 104 84" fill="none" aria-hidden="true">
+  <rect class="cbv-fill-soft" x="8" y="14" width="88" height="56" rx="10" fill="var(--ui-primary-soft)" stroke="var(--ui-border)" stroke-width="1.5"/>
+  <path d="M16 58 L36 38 L52 50 L68 30 L88 58 Z" class="cbv-fill-accent" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="32" cy="28" r="6" class="cbv-fill-accent" fill="var(--ui-primary)" stroke="var(--ui-primary)" stroke-width="1.5"/>
+  <path d="M22 64 H82" stroke="var(--ui-border)" stroke-width="1.5" stroke-linecap="round"/>
+</svg></div>
+  </div>
+  <div class="cbv-bar">
+    <div class="cbv-dots" role="tablist" aria-label="轮播指示器">
+      <button type="button" class="cbv-dot" data-cbv-dot="0" aria-current="true" aria-label="第 1 张"></button>
+      <button type="button" class="cbv-dot" data-cbv-dot="1" aria-current="false" aria-label="第 2 张"></button>
+      <button type="button" class="cbv-dot" data-cbv-dot="2" aria-current="false" aria-label="第 3 张"></button>
+    </div>
+    <div class="cbv-nav">
+      <button type="button" class="adm-ctl cbv-arrow" data-cbv-prev aria-label="上一张"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button type="button" class="adm-ctl cbv-arrow" data-cbv-next aria-label="下一张"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button type="button" class="adm-ctl adm-btn adm-primary is-target" data-cbv-cta>立即探索</button>
+    </div>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Pressed 按下</div>
+<article class="adm is-press" data-cbv>
+  <div class="cbv-stage">
+    <div class="cbv-copy">
+      <span class="cbv-tag" data-cbv-tag>城市出行</span>
+      <h3 class="cbv-title" data-cbv-title>周末短途轻出行</h3>
+      <p class="cbv-desc" data-cbv-desc>精选 12 条高口碑近郊线路，即刻出发享立减。</p>
+    </div>
+    <div class="cbv-slot" aria-label="主视觉插画插槽"><svg viewBox="0 0 104 84" fill="none" aria-hidden="true">
+  <rect class="cbv-fill-soft" x="8" y="14" width="88" height="56" rx="10" fill="var(--ui-primary-soft)" stroke="var(--ui-border)" stroke-width="1.5"/>
+  <path d="M16 58 L36 38 L52 50 L68 30 L88 58 Z" class="cbv-fill-accent" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="32" cy="28" r="6" class="cbv-fill-accent" fill="var(--ui-primary)" stroke="var(--ui-primary)" stroke-width="1.5"/>
+  <path d="M22 64 H82" stroke="var(--ui-border)" stroke-width="1.5" stroke-linecap="round"/>
+</svg></div>
+  </div>
+  <div class="cbv-bar">
+    <div class="cbv-dots" role="tablist" aria-label="轮播指示器">
+      <button type="button" class="cbv-dot" data-cbv-dot="0" aria-current="true" aria-label="第 1 张"></button>
+      <button type="button" class="cbv-dot" data-cbv-dot="1" aria-current="false" aria-label="第 2 张"></button>
+      <button type="button" class="cbv-dot" data-cbv-dot="2" aria-current="false" aria-label="第 3 张"></button>
+    </div>
+    <div class="cbv-nav">
+      <button type="button" class="adm-ctl cbv-arrow" data-cbv-prev aria-label="上一张"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button type="button" class="adm-ctl cbv-arrow" data-cbv-next aria-label="下一张"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button type="button" class="adm-ctl adm-btn adm-primary is-target" data-cbv-cta>立即探索</button>
+    </div>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Disabled 禁用</div>
+<article class="adm is-disabled" data-cbv aria-disabled="true">
+  <div class="cbv-stage">
+    <div class="cbv-copy">
+      <span class="cbv-tag" data-cbv-tag>城市出行</span>
+      <h3 class="cbv-title" data-cbv-title>周末短途轻出行</h3>
+      <p class="cbv-desc" data-cbv-desc>精选 12 条高口碑近郊线路，即刻出发享立减。</p>
+    </div>
+    <div class="cbv-slot" aria-label="主视觉插画插槽"><svg viewBox="0 0 104 84" fill="none" aria-hidden="true">
+  <rect class="cbv-fill-soft" x="8" y="14" width="88" height="56" rx="10" fill="var(--ui-primary-soft)" stroke="var(--ui-border)" stroke-width="1.5"/>
+  <path d="M16 58 L36 38 L52 50 L68 30 L88 58 Z" class="cbv-fill-accent" fill="var(--ui-bg)" stroke="var(--ui-primary)" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="32" cy="28" r="6" class="cbv-fill-accent" fill="var(--ui-primary)" stroke="var(--ui-primary)" stroke-width="1.5"/>
+  <path d="M22 64 H82" stroke="var(--ui-border)" stroke-width="1.5" stroke-linecap="round"/>
+</svg></div>
+  </div>
+  <div class="cbv-bar">
+    <div class="cbv-dots" role="tablist" aria-label="轮播指示器">
+      <button type="button" class="cbv-dot" data-cbv-dot="0" aria-current="true" aria-label="第 1 张" disabled></button>
+      <button type="button" class="cbv-dot" data-cbv-dot="1" aria-current="false" aria-label="第 2 张" disabled></button>
+      <button type="button" class="cbv-dot" data-cbv-dot="2" aria-current="false" aria-label="第 3 张" disabled></button>
+    </div>
+    <div class="cbv-nav">
+      <button type="button" class="adm-ctl cbv-arrow" data-cbv-prev aria-label="上一张" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button type="button" class="adm-ctl cbv-arrow" data-cbv-next aria-label="下一张" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button type="button" class="adm-ctl adm-btn adm-primary" data-cbv-cta disabled>立即探索</button>
+    </div>
+  </div>
+</article>
+</div>
+</div></section>
+</div>
+<script>
+const slides=[
+  {tag:"城市出行",title:"周末短途轻出行",desc:"精选 12 条高口碑近郊线路，即刻出发享立减。",cta:"立即探索"},
+  {tag:"精选播客",title:"通勤灵感电台",desc:"每日 15 分钟产品与设计对谈，离线也能畅听。",cta:"去收听"},
+  {tag:"限时优惠",title:"冬日暖心礼券",desc:"满 199 减 30 无门槛叠加，会员专享双倍积分。",cta:"领券立减"}
+];
+document.querySelectorAll('.adm[data-cbv]:not(.is-hover):not(.is-press):not(.is-disabled)').forEach(card=>{
+  let i=0;
+  const tag=card.querySelector('[data-cbv-tag]'),title=card.querySelector('[data-cbv-title]'),desc=card.querySelector('[data-cbv-desc]'),cta=card.querySelector('[data-cbv-cta]');
+  const dots=[...card.querySelectorAll('[data-cbv-dot]')];
+  const render=()=>{const s=slides[i];tag.textContent=s.tag;title.textContent=s.title;desc.textContent=s.desc;cta.textContent=s.cta;dots.forEach((d,idx)=>d.setAttribute('aria-current',String(idx===i)));};
+  card.querySelector('[data-cbv-prev]').addEventListener('click',()=>{i=(i+slides.length-1)%slides.length;render();});
+  card.querySelector('[data-cbv-next]').addEventListener('click',()=>{i=(i+1)%slides.length;render();});
+  dots.forEach((d,idx)=>d.addEventListener('click',()=>{i=idx;render();}));
+});
+</script>
+</body></html>

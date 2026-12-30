@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>App 表单错误汇总与提交失败重试卡</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>html, body { background: transparent; }
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:var(--kit-space-4);font-family:var(--ui-font);font-size:var(--kit-text-sm);color:var(--ui-text);line-height:1.45}
+.asset-wrap{width:360px;max-width:100%;background:transparent}
+[hidden]{display:none!important}
+h2,h3,p,ul,ol,fieldset,legend{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+h2{font-size:var(--kit-text-md);font-weight:var(--kit-font-bold);line-height:1.4}
+h3{font-size:var(--kit-text-sm);font-weight:var(--kit-font-medium);line-height:1.4}
+button,input,select{font-family:var(--ui-font);font-size:var(--kit-text-sm);color:inherit}
+button{font-weight:var(--kit-font-medium);cursor:pointer;margin:0;padding:0;background:transparent;border:0}
+svg{display:block;flex-shrink:0}
+.ui-item{width:100%;min-width:0;background:transparent;border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);padding:var(--kit-space-4);font-family:var(--ui-font);color:var(--ui-text);display:flex;flex-direction:column;gap:var(--kit-space-3)}
+.ui-item :focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.ui-item:not([data-state="disabled"]):hover,.ui-item[data-state="hover"],.ui-item.is-hover{border-color:var(--ui-primary)}
+.ui-item:not([data-state="disabled"]):active,.ui-item[data-state="pressed"],.ui-item.is-press{border-color:var(--ui-primary-press);outline:1px solid var(--ui-primary-press);outline-offset:-2px}
+.ui-item[data-state="disabled"],.ui-item[aria-disabled="true"]{background:transparent;border-color:var(--ui-disabled-border);border-style:dashed;color:var(--ui-disabled-fg);cursor:not-allowed;pointer-events:none;outline:none}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) *{color:var(--ui-disabled-fg)!important;border-color:var(--ui-disabled-border)!important;cursor:not-allowed!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) .btn-primary,.ui-item:is([data-state="disabled"],[aria-disabled="true"]) .btn-danger,.ui-item:is([data-state="disabled"],[aria-disabled="true"]) .pill.active,.ui-item:is([data-state="disabled"],[aria-disabled="true"]) .radio-dot.checked{background:var(--ui-disabled-bg)!important;color:var(--ui-disabled-fg)!important}
+.head{display:flex;align-items:center;justify-content:space-between;gap:var(--kit-space-2)}
+.head-title{display:flex;align-items:center;gap:var(--kit-space-2);min-width:0}
+.muted{font-size:var(--kit-text-xs);color:var(--ui-text-3)}
+.secondary{font-size:var(--kit-text-sm);color:var(--ui-text-2)}
+.badge{display:inline-flex;align-items:center;justify-content:center;gap:var(--kit-space-1);padding:0 var(--kit-space-2);border:1px solid var(--ui-border);border-radius:var(--ui-radius-full);font-size:var(--kit-text-xs);font-weight:var(--kit-font-medium);color:var(--ui-text-2);line-height:1.6;white-space:nowrap;background:transparent}
+.badge.active{background:var(--ui-primary-soft);border-color:var(--ui-primary-soft);color:var(--kit-secondary-fg)}
+.badge.danger{border-color:var(--ui-danger);color:var(--ui-danger);background:transparent}
+.iconbox{width:36px;height:36px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:transparent;color:var(--ui-primary)}
+.iconbox svg{width:20px;height:20px}
+.ui-item.error-card{border-color:var(--ui-danger)}
+.iconbox.danger{border-color:var(--ui-danger);color:var(--ui-danger)}
+.dismiss{width:28px;height:28px;border-radius:var(--ui-radius-sm);display:inline-flex;align-items:center;justify-content:center;color:var(--ui-text-3);flex-shrink:0}
+.dismiss svg{width:16px;height:16px}
+.err-list{display:flex;flex-direction:column;gap:var(--kit-space-2);padding:var(--kit-space-3);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:transparent}
+.err-item{display:flex;align-items:center;justify-content:space-between;gap:var(--kit-space-2);font-size:var(--kit-text-xs);color:var(--ui-text-2)}
+.err-left{display:flex;align-items:center;gap:var(--kit-space-2);min-width:0}
+.err-dot{width:6px;height:6px;border-radius:var(--ui-radius-full);background:var(--ui-danger);flex-shrink:0}
+.err-link{color:var(--ui-primary);font-size:var(--kit-text-xs);font-weight:var(--kit-font-medium);white-space:nowrap}
+.actions{display:flex;align-items:center;gap:var(--kit-space-2)}
+.btn-danger{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:var(--kit-space-1);height:36px;padding:0 var(--kit-space-3);border:1px solid var(--ui-danger);border-radius:var(--ui-radius-sm);background:var(--ui-danger);color:var(--ui-on-primary);font-size:var(--kit-text-sm);font-weight:var(--kit-font-medium)}
+.btn-danger svg{width:16px;height:16px}
+.btn-ghost{height:36px;padding:0 var(--kit-space-3);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:transparent;color:var(--ui-text-2);font-size:var(--kit-text-sm);font-weight:var(--kit-font-medium);white-space:nowrap}
+.ui-item.error-card:not([data-state="disabled"]):hover,.ui-item.error-card[data-state="hover"]{border-color:var(--ui-danger)}
+.ui-item:not([data-state="disabled"]):hover .btn-ghost,.ui-item[data-state="hover"] .btn-ghost{border-color:var(--ui-primary);color:var(--ui-primary)}
+.ui-item:not([data-state="disabled"]):active .btn-ghost,.ui-item[data-state="pressed"] .btn-ghost{border-color:var(--ui-primary-press);background:var(--ui-press-bg)}
+.ui-item:not([data-state="disabled"]):hover .err-list,.ui-item[data-state="hover"] .err-list{border-color:var(--ui-danger)}
+
+.ui-item.error-card:is([data-state="disabled"],[aria-disabled="true"]){border-color:var(--ui-disabled-border);border-style:dashed}
+.ui-item.error-card[data-state="pressed"]:not([aria-disabled="true"]),.ui-item.error-card.is-press:not([data-state="disabled"],[aria-disabled="true"]),.ui-item.error-card:not([data-state="disabled"],[aria-disabled="true"]):active{border-color:var(--ui-primary-press)}
+</style></head>
+<body>
+<div class="asset-wrap">
+  <div class="ui-item error-card" role="alert" data-state="default" aria-label="表单错误汇总与重试">
+    <div class="head">
+      <div class="head-title">
+        <span class="iconbox danger" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+        </span>
+        <div>
+          <h2>提交失败，请修正 3 处错误</h2>
+          <p class="muted">网络波动或表单校验未通过，信息已为你暂存</p>
+        </div>
+      </div>
+      <button type="button" class="dismiss" aria-label="关闭提示">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+
+    <ul class="err-list">
+      <li class="err-item">
+        <span class="err-left"><span class="err-dot" aria-hidden="true"></span><span>手机号：请输入 11 位有效手机号码</span></span>
+        <button type="button" class="err-link">去定位</button>
+      </li>
+      <li class="err-item">
+        <span class="err-left"><span class="err-dot" aria-hidden="true"></span><span>详细地址：缺少楼栋与门牌号信息</span></span>
+        <button type="button" class="err-link">去定位</button>
+      </li>
+      <li class="err-item">
+        <span class="err-left"><span class="err-dot" aria-hidden="true"></span><span>配送方式：当前区域暂不支持同城闪送</span></span>
+        <button type="button" class="err-link">去定位</button>
+      </li>
+    </ul>
+
+    <div class="actions">
+      <button type="button" class="btn-danger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(1.2 1.2) scale(0.9)" stroke-width="1.6667"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></g></svg>
+        重新提交
+      </button>
+      <button type="button" class="btn-ghost">返回修改</button>
+    </div>
+  </div>
+</div>
+</body></html>

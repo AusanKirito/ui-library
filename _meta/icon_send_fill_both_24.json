@@ -1,0 +1,38 @@
+{
+  "name": "icon_send_fill_both_24",
+  "type": "icon",
+  "style": "fill",
+  "platform": "both",
+  "scene": [
+    "社交",
+    "表单",
+    "通用"
+  ],
+  "color": "currentColor",
+  "source": "Tabler Icons",
+  "source_url": "https://github.com/tabler/tabler-icons/blob/8f13ff6ee8b01794b4a0605833e091a18f612f43/icons/filled/send.svg",
+  "license": "MIT",
+  "license_url": "https://github.com/tabler/tabler-icons/blob/8f13ff6ee8b01794b4a0605833e091a18f612f43/LICENSE",
+  "source_site": "https://tabler.io/icons",
+  "tags": [
+    "发送",
+    "提交",
+    "纸飞机",
+    "消息",
+    "send",
+    "submit",
+    "paper-plane",
+    "solid"
+  ],
+  "file": "01-icons/fill/icon_send_fill_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "collected_at": "2026-12-30",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true
+  },
+  "notes": "2026-12-30 collect：补缺口 P2 fill 配对 send 图标。填充统一为 currentColor，保留上游路径；上游文件：icons/filled/send.svg。使用居中 0.9 缩放确保 24 网格四周 2px 留白。"
+}

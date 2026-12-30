@@ -1,0 +1,48 @@
+{
+  "name": "radio_payment-method_modern_app_360xauto",
+  "type": "radio",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "电商",
+    "支付",
+    "表单"
+  ],
+  "color": "design-tokens (CSS variables)",
+  "source": "HyperUI",
+  "source_url": "https://github.com/markmead/hyperui/blob/main/public/examples/application/radio-groups/1.html",
+  "license": "MIT",
+  "license_url": "https://github.com/markmead/hyperui/blob/main/LICENSE",
+  "source_site": "https://www.hyperui.dev",
+  "tags": [
+    "支付方式",
+    "微信支付",
+    "支付宝",
+    "银行卡",
+    "货到付款",
+    "payment method",
+    "radio group"
+  ],
+  "file": "02-components/form/radio_payment-method_modern_app_360xauto.html",
+  "size": "360xauto",
+  "format": "html",
+  "collected_at": "2026-12-30",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "2026-12-30 collect r2：补缺口 P1 支付方式选择。基于 HyperUI Radio Groups 上游结构适配；覆盖微信支付、支付宝、银行卡快捷支付、货到付款四种选项；中文默认文案；引用 00-tokens/tokens.css，纯透明底、无半透明与阴影；支持 default / hover / pressed / disabled 四态及亮暗主题。上游文件：public/examples/application/radio-groups/1.html。"
+}

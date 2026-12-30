@@ -1,0 +1,42 @@
+{
+  "name": "icon_calendar-clock_fill_both_24",
+  "type": "icon",
+  "style": "fill",
+  "platform": "both",
+  "scene": [
+    "生活",
+    "工具",
+    "表单"
+  ],
+  "color": "currentColor",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "tags": [
+    "行程",
+    "日程",
+    "预约时间",
+    "日历时钟",
+    "calendar-clock",
+    "schedule",
+    "appointment",
+    "agenda",
+    "solid"
+  ],
+  "file": "01-icons/fill/icon_calendar-clock_fill_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "collected_at": "2026-12-30",
+  "grid": "24x24",
+  "padding": "2px",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparent": true,
+    "tokens_only": true
+  },
+  "notes": "自创（2026-12-30 轮转 icons）；24 网格、内边距 2px；实心日历与时钟 fill=currentColor，纯透明底；补缺口 P1 今日行程/日程卡片 fill 配对"
+}

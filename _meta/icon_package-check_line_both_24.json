@@ -1,0 +1,42 @@
+{
+  "name": "icon_package-check_line_both_24",
+  "type": "icon",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "电商",
+    "物流",
+    "通用"
+  ],
+  "color": "currentColor",
+  "source": "Lucide",
+  "source_url": "https://github.com/lucide-icons/lucide/blob/main/icons/package-check.svg",
+  "license": "ISC",
+  "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+  "source_site": "https://lucide.dev",
+  "tags": [
+    "包裹签收",
+    "已送达",
+    "核验",
+    "快递",
+    "package-check",
+    "delivered",
+    "parcel"
+  ],
+  "file": "01-icons/line/icon_package-check_line_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "collected_at": "2026-12-30",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "grid_24x24": true,
+    "margin_2px": true,
+    "stroke_1_5px": true,
+    "round_cap_join": true
+  },
+  "notes": "2026-12-30 collect r2：补缺口 P2 包裹签收/核验图标 package-check。描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/package-check.svg。为满足 24 网格四周 2px 留白，使用居中 0.9 缩放并补偿描边为 1.5px。",
+  "stroke_width": 1.5
+}

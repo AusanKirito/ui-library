@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="360" height="270" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Mobile app delivery issue state</title>
+  <desc>An error-state illustration for parcel pickup and logistics exceptions: a centered shipping box beneath a warning triangle, flanked by an unreachable location pin and delivery van on the left and a tracking exception pill and smart pickup locker on the right.</desc>
+  <path d="M36 236H324M68 246h36M256 246h36"/>
+  <path d="M174 52L144 102a7 7 0 0 0 6 10.5h60a7 7 0 0 0 6-10.5L186 52a7 7 0 0 0-12 0Z"/>
+  <path d="M180 72v18"/>
+  <circle cx="180" cy="100" r="2.5" fill="currentColor" stroke="none"/>
+  <rect x="132" y="128" width="96" height="96" rx="12"/>
+  <path d="M132 154h96"/>
+  <path d="M170 128v38h20v-38"/>
+  <rect x="144" y="182" width="38" height="28" rx="8"/>
+  <path d="M152 192h22M152 200h14"/>
+  <path d="M202 208v-16M197 197l5-5 5 5M214 208v-16M209 197l5-5 5 5"/>
+  <path d="M74 116c-15-13-22-24-22-36a22 22 0 1 1 44 0c0 12-7 23-22 36Z"/>
+  <path d="M67 73l14 14M81 73l-14 14"/>
+  <path d="M44 214h-4a4 4 0 0 1-4-4v-44a8 8 0 0 1 8-8h36a8 8 0 0 1 8 8v48H64"/>
+  <path d="M46 172h28M46 184h18"/>
+  <path d="M88 174h16a8 8 0 0 1 8 8v28a4 4 0 0 1-4 4h-2"/>
+  <path d="M94 184h12v12H94Z"/>
+  <circle cx="54" cy="215" r="9"/>
+  <circle cx="54" cy="215" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="96" cy="215" r="9"/>
+  <circle cx="96" cy="215" r="2.5" fill="currentColor" stroke="none"/>
+  <path d="M64 214h22"/>
+  <rect x="246" y="62" width="76" height="40" rx="12"/>
+  <circle cx="266" cy="82" r="9"/>
+  <path d="M266 77v5"/>
+  <circle cx="266" cy="86.5" r="1.5" fill="currentColor" stroke="none"/>
+  <path d="M284 77h28M284 87h20"/>
+  <rect x="248" y="130" width="74" height="94" rx="12"/>
+  <path d="M285 130v94M248 162h74M248 194h74"/>
+  <path d="M276 144v6M294 144v6M276 176v6M294 176v6M276 206v6M294 206v6"/>
+  <path d="M258 173l14 10M272 173l-14 10"/>
+  <path d="M122 50v10M117 55h10"/>
+  <path d="M234 48v10M229 53h10"/>
+  <path d="M38 126v10M33 131h10"/>
+  <path d="M328 114v10M323 119h10"/>
+  <circle cx="116" cy="118" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="240" cy="116" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="38" cy="224" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="330" cy="218" r="2.5" fill="currentColor" stroke="none"/>
+</svg>

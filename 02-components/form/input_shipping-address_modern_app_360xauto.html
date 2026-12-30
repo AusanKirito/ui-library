@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>App 收货地址表单（省市区三级选择）</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>html, body { background: transparent; }
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:var(--kit-space-4);font-family:var(--ui-font);font-size:var(--kit-text-sm);color:var(--ui-text);line-height:1.45}
+.asset-wrap{width:360px;max-width:100%;background:transparent}
+[hidden]{display:none!important}
+h2,h3,p,ul,ol,fieldset,legend{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+h2{font-size:var(--kit-text-md);font-weight:var(--kit-font-bold);line-height:1.4}
+h3{font-size:var(--kit-text-sm);font-weight:var(--kit-font-medium);line-height:1.4}
+button,input,select{font-family:var(--ui-font);font-size:var(--kit-text-sm);color:inherit}
+button{font-weight:var(--kit-font-medium);cursor:pointer;margin:0;padding:0;background:transparent;border:0}
+svg{display:block;flex-shrink:0}
+.ui-item{width:100%;min-width:0;background:transparent;border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);padding:var(--kit-space-4);font-family:var(--ui-font);color:var(--ui-text);display:flex;flex-direction:column;gap:var(--kit-space-3)}
+.ui-item :focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.ui-item:not([data-state="disabled"]):hover,.ui-item[data-state="hover"],.ui-item.is-hover{border-color:var(--ui-primary)}
+.ui-item:not([data-state="disabled"]):active,.ui-item[data-state="pressed"],.ui-item.is-press{border-color:var(--ui-primary-press);outline:1px solid var(--ui-primary-press);outline-offset:-2px}
+.ui-item[data-state="disabled"],.ui-item[aria-disabled="true"]{background:transparent;border-color:var(--ui-disabled-border);border-style:dashed;color:var(--ui-disabled-fg);cursor:not-allowed;pointer-events:none;outline:none}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) *{color:var(--ui-disabled-fg)!important;border-color:var(--ui-disabled-border)!important;cursor:not-allowed!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) .btn-primary,.ui-item:is([data-state="disabled"],[aria-disabled="true"]) .btn-danger,.ui-item:is([data-state="disabled"],[aria-disabled="true"]) .pill.active,.ui-item:is([data-state="disabled"],[aria-disabled="true"]) .radio-dot.checked{background:var(--ui-disabled-bg)!important;color:var(--ui-disabled-fg)!important}
+.head{display:flex;align-items:center;justify-content:space-between;gap:var(--kit-space-2)}
+.head-title{display:flex;align-items:center;gap:var(--kit-space-2);min-width:0}
+.muted{font-size:var(--kit-text-xs);color:var(--ui-text-3)}
+.secondary{font-size:var(--kit-text-sm);color:var(--ui-text-2)}
+.badge{display:inline-flex;align-items:center;justify-content:center;gap:var(--kit-space-1);padding:0 var(--kit-space-2);border:1px solid var(--ui-border);border-radius:var(--ui-radius-full);font-size:var(--kit-text-xs);font-weight:var(--kit-font-medium);color:var(--ui-text-2);line-height:1.6;white-space:nowrap;background:transparent}
+.badge.active{background:var(--ui-primary-soft);border-color:var(--ui-primary-soft);color:var(--kit-secondary-fg)}
+.badge.danger{border-color:var(--ui-danger);color:var(--ui-danger);background:transparent}
+.iconbox{width:36px;height:36px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:transparent;color:var(--ui-primary)}
+.iconbox svg{width:20px;height:20px}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--kit-space-2)}
+.row-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--kit-space-2)}
+.field{display:flex;flex-direction:column;gap:var(--kit-space-1);min-width:0}
+.label{font-size:var(--kit-text-xs);font-weight:var(--kit-font-medium);color:var(--ui-text-2)}
+.control-input,.control-select{width:100%;min-width:0;height:38px;padding:0 var(--kit-space-3);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:transparent;color:var(--ui-text);font-size:var(--kit-text-sm);appearance:none}
+.select-wrap{position:relative;display:flex;align-items:center}
+.select-wrap .control-select{padding-right:28px;padding-left:var(--kit-space-2);font-size:var(--kit-text-xs)}
+.select-arrow{position:absolute;right:8px;pointer-events:none;color:var(--ui-text-3);width:14px;height:14px}
+.pills{display:flex;align-items:center;gap:var(--kit-space-2);flex-wrap:wrap}
+.pill{padding:var(--kit-space-1) var(--kit-space-3);border:1px solid var(--ui-border);border-radius:var(--ui-radius-full);font-size:var(--kit-text-xs);font-weight:var(--kit-font-medium);color:var(--ui-text-2);background:transparent}
+.pill.active{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--kit-secondary-fg)}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:var(--kit-space-2);padding-top:var(--kit-space-2);border-top:1px solid var(--ui-border)}
+.check-row{display:inline-flex;align-items:center;gap:var(--kit-space-2);font-size:var(--kit-text-xs);color:var(--ui-text-2);cursor:pointer}
+.check-box{width:16px;height:16px;border:1px solid var(--ui-primary);border-radius:4px;background:var(--ui-primary);color:var(--ui-on-primary);display:inline-flex;align-items:center;justify-content:center}
+.check-box svg{width:12px;height:12px}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:var(--kit-space-1);height:36px;padding:0 var(--kit-space-4);border:1px solid var(--ui-primary);border-radius:var(--ui-radius-sm);background:var(--ui-primary);color:var(--ui-on-primary);font-size:var(--kit-text-sm);font-weight:var(--kit-font-medium);white-space:nowrap}
+.ui-item:not([data-state="disabled"]):hover .control-input,.ui-item[data-state="hover"] .control-input,.ui-item:not([data-state="disabled"]):hover .control-select,.ui-item[data-state="hover"] .control-select{border-color:var(--ui-primary)}
+.ui-item:not([data-state="disabled"]):active .control-input,.ui-item[data-state="pressed"] .control-input,.ui-item:not([data-state="disabled"]):active .control-select,.ui-item[data-state="pressed"] .control-select{border-color:var(--ui-primary-press)}
+.ui-item:not([data-state="disabled"]):hover .btn-primary,.ui-item[data-state="hover"] .btn-primary{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover)}
+.ui-item:not([data-state="disabled"]):active .btn-primary,.ui-item[data-state="pressed"] .btn-primary{background:var(--ui-primary-press);border-color:var(--ui-primary-press)}
+</style></head>
+<body>
+<div class="asset-wrap">
+  <form class="ui-item" data-state="default" aria-label="收货地址表单">
+    <div class="head">
+      <div class="head-title">
+        <span class="iconbox" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(1.2 1.2) scale(0.9)" stroke-width="1.6667"><path d="M15 22a1 1 0 0 1-1-1v-4a1 1 0 0 1 .445-.832l3-2a1 1 0 0 1 1.11 0l3 2A1 1 0 0 1 22 17v4a1 1 0 0 1-1 1z"/><path d="M18 10a8 8 0 0 0-16 0c0 4.993 5.539 10.193 7.399 11.799a1 1 0 0 0 .601.2"/><path d="M18 22v-3"/><circle cx="10" cy="10" r="3"/></g></svg>
+        </span>
+        <div>
+          <h2>收货地址</h2>
+          <p class="muted">支持省市区三级联动选择</p>
+        </div>
+      </div>
+      <span class="badge active">智能识别</span>
+    </div>
+
+    <div class="row-2">
+      <label class="field">
+        <span class="label">收件人</span>
+        <input class="control-input" type="text" value="林知远" placeholder="请输入姓名">
+      </label>
+      <label class="field">
+        <span class="label">手机号</span>
+        <input class="control-input" type="tel" value="138 0013 8000" placeholder="请输入手机号">
+      </label>
+    </div>
+
+    <fieldset class="field">
+      <legend class="label">所在地区（省 / 市 / 区）</legend>
+      <div class="row-3">
+        <div class="select-wrap">
+          <select class="control-select" aria-label="省份">
+            <optgroup label="华东地区"><option selected>浙江省</option><option>上海市</option><option>江苏省</option></optgroup>
+            <optgroup label="华南地区"><option>广东省</option></optgroup>
+          </select>
+          <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="select-wrap">
+          <select class="control-select" aria-label="城市">
+            <option selected>杭州市</option><option>宁波市</option><option>苏州市</option>
+          </select>
+          <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="select-wrap">
+          <select class="control-select" aria-label="区县">
+            <option selected>西湖区</option><option>滨江区</option><option>余杭区</option>
+          </select>
+          <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+      </div>
+    </fieldset>
+
+    <label class="field">
+      <span class="label">详细地址</span>
+      <input class="control-input" type="text" value="文三路 259 号昌地火炬大厦 2 号楼 803" placeholder="街道、楼栋、门牌号">
+    </label>
+
+    <div class="field">
+      <span class="label">地址标签</span>
+      <div class="pills" role="group" aria-label="地址标签">
+        <button type="button" class="pill active">公司</button>
+        <button type="button" class="pill">家</button>
+        <button type="button" class="pill">学校</button>
+      </div>
+    </div>
+
+    <div class="foot">
+      <span class="check-row">
+        <span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        设为默认地址
+      </span>
+      <button type="button" class="btn-primary">保存地址</button>
+    </div>
+  </form>
+</div>
+</body></html>

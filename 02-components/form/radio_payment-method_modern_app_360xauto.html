@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>App 支付方式选择</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>html, body { background: transparent; }
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:var(--kit-space-4);font-family:var(--ui-font);font-size:var(--kit-text-sm);color:var(--ui-text);line-height:1.45}
+.asset-wrap{width:360px;max-width:100%;background:transparent}
+[hidden]{display:none!important}
+h2,h3,p,ul,ol,dl,dt,dd,fieldset,legend{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+h2{font-size:var(--kit-text-md);font-weight:var(--kit-font-bold);line-height:1.4}
+h3{font-size:var(--kit-text-sm);font-weight:var(--kit-font-medium);line-height:1.4}
+button,input,textarea,select{font-family:var(--ui-font);font-size:var(--kit-text-sm);color:inherit}
+button{font-weight:var(--kit-font-medium);cursor:pointer;margin:0;padding:0;background:transparent;border:0}
+svg{display:block;flex-shrink:0}
+.ui-item{width:100%;min-width:0;background:transparent;border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);padding:var(--kit-space-4);font-family:var(--ui-font);color:var(--ui-text);display:flex;flex-direction:column;gap:var(--kit-space-3)}
+.ui-item :focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.ui-item:not([data-state="disabled"]):hover,.ui-item[data-state="hover"],.ui-item.is-hover{border-color:var(--ui-primary)}
+.ui-item:not([data-state="disabled"]):active,.ui-item[data-state="pressed"],.ui-item.is-press{border-color:var(--ui-primary-press);outline:1px solid var(--ui-primary-press);outline-offset:-2px}
+.ui-item[data-state="disabled"],.ui-item[aria-disabled="true"]{background:transparent;border-color:var(--ui-disabled-border);border-style:dashed;color:var(--ui-disabled-fg);cursor:not-allowed;pointer-events:none;outline:none}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) *{color:var(--ui-disabled-fg)!important;border-color:var(--ui-disabled-border)!important;cursor:not-allowed!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) .badge.active,.ui-item:is([data-state="disabled"],[aria-disabled="true"]) .radio-dot.checked,.ui-item:is([data-state="disabled"],[aria-disabled="true"]) .chip.active,.ui-item:is([data-state="disabled"],[aria-disabled="true"]) .btn-primary{background:var(--ui-disabled-bg)!important;color:var(--ui-disabled-fg)!important}
+.head{display:flex;align-items:center;justify-content:space-between;gap:var(--kit-space-2)}
+.muted{font-size:var(--kit-text-xs);color:var(--ui-text-3)}
+.secondary{font-size:var(--kit-text-sm);color:var(--ui-text-2)}
+.badge{display:inline-flex;align-items:center;justify-content:center;gap:var(--kit-space-1);padding:0 var(--kit-space-2);border:1px solid var(--ui-border);border-radius:var(--ui-radius-full);font-size:var(--kit-text-xs);font-weight:var(--kit-font-medium);color:var(--ui-text-2);line-height:1.6;white-space:nowrap;background:transparent}
+.badge.active{background:var(--ui-primary-soft);border-color:var(--ui-primary-soft);color:var(--kit-secondary-fg)}
+.badge.success{border-color:var(--ui-success);color:var(--ui-success);background:transparent}
+.iconbox{width:32px;height:32px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:transparent;color:var(--ui-primary)}
+.iconbox svg{width:18px;height:18px}
+.options{display:flex;flex-direction:column;gap:var(--kit-space-2)}
+.option{display:flex;align-items:center;justify-content:space-between;gap:var(--kit-space-3);padding:var(--kit-space-3);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:transparent;cursor:pointer}
+.option.selected{border-color:var(--ui-primary);background:var(--ui-primary-soft)}
+.opt-left{display:flex;align-items:center;gap:var(--kit-space-2);min-width:0;flex:1}
+.opt-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.opt-title{display:flex;align-items:center;gap:var(--kit-space-2);font-size:var(--kit-text-sm);font-weight:var(--kit-font-medium);color:var(--ui-text)}
+.option.selected .opt-title{color:var(--kit-secondary-fg)}
+.opt-desc{font-size:var(--kit-text-xs);color:var(--ui-text-3)}
+.option.selected .opt-desc{color:var(--ui-text-2)}
+.radio-dot{width:18px;height:18px;flex-shrink:0;border:1.5px solid var(--ui-border);border-radius:var(--ui-radius-full);display:inline-flex;align-items:center;justify-content:center;background:transparent}
+.radio-dot.checked{border-color:var(--ui-primary);background:var(--ui-primary)}
+.radio-dot.checked::after{content:"";width:6px;height:6px;border-radius:var(--ui-radius-full);background:var(--ui-on-primary)}
+.ui-item:not([data-state="disabled"]):hover .option:not(.selected),.ui-item[data-state="hover"] .option:not(.selected){border-color:var(--ui-primary);background:var(--ui-hover-bg)}
+.ui-item:not([data-state="disabled"]):active .option.selected,.ui-item[data-state="pressed"] .option.selected{border-color:var(--ui-primary-press)}
+</style></head>
+<body>
+<div class="asset-wrap">
+  <fieldset class="ui-item" data-state="default" aria-label="支付方式选择">
+    <div class="head">
+      <div>
+        <h2>选择支付方式</h2>
+        <p class="muted">订单金额 ¥238.00 · 支付安全保障</p>
+      </div>
+      <span class="badge">4 种方式</span>
+    </div>
+
+    <div class="options" role="radiogroup" aria-label="支付方式">
+      <label class="option selected">
+        <span class="opt-left">
+          <span class="iconbox" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+          </span>
+          <span class="opt-info">
+            <span class="opt-title">微信支付 <span class="badge active">推荐</span></span>
+            <span class="opt-desc">支持零钱通及已绑定储蓄卡免密支付</span>
+          </span>
+        </span>
+        <span class="radio-dot checked" aria-hidden="true"></span>
+      </label>
+
+      <label class="option">
+        <span class="opt-left">
+          <span class="iconbox" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+          </span>
+          <span class="opt-info">
+            <span class="opt-title">支付宝</span>
+            <span class="opt-desc">余额宝、花呗可用 · 极速到账</span>
+          </span>
+        </span>
+        <span class="radio-dot" aria-hidden="true"></span>
+      </label>
+
+      <label class="option">
+        <span class="opt-left">
+          <span class="iconbox" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/><path d="M6 14h2"/></svg>
+          </span>
+          <span class="opt-info">
+            <span class="opt-title">银行卡快捷支付</span>
+            <span class="opt-desc">招商银行储蓄卡（尾号 4829）</span>
+          </span>
+        </span>
+        <span class="radio-dot" aria-hidden="true"></span>
+      </label>
+
+      <label class="option">
+        <span class="opt-left">
+          <span class="iconbox" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+          </span>
+          <span class="opt-info">
+            <span class="opt-title">货到付款</span>
+            <span class="opt-desc">签收时扫码或现金支付 · 无额外手续费</span>
+          </span>
+        </span>
+        <span class="radio-dot" aria-hidden="true"></span>
+      </label>
+    </div>
+  </fieldset>
+</div>
+</body></html>

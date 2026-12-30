@@ -1,0 +1,48 @@
+{
+  "name": "card_checkout-price-breakdown_modern_app_360xauto",
+  "type": "card",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "电商",
+    "支付",
+    "表单"
+  ],
+  "color": "design-tokens (CSS variables)",
+  "source": "HyperUI",
+  "source_url": "https://github.com/markmead/hyperui/blob/main/public/examples/application/details-list/1.html",
+  "license": "MIT",
+  "license_url": "https://github.com/markmead/hyperui/blob/main/LICENSE",
+  "source_site": "https://www.hyperui.dev",
+  "tags": [
+    "费用明细",
+    "结算卡",
+    "实付金额",
+    "优惠抵扣",
+    "price breakdown",
+    "checkout summary",
+    "order total"
+  ],
+  "file": "02-components/card/card_checkout-price-breakdown_modern_app_360xauto.html",
+  "size": "360xauto",
+  "format": "html",
+  "collected_at": "2026-12-30",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "2026-12-30 collect r2：补缺口 P1 结算费用明细卡。基于 HyperUI Details Lists 上游结构适配；逐项展示商品总额、配送费、满减与优惠券抵扣及实付金额；中文默认文案；引用 00-tokens/tokens.css，纯透明底、无半透明与阴影；支持 default / hover / pressed / disabled 四态及亮暗主题。上游文件：public/examples/application/details-list/1.html。"
+}

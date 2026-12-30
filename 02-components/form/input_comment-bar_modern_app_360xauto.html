@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>input comment-bar (app 360xauto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>/* shared-base */
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+svg{flex:none;display:block;background:transparent}
+button,input,select{margin:0;font-family:var(--ui-font)}
+h3,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+[hidden]{display:none!important}
+.adm-grid{display:grid;grid-template-columns:repeat(2,360px);gap:24px;align-items:stretch}
+.adm-block{display:flex;flex-direction:column;gap:8px;min-width:0}
+.adm{width:360px;max-width:100%;min-width:0;flex:1;display:flex;flex-direction:column;gap:14px;padding:16px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);color:var(--ui-text);font:400 14px/20px var(--ui-font)}
+.adm *{box-sizing:border-box}
+.adm-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.adm h3{font:700 16px/24px var(--ui-font);color:var(--ui-text)}
+.adm-sub{font:400 12px/16px var(--ui-font);color:var(--ui-text-3);margin-top:2px}
+.adm-badge{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:2px 8px;border:1px solid transparent;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--ui-text);font:500 12px/16px var(--ui-font)}
+.adm button:not(.adm-ctl){border:0;padding:0;background:transparent;color:inherit;cursor:pointer}
+.adm button.adm-ctl,.adm .adm-ctl{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);color:var(--ui-text-2);font:500 13px/20px var(--ui-font);cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.adm-btn{min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px;white-space:nowrap}
+.adm .adm-ctl.adm-primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.adm:not(.is-disabled) .adm-ctl:hover:not(:disabled),.adm.is-hover .adm-ctl.is-target:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl:active:not(:disabled),.adm.is-press .adm-ctl.is-target:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-text);outline:var(--ui-stroke) solid var(--ui-primary);outline-offset:-1px}
+.adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.adm.is-hover .adm-ctl.adm-primary.is-target:not(:disabled){background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled),.adm.is-press .adm-ctl.adm-primary.is-target:not(:disabled){background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary);outline-color:var(--ui-primary)}
+.dark .adm:not(.is-disabled) .adm-ctl.adm-primary{color:var(--ui-bg)}
+.dark .adm.is-hover .adm-ctl.adm-primary.is-target,.dark .adm.is-press .adm-ctl.adm-primary.is-target,.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled){color:var(--ui-on-primary)}
+.adm:not(.is-disabled).is-hover{border-color:var(--ui-primary)}
+.adm:not(.is-disabled).is-press{border-color:var(--ui-primary-press)}
+.adm input::placeholder{color:var(--ui-text-3);opacity:1}
+.adm .adm-ctl.app-chip{min-height:28px;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-full);font:500 12px/16px var(--ui-font);white-space:nowrap}
+.adm .adm-ctl.app-chip[aria-pressed="true"]{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text)}
+.app-muted{font:400 12px/18px var(--ui-font);color:var(--ui-text-3)}
+@media(min-width:1600px){.adm-grid{grid-template-columns:repeat(4,360px)}}
+@media(max-width:791px){.adm-grid{grid-template-columns:minmax(0,360px)}}
+@media(max-width:400px){body{padding:0}.adm{width:100%}}
+/* component-css */
+
+.cm-quick{display:flex;flex-wrap:wrap;gap:6px}
+.cm-row{display:flex;align-items:center;gap:8px}
+.cm-field{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-full);background:var(--ui-surface);transition:border-color .15s,background-color .15s}
+.adm:not(.is-disabled) .cm-field:focus-within,.adm.is-hover .cm-field{border-color:var(--ui-primary);background:var(--ui-bg)}
+.adm.is-press .cm-field{border-color:var(--ui-primary-press);background:var(--ui-bg)}
+.cm-input{flex:1;min-width:0;border:0;background:transparent;color:var(--ui-text);font:400 13px/20px var(--ui-font);outline:none}
+.cm-icons{display:inline-flex;align-items:center;gap:4px}
+.adm button.cm-ico{width:28px;height:28px;border-radius:var(--ui-radius-full);display:inline-flex;align-items:center;justify-content:center;color:var(--ui-text-2);border:1px solid transparent}
+.adm:not(.is-disabled) button.cm-ico:hover:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-border);color:var(--ui-text)}
+.adm:not(.is-disabled) button.cm-ico:active:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.cm-send{min-height:36px;padding:6px 14px;border-radius:var(--ui-radius-full)}
+.cm-status{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.adm.is-disabled .cm-field{background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important}
+
+/* shared-disabled */
+.adm select:disabled,.adm button:disabled,.adm input:disabled{opacity:1}
+.adm.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.adm.is-disabled *, .adm.is-disabled *::before,.adm.is-disabled *::after{color:var(--ui-disabled-fg)!important;cursor:not-allowed!important}
+.adm.is-disabled .adm-ctl,.adm.is-disabled .adm-ctl:disabled,.adm.is-disabled .adm-badge,.adm.is-disabled input{background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important;color:var(--ui-disabled-fg)!important;outline:none!important}
+.adm.is-disabled input::placeholder{color:var(--ui-disabled-fg)!important}
+.adm.is-disabled svg{color:var(--ui-disabled-fg)!important}
+</style></head>
+<body><div class="board">
+<section class="theme"><div class="ttl">Light 亮色</div><div class="adm-grid">
+<div class="adm-block"><div class="cap">Default 默认</div>
+<article class="adm" data-cm>
+  <div class="cm-quick" role="group" aria-label="快捷评论">
+    <button type="button" class="adm-ctl app-chip" data-cm-chip="写得不错">写得不错</button>
+    <button type="button" class="adm-ctl app-chip" data-cm-chip="已收藏攻略">已收藏攻略</button>
+    <button type="button" class="adm-ctl app-chip" data-cm-chip="求详细路线">求详细路线</button>
+  </div>
+  <div class="cm-row">
+    <label class="cm-field">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <input class="cm-input" type="text" data-cm-input placeholder="写下你的评论…" value="" aria-label="输入评论">
+      <span class="cm-icons">
+        <button type="button" class="cm-ico" aria-label="添加表情"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 1.8 3.5 1.8 3.5-1.8 3.5-1.8"/><path d="M9 10h.01M15 10h.01"/></svg></button>
+        <button type="button" class="cm-ico" aria-label="添加图片"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 16-5-5L5 20"/></svg></button>
+      </span>
+    </label>
+    <button type="button" class="adm-ctl adm-btn adm-primary cm-send" data-cm-send>发送</button>
+  </div>
+  <div class="cm-status">
+    <span class="app-muted" data-cm-msg>友善发言，最多 200 字</span>
+    <span class="app-muted" data-cm-count>0/200</span>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Hover 悬停</div>
+<article class="adm is-hover" data-cm>
+  <div class="cm-quick" role="group" aria-label="快捷评论">
+    <button type="button" class="adm-ctl app-chip" data-cm-chip="写得不错">写得不错</button>
+    <button type="button" class="adm-ctl app-chip" data-cm-chip="已收藏攻略">已收藏攻略</button>
+    <button type="button" class="adm-ctl app-chip" data-cm-chip="求详细路线">求详细路线</button>
+  </div>
+  <div class="cm-row">
+    <label class="cm-field">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <input class="cm-input" type="text" data-cm-input placeholder="写下你的评论…" value="路线很清晰，周末去试试！" aria-label="输入评论">
+      <span class="cm-icons">
+        <button type="button" class="cm-ico" aria-label="添加表情"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 1.8 3.5 1.8 3.5-1.8 3.5-1.8"/><path d="M9 10h.01M15 10h.01"/></svg></button>
+        <button type="button" class="cm-ico" aria-label="添加图片"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 16-5-5L5 20"/></svg></button>
+      </span>
+    </label>
+    <button type="button" class="adm-ctl adm-btn adm-primary cm-send is-target" data-cm-send>发送</button>
+  </div>
+  <div class="cm-status">
+    <span class="app-muted" data-cm-msg>友善发言，最多 200 字</span>
+    <span class="app-muted" data-cm-count>12/200</span>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Pressed 按下</div>
+<article class="adm is-press" data-cm>
+  <div class="cm-quick" role="group" aria-label="快捷评论">
+    <button type="button" class="adm-ctl app-chip" data-cm-chip="写得不错">写得不错</button>
+    <button type="button" class="adm-ctl app-chip" data-cm-chip="已收藏攻略">已收藏攻略</button>
+    <button type="button" class="adm-ctl app-chip" data-cm-chip="求详细路线">求详细路线</button>
+  </div>
+  <div class="cm-row">
+    <label class="cm-field">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <input class="cm-input" type="text" data-cm-input placeholder="写下你的评论…" value="路线很清晰，周末去试试！" aria-label="输入评论">
+      <span class="cm-icons">
+        <button type="button" class="cm-ico" aria-label="添加表情"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 1.8 3.5 1.8 3.5-1.8 3.5-1.8"/><path d="M9 10h.01M15 10h.01"/></svg></button>
+        <button type="button" class="cm-ico" aria-label="添加图片"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 16-5-5L5 20"/></svg></button>
+      </span>
+    </label>
+    <button type="button" class="adm-ctl adm-btn adm-primary cm-send is-target" data-cm-send>发送</button>
+  </div>
+  <div class="cm-status">
+    <span class="app-muted" data-cm-msg>友善发言，最多 200 字</span>
+    <span class="app-muted" data-cm-count>12/200</span>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Disabled 禁用</div>
+<article class="adm is-disabled" data-cm aria-disabled="true">
+  <div class="cm-quick" role="group" aria-label="快捷评论">
+    <button type="button" class="adm-ctl app-chip" data-cm-chip="写得不错" disabled>写得不错</button>
+    <button type="button" class="adm-ctl app-chip" data-cm-chip="已收藏攻略" disabled>已收藏攻略</button>
+    <button type="button" class="adm-ctl app-chip" data-cm-chip="求详细路线" disabled>求详细路线</button>
+  </div>
+  <div class="cm-row">
+    <label class="cm-field">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <input class="cm-input" type="text" data-cm-input placeholder="写下你的评论…" value="" aria-label="输入评论" disabled>
+      <span class="cm-icons">
+        <button type="button" class="cm-ico" aria-label="添加表情" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 1.8 3.5 1.8 3.5-1.8 3.5-1.8"/><path d="M9 10h.01M15 10h.01"/></svg></button>
+        <button type="button" class="cm-ico" aria-label="添加图片" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 16-5-5L5 20"/></svg></button>
+      </span>
+    </label>
+    <button type="button" class="adm-ctl adm-btn adm-primary cm-send" data-cm-send disabled>发送</button>
+  </div>
+  <div class="cm-status">
+    <span class="app-muted" data-cm-msg>当前话题已关闭评论</span>
+    <span class="app-muted" data-cm-count>0/200</span>
+  </div>
+</article>
+</div>
+</div></section>
+<section class="theme dark"><div class="ttl">Dark 暗色</div><div class="adm-grid">
+<div class="adm-block"><div class="cap">Default 默认</div>
+<article class="adm" data-cm>
+  <div class="cm-quick" role="group" aria-label="快捷评论">
+    <button type="button" class="adm-ctl app-chip" data-cm-chip="写得不错">写得不错</button>
+    <button type="button" class="adm-ctl app-chip" data-cm-chip="已收藏攻略">已收藏攻略</button>
+    <button type="button" class="adm-ctl app-chip" data-cm-chip="求详细路线">求详细路线</button>
+  </div>
+  <div class="cm-row">
+    <label class="cm-field">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <input class="cm-input" type="text" data-cm-input placeholder="写下你的评论…" value="" aria-label="输入评论">
+      <span class="cm-icons">
+        <button type="button" class="cm-ico" aria-label="添加表情"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 1.8 3.5 1.8 3.5-1.8 3.5-1.8"/><path d="M9 10h.01M15 10h.01"/></svg></button>
+        <button type="button" class="cm-ico" aria-label="添加图片"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 16-5-5L5 20"/></svg></button>
+      </span>
+    </label>
+    <button type="button" class="adm-ctl adm-btn adm-primary cm-send" data-cm-send>发送</button>
+  </div>
+  <div class="cm-status">
+    <span class="app-muted" data-cm-msg>友善发言，最多 200 字</span>
+    <span class="app-muted" data-cm-count>0/200</span>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Hover 悬停</div>
+<article class="adm is-hover" data-cm>
+  <div class="cm-quick" role="group" aria-label="快捷评论">
+    <button type="button" class="adm-ctl app-chip" data-cm-chip="写得不错">写得不错</button>
+    <button type="button" class="adm-ctl app-chip" data-cm-chip="已收藏攻略">已收藏攻略</button>
+    <button type="button" class="adm-ctl app-chip" data-cm-chip="求详细路线">求详细路线</button>
+  </div>
+  <div class="cm-row">
+    <label class="cm-field">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <input class="cm-input" type="text" data-cm-input placeholder="写下你的评论…" value="路线很清晰，周末去试试！" aria-label="输入评论">
+      <span class="cm-icons">
+        <button type="button" class="cm-ico" aria-label="添加表情"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 1.8 3.5 1.8 3.5-1.8 3.5-1.8"/><path d="M9 10h.01M15 10h.01"/></svg></button>
+        <button type="button" class="cm-ico" aria-label="添加图片"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 16-5-5L5 20"/></svg></button>
+      </span>
+    </label>
+    <button type="button" class="adm-ctl adm-btn adm-primary cm-send is-target" data-cm-send>发送</button>
+  </div>
+  <div class="cm-status">
+    <span class="app-muted" data-cm-msg>友善发言，最多 200 字</span>
+    <span class="app-muted" data-cm-count>12/200</span>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Pressed 按下</div>
+<article class="adm is-press" data-cm>
+  <div class="cm-quick" role="group" aria-label="快捷评论">
+    <button type="button" class="adm-ctl app-chip" data-cm-chip="写得不错">写得不错</button>
+    <button type="button" class="adm-ctl app-chip" data-cm-chip="已收藏攻略">已收藏攻略</button>
+    <button type="button" class="adm-ctl app-chip" data-cm-chip="求详细路线">求详细路线</button>
+  </div>
+  <div class="cm-row">
+    <label class="cm-field">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <input class="cm-input" type="text" data-cm-input placeholder="写下你的评论…" value="路线很清晰，周末去试试！" aria-label="输入评论">
+      <span class="cm-icons">
+        <button type="button" class="cm-ico" aria-label="添加表情"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 1.8 3.5 1.8 3.5-1.8 3.5-1.8"/><path d="M9 10h.01M15 10h.01"/></svg></button>
+        <button type="button" class="cm-ico" aria-label="添加图片"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 16-5-5L5 20"/></svg></button>
+      </span>
+    </label>
+    <button type="button" class="adm-ctl adm-btn adm-primary cm-send is-target" data-cm-send>发送</button>
+  </div>
+  <div class="cm-status">
+    <span class="app-muted" data-cm-msg>友善发言，最多 200 字</span>
+    <span class="app-muted" data-cm-count>12/200</span>
+  </div>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Disabled 禁用</div>
+<article class="adm is-disabled" data-cm aria-disabled="true">
+  <div class="cm-quick" role="group" aria-label="快捷评论">
+    <button type="button" class="adm-ctl app-chip" data-cm-chip="写得不错" disabled>写得不错</button>
+    <button type="button" class="adm-ctl app-chip" data-cm-chip="已收藏攻略" disabled>已收藏攻略</button>
+    <button type="button" class="adm-ctl app-chip" data-cm-chip="求详细路线" disabled>求详细路线</button>
+  </div>
+  <div class="cm-row">
+    <label class="cm-field">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <input class="cm-input" type="text" data-cm-input placeholder="写下你的评论…" value="" aria-label="输入评论" disabled>
+      <span class="cm-icons">
+        <button type="button" class="cm-ico" aria-label="添加表情" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 1.8 3.5 1.8 3.5-1.8 3.5-1.8"/><path d="M9 10h.01M15 10h.01"/></svg></button>
+        <button type="button" class="cm-ico" aria-label="添加图片" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 16-5-5L5 20"/></svg></button>
+      </span>
+    </label>
+    <button type="button" class="adm-ctl adm-btn adm-primary cm-send" data-cm-send disabled>发送</button>
+  </div>
+  <div class="cm-status">
+    <span class="app-muted" data-cm-msg>当前话题已关闭评论</span>
+    <span class="app-muted" data-cm-count>0/200</span>
+  </div>
+</article>
+</div>
+</div></section>
+</div>
+<script>
+document.querySelectorAll('.adm[data-cm]:not(.is-hover):not(.is-press):not(.is-disabled)').forEach(card=>{
+  const inp=card.querySelector('[data-cm-input]'), cnt=card.querySelector('[data-cm-count]'), msg=card.querySelector('[data-cm-msg]');
+  const upd=()=>{cnt.textContent=inp.value.length+'/200';};
+  inp.addEventListener('input',upd);
+  card.querySelectorAll('[data-cm-chip]').forEach(c=>c.addEventListener('click',()=>{inp.value=c.dataset.cmChip;upd();inp.focus();}));
+  card.querySelector('[data-cm-send]').addEventListener('click',()=>{
+    if(!inp.value.trim()){msg.textContent='请先输入评论内容';return;}
+    msg.textContent='已发送：「'+inp.value.trim().slice(0,14)+'」';inp.value='';upd();
+  });
+});
+</script>
+</body></html>

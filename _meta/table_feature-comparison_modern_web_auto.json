@@ -1,0 +1,48 @@
+{
+  "name": "table_feature-comparison_modern_web_auto",
+  "type": "table",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "落地页",
+    "营销",
+    "SaaS"
+  ],
+  "color": "design-tokens (CSS variables)",
+  "source": "HyperUI",
+  "source_url": "https://github.com/markmead/hyperui/blob/main/public/examples/application/tables/1.html",
+  "license": "MIT",
+  "license_url": "https://github.com/markmead/hyperui/blob/main/LICENSE",
+  "source_site": "https://www.hyperui.dev",
+  "tags": [
+    "功能对比表",
+    "价格对比",
+    "版本矩阵",
+    "落地页",
+    "feature comparison",
+    "pricing table",
+    "matrix"
+  ],
+  "file": "02-components/table/table_feature-comparison_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2026-12-30",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "2026-12-30 collect r3：补缺口 P2 适合 Web 落地页的宽屏功能对比表。基于 HyperUI Application Tables 上游结构适配；对比基础版、专业版（高亮推荐列）与企业版核心能力；中文默认文案；引用 00-tokens/tokens.css，纯透明底、无半透明与阴影；支持 default / hover / pressed / disabled 四态及亮暗主题。上游文件：public/examples/application/tables/1.html。"
+}

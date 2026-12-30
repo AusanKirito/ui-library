@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="360" height="270" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Mobile app empty shipping address</title>
+  <desc>An empty shipping address state for a mobile form: a phone showing a map with an unset destination pin and blank address fields, beside a compass, a folded map, a house and an address book with an add button.</desc>
+  <path d="M34 236H326M66 246h36M258 246h36"/>
+  <rect x="114" y="30" width="132" height="196" rx="16"/>
+  <path d="M136 45l-4 4 4 4M156 49h30"/>
+  <circle cx="230" cy="49" r="3"/>
+  <rect x="126" y="62" width="108" height="70" rx="12"/>
+  <path d="M126 94h15l12-12v-20M219 62v16l15 10M126 119h24l10 13M199 132l8-15h27"/>
+  <path d="M180 109.75C169.50 100.75 165 93.25 165 85A15 15 0 1 1 195 85C195 93.25 190.50 100.75 180 109.75Z"/>
+  <path d="M180 80v10M175 85h10"/>
+  <ellipse cx="180" cy="117" rx="14" ry="4"/>
+  <rect x="126" y="140" width="108" height="22" rx="8"/>
+  <path d="M136 151h10"/>
+  <path d="M154 151h52" stroke-dasharray="2 6"/>
+  <path d="M217 149l4 4 4-4"/>
+  <rect x="126" y="168" width="108" height="22" rx="8"/>
+  <path d="M136 179h10"/>
+  <path d="M154 179h40" stroke-dasharray="2 6"/>
+  <rect x="126" y="197" width="108" height="21" rx="8"/>
+  <path d="M151 203.5v8M147 207.5h8"/>
+  <path d="M164 207.5h48"/>
+  <circle cx="72" cy="91" r="29"/>
+  <circle cx="72" cy="91" r="22"/>
+  <path d="M66 56h12v6H66Z"/>
+  <path d="M84 79l-7 19-19 7 7-19Z"/>
+  <circle cx="72" cy="91" r="2" fill="currentColor" stroke="none"/>
+  <path d="M72 64v3M72 115v3M45 91h3M96 91h3"/>
+  <path d="M36 154l24-10 24 10 20-10v72l-20 10-24-10-24 10Z"/>
+  <path d="M60 144v72M84 154v72"/>
+  <circle cx="47" cy="194" r="3"/>
+  <path d="M50 191c8-4 10-17 20-17s12 18 22 14" stroke-dasharray="3 5"/>
+  <circle cx="96" cy="168" r="3"/>
+  <path d="M43 165l8-4M43 210l8-3M91 207l6-3"/>
+  <path d="M258 116l30-25 30 25"/>
+  <path d="M265 111v47h46v-47"/>
+  <path d="M302 96V85h8v18"/>
+  <path d="M282 158v-22a6 6 0 0 1 12 0v22"/>
+  <circle cx="288" cy="109" r="7"/>
+  <path d="M271 127v9M305 127v9"/>
+  <path d="M253 158h70"/>
+  <rect x="260" y="174" width="62" height="52" rx="12"/>
+  <path d="M270 174v52"/>
+  <path d="M296 187v12M290 193h12"/>
+  <path d="M282 211h28" stroke-dasharray="3 5"/>
+  <path d="M256 184h8M256 200h8M256 216h8"/>
+  <path d="M44 38v10M39 43h10"/>
+  <path d="M326 132v10M321 137h10"/>
+  <circle cx="96" cy="43" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="264" cy="59" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="103" cy="128" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="286" cy="39" r="3"/>
+</svg>

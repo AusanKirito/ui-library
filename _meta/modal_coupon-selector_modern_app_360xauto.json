@@ -1,0 +1,49 @@
+{
+  "name": "modal_coupon-selector_modern_app_360xauto",
+  "type": "modal",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "电商",
+    "营销",
+    "移动端"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "选择优惠券",
+    "多优惠券",
+    "不可用优惠券",
+    "结算",
+    "coupon",
+    "selector"
+  ],
+  "file": "02-components/feedback/modal_coupon-selector_modern_app_360xauto.html",
+  "size": "360xauto",
+  "format": "html",
+  "collected_at": "2026-12-30",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/modal_coupon-selector_modern_app_360xauto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-30 轮转 components r2）；补缺口 P2 多优惠券选择与不可用状态：结算弹层支持单选多张优惠券、不使用优惠券及不可用原因说明，实时计算优惠后金额；四态与亮暗双版完整，纯透明底，仅用 --ui-* 变量。"
+}

@@ -1,0 +1,44 @@
+{
+  "name": "icon_bar-chart-2_fill_both_24",
+  "type": "icon",
+  "style": "fill",
+  "platform": "both",
+  "scene": [
+    "落地页",
+    "营销",
+    "通用"
+  ],
+  "color": "currentColor",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "tags": [
+    "柱状图",
+    "数据统计",
+    "增长",
+    "分析",
+    "落地页",
+    "SaaS",
+    "bar-chart",
+    "analytics",
+    "statistics",
+    "growth",
+    "solid"
+  ],
+  "file": "01-icons/fill/icon_bar-chart-2_fill_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "collected_at": "2026-12-30",
+  "grid": "24x24",
+  "padding": "2px",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparent": true,
+    "tokens_only": true
+  },
+  "notes": "自创（2026-12-30 轮转 icons r3）；24 网格、内边距 2px；实心造型 fill=currentColor，纯透明底；补充 Web 落地页与 SaaS 常用图标 bar-chart-2"
+}

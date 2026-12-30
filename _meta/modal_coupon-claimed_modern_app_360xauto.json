@@ -1,0 +1,50 @@
+{
+  "name": "modal_coupon-claimed_modern_app_360xauto",
+  "type": "modal",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "营销",
+    "电商",
+    "移动端"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "优惠券",
+    "领取成功",
+    "弹层",
+    "营销",
+    "modal",
+    "coupon",
+    "mobile"
+  ],
+  "file": "02-components/feedback/modal_coupon-claimed_modern_app_360xauto.html",
+  "size": "360xauto",
+  "format": "html",
+  "collected_at": "2026-12-30",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/modal_coupon-claimed_modern_app_360xauto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-30 轮转 components）；补缺口 P2 社交与营销优惠券领取成功弹层：无半透明遮罩与阴影，包含成功状态图标、关闭按钮、虚线分割票券卡面（面额/门槛/有效期）及双操作按钮；四态与亮暗双版完整，纯透明底。"
+}

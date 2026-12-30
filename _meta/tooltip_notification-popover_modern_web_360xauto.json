@@ -1,0 +1,49 @@
+{
+  "name": "tooltip_notification-popover_modern_web_360xauto",
+  "type": "tooltip",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "后台管理",
+    "导航"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "通知中心",
+    "顶部通知",
+    "弹出浮层",
+    "未读消息",
+    "notification",
+    "popover",
+    "admin"
+  ],
+  "file": "02-components/feedback/tooltip_notification-popover_modern_web_360xauto.html",
+  "size": "360xauto",
+  "format": "html",
+  "collected_at": "2026-12-30",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/tooltip_notification-popover_modern_web_360xauto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-30 轮转 components r2）；补缺口 P2 Web 后台顶部通知中心 Popover：由顶部铃铛展开，支持全部与未读筛选、单条及全部标记已读，点击外部或按 Esc 关闭；四态与亮暗双版完整，纯透明底，仅用 --ui-* 变量。"
+}

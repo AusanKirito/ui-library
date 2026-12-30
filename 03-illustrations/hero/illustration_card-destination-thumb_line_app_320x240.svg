@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Mobile horizontal card 4:3 destination and product placeholder</title>
+  <desc>A compact 4:3 illustration for mobile horizontal recommendation cards: a framed scenic destination card with mountains and a location pin beside a travel suitcase with a tag, set against clouds, sun, distant peaks and a tree.</desc>
+  <path d="M24 206H296M56 216h34M230 216h34"/>
+  <circle cx="238" cy="56" r="14"/>
+  <path d="M238 36v-3M238 79v-3M218 56h-3M261 56h-3"/>
+  <path d="M44 64h36a8 8 0 0 0 0-16h-3a11 11 0 0 0-21-2a7 7 0 0 0-12 18Z"/>
+  <path d="M196 132l12-14 8 9"/>
+  <rect x="68" y="64" width="128" height="108" rx="12"/>
+  <rect x="78" y="74" width="108" height="64" rx="8"/>
+  <path d="M78 128l28-24 22 18 18-14 40 30"/>
+  <path d="M132 121c-7-6-10-11-10-16a10 10 0 1 1 20 0c0 5-3 10-10 16Z"/>
+  <circle cx="132" cy="105" r="3.5"/>
+  <circle cx="88" cy="155" r="3"/>
+  <path d="M98 155h46"/>
+  <rect x="154" y="147" width="32" height="16" rx="8"/>
+  <path d="M162 155h16"/>
+  <path d="M84 184h96" stroke-dasharray="4 6"/>
+  <path d="M230 124v-14a8 8 0 0 1 8-8h12a8 8 0 0 1 8 8v14"/>
+  <rect x="212" y="124" width="64" height="70" rx="12"/>
+  <path d="M230 136v46M258 136v46"/>
+  <path d="M224 194v6M264 194v6"/>
+  <circle cx="244" cy="159" r="8"/>
+  <path d="M244 155v8M240 159h8"/>
+  <path d="M48 200v-18"/>
+  <path d="M48 150l14 32H34Z"/>
+  <path d="M36 93v10M31 98h10"/>
+  <path d="M284 83v10M279 88h10"/>
+  <circle cx="106" cy="46" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="280" cy="44" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="204" cy="186" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="190" cy="46" r="3"/>
+</svg>

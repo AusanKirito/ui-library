@@ -1,0 +1,38 @@
+{
+  "name": "icon_cloud-sun_line_both_24",
+  "type": "icon",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "出行",
+    "生活",
+    "通用"
+  ],
+  "color": "currentColor",
+  "source": "Lucide",
+  "source_url": "https://github.com/lucide-icons/lucide/blob/4af018d9c1fca83157ecc79ecc74da629bce4071/icons/cloud-sun.svg",
+  "license": "ISC",
+  "license_url": "https://github.com/lucide-icons/lucide/blob/4af018d9c1fca83157ecc79ecc74da629bce4071/LICENSE",
+  "source_site": "https://lucide.dev",
+  "tags": [
+    "天气",
+    "多云",
+    "晴转多云",
+    "气象",
+    "cloud-sun",
+    "weather",
+    "forecast"
+  ],
+  "file": "01-icons/line/icon_cloud-sun_line_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "collected_at": "2026-12-30",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true
+  },
+  "notes": "2026-12-30 collect：补缺口 P1 生活与出行天气图标 cloud-sun。描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/cloud-sun.svg。为满足 24 网格四周 2px 留白，使用居中 0.9 缩放并补偿描边为 1.5px。",
+  "stroke_width": 1.5
+}

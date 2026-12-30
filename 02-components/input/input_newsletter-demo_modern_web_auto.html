@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web 邮箱订阅与预约演示表单</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+html, body { background: transparent; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: var(--kit-space-4); font-family: var(--ui-font); font-size: var(--kit-text-sm); color: var(--ui-text); line-height: 1.5; background: transparent; }
+h2, h3, h4, p, ul, ol, dl, dt, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input { font-family: var(--ui-font); font-size: var(--kit-text-sm); color: inherit; }
+svg { display: block; flex-shrink: 0; }
+.ui-item { width: 100%; max-width: 960px; margin: 0 auto; background: transparent; border: var(--ui-stroke) solid var(--ui-border); border-radius: var(--ui-radius-lg); padding: 24px; color: var(--ui-text); }
+.ui-item :focus-visible { outline: var(--ui-stroke-strong) solid var(--ui-focus); outline-offset: 2px; }
+.ui-item:not([data-state="disabled"]):hover, .ui-item[data-state="hover"], .ui-item.is-hover { border-color: var(--ui-primary); }
+.ui-item:not([data-state="disabled"]):active, .ui-item[data-state="pressed"], .ui-item.is-press { border-color: var(--ui-primary-press); outline: 1px solid var(--ui-primary-press); outline-offset: -2px; }
+.ui-item[data-state="disabled"], .ui-item[aria-disabled="true"] { border-color: var(--ui-disabled-border); border-style: dashed; color: var(--ui-disabled-fg); cursor: not-allowed; pointer-events: none; outline: none; }
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) * { color: var(--ui-disabled-fg) !important; border-color: var(--ui-disabled-border) !important; cursor: not-allowed !important; }
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .btn-primary,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .btn-secondary,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .pill-badge,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .col-featured,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .qr-box,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .panel-soft,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .field-input { background: var(--ui-disabled-bg) !important; }
+.btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: var(--kit-space-2); padding: 10px 18px; border-radius: var(--ui-radius-sm); border: var(--ui-stroke) solid var(--ui-primary); background: var(--ui-primary); color: var(--ui-on-primary); font-weight: var(--kit-font-medium); cursor: pointer; text-decoration: none; }
+.ui-item:not([data-state="disabled"]) .btn-primary:hover, .ui-item[data-state="hover"] .btn-primary, .ui-item.is-hover .btn-primary { background: var(--ui-primary-hover); border-color: var(--ui-primary-hover); }
+.ui-item:not([data-state="disabled"]) .btn-primary:active, .ui-item[data-state="pressed"] .btn-primary, .ui-item.is-press .btn-primary { background: var(--ui-primary-press); border-color: var(--ui-primary-press); }
+.btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: var(--kit-space-2); padding: 10px 16px; border-radius: var(--ui-radius-sm); border: var(--ui-stroke) solid var(--ui-border); background: transparent; color: var(--ui-text); font-weight: var(--kit-font-medium); cursor: pointer; text-decoration: none; }
+.ui-item:not([data-state="disabled"]) .btn-secondary:hover, .ui-item[data-state="hover"] .btn-secondary, .ui-item.is-hover .btn-secondary { background: var(--ui-hover-bg); border-color: var(--ui-primary); color: var(--ui-primary); }
+.ui-item:not([data-state="disabled"]) .btn-secondary:active, .ui-item[data-state="pressed"] .btn-secondary, .ui-item.is-press .btn-secondary { background: var(--ui-press-bg); border-color: var(--ui-primary-press); }
+.pill-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--ui-radius-full); background: var(--ui-primary-soft); color: var(--kit-secondary-fg); font-size: var(--kit-text-xs); font-weight: var(--kit-font-medium); }
+.demo-wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; align-items: center; }
+.demo-title { font-size: var(--kit-text-lg); font-weight: var(--kit-font-bold); color: var(--ui-text); margin-bottom: var(--kit-space-2); }
+.demo-desc { font-size: var(--kit-text-sm); color: var(--ui-text-2); }
+.demo-form { display: flex; flex-direction: column; gap: var(--kit-space-3); }
+.mode-tabs { display: inline-flex; gap: var(--kit-space-2); }
+.mode-tab { padding: 6px 12px; border-radius: var(--ui-radius-full); border: var(--ui-stroke) solid var(--ui-border); background: transparent; color: var(--ui-text-2); font-size: var(--kit-text-xs); font-weight: var(--kit-font-medium); cursor: pointer; }
+.mode-tab.is-active { background: var(--ui-primary-soft); border-color: var(--ui-primary); color: var(--kit-secondary-fg); }
+.input-row { display: flex; gap: var(--kit-space-2); }
+.field-input { flex: 1; min-width: 0; padding: 10px var(--kit-space-3); border: var(--ui-stroke) solid var(--ui-border); border-radius: var(--ui-radius-sm); background: var(--ui-surface); color: var(--ui-text); font-size: var(--kit-text-sm); }
+.field-input::placeholder { color: var(--ui-text-3); }
+.ui-item:not([data-state="disabled"]) .field-input:hover, .ui-item[data-state="hover"] .field-input { border-color: var(--ui-primary); }
+.ui-item:not([data-state="disabled"]) .field-input:focus { outline: var(--ui-stroke-strong) solid var(--ui-focus); outline-offset: 1px; border-color: var(--ui-primary); }
+.demo-footnote { display: flex; align-items: center; gap: 6px; font-size: var(--kit-text-xs); color: var(--ui-text-3); }
+@media (max-width: 720px) { .demo-wrap { grid-template-columns: 1fr; } .input-row { flex-direction: column; } }
+</style>
+</head>
+<body>
+<section class="ui-item" data-state="default" aria-label="预约产品演示或订阅更新">
+  <div class="demo-wrap">
+    <div>
+      <span class="pill-badge" style="margin-bottom: var(--kit-space-2);">产品动态 &amp; 1对1 演示</span>
+      <h2 class="demo-title">抢先体验最新版本，或预约方案顾问演示</h2>
+      <p class="demo-desc">输入工作邮箱即可每周获取设计系统更新日志，或直接预约 20 分钟企业级接入演示。</p>
+    </div>
+    <form class="demo-form" onsubmit="return false">
+      <div class="mode-tabs" role="tablist" aria-label="提交类型">
+        <button type="button" class="mode-tab is-active" role="tab" aria-selected="true">预约产品演示</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false">订阅更新周报</button>
+      </div>
+      <div class="input-row">
+        <input type="email" class="field-input" placeholder="name@company.com" value="product@acme.cn" aria-label="工作邮箱">
+        <button type="submit" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></svg>
+          立即预约
+        </button>
+      </div>
+      <p class="demo-footnote">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        承诺不发送垃圾邮件，随时可一键退订；工作日 2 小时内响应。
+      </p>
+    </form>
+  </div>
+</section>
+</body>
+</html>

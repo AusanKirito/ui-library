@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 300" width="390" height="300" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Mobile app media player hero</title>
+  <desc>A mobile media and podcast listening hero illustration: a centered portable audio player featuring a vinyl disc, audio waveform, and playback controls, flanked by studio headphones and a continue-listening queue on the left and a podcast microphone and music notes card on the right.</desc>
+  <path d="M38 266H352M70 276h40M280 276h40"/>
+  <rect x="130" y="42" width="130" height="208" rx="16"/>
+  <path d="M148 62v-6M154 62v-10M160 62v-4M170 59h46"/>
+  <circle cx="238" cy="59" r="3" fill="currentColor" stroke="none"/>
+  <circle cx="195" cy="116" r="36"/>
+  <path d="M172 104a26 26 0 0 1 23-14M218 128a26 26 0 0 1-23 14"/>
+  <circle cx="195" cy="116" r="13"/>
+  <circle cx="195" cy="116" r="3" fill="currentColor" stroke="none"/>
+  <path d="M150 176v10M161 171v20M172 175v12M183 168v26M195 166v30M207 170v22M218 175v12M229 171v20M240 176v10"/>
+  <path d="M148 206h94"/>
+  <circle cx="188" cy="206" r="3.5" fill="currentColor" stroke="none"/>
+  <path d="M162 222v12M174 222l-8 6 8 6Z"/>
+  <circle cx="195" cy="228" r="13"/>
+  <path d="M192 222l9 6-9 6Z"/>
+  <path d="M216 222l8 6-8 6ZM228 222v12"/>
+  <path d="M48 114a28 28 0 0 1 56 0"/>
+  <path d="M42 114a34 34 0 0 1 68 0"/>
+  <rect x="42" y="114" width="14" height="28" rx="8"/>
+  <rect x="96" y="114" width="14" height="28" rx="8"/>
+  <path d="M68 126v8M76 122v16M84 126v8"/>
+  <rect x="36" y="168" width="80" height="68" rx="12"/>
+  <circle cx="52" cy="186" r="5"/>
+  <path d="M64 184h38M64 190h24"/>
+  <circle cx="52" cy="206" r="5"/>
+  <path d="M64 204h38M64 210h28"/>
+  <path d="M48 224h56"/>
+  <rect x="302" y="56" width="24" height="46" rx="12"/>
+  <path d="M302 72h10M302 80h10M302 88h10"/>
+  <path d="M294 86v12a20 20 0 0 0 40 0V86"/>
+  <path d="M314 118v18M298 136h32"/>
+  <rect x="274" y="168" width="82" height="68" rx="12"/>
+  <circle cx="296" cy="216" r="5.5"/>
+  <circle cx="324" cy="210" r="5.5"/>
+  <path d="M301.5 216v-28l28-6v28"/>
+  <path d="M301.5 196l28-6"/>
+  <path d="M342 186v12M342 206v14"/>
+  <path d="M106 40v10M101 45h10"/>
+  <path d="M276 44v10M271 49h10"/>
+  <path d="M350 144v10M345 149h10"/>
+  <circle cx="38" cy="152" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="116" cy="156" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="268" cy="152" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="352" cy="246" r="2.5" fill="currentColor" stroke="none"/>
+</svg>

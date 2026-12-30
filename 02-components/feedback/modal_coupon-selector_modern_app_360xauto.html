@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>modal coupon-selector (app 360xauto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>/* shared-base */
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+svg{flex:none;display:block;background:transparent}
+button,input,select{margin:0;font-family:var(--ui-font)}
+h3,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+[hidden]{display:none!important}
+.adm-grid{display:grid;grid-template-columns:repeat(2,360px);gap:24px;align-items:stretch}
+.adm-block{display:flex;flex-direction:column;gap:8px;min-width:0}
+.adm{width:360px;max-width:100%;min-width:0;flex:1;display:flex;flex-direction:column;gap:14px;padding:16px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);color:var(--ui-text);font:400 14px/20px var(--ui-font)}
+.adm *{box-sizing:border-box}
+.adm-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.adm h3{font:700 16px/24px var(--ui-font);color:var(--ui-text)}
+.adm-sub{font:400 12px/16px var(--ui-font);color:var(--ui-text-3);margin-top:2px}
+.adm-badge{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:2px 8px;border:1px solid transparent;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--ui-text);font:500 12px/16px var(--ui-font)}
+.adm button:not(.adm-ctl){border:0;padding:0;background:transparent;color:inherit;cursor:pointer}
+.adm button.adm-ctl,.adm .adm-ctl{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);color:var(--ui-text-2);font:500 13px/20px var(--ui-font);cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.adm-btn{min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px;white-space:nowrap}
+.adm .adm-ctl.adm-primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.adm:not(.is-disabled) .adm-ctl:hover:not(:disabled),.adm.is-hover .adm-ctl.is-target:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl:active:not(:disabled),.adm.is-press .adm-ctl.is-target:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-text);outline:var(--ui-stroke) solid var(--ui-primary);outline-offset:-1px}
+.adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.adm.is-hover .adm-ctl.adm-primary.is-target:not(:disabled){background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled),.adm.is-press .adm-ctl.adm-primary.is-target:not(:disabled){background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary);outline-color:var(--ui-primary)}
+.dark .adm:not(.is-disabled) .adm-ctl.adm-primary{color:var(--ui-bg)}
+.dark .adm.is-hover .adm-ctl.adm-primary.is-target,.dark .adm.is-press .adm-ctl.adm-primary.is-target,.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled){color:var(--ui-on-primary)}
+.adm:not(.is-disabled).is-hover{border-color:var(--ui-primary)}
+.adm:not(.is-disabled).is-press{border-color:var(--ui-primary-press)}
+.adm input::placeholder{color:var(--ui-text-3);opacity:1}
+.adm .adm-ctl.app-chip{min-height:28px;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-full);font:500 12px/16px var(--ui-font);white-space:nowrap}
+.adm .adm-ctl.app-chip[aria-pressed="true"]{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text)}
+.app-muted{font:400 12px/18px var(--ui-font);color:var(--ui-text-3)}
+@media(min-width:1600px){.adm-grid{grid-template-columns:repeat(4,360px)}}
+@media(max-width:791px){.adm-grid{grid-template-columns:minmax(0,360px)}}
+@media(max-width:400px){body{padding:0}.adm{width:100%}}
+/* component-css */
+
+ul{list-style:none;margin:0;padding:0}
+.x-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.x-title{display:flex;align-items:center;gap:8px;min-width:0}
+.x-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--ui-primary)}
+.x-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--ui-border)}
+.x-price{font:700 16px/24px var(--ui-font);color:var(--ui-text);white-space:nowrap;font-variant-numeric:tabular-nums}
+.adm .adm-ctl.x-close{width:32px;height:32px;padding:0;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-full)}
+.adm .adm-ctl.x-link{border-color:transparent;background:transparent;padding:2px 0;min-height:28px;display:inline-flex;align-items:center;justify-content:center;gap:2px;color:var(--ui-primary);white-space:nowrap}
+.adm:not(.is-disabled) .adm-ctl.x-link:hover:not(:disabled),.adm:not(.is-disabled).is-hover .adm-ctl.x-link.is-target{border-color:transparent;color:var(--ui-primary)}
+.adm .app-chip{gap:4px}
+.x-tabs{display:flex;gap:8px}
+.x-status{font:400 12px/18px var(--ui-font);color:var(--ui-text-2)}
+.x-reopen{width:100%;min-height:44px}
+
+
+.cs-handle{width:36px;height:4px;border-radius:var(--ui-radius-full);background:var(--ui-border);align-self:center;margin-bottom:-4px}
+.cs-list{display:flex;flex-direction:column;gap:8px}
+.adm button.cs-coupon{width:100%;display:flex;align-items:stretch;text-align:left;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);overflow:hidden;cursor:pointer;transition:background-color .15s,border-color .15s}
+.cs-value{width:82px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 4px;background:var(--ui-primary-soft);border-right:1px dashed var(--ui-border);color:var(--ui-text)}
+.cs-amount{font:700 20px/26px var(--ui-font);white-space:nowrap}
+.cs-value small{font:400 11px/16px var(--ui-font);white-space:nowrap}
+.cs-info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:10px}
+.cs-name{font:500 14px/20px var(--ui-font)}
+.cs-mark{align-self:center;width:24px;height:24px;flex:none;margin-right:10px;border:1.5px solid var(--ui-border);border-radius:var(--ui-radius-full);display:inline-flex;align-items:center;justify-content:center;background:var(--ui-bg)}
+.cs-mark svg{display:none}
+.adm button.cs-coupon[aria-checked="true"],.adm button.cs-none[aria-checked="true"]{border-color:var(--ui-primary);background:var(--ui-surface)}
+[aria-checked="true"] .cs-mark{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.dark [aria-checked="true"] .cs-mark{color:var(--ui-bg)}
+[aria-checked="true"] .cs-mark svg{display:block}
+.adm:not(.is-disabled) button.cs-coupon:hover:not(:disabled),.adm:not(.is-disabled) button.cs-none:hover:not(:disabled),.adm:not(.is-disabled).is-hover .cs-coupon.is-target{background:var(--ui-hover-bg);border-color:var(--ui-primary)}
+.adm:not(.is-disabled).is-hover .cs-coupon.is-target{background:var(--ui-primary-soft)}
+.adm:not(.is-disabled) button.cs-coupon:active:not(:disabled),.adm:not(.is-disabled) button.cs-none:active:not(:disabled),.adm:not(.is-disabled).is-press .cs-coupon.is-target{background:var(--ui-press-bg);border-color:var(--ui-primary-press);outline:var(--ui-stroke) solid var(--ui-primary);outline-offset:-1px}
+.adm button.cs-unavailable{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);cursor:not-allowed}
+.cs-unavailable .cs-value{background:var(--ui-surface);color:var(--ui-text-3)}
+.cs-unavailable .cs-name{color:var(--ui-text-2)}
+.cs-unavailable .cs-mark{background:var(--ui-disabled-bg)}
+.cs-mark{overflow:hidden}
+.cs-info .app-muted{color:var(--ui-text-2)}
+.adm button.cs-none{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:6px 0 6px 10px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);text-align:left;color:var(--ui-text-2);font:400 13px/20px var(--ui-font);cursor:pointer}
+
+/* shared-disabled */
+.adm select:disabled,.adm button:disabled,.adm input:disabled{opacity:1}
+.adm.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.adm.is-disabled *, .adm.is-disabled *::before,.adm.is-disabled *::after{color:var(--ui-disabled-fg)!important;cursor:not-allowed!important}
+.adm.is-disabled .adm-ctl,.adm.is-disabled .adm-ctl:disabled,.adm.is-disabled .adm-badge,.adm.is-disabled input{background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important;color:var(--ui-disabled-fg)!important;outline:none!important}
+.adm.is-disabled input::placeholder{color:var(--ui-disabled-fg)!important}
+.adm.is-disabled svg{color:var(--ui-disabled-fg)!important}
+
+
+.adm.is-disabled .ci-thumb,.adm.is-disabled .ci-step,.adm.is-disabled .ci-step-btn,.adm.is-disabled .ci-service,
+.adm.is-disabled .cs-coupon,.adm.is-disabled .cs-value,.adm.is-disabled .cs-mark,.adm.is-disabled .cs-none,
+.adm.is-disabled .af-input,.adm.is-disabled .ba-count,.adm.is-disabled .np-top,.adm.is-disabled .np-popover,.adm.is-disabled .np-item,
+.adm.is-disabled .adm-ctl.x-link{background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important;outline:none!important}
+.adm.is-disabled .np-arrow{background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important}
+.adm.is-disabled .cs-handle{background:var(--ui-disabled-border)!important}
+.adm.is-disabled .x-foot,.adm.is-disabled .np-foot{border-color:var(--ui-disabled-border)!important}
+.adm.is-disabled input,.adm.is-disabled input::placeholder{color:var(--ui-disabled-fg)!important;-webkit-text-fill-color:var(--ui-disabled-fg);opacity:1}
+
+.x-content{display:contents}
+.x-content[hidden]{display:none!important}
+</style></head>
+<body><div class="board">
+<section class="theme"><div class="ttl">Light 亮色</div><div class="adm-grid">
+<div class="adm-block"><div class="cap">Default 默认</div>
+<article class="adm" data-state="default" data-new role="dialog" aria-modal="false" aria-labelledby="coupon-selector-light-default-title">
+<div class="x-content" data-content>
+<div class="cs-handle" aria-hidden="true"></div>
+<div class="adm-head"><div><h3 id="coupon-selector-light-default-title">选择优惠券</h3><p class="adm-sub">本单商品 ¥268.00 · 每次限用一张</p></div><button type="button" class="adm-ctl x-close" data-close aria-label="关闭优惠券选择"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div role="radiogroup" aria-labelledby="coupon-selector-light-default-title" class="cs-list"><button type="button" role="radio" aria-checked="true" class="cs-coupon" data-coupon="20">
+<span class="cs-value"><span class="cs-amount">¥20</span><small>满 199 元可用</small></span>
+<span class="cs-info"><span class="cs-name">店铺满减券</span><span class="app-muted">有效期至 2027-01-02</span></span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button><button type="button" role="radio" aria-checked="false" class="cs-coupon is-target" data-coupon="10">
+<span class="cs-value"><span class="cs-amount">¥10</span><small>全场通用</small></span>
+<span class="cs-info"><span class="cs-name">平台无门槛券</span><span class="app-muted">有效期至 2027-01-10</span></span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button><button type="button" role="radio" aria-checked="false" class="cs-coupon cs-unavailable" data-coupon="50" disabled>
+<span class="cs-value"><span class="cs-amount">¥50</span><small>满 299 元可用</small></span>
+<span class="cs-info"><span class="cs-name">新年专享满减券</span><span class="app-muted">还差 ¥31.00 可使用</span></span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button>
+<button type="button" class="cs-none" role="radio" aria-checked="false" data-coupon="0"><span>暂不使用优惠券</span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button></div>
+<div class="x-foot"><div><div class="app-muted" data-saved>本单可省 ¥20.00</div><div class="x-price" data-pay>券后 ¥248.00</div></div><button type="button" class="adm-ctl adm-btn adm-primary" data-confirm>确定使用</button></div>
+</div>
+<button type="button" class="adm-ctl adm-btn x-reopen" data-reopen hidden>重新选择优惠券</button>
+<span class="x-status" data-result hidden role="status"></span>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Hover 悬停</div>
+<article class="adm is-hover" data-state="hover" data-new role="dialog" aria-modal="false" aria-labelledby="coupon-selector-light-hover-title">
+<div class="x-content" data-content>
+<div class="cs-handle" aria-hidden="true"></div>
+<div class="adm-head"><div><h3 id="coupon-selector-light-hover-title">选择优惠券</h3><p class="adm-sub">本单商品 ¥268.00 · 每次限用一张</p></div><button type="button" class="adm-ctl x-close" data-close aria-label="关闭优惠券选择"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div role="radiogroup" aria-labelledby="coupon-selector-light-hover-title" class="cs-list"><button type="button" role="radio" aria-checked="true" class="cs-coupon" data-coupon="20">
+<span class="cs-value"><span class="cs-amount">¥20</span><small>满 199 元可用</small></span>
+<span class="cs-info"><span class="cs-name">店铺满减券</span><span class="app-muted">有效期至 2027-01-02</span></span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button><button type="button" role="radio" aria-checked="false" class="cs-coupon is-target" data-coupon="10">
+<span class="cs-value"><span class="cs-amount">¥10</span><small>全场通用</small></span>
+<span class="cs-info"><span class="cs-name">平台无门槛券</span><span class="app-muted">有效期至 2027-01-10</span></span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button><button type="button" role="radio" aria-checked="false" class="cs-coupon cs-unavailable" data-coupon="50" disabled>
+<span class="cs-value"><span class="cs-amount">¥50</span><small>满 299 元可用</small></span>
+<span class="cs-info"><span class="cs-name">新年专享满减券</span><span class="app-muted">还差 ¥31.00 可使用</span></span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button>
+<button type="button" class="cs-none" role="radio" aria-checked="false" data-coupon="0"><span>暂不使用优惠券</span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button></div>
+<div class="x-foot"><div><div class="app-muted" data-saved>本单可省 ¥20.00</div><div class="x-price" data-pay>券后 ¥248.00</div></div><button type="button" class="adm-ctl adm-btn adm-primary" data-confirm>确定使用</button></div>
+</div>
+<button type="button" class="adm-ctl adm-btn x-reopen" data-reopen hidden>重新选择优惠券</button>
+<span class="x-status" data-result hidden role="status"></span>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Pressed 按下</div>
+<article class="adm is-press" data-state="pressed" data-new role="dialog" aria-modal="false" aria-labelledby="coupon-selector-light-press-title">
+<div class="x-content" data-content>
+<div class="cs-handle" aria-hidden="true"></div>
+<div class="adm-head"><div><h3 id="coupon-selector-light-press-title">选择优惠券</h3><p class="adm-sub">本单商品 ¥268.00 · 每次限用一张</p></div><button type="button" class="adm-ctl x-close" data-close aria-label="关闭优惠券选择"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div role="radiogroup" aria-labelledby="coupon-selector-light-press-title" class="cs-list"><button type="button" role="radio" aria-checked="true" class="cs-coupon" data-coupon="20">
+<span class="cs-value"><span class="cs-amount">¥20</span><small>满 199 元可用</small></span>
+<span class="cs-info"><span class="cs-name">店铺满减券</span><span class="app-muted">有效期至 2027-01-02</span></span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button><button type="button" role="radio" aria-checked="false" class="cs-coupon is-target" data-coupon="10">
+<span class="cs-value"><span class="cs-amount">¥10</span><small>全场通用</small></span>
+<span class="cs-info"><span class="cs-name">平台无门槛券</span><span class="app-muted">有效期至 2027-01-10</span></span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button><button type="button" role="radio" aria-checked="false" class="cs-coupon cs-unavailable" data-coupon="50" disabled>
+<span class="cs-value"><span class="cs-amount">¥50</span><small>满 299 元可用</small></span>
+<span class="cs-info"><span class="cs-name">新年专享满减券</span><span class="app-muted">还差 ¥31.00 可使用</span></span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button>
+<button type="button" class="cs-none" role="radio" aria-checked="false" data-coupon="0"><span>暂不使用优惠券</span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button></div>
+<div class="x-foot"><div><div class="app-muted" data-saved>本单可省 ¥20.00</div><div class="x-price" data-pay>券后 ¥248.00</div></div><button type="button" class="adm-ctl adm-btn adm-primary" data-confirm>确定使用</button></div>
+</div>
+<button type="button" class="adm-ctl adm-btn x-reopen" data-reopen hidden>重新选择优惠券</button>
+<span class="x-status" data-result hidden role="status"></span>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Disabled 禁用</div>
+<article class="adm is-disabled" data-state="disabled" data-new aria-disabled="true" role="dialog" aria-modal="false" aria-labelledby="coupon-selector-light-disabled-title">
+<div class="x-content" data-content>
+<div class="cs-handle" aria-hidden="true"></div>
+<div class="adm-head"><div><h3 id="coupon-selector-light-disabled-title">选择优惠券</h3><p class="adm-sub">订单已提交，无法更换优惠券</p></div><button type="button" class="adm-ctl x-close" data-close aria-label="关闭优惠券选择" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div role="radiogroup" aria-labelledby="coupon-selector-light-disabled-title" class="cs-list"><button type="button" role="radio" aria-checked="true" class="cs-coupon" data-coupon="20" disabled>
+<span class="cs-value"><span class="cs-amount">¥20</span><small>满 199 元可用</small></span>
+<span class="cs-info"><span class="cs-name">店铺满减券</span><span class="app-muted">有效期至 2027-01-02</span></span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button><button type="button" role="radio" aria-checked="false" class="cs-coupon is-target" data-coupon="10" disabled>
+<span class="cs-value"><span class="cs-amount">¥10</span><small>全场通用</small></span>
+<span class="cs-info"><span class="cs-name">平台无门槛券</span><span class="app-muted">有效期至 2027-01-10</span></span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button><button type="button" role="radio" aria-checked="false" class="cs-coupon cs-unavailable" data-coupon="50" disabled>
+<span class="cs-value"><span class="cs-amount">¥50</span><small>满 299 元可用</small></span>
+<span class="cs-info"><span class="cs-name">新年专享满减券</span><span class="app-muted">还差 ¥31.00 可使用</span></span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button>
+<button type="button" class="cs-none" role="radio" aria-checked="false" data-coupon="0" disabled><span>暂不使用优惠券</span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button></div>
+<div class="x-foot"><div><div class="app-muted" data-saved>本单可省 ¥20.00</div><div class="x-price" data-pay>券后 ¥248.00</div></div><button type="button" class="adm-ctl adm-btn adm-primary" data-confirm disabled>确定使用</button></div>
+</div>
+<button type="button" class="adm-ctl adm-btn x-reopen" data-reopen hidden disabled>重新选择优惠券</button>
+<span class="x-status" data-result hidden role="status"></span>
+</article>
+</div>
+</div></section>
+<section class="theme dark"><div class="ttl">Dark 暗色</div><div class="adm-grid">
+<div class="adm-block"><div class="cap">Default 默认</div>
+<article class="adm" data-state="default" data-new role="dialog" aria-modal="false" aria-labelledby="coupon-selector-dark-default-title">
+<div class="x-content" data-content>
+<div class="cs-handle" aria-hidden="true"></div>
+<div class="adm-head"><div><h3 id="coupon-selector-dark-default-title">选择优惠券</h3><p class="adm-sub">本单商品 ¥268.00 · 每次限用一张</p></div><button type="button" class="adm-ctl x-close" data-close aria-label="关闭优惠券选择"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div role="radiogroup" aria-labelledby="coupon-selector-dark-default-title" class="cs-list"><button type="button" role="radio" aria-checked="true" class="cs-coupon" data-coupon="20">
+<span class="cs-value"><span class="cs-amount">¥20</span><small>满 199 元可用</small></span>
+<span class="cs-info"><span class="cs-name">店铺满减券</span><span class="app-muted">有效期至 2027-01-02</span></span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button><button type="button" role="radio" aria-checked="false" class="cs-coupon is-target" data-coupon="10">
+<span class="cs-value"><span class="cs-amount">¥10</span><small>全场通用</small></span>
+<span class="cs-info"><span class="cs-name">平台无门槛券</span><span class="app-muted">有效期至 2027-01-10</span></span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button><button type="button" role="radio" aria-checked="false" class="cs-coupon cs-unavailable" data-coupon="50" disabled>
+<span class="cs-value"><span class="cs-amount">¥50</span><small>满 299 元可用</small></span>
+<span class="cs-info"><span class="cs-name">新年专享满减券</span><span class="app-muted">还差 ¥31.00 可使用</span></span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button>
+<button type="button" class="cs-none" role="radio" aria-checked="false" data-coupon="0"><span>暂不使用优惠券</span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button></div>
+<div class="x-foot"><div><div class="app-muted" data-saved>本单可省 ¥20.00</div><div class="x-price" data-pay>券后 ¥248.00</div></div><button type="button" class="adm-ctl adm-btn adm-primary" data-confirm>确定使用</button></div>
+</div>
+<button type="button" class="adm-ctl adm-btn x-reopen" data-reopen hidden>重新选择优惠券</button>
+<span class="x-status" data-result hidden role="status"></span>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Hover 悬停</div>
+<article class="adm is-hover" data-state="hover" data-new role="dialog" aria-modal="false" aria-labelledby="coupon-selector-dark-hover-title">
+<div class="x-content" data-content>
+<div class="cs-handle" aria-hidden="true"></div>
+<div class="adm-head"><div><h3 id="coupon-selector-dark-hover-title">选择优惠券</h3><p class="adm-sub">本单商品 ¥268.00 · 每次限用一张</p></div><button type="button" class="adm-ctl x-close" data-close aria-label="关闭优惠券选择"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div role="radiogroup" aria-labelledby="coupon-selector-dark-hover-title" class="cs-list"><button type="button" role="radio" aria-checked="true" class="cs-coupon" data-coupon="20">
+<span class="cs-value"><span class="cs-amount">¥20</span><small>满 199 元可用</small></span>
+<span class="cs-info"><span class="cs-name">店铺满减券</span><span class="app-muted">有效期至 2027-01-02</span></span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button><button type="button" role="radio" aria-checked="false" class="cs-coupon is-target" data-coupon="10">
+<span class="cs-value"><span class="cs-amount">¥10</span><small>全场通用</small></span>
+<span class="cs-info"><span class="cs-name">平台无门槛券</span><span class="app-muted">有效期至 2027-01-10</span></span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button><button type="button" role="radio" aria-checked="false" class="cs-coupon cs-unavailable" data-coupon="50" disabled>
+<span class="cs-value"><span class="cs-amount">¥50</span><small>满 299 元可用</small></span>
+<span class="cs-info"><span class="cs-name">新年专享满减券</span><span class="app-muted">还差 ¥31.00 可使用</span></span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button>
+<button type="button" class="cs-none" role="radio" aria-checked="false" data-coupon="0"><span>暂不使用优惠券</span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button></div>
+<div class="x-foot"><div><div class="app-muted" data-saved>本单可省 ¥20.00</div><div class="x-price" data-pay>券后 ¥248.00</div></div><button type="button" class="adm-ctl adm-btn adm-primary" data-confirm>确定使用</button></div>
+</div>
+<button type="button" class="adm-ctl adm-btn x-reopen" data-reopen hidden>重新选择优惠券</button>
+<span class="x-status" data-result hidden role="status"></span>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Pressed 按下</div>
+<article class="adm is-press" data-state="pressed" data-new role="dialog" aria-modal="false" aria-labelledby="coupon-selector-dark-press-title">
+<div class="x-content" data-content>
+<div class="cs-handle" aria-hidden="true"></div>
+<div class="adm-head"><div><h3 id="coupon-selector-dark-press-title">选择优惠券</h3><p class="adm-sub">本单商品 ¥268.00 · 每次限用一张</p></div><button type="button" class="adm-ctl x-close" data-close aria-label="关闭优惠券选择"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div role="radiogroup" aria-labelledby="coupon-selector-dark-press-title" class="cs-list"><button type="button" role="radio" aria-checked="true" class="cs-coupon" data-coupon="20">
+<span class="cs-value"><span class="cs-amount">¥20</span><small>满 199 元可用</small></span>
+<span class="cs-info"><span class="cs-name">店铺满减券</span><span class="app-muted">有效期至 2027-01-02</span></span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button><button type="button" role="radio" aria-checked="false" class="cs-coupon is-target" data-coupon="10">
+<span class="cs-value"><span class="cs-amount">¥10</span><small>全场通用</small></span>
+<span class="cs-info"><span class="cs-name">平台无门槛券</span><span class="app-muted">有效期至 2027-01-10</span></span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button><button type="button" role="radio" aria-checked="false" class="cs-coupon cs-unavailable" data-coupon="50" disabled>
+<span class="cs-value"><span class="cs-amount">¥50</span><small>满 299 元可用</small></span>
+<span class="cs-info"><span class="cs-name">新年专享满减券</span><span class="app-muted">还差 ¥31.00 可使用</span></span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button>
+<button type="button" class="cs-none" role="radio" aria-checked="false" data-coupon="0"><span>暂不使用优惠券</span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button></div>
+<div class="x-foot"><div><div class="app-muted" data-saved>本单可省 ¥20.00</div><div class="x-price" data-pay>券后 ¥248.00</div></div><button type="button" class="adm-ctl adm-btn adm-primary" data-confirm>确定使用</button></div>
+</div>
+<button type="button" class="adm-ctl adm-btn x-reopen" data-reopen hidden>重新选择优惠券</button>
+<span class="x-status" data-result hidden role="status"></span>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Disabled 禁用</div>
+<article class="adm is-disabled" data-state="disabled" data-new aria-disabled="true" role="dialog" aria-modal="false" aria-labelledby="coupon-selector-dark-disabled-title">
+<div class="x-content" data-content>
+<div class="cs-handle" aria-hidden="true"></div>
+<div class="adm-head"><div><h3 id="coupon-selector-dark-disabled-title">选择优惠券</h3><p class="adm-sub">订单已提交，无法更换优惠券</p></div><button type="button" class="adm-ctl x-close" data-close aria-label="关闭优惠券选择" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div role="radiogroup" aria-labelledby="coupon-selector-dark-disabled-title" class="cs-list"><button type="button" role="radio" aria-checked="true" class="cs-coupon" data-coupon="20" disabled>
+<span class="cs-value"><span class="cs-amount">¥20</span><small>满 199 元可用</small></span>
+<span class="cs-info"><span class="cs-name">店铺满减券</span><span class="app-muted">有效期至 2027-01-02</span></span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button><button type="button" role="radio" aria-checked="false" class="cs-coupon is-target" data-coupon="10" disabled>
+<span class="cs-value"><span class="cs-amount">¥10</span><small>全场通用</small></span>
+<span class="cs-info"><span class="cs-name">平台无门槛券</span><span class="app-muted">有效期至 2027-01-10</span></span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button><button type="button" role="radio" aria-checked="false" class="cs-coupon cs-unavailable" data-coupon="50" disabled>
+<span class="cs-value"><span class="cs-amount">¥50</span><small>满 299 元可用</small></span>
+<span class="cs-info"><span class="cs-name">新年专享满减券</span><span class="app-muted">还差 ¥31.00 可使用</span></span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button>
+<button type="button" class="cs-none" role="radio" aria-checked="false" data-coupon="0" disabled><span>暂不使用优惠券</span><span class="cs-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></span></button></div>
+<div class="x-foot"><div><div class="app-muted" data-saved>本单可省 ¥20.00</div><div class="x-price" data-pay>券后 ¥248.00</div></div><button type="button" class="adm-ctl adm-btn adm-primary" data-confirm disabled>确定使用</button></div>
+</div>
+<button type="button" class="adm-ctl adm-btn x-reopen" data-reopen hidden disabled>重新选择优惠券</button>
+<span class="x-status" data-result hidden role="status"></span>
+</article>
+</div>
+</div></section>
+</div>
+<script>
+
+document.querySelectorAll('.adm[data-new]:not(.is-disabled)').forEach(root=>{
+ if(root.classList.contains('is-hover')||root.classList.contains('is-press'))return;
+ const buttons=[...root.querySelectorAll('[data-coupon]')];
+ let selected=20;
+ const saved=root.querySelector('[data-saved]'),pay=root.querySelector('[data-pay]');
+ const update=()=>{buttons.forEach(b=>b.setAttribute('aria-checked',String(Number(b.dataset.coupon)===selected)));saved.textContent='本单可省 ¥'+selected.toFixed(2);pay.textContent='券后 ¥'+(268-selected).toFixed(2);};
+ buttons.forEach((b,i)=>{
+ b.addEventListener('click',()=>{selected=Number(b.dataset.coupon);update();});
+ b.addEventListener('keydown',e=>{if(!['ArrowDown','ArrowRight','ArrowUp','ArrowLeft'].includes(e.key))return;e.preventDefault();const av=buttons.filter(x=>!x.disabled);const d=(e.key==='ArrowDown'||e.key==='ArrowRight')?1:-1;const n=av[(av.indexOf(b)+d+av.length)%av.length];selected=Number(n.dataset.coupon);update();n.focus();});
+ });
+ const content=root.querySelector('[data-content]'),reopen=root.querySelector('[data-reopen]'),result=root.querySelector('[data-result]');
+ let committed=20;
+ const close=()=>{content.hidden=true;reopen.hidden=false;reopen.focus();};
+ root.querySelector('[data-close]').addEventListener('click',()=>{selected=committed;update();close();});
+ root.querySelector('[data-confirm]').addEventListener('click',()=>{committed=selected;result.textContent=selected?'已选择优惠券，抵扣 ¥'+selected.toFixed(2):'本单暂不使用优惠券';result.hidden=false;close();});
+ reopen.addEventListener('click',()=>{content.hidden=false;reopen.hidden=true;result.hidden=true;});
+ root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!content.hidden)root.querySelector('[data-close]').click();});
+});
+
+</script>
+</body></html>

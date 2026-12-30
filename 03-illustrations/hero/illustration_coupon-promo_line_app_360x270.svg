@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="360" height="270" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Mobile app coupon and promotional campaign</title>
+  <desc>A promotional coupon campaign illustration for a mobile app: a notched discount coupon ticket with a percent stub above a ribboned gift box, flanked by a price tag, a shopping bag, a star promo badge and a stack of reward coins.</desc>
+  <path d="M30 236H330M66 246h38M256 246h38"/>
+  <path d="M114 54V46a12 12 0 0 1 12-12h108a12 12 0 0 1 12 12v8"/>
+  <path d="M108 54H252a12 12 0 0 1 12 12v23a12 12 0 0 0 0 24v23a12 12 0 0 1-12 12H108a12 12 0 0 1-12-12v-23a12 12 0 0 0 0-24V66a12 12 0 0 1 12-12Z"/>
+  <path d="M160 60v82" stroke-dasharray="4 5"/>
+  <circle cx="121" cy="90" r="5"/>
+  <circle cx="139" cy="112" r="5"/>
+  <path d="M142 86L118 116"/>
+  <rect x="174" y="68" width="44" height="16" rx="8"/>
+  <path d="M183 76h26"/>
+  <path d="M174 98h64M174 110h44"/>
+  <rect x="174" y="120" width="50" height="16" rx="8"/>
+  <path d="M185 128h28"/>
+  <path d="M180 172c-10-12-22-10-20-2c1.5 5 10 4 20 2Z"/>
+  <path d="M180 172c10-12 22-10 20-2c-1.5 5-10 4-20 2Z"/>
+  <rect x="132" y="172" width="96" height="18" rx="8"/>
+  <rect x="140" y="190" width="80" height="36" rx="8"/>
+  <path d="M174 172v54M186 172v54"/>
+  <path d="M50 76h20l12 14v34a8 8 0 0 1-8 8H46a8 8 0 0 1-8-8V90l12-14Z"/>
+  <circle cx="60" cy="90" r="3.5"/>
+  <path d="M60 76V66"/>
+  <path d="M50 106h20M53 116h14"/>
+  <rect x="38" y="172" width="56" height="54" rx="12"/>
+  <path d="M54 172v-8a12 12 0 0 1 24 0v8"/>
+  <circle cx="54" cy="182" r="2" fill="currentColor" stroke="none"/>
+  <circle cx="78" cy="182" r="2" fill="currentColor" stroke="none"/>
+  <path d="M58 198a8 8 0 0 0 16 0"/>
+  <circle cx="298" cy="104" r="24"/>
+  <circle cx="298" cy="104" r="17" stroke-dasharray="3 4"/>
+  <path d="M298 93l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/>
+  <ellipse cx="298" cy="178" rx="22" ry="8"/>
+  <path d="M276 178v40a22 8 0 0 0 44 0v-40"/>
+  <path d="M276 192a22 8 0 0 0 44 0"/>
+  <path d="M276 206a22 8 0 0 0 44 0"/>
+  <path d="M294 178h8"/>
+  <path d="M90 36l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+  <path d="M274 40l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+  <path d="M40 47v10M35 52h10"/>
+  <path d="M324 141v10M319 146h10"/>
+  <circle cx="84" cy="146" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="270" cy="148" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="326" cy="66" r="2.5" fill="currentColor" stroke="none"/>
+  <path d="M108 158c-8 4-10 10-8 16" stroke-dasharray="3 4"/>
+</svg>

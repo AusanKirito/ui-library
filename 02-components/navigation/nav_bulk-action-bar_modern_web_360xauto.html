@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>nav bulk-action-bar (web 360xauto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>/* shared-base */
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+svg{flex:none;display:block;background:transparent}
+button,input,select{margin:0;font-family:var(--ui-font)}
+h3,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+[hidden]{display:none!important}
+.adm-grid{display:grid;grid-template-columns:repeat(2,360px);gap:24px;align-items:stretch}
+.adm-block{display:flex;flex-direction:column;gap:8px;min-width:0}
+.adm{width:360px;max-width:100%;min-width:0;flex:1;display:flex;flex-direction:column;gap:14px;padding:16px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);color:var(--ui-text);font:400 14px/20px var(--ui-font)}
+.adm *{box-sizing:border-box}
+.adm-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.adm h3{font:700 16px/24px var(--ui-font);color:var(--ui-text)}
+.adm-sub{font:400 12px/16px var(--ui-font);color:var(--ui-text-3);margin-top:2px}
+.adm-badge{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:2px 8px;border:1px solid transparent;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--ui-text);font:500 12px/16px var(--ui-font)}
+.adm button:not(.adm-ctl){border:0;padding:0;background:transparent;color:inherit;cursor:pointer}
+.adm button.adm-ctl,.adm .adm-ctl{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);color:var(--ui-text-2);font:500 13px/20px var(--ui-font);cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.adm-btn{min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px;white-space:nowrap}
+.adm .adm-ctl.adm-primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.adm:not(.is-disabled) .adm-ctl:hover:not(:disabled),.adm.is-hover .adm-ctl.is-target:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.adm:not(.is-disabled) .adm-ctl:active:not(:disabled),.adm.is-press .adm-ctl.is-target:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-text);outline:var(--ui-stroke) solid var(--ui-primary);outline-offset:-1px}
+.adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.adm.is-hover .adm-ctl.adm-primary.is-target:not(:disabled){background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled),.adm.is-press .adm-ctl.adm-primary.is-target:not(:disabled){background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary);outline-color:var(--ui-primary)}
+.dark .adm:not(.is-disabled) .adm-ctl.adm-primary{color:var(--ui-bg)}
+.dark .adm.is-hover .adm-ctl.adm-primary.is-target,.dark .adm.is-press .adm-ctl.adm-primary.is-target,.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:hover:not(:disabled),.dark .adm:not(.is-disabled) .adm-ctl.adm-primary:active:not(:disabled){color:var(--ui-on-primary)}
+.adm:not(.is-disabled).is-hover{border-color:var(--ui-primary)}
+.adm:not(.is-disabled).is-press{border-color:var(--ui-primary-press)}
+.adm input::placeholder{color:var(--ui-text-3);opacity:1}
+.adm .adm-ctl.app-chip{min-height:28px;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-full);font:500 12px/16px var(--ui-font);white-space:nowrap}
+.adm .adm-ctl.app-chip[aria-pressed="true"]{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text)}
+.app-muted{font:400 12px/18px var(--ui-font);color:var(--ui-text-3)}
+@media(min-width:1600px){.adm-grid{grid-template-columns:repeat(4,360px)}}
+@media(max-width:791px){.adm-grid{grid-template-columns:minmax(0,360px)}}
+@media(max-width:400px){body{padding:0}.adm{width:100%}}
+/* component-css */
+
+ul{list-style:none;margin:0;padding:0}
+.x-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.x-title{display:flex;align-items:center;gap:8px;min-width:0}
+.x-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--ui-primary)}
+.x-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--ui-border)}
+.x-price{font:700 16px/24px var(--ui-font);color:var(--ui-text);white-space:nowrap;font-variant-numeric:tabular-nums}
+.adm .adm-ctl.x-close{width:32px;height:32px;padding:0;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-full)}
+.adm .adm-ctl.x-link{border-color:transparent;background:transparent;padding:2px 0;min-height:28px;display:inline-flex;align-items:center;justify-content:center;gap:2px;color:var(--ui-primary);white-space:nowrap}
+.adm:not(.is-disabled) .adm-ctl.x-link:hover:not(:disabled),.adm:not(.is-disabled).is-hover .adm-ctl.x-link.is-target{border-color:transparent;color:var(--ui-primary)}
+.adm .app-chip{gap:4px}
+.x-tabs{display:flex;gap:8px}
+.x-status{font:400 12px/18px var(--ui-font);color:var(--ui-text-2)}
+.x-reopen{width:100%;min-height:44px}
+
+
+.adm.bulk{gap:12px;border-width:1.5px;border-radius:var(--ui-radius-lg);padding:12px}
+.ba-count{display:flex;align-items:center;justify-content:center;min-width:32px;height:32px;padding:0 6px;border-radius:var(--ui-radius-sm);background:var(--ui-primary-soft);color:var(--ui-text);font:700 14px/20px var(--ui-font)}
+.ba-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.adm .ba-actions .adm-btn{min-width:0;padding:6px 4px;gap:4px;font-size:13px}
+.adm .adm-ctl.ba-danger{color:var(--ui-danger)}
+.dark .adm .adm-ctl.ba-danger{color:var(--ui-text)}
+.dark .ba-danger svg{color:var(--ui-danger)}
+.ba-confirm{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-surface)}
+.ba-confirm-actions{display:flex;gap:6px}
+.adm .ba-confirm .adm-btn{padding:4px 8px;min-height:30px}
+.ba-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.adm .adm-ctl{transition:background-color .15s,border-color .15s,color .15s}
+
+/* shared-disabled */
+.adm select:disabled,.adm button:disabled,.adm input:disabled{opacity:1}
+.adm.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.adm.is-disabled *, .adm.is-disabled *::before,.adm.is-disabled *::after{color:var(--ui-disabled-fg)!important;cursor:not-allowed!important}
+.adm.is-disabled .adm-ctl,.adm.is-disabled .adm-ctl:disabled,.adm.is-disabled .adm-badge,.adm.is-disabled input{background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important;color:var(--ui-disabled-fg)!important;outline:none!important}
+.adm.is-disabled input::placeholder{color:var(--ui-disabled-fg)!important}
+.adm.is-disabled svg{color:var(--ui-disabled-fg)!important}
+
+
+.adm.is-disabled .ci-thumb,.adm.is-disabled .ci-step,.adm.is-disabled .ci-step-btn,.adm.is-disabled .ci-service,
+.adm.is-disabled .cs-coupon,.adm.is-disabled .cs-value,.adm.is-disabled .cs-mark,.adm.is-disabled .cs-none,
+.adm.is-disabled .af-input,.adm.is-disabled .ba-count,.adm.is-disabled .np-top,.adm.is-disabled .np-popover,.adm.is-disabled .np-item,
+.adm.is-disabled .adm-ctl.x-link{background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important;outline:none!important}
+.adm.is-disabled .np-arrow{background:var(--ui-disabled-bg)!important;border-color:var(--ui-disabled-border)!important}
+.adm.is-disabled .cs-handle{background:var(--ui-disabled-border)!important}
+.adm.is-disabled .x-foot,.adm.is-disabled .np-foot{border-color:var(--ui-disabled-border)!important}
+.adm.is-disabled input,.adm.is-disabled input::placeholder{color:var(--ui-disabled-fg)!important;-webkit-text-fill-color:var(--ui-disabled-fg);opacity:1}
+
+.x-content{display:contents}
+.x-content[hidden]{display:none!important}
+</style></head>
+<body><div class="board">
+<section class="theme"><div class="ttl">Light 亮色</div><div class="adm-grid">
+<div class="adm-block"><div class="cap">Default 默认</div>
+<article class="adm bulk" data-state="default" data-new>
+<div class="adm-head" >
+<div class="x-title"><span class="ba-count" data-count>3</span><div><h3 data-count-title>已选择 3 项订单</h3><p class="adm-sub">当前页共 20 项</p></div></div>
+<button type="button" class="adm-ctl x-close" data-bulk="clear" aria-label="取消选择并关闭批量操作"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div class="ba-actions" role="toolbar" aria-label="订单批量操作">
+<button type="button" class="adm-ctl adm-btn adm-primary is-target" data-bulk="export"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>导出</span></button>
+<button type="button" class="adm-ctl adm-btn" data-bulk="assign"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M18 8v6M15 11h6"/></svg><span>分配</span></button>
+<button type="button" class="adm-ctl adm-btn ba-danger" data-bulk="delete"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M9 6V4h6v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></svg><span>删除</span></button>
+</div>
+<div class="ba-confirm" data-confirm-box hidden><span class="x-status">确认删除所选订单？</span><div class="ba-confirm-actions"><button type="button" class="adm-ctl adm-btn" data-bulk="cancel">取消</button><button type="button" class="adm-ctl adm-btn ba-danger" data-bulk="confirm-delete">删除</button></div></div>
+<div class="ba-bottom"><span class="x-status" data-status role="status">操作仅影响已勾选的订单</span><button type="button" class="adm-ctl x-link" data-bulk="all">全选本页</button></div>
+<button type="button" class="adm-ctl adm-btn x-reopen" data-bulk="restore" hidden>恢复选择演示</button>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Hover 悬停</div>
+<article class="adm bulk is-hover" data-state="hover" data-new>
+<div class="adm-head" >
+<div class="x-title"><span class="ba-count" data-count>3</span><div><h3 data-count-title>已选择 3 项订单</h3><p class="adm-sub">当前页共 20 项</p></div></div>
+<button type="button" class="adm-ctl x-close" data-bulk="clear" aria-label="取消选择并关闭批量操作"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div class="ba-actions" role="toolbar" aria-label="订单批量操作">
+<button type="button" class="adm-ctl adm-btn adm-primary is-target" data-bulk="export"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>导出</span></button>
+<button type="button" class="adm-ctl adm-btn" data-bulk="assign"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M18 8v6M15 11h6"/></svg><span>分配</span></button>
+<button type="button" class="adm-ctl adm-btn ba-danger" data-bulk="delete"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M9 6V4h6v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></svg><span>删除</span></button>
+</div>
+<div class="ba-confirm" data-confirm-box hidden><span class="x-status">确认删除所选订单？</span><div class="ba-confirm-actions"><button type="button" class="adm-ctl adm-btn" data-bulk="cancel">取消</button><button type="button" class="adm-ctl adm-btn ba-danger" data-bulk="confirm-delete">删除</button></div></div>
+<div class="ba-bottom"><span class="x-status" data-status role="status">操作仅影响已勾选的订单</span><button type="button" class="adm-ctl x-link" data-bulk="all">全选本页</button></div>
+<button type="button" class="adm-ctl adm-btn x-reopen" data-bulk="restore" hidden>恢复选择演示</button>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Pressed 按下</div>
+<article class="adm bulk is-press" data-state="pressed" data-new>
+<div class="adm-head" >
+<div class="x-title"><span class="ba-count" data-count>3</span><div><h3 data-count-title>已选择 3 项订单</h3><p class="adm-sub">当前页共 20 项</p></div></div>
+<button type="button" class="adm-ctl x-close" data-bulk="clear" aria-label="取消选择并关闭批量操作"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div class="ba-actions" role="toolbar" aria-label="订单批量操作">
+<button type="button" class="adm-ctl adm-btn adm-primary is-target" data-bulk="export"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>导出</span></button>
+<button type="button" class="adm-ctl adm-btn" data-bulk="assign"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M18 8v6M15 11h6"/></svg><span>分配</span></button>
+<button type="button" class="adm-ctl adm-btn ba-danger" data-bulk="delete"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M9 6V4h6v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></svg><span>删除</span></button>
+</div>
+<div class="ba-confirm" data-confirm-box hidden><span class="x-status">确认删除所选订单？</span><div class="ba-confirm-actions"><button type="button" class="adm-ctl adm-btn" data-bulk="cancel">取消</button><button type="button" class="adm-ctl adm-btn ba-danger" data-bulk="confirm-delete">删除</button></div></div>
+<div class="ba-bottom"><span class="x-status" data-status role="status">操作仅影响已勾选的订单</span><button type="button" class="adm-ctl x-link" data-bulk="all">全选本页</button></div>
+<button type="button" class="adm-ctl adm-btn x-reopen" data-bulk="restore" hidden>恢复选择演示</button>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Disabled 禁用</div>
+<article class="adm bulk is-disabled" data-state="disabled" data-new aria-disabled="true">
+<div class="adm-head" >
+<div class="x-title"><span class="ba-count" data-count>3</span><div><h3 data-count-title>已选择 3 项订单</h3><p class="adm-sub">当前页共 20 项</p></div></div>
+<button type="button" class="adm-ctl x-close" data-bulk="clear" aria-label="取消选择并关闭批量操作" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div class="ba-actions" role="toolbar" aria-label="订单批量操作">
+<button type="button" class="adm-ctl adm-btn adm-primary is-target" data-bulk="export" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>导出</span></button>
+<button type="button" class="adm-ctl adm-btn" data-bulk="assign" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M18 8v6M15 11h6"/></svg><span>分配</span></button>
+<button type="button" class="adm-ctl adm-btn ba-danger" data-bulk="delete" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M9 6V4h6v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></svg><span>删除</span></button>
+</div>
+<div class="ba-confirm" data-confirm-box hidden><span class="x-status">确认删除所选订单？</span><div class="ba-confirm-actions"><button type="button" class="adm-ctl adm-btn" data-bulk="cancel" disabled>取消</button><button type="button" class="adm-ctl adm-btn ba-danger" data-bulk="confirm-delete" disabled>删除</button></div></div>
+<div class="ba-bottom"><span class="x-status" data-status role="status">当前账号没有批量操作权限</span><button type="button" class="adm-ctl x-link" data-bulk="all" disabled>全选本页</button></div>
+<button type="button" class="adm-ctl adm-btn x-reopen" data-bulk="restore" hidden disabled>恢复选择演示</button>
+</article>
+</div>
+</div></section>
+<section class="theme dark"><div class="ttl">Dark 暗色</div><div class="adm-grid">
+<div class="adm-block"><div class="cap">Default 默认</div>
+<article class="adm bulk" data-state="default" data-new>
+<div class="adm-head" >
+<div class="x-title"><span class="ba-count" data-count>3</span><div><h3 data-count-title>已选择 3 项订单</h3><p class="adm-sub">当前页共 20 项</p></div></div>
+<button type="button" class="adm-ctl x-close" data-bulk="clear" aria-label="取消选择并关闭批量操作"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div class="ba-actions" role="toolbar" aria-label="订单批量操作">
+<button type="button" class="adm-ctl adm-btn adm-primary is-target" data-bulk="export"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>导出</span></button>
+<button type="button" class="adm-ctl adm-btn" data-bulk="assign"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M18 8v6M15 11h6"/></svg><span>分配</span></button>
+<button type="button" class="adm-ctl adm-btn ba-danger" data-bulk="delete"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M9 6V4h6v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></svg><span>删除</span></button>
+</div>
+<div class="ba-confirm" data-confirm-box hidden><span class="x-status">确认删除所选订单？</span><div class="ba-confirm-actions"><button type="button" class="adm-ctl adm-btn" data-bulk="cancel">取消</button><button type="button" class="adm-ctl adm-btn ba-danger" data-bulk="confirm-delete">删除</button></div></div>
+<div class="ba-bottom"><span class="x-status" data-status role="status">操作仅影响已勾选的订单</span><button type="button" class="adm-ctl x-link" data-bulk="all">全选本页</button></div>
+<button type="button" class="adm-ctl adm-btn x-reopen" data-bulk="restore" hidden>恢复选择演示</button>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Hover 悬停</div>
+<article class="adm bulk is-hover" data-state="hover" data-new>
+<div class="adm-head" >
+<div class="x-title"><span class="ba-count" data-count>3</span><div><h3 data-count-title>已选择 3 项订单</h3><p class="adm-sub">当前页共 20 项</p></div></div>
+<button type="button" class="adm-ctl x-close" data-bulk="clear" aria-label="取消选择并关闭批量操作"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div class="ba-actions" role="toolbar" aria-label="订单批量操作">
+<button type="button" class="adm-ctl adm-btn adm-primary is-target" data-bulk="export"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>导出</span></button>
+<button type="button" class="adm-ctl adm-btn" data-bulk="assign"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M18 8v6M15 11h6"/></svg><span>分配</span></button>
+<button type="button" class="adm-ctl adm-btn ba-danger" data-bulk="delete"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M9 6V4h6v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></svg><span>删除</span></button>
+</div>
+<div class="ba-confirm" data-confirm-box hidden><span class="x-status">确认删除所选订单？</span><div class="ba-confirm-actions"><button type="button" class="adm-ctl adm-btn" data-bulk="cancel">取消</button><button type="button" class="adm-ctl adm-btn ba-danger" data-bulk="confirm-delete">删除</button></div></div>
+<div class="ba-bottom"><span class="x-status" data-status role="status">操作仅影响已勾选的订单</span><button type="button" class="adm-ctl x-link" data-bulk="all">全选本页</button></div>
+<button type="button" class="adm-ctl adm-btn x-reopen" data-bulk="restore" hidden>恢复选择演示</button>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Pressed 按下</div>
+<article class="adm bulk is-press" data-state="pressed" data-new>
+<div class="adm-head" >
+<div class="x-title"><span class="ba-count" data-count>3</span><div><h3 data-count-title>已选择 3 项订单</h3><p class="adm-sub">当前页共 20 项</p></div></div>
+<button type="button" class="adm-ctl x-close" data-bulk="clear" aria-label="取消选择并关闭批量操作"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div class="ba-actions" role="toolbar" aria-label="订单批量操作">
+<button type="button" class="adm-ctl adm-btn adm-primary is-target" data-bulk="export"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>导出</span></button>
+<button type="button" class="adm-ctl adm-btn" data-bulk="assign"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M18 8v6M15 11h6"/></svg><span>分配</span></button>
+<button type="button" class="adm-ctl adm-btn ba-danger" data-bulk="delete"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M9 6V4h6v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></svg><span>删除</span></button>
+</div>
+<div class="ba-confirm" data-confirm-box hidden><span class="x-status">确认删除所选订单？</span><div class="ba-confirm-actions"><button type="button" class="adm-ctl adm-btn" data-bulk="cancel">取消</button><button type="button" class="adm-ctl adm-btn ba-danger" data-bulk="confirm-delete">删除</button></div></div>
+<div class="ba-bottom"><span class="x-status" data-status role="status">操作仅影响已勾选的订单</span><button type="button" class="adm-ctl x-link" data-bulk="all">全选本页</button></div>
+<button type="button" class="adm-ctl adm-btn x-reopen" data-bulk="restore" hidden>恢复选择演示</button>
+</article>
+</div>
+<div class="adm-block"><div class="cap">Disabled 禁用</div>
+<article class="adm bulk is-disabled" data-state="disabled" data-new aria-disabled="true">
+<div class="adm-head" >
+<div class="x-title"><span class="ba-count" data-count>3</span><div><h3 data-count-title>已选择 3 项订单</h3><p class="adm-sub">当前页共 20 项</p></div></div>
+<button type="button" class="adm-ctl x-close" data-bulk="clear" aria-label="取消选择并关闭批量操作" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div class="ba-actions" role="toolbar" aria-label="订单批量操作">
+<button type="button" class="adm-ctl adm-btn adm-primary is-target" data-bulk="export" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>导出</span></button>
+<button type="button" class="adm-ctl adm-btn" data-bulk="assign" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M18 8v6M15 11h6"/></svg><span>分配</span></button>
+<button type="button" class="adm-ctl adm-btn ba-danger" data-bulk="delete" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M9 6V4h6v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></svg><span>删除</span></button>
+</div>
+<div class="ba-confirm" data-confirm-box hidden><span class="x-status">确认删除所选订单？</span><div class="ba-confirm-actions"><button type="button" class="adm-ctl adm-btn" data-bulk="cancel" disabled>取消</button><button type="button" class="adm-ctl adm-btn ba-danger" data-bulk="confirm-delete" disabled>删除</button></div></div>
+<div class="ba-bottom"><span class="x-status" data-status role="status">当前账号没有批量操作权限</span><button type="button" class="adm-ctl x-link" data-bulk="all" disabled>全选本页</button></div>
+<button type="button" class="adm-ctl adm-btn x-reopen" data-bulk="restore" hidden disabled>恢复选择演示</button>
+</article>
+</div>
+</div></section>
+</div>
+<script>
+
+document.querySelectorAll('.adm[data-new]:not(.is-disabled)').forEach(root=>{
+ if(root.classList.contains('is-hover')||root.classList.contains('is-press'))return;
+ let count=3;
+ const q=s=>root.querySelector('[data-bulk="'+s+'"]');
+ const status=root.querySelector('[data-status]'),box=root.querySelector('[data-confirm-box]');
+ const update=msg=>{root.querySelector('[data-count]').textContent=count;root.querySelector('[data-count-title]').textContent='已选择 '+count+' 项订单';['export','assign','delete'].forEach(k=>q(k).disabled=count===0);q('clear').disabled=count===0;q('all').disabled=count===20;q('restore').hidden=count!==0;status.textContent=msg;box.hidden=true;};
+ root.querySelectorAll('[data-bulk]').forEach(b=>b.addEventListener('click',()=>{
+ switch(b.dataset.bulk){
+ case 'export':{
+ const rows=['订单编号'];for(let i=1;i<=count;i++)rows.push('DD20261230'+String(i).padStart(3,'0'));
+ const url=URL.createObjectURL(new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='orders.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),0);
+ update('已导出 '+count+' 项订单');break;}
+ case 'assign':update('已将 '+count+' 项订单分配给王晓');break;
+ case 'delete':box.hidden=false;break;
+ case 'cancel':box.hidden=true;break;
+ case 'confirm-delete':{const n=count;count=0;update('已删除 '+n+' 项演示订单');break;}
+ case 'clear':count=0;update('已取消选择');break;
+ case 'all':count=20;update('已选中当前页全部订单');break;
+ case 'restore':count=3;update('操作仅影响已勾选的订单');q('export').focus();break;
+ }
+ }));
+ root.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!box.hidden)box.hidden=true;else if(count){count=0;update('已取消选择');}}});
+});
+
+</script>
+</body></html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>App 配送方式单选列表</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>html, body { background: transparent; }
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:var(--kit-space-4);font-family:var(--ui-font);font-size:var(--kit-text-sm);color:var(--ui-text);line-height:1.45}
+.asset-wrap{width:360px;max-width:100%;background:transparent}
+[hidden]{display:none!important}
+h2,h3,p,ul,ol,fieldset,legend{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+h2{font-size:var(--kit-text-md);font-weight:var(--kit-font-bold);line-height:1.4}
+h3{font-size:var(--kit-text-sm);font-weight:var(--kit-font-medium);line-height:1.4}
+button,input,select{font-family:var(--ui-font);font-size:var(--kit-text-sm);color:inherit}
+button{font-weight:var(--kit-font-medium);cursor:pointer;margin:0;padding:0;background:transparent;border:0}
+svg{display:block;flex-shrink:0}
+.ui-item{width:100%;min-width:0;background:transparent;border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);padding:var(--kit-space-4);font-family:var(--ui-font);color:var(--ui-text);display:flex;flex-direction:column;gap:var(--kit-space-3)}
+.ui-item :focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.ui-item:not([data-state="disabled"]):hover,.ui-item[data-state="hover"],.ui-item.is-hover{border-color:var(--ui-primary)}
+.ui-item:not([data-state="disabled"]):active,.ui-item[data-state="pressed"],.ui-item.is-press{border-color:var(--ui-primary-press);outline:1px solid var(--ui-primary-press);outline-offset:-2px}
+.ui-item[data-state="disabled"],.ui-item[aria-disabled="true"]{background:transparent;border-color:var(--ui-disabled-border);border-style:dashed;color:var(--ui-disabled-fg);cursor:not-allowed;pointer-events:none;outline:none}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) *{color:var(--ui-disabled-fg)!important;border-color:var(--ui-disabled-border)!important;cursor:not-allowed!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) .btn-primary,.ui-item:is([data-state="disabled"],[aria-disabled="true"]) .btn-danger,.ui-item:is([data-state="disabled"],[aria-disabled="true"]) .pill.active,.ui-item:is([data-state="disabled"],[aria-disabled="true"]) .radio-dot.checked{background:var(--ui-disabled-bg)!important;color:var(--ui-disabled-fg)!important}
+.head{display:flex;align-items:center;justify-content:space-between;gap:var(--kit-space-2)}
+.head-title{display:flex;align-items:center;gap:var(--kit-space-2);min-width:0}
+.muted{font-size:var(--kit-text-xs);color:var(--ui-text-3)}
+.secondary{font-size:var(--kit-text-sm);color:var(--ui-text-2)}
+.badge{display:inline-flex;align-items:center;justify-content:center;gap:var(--kit-space-1);padding:0 var(--kit-space-2);border:1px solid var(--ui-border);border-radius:var(--ui-radius-full);font-size:var(--kit-text-xs);font-weight:var(--kit-font-medium);color:var(--ui-text-2);line-height:1.6;white-space:nowrap;background:transparent}
+.badge.active{background:var(--ui-primary-soft);border-color:var(--ui-primary-soft);color:var(--kit-secondary-fg)}
+.badge.danger{border-color:var(--ui-danger);color:var(--ui-danger);background:transparent}
+.iconbox{width:36px;height:36px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:transparent;color:var(--ui-primary)}
+.iconbox svg{width:20px;height:20px}
+.options{display:flex;flex-direction:column;gap:var(--kit-space-2)}
+.option{display:flex;align-items:center;justify-content:space-between;gap:var(--kit-space-3);padding:var(--kit-space-3);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:transparent;cursor:pointer}
+.option.selected{border-color:var(--ui-primary);background:var(--ui-primary-soft)}
+.opt-left{display:flex;align-items:flex-start;gap:var(--kit-space-2);min-width:0;flex:1}
+.radio-dot{width:18px;height:18px;margin-top:2px;flex-shrink:0;border:1.5px solid var(--ui-border);border-radius:var(--ui-radius-full);display:inline-flex;align-items:center;justify-content:center;background:transparent}
+.radio-dot.checked{border-color:var(--ui-primary);background:var(--ui-primary)}
+.radio-dot.checked::after{content:"";width:6px;height:6px;border-radius:var(--ui-radius-full);background:var(--ui-on-primary)}
+.opt-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.opt-title{display:flex;align-items:center;gap:var(--kit-space-2);font-size:var(--kit-text-sm);font-weight:var(--kit-font-medium);color:var(--ui-text)}
+.option.selected .opt-title{color:var(--kit-secondary-fg)}
+.opt-desc{font-size:var(--kit-text-xs);color:var(--ui-text-3)}
+.option.selected .opt-desc{color:var(--ui-text-2)}
+.opt-price{font-size:var(--kit-text-sm);font-weight:var(--kit-font-bold);color:var(--ui-text);white-space:nowrap}
+.opt-price.free{color:var(--ui-success)}
+.ui-item:not([data-state="disabled"]):hover .option:not(.selected),.ui-item[data-state="hover"] .option:not(.selected){border-color:var(--ui-primary)}
+.ui-item:not([data-state="disabled"]):active .option.selected,.ui-item[data-state="pressed"] .option.selected{border-color:var(--ui-primary-press)}
+</style></head>
+<body>
+<div class="asset-wrap">
+  <fieldset class="ui-item" data-state="default" aria-label="配送方式选择">
+    <div class="head">
+      <div>
+        <h2>选择配送方式</h2>
+        <p class="muted">收货城市：浙江 · 杭州市西湖区</p>
+      </div>
+      <span class="badge">3 项可选</span>
+    </div>
+
+    <div class="options" role="radiogroup" aria-label="配送方式">
+      <label class="option selected">
+        <span class="opt-left">
+          <span class="radio-dot checked" aria-hidden="true"></span>
+          <span class="opt-info">
+            <span class="opt-title">次日达专送 <span class="badge active">推荐</span></span>
+            <span class="opt-desc">预计明日 12:00 前送达 · 支持上门签收</span>
+          </span>
+        </span>
+        <span class="opt-price free">免运费</span>
+      </label>
+
+      <label class="option">
+        <span class="opt-left">
+          <span class="radio-dot" aria-hidden="true"></span>
+          <span class="opt-info">
+            <span class="opt-title">同城闪送</span>
+            <span class="opt-desc">预计 2 小时内送达 · 实时骑手轨迹</span>
+          </span>
+        </span>
+        <span class="opt-price">¥12.00</span>
+      </label>
+
+      <label class="option">
+        <span class="opt-left">
+          <span class="radio-dot" aria-hidden="true"></span>
+          <span class="opt-info">
+            <span class="opt-title">标准快递</span>
+            <span class="opt-desc">预计 2–3 天送达 · 可放自提柜</span>
+          </span>
+        </span>
+        <span class="opt-price free">免运费</span>
+      </label>
+    </div>
+  </fieldset>
+</div>
+</body></html>

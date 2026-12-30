@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web 落地页应用下载与促销 CTA 卡片</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+html, body { background: transparent; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: var(--kit-space-4); font-family: var(--ui-font); font-size: var(--kit-text-sm); color: var(--ui-text); line-height: 1.5; background: transparent; }
+h2, h3, h4, p, ul, ol, dl, dt, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input { font-family: var(--ui-font); font-size: var(--kit-text-sm); color: inherit; }
+svg { display: block; flex-shrink: 0; }
+.ui-item { width: 100%; max-width: 960px; margin: 0 auto; background: transparent; border: var(--ui-stroke) solid var(--ui-border); border-radius: var(--ui-radius-lg); padding: 24px; color: var(--ui-text); }
+.ui-item :focus-visible { outline: var(--ui-stroke-strong) solid var(--ui-focus); outline-offset: 2px; }
+.ui-item:not([data-state="disabled"]):hover, .ui-item[data-state="hover"], .ui-item.is-hover { border-color: var(--ui-primary); }
+.ui-item:not([data-state="disabled"]):active, .ui-item[data-state="pressed"], .ui-item.is-press { border-color: var(--ui-primary-press); outline: 1px solid var(--ui-primary-press); outline-offset: -2px; }
+.ui-item[data-state="disabled"], .ui-item[aria-disabled="true"] { border-color: var(--ui-disabled-border); border-style: dashed; color: var(--ui-disabled-fg); cursor: not-allowed; pointer-events: none; outline: none; }
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) * { color: var(--ui-disabled-fg) !important; border-color: var(--ui-disabled-border) !important; cursor: not-allowed !important; }
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .btn-primary,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .btn-secondary,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .pill-badge,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .col-featured,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .qr-box,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .panel-soft,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .field-input { background: var(--ui-disabled-bg) !important; }
+.btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: var(--kit-space-2); padding: 10px 18px; border-radius: var(--ui-radius-sm); border: var(--ui-stroke) solid var(--ui-primary); background: var(--ui-primary); color: var(--ui-on-primary); font-weight: var(--kit-font-medium); cursor: pointer; text-decoration: none; }
+.ui-item:not([data-state="disabled"]) .btn-primary:hover, .ui-item[data-state="hover"] .btn-primary, .ui-item.is-hover .btn-primary { background: var(--ui-primary-hover); border-color: var(--ui-primary-hover); }
+.ui-item:not([data-state="disabled"]) .btn-primary:active, .ui-item[data-state="pressed"] .btn-primary, .ui-item.is-press .btn-primary { background: var(--ui-primary-press); border-color: var(--ui-primary-press); }
+.btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: var(--kit-space-2); padding: 10px 16px; border-radius: var(--ui-radius-sm); border: var(--ui-stroke) solid var(--ui-border); background: transparent; color: var(--ui-text); font-weight: var(--kit-font-medium); cursor: pointer; text-decoration: none; }
+.ui-item:not([data-state="disabled"]) .btn-secondary:hover, .ui-item[data-state="hover"] .btn-secondary, .ui-item.is-hover .btn-secondary { background: var(--ui-hover-bg); border-color: var(--ui-primary); color: var(--ui-primary); }
+.ui-item:not([data-state="disabled"]) .btn-secondary:active, .ui-item[data-state="pressed"] .btn-secondary, .ui-item.is-press .btn-secondary { background: var(--ui-press-bg); border-color: var(--ui-primary-press); }
+.pill-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--ui-radius-full); background: var(--ui-primary-soft); color: var(--kit-secondary-fg); font-size: var(--kit-text-xs); font-weight: var(--kit-font-medium); }
+.cta-grid { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
+.cta-copy { display: flex; flex-direction: column; gap: var(--kit-space-3); }
+.cta-title { font-size: var(--kit-text-lg); font-weight: var(--kit-font-bold); color: var(--ui-text); line-height: 1.35; }
+.cta-desc { font-size: var(--kit-text-sm); color: var(--ui-text-2); max-width: 540px; }
+.cta-perks { display: flex; flex-wrap: wrap; gap: var(--kit-space-3); font-size: var(--kit-text-xs); color: var(--ui-text-3); }
+.cta-perk { display: inline-flex; align-items: center; gap: 6px; }
+.cta-perk svg { color: var(--ui-success); }
+.cta-actions { display: flex; flex-wrap: wrap; gap: var(--kit-space-3); padding-top: var(--kit-space-1); }
+.qr-box { display: flex; flex-direction: column; align-items: center; gap: var(--kit-space-2); padding: var(--kit-space-4); border: var(--ui-stroke) solid var(--ui-border); border-radius: var(--ui-radius-md); background: var(--ui-surface); min-width: 148px; }
+.qr-frame { width: 88px; height: 88px; border: var(--ui-stroke) solid var(--ui-border); border-radius: var(--ui-radius-sm); background: var(--ui-bg); display: flex; align-items: center; justify-content: center; color: var(--ui-text); }
+.qr-caption { font-size: var(--kit-text-xs); color: var(--ui-text-2); font-weight: var(--kit-font-medium); }
+.qr-sub { font-size: var(--kit-text-xs); color: var(--ui-text-3); }
+@media (max-width: 680px) { .cta-grid { grid-template-columns: 1fr; } .qr-box { flex-direction: row; justify-content: flex-start; } }
+</style>
+</head>
+<body>
+<section class="ui-item" data-state="default" aria-label="下载客户端与新客优惠">
+  <div class="cta-grid">
+    <div class="cta-copy">
+      <div>
+        <span class="pill-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>
+          新客专享 · 限时立减 ¥30
+        </span>
+      </div>
+      <h2 class="cta-title">下载移动端 App，随时追踪订单与同城极速配送</h2>
+      <p class="cta-desc">支持 iOS 与 Android 双端实时同步。首次登录客户端自动发放满 ¥99 减 ¥30 无门槛体验券，免运费直达。</p>
+      <div class="cta-perks">
+        <span class="cta-perk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>30 分钟同城达</span>
+        <span class="cta-perk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Web / App 资产云同步</span>
+        <span class="cta-perk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>7 天无理由退换</span>
+      </div>
+      <div class="cta-actions">
+        <button type="button" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+          App Store 下载
+        </button>
+        <button type="button" class="btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Android 客户端
+        </button>
+      </div>
+    </div>
+    <div class="qr-box">
+      <div class="qr-frame" aria-label="扫码下载二维码">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M15 15h2v2h-2zM19 15h2v2h-2zM15 19h2v2h-2zM19 19h2v2h-2zM11 3v4M11 11h2M3 11h4M11 15v6"/></svg>
+      </div>
+      <div>
+        <div class="qr-caption">扫码立即下载</div>
+        <div class="qr-sub">支持微信 / 浏览器识别</div>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

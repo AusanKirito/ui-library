@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 300" width="390" height="300" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Mobile app daily health and wellness</title>
+  <desc>A daily health theme illustration for a mobile app: a phone showing activity rings, hydration, steps and heart-rate waveform, flanked by a fitness smartwatch, a water bottle, a daily wellness checklist card, a sleep moon badge and an apple.</desc>
+  <path d="M28 264H362M66 274h42M282 274h42"/>
+  <rect x="125" y="30" width="140" height="224" rx="16"/>
+  <path d="M145 46l-4 4 4 4M172 50h46"/>
+  <circle cx="246" cy="50" r="3"/>
+  <rect x="139" y="64" width="112" height="82" rx="12"/>
+  <path d="M180 79A26 26 0 1 1 154 105"/>
+  <path d="M180 88A17 17 0 1 1 168 117"/>
+  <path d="M180 111c-5-3.5-8-6.5-8-9.5a4 4 0 0 1 8-1.5a4 4 0 0 1 8 1.5c0 3-3 6-8 9.5Z"/>
+  <path d="M216 88h24M216 105h18M216 122h22"/>
+  <rect x="139" y="154" width="52" height="42" rx="8"/>
+  <path d="M154 167c0 0-5 6.5-5 10a5 5 0 0 0 10 0c0-3.5-5-10-5-10Z"/>
+  <path d="M166 175h18"/>
+  <rect x="199" y="154" width="52" height="42" rx="8"/>
+  <path d="M214 166c3 3 5 6 5 9.5a5 5 0 0 1-10 0c0-2 1-4 2.5-5.5c0 2 1.5 2.5 2.5 1c0-2 0-3.5 0-5Z"/>
+  <path d="M226 175h18"/>
+  <rect x="139" y="204" width="112" height="38" rx="8"/>
+  <path d="M148 223h16l6-11 8 20 7-15 5 6h22"/>
+  <circle cx="237" cy="223" r="3"/>
+  <path d="M60 78V62a8 8 0 0 1 8-8h12a8 8 0 0 1 8 8v16"/>
+  <path d="M60 132v16a8 8 0 0 0 8 8h12a8 8 0 0 0 8-8v-16"/>
+  <rect x="50" y="78" width="48" height="54" rx="12"/>
+  <path d="M98 96h4v12h-4"/>
+  <path d="M74 103c-4-2.8-6.5-5.2-6.5-7.6a3.25 3.25 0 0 1 6.5-1.2a3.25 3.25 0 0 1 6.5 1.2c0 2.4-2.5 4.8-6.5 7.6Z"/>
+  <path d="M63 116h22"/>
+  <path d="M62 184v-8a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v8"/>
+  <path d="M66 184v8M82 184v8"/>
+  <rect x="52" y="192" width="44" height="62" rx="12"/>
+  <path d="M52 222q11-6 22 0t22 0"/>
+  <path d="M60 206h6M60 214h4M60 236h6M60 244h4"/>
+  <rect x="280" y="62" width="72" height="78" rx="12"/>
+  <circle cx="316" cy="88" r="9"/>
+  <path d="M316 74v-3M316 105v-3M302 88h-3M333 88h-3"/>
+  <path d="M292 114l4 4 7-7M309 115h30"/>
+  <path d="M292 128l4 4 7-7M309 129h22"/>
+  <rect x="280" y="150" width="72" height="32" rx="12"/>
+  <path d="M301 159a7 7 0 1 0 6 11a5.5 5.5 0 0 1-6-11Z"/>
+  <path d="M314 162h24M314 170h16"/>
+  <path d="M316 206c0-6 3-10 7-12"/>
+  <path d="M317 201c-5-5-11-5-14-2c3 4 9 5 14 2Z"/>
+  <path d="M316 211c-6-6-18-5-21 5c-4 13 3 32 13 36c3 1 5-1 8-1s5 2 8 1c10-4 17-23 13-36c-3-10-15-11-21-5Z"/>
+  <path d="M303 221c-2 4-2 9 0 13"/>
+  <path d="M40 39v10M35 44h10"/>
+  <path d="M352 37v10M347 42h10"/>
+  <path d="M110 159v10M105 164h10"/>
+  <circle cx="106" cy="46" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="282" cy="44" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="358" cy="144" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="38" cy="166" r="3"/>
+</svg>

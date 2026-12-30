@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>App 天气与今日行程卡</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>html, body { background: transparent; }
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:var(--kit-space-4);font-family:var(--ui-font);font-size:var(--kit-text-sm);color:var(--ui-text);line-height:1.45}
+.asset-wrap{width:360px;max-width:100%;background:transparent}
+[hidden]{display:none!important}
+h2,h3,p,ul,ol,fieldset,legend{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+h2{font-size:var(--kit-text-md);font-weight:var(--kit-font-bold);line-height:1.4}
+h3{font-size:var(--kit-text-sm);font-weight:var(--kit-font-medium);line-height:1.4}
+button,input,select{font-family:var(--ui-font);font-size:var(--kit-text-sm);color:inherit}
+button{font-weight:var(--kit-font-medium);cursor:pointer;margin:0;padding:0;background:transparent;border:0}
+svg{display:block;flex-shrink:0}
+.ui-item{width:100%;min-width:0;background:transparent;border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);padding:var(--kit-space-4);font-family:var(--ui-font);color:var(--ui-text);display:flex;flex-direction:column;gap:var(--kit-space-3)}
+.ui-item :focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.ui-item:not([data-state="disabled"]):hover,.ui-item[data-state="hover"],.ui-item.is-hover{border-color:var(--ui-primary)}
+.ui-item:not([data-state="disabled"]):active,.ui-item[data-state="pressed"],.ui-item.is-press{border-color:var(--ui-primary-press);outline:1px solid var(--ui-primary-press);outline-offset:-2px}
+.ui-item[data-state="disabled"],.ui-item[aria-disabled="true"]{background:transparent;border-color:var(--ui-disabled-border);border-style:dashed;color:var(--ui-disabled-fg);cursor:not-allowed;pointer-events:none;outline:none}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) *{color:var(--ui-disabled-fg)!important;border-color:var(--ui-disabled-border)!important;cursor:not-allowed!important}
+.ui-item:is([data-state="disabled"],[aria-disabled="true"]) .btn-primary,.ui-item:is([data-state="disabled"],[aria-disabled="true"]) .btn-danger,.ui-item:is([data-state="disabled"],[aria-disabled="true"]) .pill.active,.ui-item:is([data-state="disabled"],[aria-disabled="true"]) .radio-dot.checked{background:var(--ui-disabled-bg)!important;color:var(--ui-disabled-fg)!important}
+.head{display:flex;align-items:center;justify-content:space-between;gap:var(--kit-space-2)}
+.head-title{display:flex;align-items:center;gap:var(--kit-space-2);min-width:0}
+.muted{font-size:var(--kit-text-xs);color:var(--ui-text-3)}
+.secondary{font-size:var(--kit-text-sm);color:var(--ui-text-2)}
+.badge{display:inline-flex;align-items:center;justify-content:center;gap:var(--kit-space-1);padding:0 var(--kit-space-2);border:1px solid var(--ui-border);border-radius:var(--ui-radius-full);font-size:var(--kit-text-xs);font-weight:var(--kit-font-medium);color:var(--ui-text-2);line-height:1.6;white-space:nowrap;background:transparent}
+.badge.active{background:var(--ui-primary-soft);border-color:var(--ui-primary-soft);color:var(--kit-secondary-fg)}
+.badge.danger{border-color:var(--ui-danger);color:var(--ui-danger);background:transparent}
+.iconbox{width:36px;height:36px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:transparent;color:var(--ui-primary)}
+.iconbox svg{width:20px;height:20px}
+.weather-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--kit-space-3);padding:var(--kit-space-3);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:transparent}
+.weather-left{display:flex;align-items:center;gap:var(--kit-space-3);min-width:0}
+.temp{font-size:var(--kit-text-lg);font-weight:var(--kit-font-bold);color:var(--ui-text);line-height:1.2}
+.weather-meta{display:flex;align-items:center;gap:var(--kit-space-2);font-size:var(--kit-text-xs);color:var(--ui-text-3)}
+.weather-meta svg{width:14px;height:14px;color:var(--ui-primary)}
+.timeline{display:flex;flex-direction:column;gap:var(--kit-space-3);padding-left:var(--kit-space-3);border-left:1.5px solid var(--ui-border);margin-left:6px}
+.tl-item{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:var(--kit-space-2)}
+.tl-dot{position:absolute;left:-17px;top:4px;width:9px;height:9px;border-radius:var(--ui-radius-full);border:1.5px solid var(--ui-border);background:var(--ui-bg)}
+.tl-item.now .tl-dot{border-color:var(--ui-primary);background:var(--ui-primary)}
+.tl-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tl-time{font-size:var(--kit-text-xs);font-weight:var(--kit-font-medium);color:var(--ui-text-3)}
+.tl-item.now .tl-time{color:var(--ui-primary)}
+.tl-title{font-size:var(--kit-text-sm);font-weight:var(--kit-font-medium);color:var(--ui-text)}
+.ui-item:not([data-state="disabled"]):hover .weather-bar,.ui-item[data-state="hover"] .weather-bar{border-color:var(--ui-primary)}
+.ui-item:not([data-state="disabled"]):active .weather-bar,.ui-item[data-state="pressed"] .weather-bar{border-color:var(--ui-primary-press)}
+</style></head>
+<body>
+<div class="asset-wrap">
+  <section class="ui-item" data-state="default" aria-label="天气与今日行程">
+    <div class="head">
+      <div>
+        <h2>杭州 · 今日概况</h2>
+        <p class="muted">12 月 30 日 周三 · 3 项行程</p>
+      </div>
+      <span class="badge active">空气优 32</span>
+    </div>
+
+    <div class="weather-bar">
+      <div class="weather-left">
+        <span class="iconbox" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(1.2 1.2) scale(0.9)" stroke-width="1.6667"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6"/></g></svg>
+        </span>
+        <div>
+          <div class="temp">14°C <span class="secondary">多云转晴</span></div>
+          <div class="weather-meta">
+            <span>最高 17° / 最低 8°</span>
+            <span>· 降水 10%</span>
+          </div>
+        </div>
+      </div>
+      <span class="badge">适宜出行</span>
+    </div>
+
+    <ol class="timeline">
+      <li class="tl-item now">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-main">
+          <span class="tl-time">09:30 – 10:30 · 进行中</span>
+          <span class="tl-title">产品设计评审会</span>
+          <span class="muted">3F 会议室 B · 携带原型稿</span>
+        </div>
+        <span class="badge active">现在</span>
+      </li>
+      <li class="tl-item">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-main">
+          <span class="tl-time">14:15 – 15:10</span>
+          <span class="tl-title">高铁 G7512 杭州东 → 上海虹桥</span>
+          <span class="muted">检票口 12A · 04 车 06F</span>
+        </div>
+        <span class="badge">出行</span>
+      </li>
+      <li class="tl-item">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-main">
+          <span class="tl-time">18:30</span>
+          <span class="tl-title">团队年终聚餐</span>
+          <span class="muted">静安嘉里中心 · 已预约</span>
+        </div>
+        <span class="badge">生活</span>
+      </li>
+    </ol>
+  </section>
+</div>
+</body></html>
