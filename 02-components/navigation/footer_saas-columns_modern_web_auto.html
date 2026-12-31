@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全宽多栏订阅与合规页脚</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+html,body { background:transparent; margin:0; }
+*,*::before,*::after { box-sizing:border-box; }
+body { padding:var(--kit-space-4); font-family:var(--ui-font); font-size:var(--kit-text-sm); color:var(--ui-text); line-height:1.5; }
+.ui-saas-columns { width:100%; max-width:960px; margin:0 auto; background:transparent; color:var(--ui-text); font-family:var(--ui-font); font-size:var(--kit-text-sm); line-height:1.5; }
+.ui-saas-columns *, .ui-saas-columns *::before, .ui-saas-columns *::after { box-sizing:border-box; }
+.ui-saas-columns :where(h2,h3,h4,p,ul,dl,dt,dd,figure) { margin:0; padding:0; }
+.ui-saas-columns ul { list-style:none; }
+.ui-saas-columns svg { display:block; flex-shrink:0; }
+.ui-saas-columns button,.ui-saas-columns input,.ui-saas-columns select { font-family:var(--ui-font); font-size:var(--kit-text-sm); }
+.ui-saas-columns button { font-weight:var(--kit-font-medium); cursor:pointer; }
+.ui-saas-columns a { color:var(--ui-text-2); text-decoration:none; }
+.ui-saas-columns :focus-visible { outline:var(--ui-stroke-strong) solid var(--ui-focus); outline-offset:2px; }
+.ui-saas-columns .btn { display:inline-flex; align-items:center; justify-content:center; gap:var(--kit-space-2); min-height:38px; padding:var(--kit-space-2) var(--kit-space-3); border:1px solid var(--ui-border); border-radius:var(--ui-radius-sm); background:transparent; color:var(--ui-text); white-space:nowrap; line-height:1.4; }
+.ui-saas-columns .btn.primary { background:var(--ui-primary); border-color:var(--ui-primary); color:var(--ui-on-primary); }
+.ui-saas-columns .field { min-width:0; min-height:38px; padding:var(--kit-space-2) var(--kit-space-3); border:1px solid var(--ui-border); border-radius:var(--ui-radius-sm); background:var(--ui-bg); color:var(--ui-text); }
+.ui-saas-columns .field::placeholder { color:var(--ui-text-3); }
+.ui-saas-columns .muted { color:var(--ui-text-3); font-size:var(--kit-text-xs); }
+.ui-saas-columns .badge { display:inline-flex; align-items:center; gap:4px; padding:2px 10px; border-radius:var(--ui-radius-full); background:var(--ui-primary-soft); color:var(--kit-secondary-fg); font-size:var(--kit-text-xs); font-weight:var(--kit-font-medium); }
+.ui-saas-columns .status { font-size:var(--kit-text-xs); color:var(--ui-text-3); }
+
+.ui-saas-columns:not([data-state="disabled"]) .btn:hover, .ui-saas-columns[data-state="hover"] .btn { background:var(--ui-hover-bg); border-color:var(--ui-primary); color:var(--ui-text); }
+.ui-saas-columns:not([data-state="disabled"]) .btn.primary:hover, .ui-saas-columns[data-state="hover"] .btn.primary { background:var(--ui-primary-hover); border-color:var(--ui-primary-hover); color:var(--ui-on-primary); }
+.ui-saas-columns:not([data-state="disabled"]) .field:hover, .ui-saas-columns[data-state="hover"] .field { border-color:var(--ui-primary); background:var(--ui-hover-bg); }
+.ui-saas-columns:not([data-state="disabled"]) a:hover, .ui-saas-columns[data-state="hover"] a { color:var(--ui-primary); text-decoration:underline; text-underline-offset:3px; }
+.ui-saas-columns:not([data-state="disabled"]) .btn:active, .ui-saas-columns[data-state="pressed"] .btn { background:var(--ui-press-bg); border-color:var(--ui-primary-press); color:var(--ui-text); outline:1px solid var(--ui-primary-press); outline-offset:-2px; }
+.ui-saas-columns:not([data-state="disabled"]) .btn.primary:active, .ui-saas-columns[data-state="pressed"] .btn.primary { background:var(--ui-primary-press); border-color:var(--ui-primary-press); color:var(--ui-on-primary); outline:1px solid var(--ui-on-primary); outline-offset:-4px; }
+.ui-saas-columns:not([data-state="disabled"]) .field:active, .ui-saas-columns[data-state="pressed"] .field { background:var(--ui-press-bg); border-color:var(--ui-primary-press); }
+.ui-saas-columns:not([data-state="disabled"]) a:active, .ui-saas-columns[data-state="pressed"] a { color:var(--ui-text); text-decoration:underline; text-decoration-thickness:2px; }
+.ui-saas-columns[data-state="disabled"], .ui-saas-columns[data-state="disabled"] *, .ui-saas-columns [disabled]:not(optgroup) { color:var(--ui-disabled-fg) !important; cursor:not-allowed !important; }
+.ui-saas-columns[data-state="disabled"] { pointer-events:none; }
+.ui-saas-columns[data-state="disabled"] .btn, .ui-saas-columns[data-state="disabled"] .field, .ui-saas-columns[data-state="disabled"] .badge,
+.ui-saas-columns .btn:disabled, .ui-saas-columns .field:disabled { background:var(--ui-disabled-bg) !important; border-color:var(--ui-disabled-border) !important; outline:none; }
+.ui-saas-columns[data-state="disabled"] .panel, .ui-saas-columns[data-state="disabled"] .panel2 { border-color:var(--ui-disabled-border); border-style:dashed; }
+
+.ui-saas-columns { max-width:1200px; border-top:1px solid var(--ui-border); padding-top:24px; }
+.ui-saas-columns .top { display:grid; grid-template-columns:1.25fr 1.75fr; gap:32px; }
+.ui-saas-columns .brand-name { display:inline-flex; align-items:center; gap:var(--kit-space-2); color:var(--ui-text); font-size:20px; font-weight:var(--kit-font-bold); margin-bottom:var(--kit-space-2); }
+.ui-saas-columns .brand>p { color:var(--ui-text-2); }
+.ui-saas-columns .subscribe { margin-top:20px; display:flex; flex-direction:column; gap:var(--kit-space-2); }
+.ui-saas-columns .subscribe>label { font-weight:var(--kit-font-medium); }
+.ui-saas-columns .sub-row { display:flex; gap:var(--kit-space-2); }
+.ui-saas-columns .sub-row input { flex:1; width:100%; }
+.ui-saas-columns .links { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.ui-saas-columns h2 { font-size:var(--kit-text-sm); font-weight:var(--kit-font-bold); margin-bottom:var(--kit-space-4); }
+.ui-saas-columns li+li { margin-top:var(--kit-space-3); }
+.ui-saas-columns .bottom { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--kit-space-3); margin-top:24px; padding-top:var(--kit-space-4); border-top:1px solid var(--ui-border); }
+.ui-saas-columns .legal { display:flex; gap:var(--kit-space-4); font-size:var(--kit-text-xs); }
+.ui-saas-columns .legal a { font-size:var(--kit-text-xs); }
+.ui-saas-columns .language { display:flex; align-items:center; gap:var(--kit-space-2); }
+.ui-saas-columns .language select { min-height:34px; padding:4px 8px; font-size:var(--kit-text-xs); }
+.ui-saas-columns[data-state="disabled"] { border-top-color:var(--ui-disabled-border); border-top-style:dashed; }
+.ui-saas-columns[data-state="pressed"] { border-top-color:var(--ui-primary-press); }
+@media(max-width:720px){.ui-saas-columns .top{grid-template-columns:1fr;gap:24px}.ui-saas-columns .links{gap:12px}.ui-saas-columns .bottom{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<footer class="ui-saas-columns" data-state="default" aria-label="全宽多栏页脚">
+ <div class="top">
+  <div class="brand">
+   <a class="brand-name" href="#" data-i18n="brand"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /><rect width="20" height="8" x="2" y="14" rx="2" ry="2" /><line x1="6" x2="6.01" y1="6" y2="6" /><line x1="6" x2="6.01" y1="18" y2="18" /></svg><span>Flowly</span></a>
+   <p data-i18n="desc">为团队提供协作、数据分析与系统运维服务。</p>
+   <form class="subscribe" novalidate>
+    <label for="footer-email" data-i18n="sub">订阅产品动态</label>
+    <div class="sub-row"><input class="field" id="footer-email" name="email" type="email" placeholder="name@company.com" required><button class="btn primary" type="submit" data-i18n="submit">订阅</button></div>
+    <p class="status" role="status" data-i18n="hint">每月一封更新邮件，可随时退订。</p>
+   </form>
+  </div>
+  <nav class="links" aria-label="页脚导航">
+   <div><h2 data-i18n="h1">产品矩阵</h2><ul><li><a href="#" data-i18n="p1">协作平台</a></li><li><a href="#" data-i18n="p2">数据分析</a></li><li><a href="#" data-i18n="p3">系统集成</a></li><li><a href="#" data-i18n="p4">价格方案</a></li></ul></div>
+   <div><h2 data-i18n="h2">开发者文档</h2><ul><li><a href="#" data-i18n="d1">快速开始</a></li><li><a href="#" data-i18n="d2">API 参考</a></li><li><a href="#" data-i18n="d3">Webhook 指南</a></li><li><a href="#" data-i18n="d4">更新日志</a></li></ul></div>
+   <div><h2 data-i18n="h3">公司与支持</h2><ul><li><a href="#" data-i18n="s1">关于我们</a></li><li><a href="#" data-i18n="s2">帮助中心</a></li><li><a href="#" data-i18n="s3">服务状态</a></li><li><a href="#" data-i18n="s4">联系我们</a></li></ul></div>
+  </nav>
+ </div>
+ <div class="bottom">
+  <p class="muted">© 2026 Flowly. <span data-i18n="rights">保留所有权利。</span></p>
+  <nav class="legal" aria-label="合规信息"><a href="#" data-i18n="privacy">隐私政策</a><a href="#" data-i18n="terms">服务条款</a><a href="#" data-i18n="cookies">Cookie 设置</a></nav>
+  <label class="language"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg><select class="field" aria-label="切换语言 / Language"><option value="zh-CN">简体中文</option><option value="en">English</option></select></label>
+ </div>
+</footer>
+<script>
+(function(){
+ var root=document.querySelector('.ui-saas-columns'), form=root.querySelector('form'), select=root.querySelector('select');
+ var en={desc:'A unified platform for team collaboration, data analysis and operations.',sub:'Subscribe to product updates',submit:'Subscribe',hint:'One update email per month. Unsubscribe anytime.',h1:'Products',h2:'Developers',h3:'Company & support',p1:'Collaboration',p2:'Analytics',p3:'Integrations',p4:'Pricing',d1:'Quick start',d2:'API reference',d3:'Webhook guide',d4:'Changelog',s1:'About us',s2:'Help center',s3:'Service status',s4:'Contact us',rights:'All rights reserved.',privacy:'Privacy policy',terms:'Terms of service',cookies:'Cookie settings'};
+ var nodes=Array.from(root.querySelectorAll('[data-i18n]')).filter(function(n){return n.getAttribute('data-i18n')!=='brand';});
+ var zh={};nodes.forEach(function(n){zh[n.getAttribute('data-i18n')]=n.textContent;});
+ select.addEventListener('change',function(){var lang=select.value;root.lang=lang;nodes.forEach(function(n){var k=n.getAttribute('data-i18n');n.textContent=(lang==='en'?en:zh)[k];});});
+ form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var input=form.querySelector('input'), status=root.querySelector('.status'), english=select.value==='en';
+  if(!input.value||!input.checkValidity()){status.textContent=english?'Please enter a valid email address.':'请输入有效的邮箱地址。';input.focus();return;}
+  root.dispatchEvent(new CustomEvent('ui:subscribe',{bubbles:true,detail:{email:input.value}}));
+  status.textContent=english?'Demo only: connect a subscription service.':'演示模式：请接入实际订阅服务。';
+ });
+})();
+
+document.querySelectorAll('.ui-saas-columns').forEach(function(root){
+ function sync(){
+  var disabled=root.getAttribute('data-state')==='disabled'||root.getAttribute('aria-disabled')==='true';
+  root.querySelectorAll('button,input,select').forEach(function(el){
+   if(disabled){ if(!el.disabled){el.disabled=true;el.setAttribute('data-root-disabled','');} }
+   else if(el.hasAttribute('data-root-disabled')){el.disabled=false;el.removeAttribute('data-root-disabled');}
+  });
+  root.querySelectorAll('a').forEach(function(el){
+   if(disabled){el.setAttribute('aria-disabled','true');el.setAttribute('tabindex','-1');}
+   else {el.removeAttribute('aria-disabled');el.removeAttribute('tabindex');}
+  });
+ }
+ sync();
+ new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-state','aria-disabled']});
+});
+</script>
+</body>
+</html>

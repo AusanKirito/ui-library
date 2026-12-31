@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>input repeatable-fields (app 360xauto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.stack{display:grid;gap:16px}
+.block{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+svg{flex:none;display:block;background:transparent}
+button,input{margin:0;font-family:var(--ui-font)}
+h3,h4,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+
+.rf-card{width:360px;max-width:100%;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);color:var(--ui-text);overflow:hidden}
+.rf-card *{overflow-wrap:break-word}
+.rf-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:var(--ui-surface);border-bottom:1px solid var(--ui-border)}
+.rf-heading{display:flex;align-items:center;gap:8px;min-width:0}
+.rf-icon{width:32px;height:32px;flex:none;border-radius:var(--ui-radius-sm);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);display:inline-flex;align-items:center;justify-content:center}
+.rf-title{font:700 14px/18px var(--ui-font);color:var(--ui-text)}
+.rf-sub{font:400 11px/16px var(--ui-font);color:var(--ui-text-3)}
+.rf-badge{flex:none;display:inline-flex;align-items:center;padding:3px 8px;border-radius:var(--ui-radius-full);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2);font:500 11px/14px var(--ui-font)}
+.rf-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.rf-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rf-label{font:500 12px/16px var(--ui-font);color:var(--ui-text-2)}
+.rf-help{font:400 11px/16px var(--ui-font);color:var(--ui-text-3)}
+.rf-field{width:100%;min-width:0;height:36px;padding:6px 10px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text);font:400 13px/18px var(--ui-font)}
+.rf-field::placeholder{color:var(--ui-text-3)}
+.rf-sec,.rf-pri,.rf-iconbtn,.rf-chip,.rf-suggest,.rf-day,.rf-error,.rf-date{cursor:pointer}
+.rf-sec,.rf-pri{min-height:36px;padding:6px 10px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);font:500 13px/18px var(--ui-font);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.rf-pri{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary);font-weight:600}
+.rf-sec{background:var(--ui-bg);color:var(--ui-text)}
+.rf-iconbtn{width:30px;height:30px;padding:0;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2)}
+.rf-chip{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:4px 10px;border-radius:var(--ui-radius-full);border:1px solid var(--ui-primary);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);font:500 12px/16px var(--ui-font)}
+.rf-suggest{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:3px 9px;border-radius:var(--ui-radius-full);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2);font:400 12px/16px var(--ui-font)}
+.rf-wrap{display:flex;flex-wrap:wrap;gap:6px}
+.rf-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rf-actions.rf-primary-wide{grid-template-columns:1fr 1.6fr}
+.rf-panel{padding:10px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:var(--ui-surface)}
+.rf-stack{display:flex;flex-direction:column;gap:8px}
+.rf-grid2{display:grid;grid-template-columns:1fr 1.35fr;gap:8px}
+.rf-delete{min-height:26px;padding:2px 8px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text-2);font:400 11px/16px var(--ui-font);display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.rf-entry{display:flex;gap:8px;align-items:center}
+.rf-entry .rf-pri{flex:none}
+.rf-pad{position:relative;padding:8px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:var(--ui-surface);color:var(--ui-text)}
+.rf-sign{width:100%;height:112px;color:var(--ui-text)}
+.rf-baseline{stroke:var(--ui-border)}
+.rf-sign-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 2px 2px;border-top:1px solid var(--ui-border)}
+.rf-small{display:flex;gap:6px}
+.rf-mini{min-height:28px;padding:3px 8px;display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text-2);font:500 12px/16px var(--ui-font);cursor:pointer}
+.rf-dates{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rf-date{min-width:0;text-align:left;padding:8px 10px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text);display:flex;flex-direction:column;gap:2px;font:600 14px/18px var(--ui-font)}
+.rf-date-k{font:400 11px/16px var(--ui-font);color:var(--ui-text-3)}
+.rf-cal{padding:8px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:var(--ui-bg)}
+.rf-month{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font:600 13px/18px var(--ui-font);color:var(--ui-text)}
+.rf-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:2px}
+.rf-week{text-align:center;font:400 11px/22px var(--ui-font);color:var(--ui-text-3)}
+.rf-day{height:28px;padding:0;border:1px solid var(--ui-bg);background:var(--ui-bg);color:var(--ui-text);font:400 12px/18px var(--ui-font);border-radius:var(--ui-radius-sm);position:relative}
+.rf-inrange{background:var(--ui-primary-soft);color:var(--kit-secondary-fg);border-radius:0}
+.rf-edge{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary);font-weight:600}
+.rf-alert{border-color:var(--ui-danger)}
+.rf-alert .rf-icon{background:var(--ui-bg);border:1px solid var(--ui-danger);color:var(--ui-danger)}
+.rf-alert .rf-badge{border-color:var(--ui-danger);color:var(--ui-danger)}
+.rf-errors{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rf-error{width:100%;min-height:44px;padding:8px 10px;display:flex;align-items:center;gap:8px;text-align:left;text-decoration:none;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text-2);font:400 12px/16px var(--ui-font)}
+.rf-error-num{width:22px;height:22px;flex:none;border-radius:var(--ui-radius-full);display:inline-flex;align-items:center;justify-content:center;background:var(--ui-surface);border:1px solid var(--ui-border);color:var(--ui-danger);font:600 11px/14px var(--ui-font)}
+.rf-error-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.rf-error-name{font:600 12px/16px var(--ui-font);color:var(--ui-text)}
+.rf-card.is-hover .rf-chip,.rf-card:not(.is-disabled) .rf-chip:hover:not(:disabled){background:var(--ui-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.rf-card.is-hover .rf-sec,.rf-card:not(.is-disabled) .rf-sec:hover:not(:disabled),.rf-card.is-hover .rf-iconbtn,.rf-card:not(.is-disabled) .rf-iconbtn:hover:not(:disabled),.rf-card.is-hover .rf-suggest,.rf-card:not(.is-disabled) .rf-suggest:hover:not(:disabled),.rf-card.is-hover .rf-delete,.rf-card:not(.is-disabled) .rf-delete:hover:not(:disabled),.rf-card.is-hover .rf-mini,.rf-card:not(.is-disabled) .rf-mini:hover:not(:disabled),.rf-card.is-hover .rf-date,.rf-card:not(.is-disabled) .rf-date:hover:not(:disabled),.rf-card.is-hover .rf-error,.rf-card:not(.is-disabled) .rf-error:hover:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.rf-card.is-hover .rf-pri,.rf-card:not(.is-disabled) .rf-pri:hover:not(:disabled),.rf-card.is-hover .rf-edge,.rf-card:not(.is-disabled) .rf-edge:hover:not(:disabled){background:var(--ui-primary-hover);border-color:var(--ui-primary-hover)}
+.rf-card.is-hover .rf-field,.rf-card:not(.is-disabled) .rf-field:hover:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary)}
+.rf-card.is-hover .rf-pad,.rf-card:not(.is-disabled) .rf-pad:hover:not(:disabled){border-color:var(--ui-primary)}
+.rf-card.is-pressed .rf-sec,.rf-card:not(.is-disabled) .rf-sec:active:not(:disabled),.rf-card.is-pressed .rf-iconbtn,.rf-card:not(.is-disabled) .rf-iconbtn:active:not(:disabled),.rf-card.is-pressed .rf-suggest,.rf-card:not(.is-disabled) .rf-suggest:active:not(:disabled),.rf-card.is-pressed .rf-delete,.rf-card:not(.is-disabled) .rf-delete:active:not(:disabled),.rf-card.is-pressed .rf-mini,.rf-card:not(.is-disabled) .rf-mini:active:not(:disabled),.rf-card.is-pressed .rf-date,.rf-card:not(.is-disabled) .rf-date:active:not(:disabled),.rf-card.is-pressed .rf-error,.rf-card:not(.is-disabled) .rf-error:active:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text)}
+.rf-card.is-pressed .rf-pri,.rf-card:not(.is-disabled) .rf-pri:active:not(:disabled),.rf-card.is-pressed .rf-edge,.rf-card:not(.is-disabled) .rf-edge:active:not(:disabled){background:var(--ui-primary-press);border-color:var(--ui-primary-press)}
+.rf-card.is-pressed .rf-chip,.rf-card:not(.is-disabled) .rf-chip:active:not(:disabled){background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary)}
+.rf-card.is-pressed .rf-field,.rf-card:not(.is-disabled) .rf-field:active:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary-press)}
+.rf-card.is-pressed .rf-pad,.rf-card:not(.is-disabled) .rf-pad:active:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary-press)}
+.rf-card.is-hover .rf-day:not(.rf-edge):not(.rf-inrange),.rf-card:not(.is-disabled) .rf-day:not(.rf-edge):not(.rf-inrange):hover:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-border)}
+.rf-card.is-hover .rf-inrange,.rf-card:not(.is-disabled) .rf-inrange:hover:not(:disabled){background:var(--ui-primary-soft);border-color:var(--ui-primary)}
+.rf-card.is-pressed .rf-day:not(.rf-edge):not(.rf-inrange),.rf-card:not(.is-disabled) .rf-day:not(.rf-edge):not(.rf-inrange):active:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-press-bg)}
+.rf-card.is-pressed .rf-inrange,.rf-card:not(.is-disabled) .rf-inrange:active:not(:disabled){background:var(--kit-surface-2);color:var(--ui-text);border-color:var(--ui-primary-press)}
+.rf-card.is-hover{border-color:var(--ui-primary)}
+.rf-card.is-pressed{border-color:var(--ui-primary-press)}
+.rf-card:not(.is-disabled) .rf-field:focus{background:var(--ui-press-bg);border-color:var(--ui-primary-press)}
+.rf-card.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.rf-card.is-disabled .rf-head,.rf-card.is-disabled .rf-icon,.rf-card.is-disabled .rf-badge,.rf-card.is-disabled .rf-field,.rf-card.is-disabled .rf-sec,.rf-card.is-disabled .rf-pri,.rf-card.is-disabled .rf-iconbtn,.rf-card.is-disabled .rf-chip,.rf-card.is-disabled .rf-suggest,.rf-card.is-disabled .rf-panel,.rf-card.is-disabled .rf-delete,.rf-card.is-disabled .rf-pad,.rf-card.is-disabled .rf-mini,.rf-card.is-disabled .rf-date,.rf-card.is-disabled .rf-cal,.rf-card.is-disabled .rf-day,.rf-card.is-disabled .rf-inrange,.rf-card.is-disabled .rf-edge,.rf-card.is-disabled .rf-error,.rf-card.is-disabled .rf-error-num{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.rf-card.is-disabled *, .rf-card.is-disabled .rf-field::placeholder{color:var(--ui-disabled-fg)}
+.rf-card.is-disabled button,.rf-card.is-disabled input,.rf-card.is-disabled a{cursor:not-allowed}
+</style>
+</head>
+<body>
+<main class="board">
+  <section class="theme">
+    <div class="ttl">亮色 Light</div>
+    <div class="stack">
+      <div class="block"><div class="cap">默认 Default</div><div class="rf-card">
+  <div class="rf-head">
+    <div class="rf-heading"><span class="rf-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2v2"/> <path d="M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/> <path d="M8 2v2"/> <circle cx="12" cy="10" r="3"/> <rect x="3" y="3" width="18" height="18" rx="2"/></svg></span><div><h3 class="rf-title">紧急联系人</h3><p class="rf-sub">至少保留一位联系人，最多添加 5 位</p></div></div>
+    <span class="rf-badge">2 / 5</span>
+  </div>
+  <div class="rf-body">
+    <div class="rf-panel rf-stack">
+      <div class="rf-row"><span class="rf-label">联系人 1 · 家人</span><button type="button" class="rf-delete" aria-label="删除联系人 1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg><span>删除</span></button></div>
+      <div class="rf-grid2">
+        <input class="rf-field" type="text" value="林晓" aria-label="联系人 1 姓名">
+        <input class="rf-field" type="tel" value="138 0000 1234" aria-label="联系人 1 手机号">
+      </div>
+    </div><div class="rf-panel rf-stack">
+      <div class="rf-row"><span class="rf-label">联系人 2 · 朋友</span><button type="button" class="rf-delete" aria-label="删除联系人 2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg><span>删除</span></button></div>
+      <div class="rf-grid2">
+        <input class="rf-field" type="text" value="周宁" aria-label="联系人 2 姓名">
+        <input class="rf-field" type="tel" value="139 0000 5678" aria-label="联系人 2 手机号">
+      </div>
+    </div>
+    <button type="button" class="rf-sec" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>添加联系人</span></button>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">悬停 Hover</div><div class="rf-card is-hover">
+  <div class="rf-head">
+    <div class="rf-heading"><span class="rf-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2v2"/> <path d="M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/> <path d="M8 2v2"/> <circle cx="12" cy="10" r="3"/> <rect x="3" y="3" width="18" height="18" rx="2"/></svg></span><div><h3 class="rf-title">紧急联系人</h3><p class="rf-sub">至少保留一位联系人，最多添加 5 位</p></div></div>
+    <span class="rf-badge">2 / 5</span>
+  </div>
+  <div class="rf-body">
+    <div class="rf-panel rf-stack">
+      <div class="rf-row"><span class="rf-label">联系人 1 · 家人</span><button type="button" class="rf-delete" aria-label="删除联系人 1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg><span>删除</span></button></div>
+      <div class="rf-grid2">
+        <input class="rf-field" type="text" value="林晓" aria-label="联系人 1 姓名">
+        <input class="rf-field" type="tel" value="138 0000 1234" aria-label="联系人 1 手机号">
+      </div>
+    </div><div class="rf-panel rf-stack">
+      <div class="rf-row"><span class="rf-label">联系人 2 · 朋友</span><button type="button" class="rf-delete" aria-label="删除联系人 2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg><span>删除</span></button></div>
+      <div class="rf-grid2">
+        <input class="rf-field" type="text" value="周宁" aria-label="联系人 2 姓名">
+        <input class="rf-field" type="tel" value="139 0000 5678" aria-label="联系人 2 手机号">
+      </div>
+    </div>
+    <button type="button" class="rf-sec" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>添加联系人</span></button>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">按下 Pressed</div><div class="rf-card is-pressed">
+  <div class="rf-head">
+    <div class="rf-heading"><span class="rf-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2v2"/> <path d="M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/> <path d="M8 2v2"/> <circle cx="12" cy="10" r="3"/> <rect x="3" y="3" width="18" height="18" rx="2"/></svg></span><div><h3 class="rf-title">紧急联系人</h3><p class="rf-sub">至少保留一位联系人，最多添加 5 位</p></div></div>
+    <span class="rf-badge">2 / 5</span>
+  </div>
+  <div class="rf-body">
+    <div class="rf-panel rf-stack">
+      <div class="rf-row"><span class="rf-label">联系人 1 · 家人</span><button type="button" class="rf-delete" aria-label="删除联系人 1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg><span>删除</span></button></div>
+      <div class="rf-grid2">
+        <input class="rf-field" type="text" value="林晓" aria-label="联系人 1 姓名">
+        <input class="rf-field" type="tel" value="138 0000 1234" aria-label="联系人 1 手机号">
+      </div>
+    </div><div class="rf-panel rf-stack">
+      <div class="rf-row"><span class="rf-label">联系人 2 · 朋友</span><button type="button" class="rf-delete" aria-label="删除联系人 2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg><span>删除</span></button></div>
+      <div class="rf-grid2">
+        <input class="rf-field" type="text" value="周宁" aria-label="联系人 2 姓名">
+        <input class="rf-field" type="tel" value="139 0000 5678" aria-label="联系人 2 手机号">
+      </div>
+    </div>
+    <button type="button" class="rf-sec" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>添加联系人</span></button>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">禁用 Disabled</div><div class="rf-card is-disabled" aria-disabled="true">
+  <div class="rf-head">
+    <div class="rf-heading"><span class="rf-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2v2"/> <path d="M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/> <path d="M8 2v2"/> <circle cx="12" cy="10" r="3"/> <rect x="3" y="3" width="18" height="18" rx="2"/></svg></span><div><h3 class="rf-title">紧急联系人</h3><p class="rf-sub">至少保留一位联系人，最多添加 5 位</p></div></div>
+    <span class="rf-badge">2 / 5</span>
+  </div>
+  <div class="rf-body">
+    <div class="rf-panel rf-stack">
+      <div class="rf-row"><span class="rf-label">联系人 1 · 家人</span><button disabled type="button" class="rf-delete" aria-label="删除联系人 1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg><span>删除</span></button></div>
+      <div class="rf-grid2">
+        <input disabled class="rf-field" type="text" value="林晓" aria-label="联系人 1 姓名">
+        <input disabled class="rf-field" type="tel" value="138 0000 1234" aria-label="联系人 1 手机号">
+      </div>
+    </div><div class="rf-panel rf-stack">
+      <div class="rf-row"><span class="rf-label">联系人 2 · 朋友</span><button disabled type="button" class="rf-delete" aria-label="删除联系人 2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg><span>删除</span></button></div>
+      <div class="rf-grid2">
+        <input disabled class="rf-field" type="text" value="周宁" aria-label="联系人 2 姓名">
+        <input disabled class="rf-field" type="tel" value="139 0000 5678" aria-label="联系人 2 手机号">
+      </div>
+    </div>
+    <button disabled type="button" class="rf-sec" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>添加联系人</span></button>
+  </div>
+</div></div>
+    </div>
+  </section>
+  <section class="theme dark">
+    <div class="ttl">暗色 Dark</div>
+    <div class="stack">
+      <div class="block"><div class="cap">默认 Default</div><div class="rf-card">
+  <div class="rf-head">
+    <div class="rf-heading"><span class="rf-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2v2"/> <path d="M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/> <path d="M8 2v2"/> <circle cx="12" cy="10" r="3"/> <rect x="3" y="3" width="18" height="18" rx="2"/></svg></span><div><h3 class="rf-title">紧急联系人</h3><p class="rf-sub">至少保留一位联系人，最多添加 5 位</p></div></div>
+    <span class="rf-badge">2 / 5</span>
+  </div>
+  <div class="rf-body">
+    <div class="rf-panel rf-stack">
+      <div class="rf-row"><span class="rf-label">联系人 1 · 家人</span><button type="button" class="rf-delete" aria-label="删除联系人 1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg><span>删除</span></button></div>
+      <div class="rf-grid2">
+        <input class="rf-field" type="text" value="林晓" aria-label="联系人 1 姓名">
+        <input class="rf-field" type="tel" value="138 0000 1234" aria-label="联系人 1 手机号">
+      </div>
+    </div><div class="rf-panel rf-stack">
+      <div class="rf-row"><span class="rf-label">联系人 2 · 朋友</span><button type="button" class="rf-delete" aria-label="删除联系人 2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg><span>删除</span></button></div>
+      <div class="rf-grid2">
+        <input class="rf-field" type="text" value="周宁" aria-label="联系人 2 姓名">
+        <input class="rf-field" type="tel" value="139 0000 5678" aria-label="联系人 2 手机号">
+      </div>
+    </div>
+    <button type="button" class="rf-sec" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>添加联系人</span></button>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">悬停 Hover</div><div class="rf-card is-hover">
+  <div class="rf-head">
+    <div class="rf-heading"><span class="rf-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2v2"/> <path d="M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/> <path d="M8 2v2"/> <circle cx="12" cy="10" r="3"/> <rect x="3" y="3" width="18" height="18" rx="2"/></svg></span><div><h3 class="rf-title">紧急联系人</h3><p class="rf-sub">至少保留一位联系人，最多添加 5 位</p></div></div>
+    <span class="rf-badge">2 / 5</span>
+  </div>
+  <div class="rf-body">
+    <div class="rf-panel rf-stack">
+      <div class="rf-row"><span class="rf-label">联系人 1 · 家人</span><button type="button" class="rf-delete" aria-label="删除联系人 1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg><span>删除</span></button></div>
+      <div class="rf-grid2">
+        <input class="rf-field" type="text" value="林晓" aria-label="联系人 1 姓名">
+        <input class="rf-field" type="tel" value="138 0000 1234" aria-label="联系人 1 手机号">
+      </div>
+    </div><div class="rf-panel rf-stack">
+      <div class="rf-row"><span class="rf-label">联系人 2 · 朋友</span><button type="button" class="rf-delete" aria-label="删除联系人 2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg><span>删除</span></button></div>
+      <div class="rf-grid2">
+        <input class="rf-field" type="text" value="周宁" aria-label="联系人 2 姓名">
+        <input class="rf-field" type="tel" value="139 0000 5678" aria-label="联系人 2 手机号">
+      </div>
+    </div>
+    <button type="button" class="rf-sec" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>添加联系人</span></button>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">按下 Pressed</div><div class="rf-card is-pressed">
+  <div class="rf-head">
+    <div class="rf-heading"><span class="rf-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2v2"/> <path d="M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/> <path d="M8 2v2"/> <circle cx="12" cy="10" r="3"/> <rect x="3" y="3" width="18" height="18" rx="2"/></svg></span><div><h3 class="rf-title">紧急联系人</h3><p class="rf-sub">至少保留一位联系人，最多添加 5 位</p></div></div>
+    <span class="rf-badge">2 / 5</span>
+  </div>
+  <div class="rf-body">
+    <div class="rf-panel rf-stack">
+      <div class="rf-row"><span class="rf-label">联系人 1 · 家人</span><button type="button" class="rf-delete" aria-label="删除联系人 1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg><span>删除</span></button></div>
+      <div class="rf-grid2">
+        <input class="rf-field" type="text" value="林晓" aria-label="联系人 1 姓名">
+        <input class="rf-field" type="tel" value="138 0000 1234" aria-label="联系人 1 手机号">
+      </div>
+    </div><div class="rf-panel rf-stack">
+      <div class="rf-row"><span class="rf-label">联系人 2 · 朋友</span><button type="button" class="rf-delete" aria-label="删除联系人 2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg><span>删除</span></button></div>
+      <div class="rf-grid2">
+        <input class="rf-field" type="text" value="周宁" aria-label="联系人 2 姓名">
+        <input class="rf-field" type="tel" value="139 0000 5678" aria-label="联系人 2 手机号">
+      </div>
+    </div>
+    <button type="button" class="rf-sec" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>添加联系人</span></button>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">禁用 Disabled</div><div class="rf-card is-disabled" aria-disabled="true">
+  <div class="rf-head">
+    <div class="rf-heading"><span class="rf-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2v2"/> <path d="M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/> <path d="M8 2v2"/> <circle cx="12" cy="10" r="3"/> <rect x="3" y="3" width="18" height="18" rx="2"/></svg></span><div><h3 class="rf-title">紧急联系人</h3><p class="rf-sub">至少保留一位联系人，最多添加 5 位</p></div></div>
+    <span class="rf-badge">2 / 5</span>
+  </div>
+  <div class="rf-body">
+    <div class="rf-panel rf-stack">
+      <div class="rf-row"><span class="rf-label">联系人 1 · 家人</span><button disabled type="button" class="rf-delete" aria-label="删除联系人 1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg><span>删除</span></button></div>
+      <div class="rf-grid2">
+        <input disabled class="rf-field" type="text" value="林晓" aria-label="联系人 1 姓名">
+        <input disabled class="rf-field" type="tel" value="138 0000 1234" aria-label="联系人 1 手机号">
+      </div>
+    </div><div class="rf-panel rf-stack">
+      <div class="rf-row"><span class="rf-label">联系人 2 · 朋友</span><button disabled type="button" class="rf-delete" aria-label="删除联系人 2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg><span>删除</span></button></div>
+      <div class="rf-grid2">
+        <input disabled class="rf-field" type="text" value="周宁" aria-label="联系人 2 姓名">
+        <input disabled class="rf-field" type="tel" value="139 0000 5678" aria-label="联系人 2 手机号">
+      </div>
+    </div>
+    <button disabled type="button" class="rf-sec" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>添加联系人</span></button>
+  </div>
+</div></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

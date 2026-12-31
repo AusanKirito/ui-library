@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="360" height="270" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Form session expired</title>
+  <desc>A partially dashed form window retaining previously entered content, with an expired clock and warning badge, disconnected plugs on the left, and circular recovery arrows around a document on the right.</desc>
+  <path d="M76 164L76 62A16 16 0 0 1 92 46L233.17 46M264 103.15L264 122.68"/>
+  <path d="M76 176L76 198A16 16 0 0 0 92 214L248 214A16 16 0 0 0 261.74 206.2" stroke-dasharray="5 6"/>
+  <path d="M76 76L232.48 76"/>
+  <circle cx="94" cy="61" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="108" cy="61" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="122" cy="61" r="2.5" fill="currentColor" stroke="none"/>
+  <path d="M145 61h40"/>
+  <path d="M94 93h44"/>
+  <rect x="94" y="101" width="136" height="32" rx="8"/>
+  <path d="M107 117h76"/>
+  <path d="M207 117l5 5 8-10"/>
+  <path d="M94 148h56"/>
+  <rect x="94" y="156" width="136" height="32" rx="8"/>
+  <path d="M107 172h50"/>
+  <path d="M166 164v16"/>
+  <path d="M95 200h72" stroke-dasharray="4 6"/>
+  <path d="M292.05 91.9A36 36 0 0 1 236 62A36 36 0 0 1 308 62A36 36 0 0 1 306.13 73.45"/>
+  <path d="M272 35v3M272 86v3M245 62h3M296 62h3"/>
+  <path d="M272 44v18l13 9"/>
+  <circle cx="310" cy="91" r="14"/>
+  <path d="M310 85v6"/>
+  <circle cx="310" cy="98" r="1.5" fill="currentColor" stroke="none"/>
+  <path d="M250.48 152.26A34 34 0 0 1 314.34 154.49"/>
+  <path d="M319.16 143.46L314.34 154.49L303.95 148.41"/>
+  <path d="M313.52 177.74A34 34 0 0 1 249.66 175.51"/>
+  <path d="M244.84 186.54L249.66 175.51L260.05 181.59"/>
+  <path d="M271 149h14l9 9v22h-23Z"/>
+  <path d="M285 149v9h9"/>
+  <path d="M277 165h11M277 173h11"/>
+  <path d="M47 93V74c0-12-5-20-17-20"/>
+  <rect x="33" y="93" width="28" height="22" rx="8"/>
+  <path d="M40 115v10M54 115v10"/>
+  <path d="M33 153a8 8 0 0 0 8 8h12a8 8 0 0 0 8-8v-13H33Z"/>
+  <path d="M47 161v19c0 10 7 16 17 16"/>
+  <path d="M23 132h7M64 132h6"/>
+  <path d="M184 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z"/>
+  <path d="M326 128v8M322 132h8"/>
+  <circle cx="332" cy="209" r="2.5"/>
+  <path d="M38 211v8M34 215h8"/>
+  <circle cx="59" cy="46" r="2.5"/>
+  <path d="M105 28c7-7 12 5 19-2"/>
+  <circle cx="278" cy="216" r="2" fill="currentColor" stroke="none"/>
+  <path d="M30 236H330M72 246h48M238 246h48"/>
+</svg>

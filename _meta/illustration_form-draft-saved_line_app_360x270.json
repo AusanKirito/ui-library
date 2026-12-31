@@ -1,0 +1,54 @@
+{
+  "name": "illustration_form-draft-saved_line_app_360x270",
+  "type": "illustration",
+  "style": "line",
+  "platform": "app",
+  "scene": [
+    "App 表单流程",
+    "效率工具",
+    "通用"
+  ],
+  "color": "currentColor",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "草稿已保存",
+    "保存草稿",
+    "多步骤表单",
+    "稍后继续",
+    "书签",
+    "文件夹",
+    "铅笔",
+    "draft saved",
+    "form draft",
+    "multi-step form",
+    "continue later",
+    "bookmark",
+    "folder",
+    "pencil",
+    "success state"
+  ],
+  "file": "03-illustrations/success-state/illustration_form-draft-saved_line_app_360x270.svg",
+  "size": "360x270",
+  "format": "svg",
+  "collected_at": "2026-12-31",
+  "stroke_width": 2,
+  "png": [
+    "03-illustrations/success-state/png/illustration_form-draft-saved_line_app_360x270.png",
+    "03-illustrations/success-state/png/illustration_form-draft-saved_line_app_360x270@2x.png",
+    "03-illustrations/success-state/png/illustration_form-draft-saved_line_app_360x270@3x.png"
+  ],
+  "preview": "_previews/illustration_form-draft-saved_line_app_360x270.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "png_alpha_binary": true
+  },
+  "notes": "自创（2026-12-31 第三轮轮转 illustrations）手写 SVG；P1；区别于全部完成的 form-submitted 和展示提交错误的 form-submit-failed；本图以带步骤条及部分填写字段的折角表单、书签、保存图标、文件夹和铅笔表现草稿已保存、可稍后继续填写。描边 2px（icon-strong 令牌）currentColor，round 端点/拐角，圆角 8 取自 radius 令牌；无底板、无半透明、无颜色字面量，亮暗主题靠父元素 color 切换。PNG 1x/2x/3x 透明底，currentColor 烘焙为 #314158（neutral-700），抗锯齿边缘按 50% 阈值二值化，Alpha 只有 0 或 255。"
+}

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>alert form-validation-summary (app 360xauto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.stack{display:grid;gap:16px}
+.block{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+svg{flex:none;display:block;background:transparent}
+button,input{margin:0;font-family:var(--ui-font)}
+h3,h4,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+
+.fv-card{width:360px;max-width:100%;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);color:var(--ui-text);overflow:hidden}
+.fv-card *{overflow-wrap:break-word}
+.fv-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:var(--ui-surface);border-bottom:1px solid var(--ui-border)}
+.fv-heading{display:flex;align-items:center;gap:8px;min-width:0}
+.fv-icon{width:32px;height:32px;flex:none;border-radius:var(--ui-radius-sm);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);display:inline-flex;align-items:center;justify-content:center}
+.fv-title{font:700 14px/18px var(--ui-font);color:var(--ui-text)}
+.fv-sub{font:400 11px/16px var(--ui-font);color:var(--ui-text-3)}
+.fv-badge{flex:none;display:inline-flex;align-items:center;padding:3px 8px;border-radius:var(--ui-radius-full);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2);font:500 11px/14px var(--ui-font)}
+.fv-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.fv-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fv-label{font:500 12px/16px var(--ui-font);color:var(--ui-text-2)}
+.fv-help{font:400 11px/16px var(--ui-font);color:var(--ui-text-3)}
+.fv-field{width:100%;min-width:0;height:36px;padding:6px 10px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text);font:400 13px/18px var(--ui-font)}
+.fv-field::placeholder{color:var(--ui-text-3)}
+.fv-sec,.fv-pri,.fv-iconbtn,.fv-chip,.fv-suggest,.fv-day,.fv-error,.fv-date{cursor:pointer}
+.fv-sec,.fv-pri{min-height:36px;padding:6px 10px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);font:500 13px/18px var(--ui-font);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.fv-pri{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary);font-weight:600}
+.fv-sec{background:var(--ui-bg);color:var(--ui-text)}
+.fv-iconbtn{width:30px;height:30px;padding:0;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2)}
+.fv-chip{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:4px 10px;border-radius:var(--ui-radius-full);border:1px solid var(--ui-primary);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);font:500 12px/16px var(--ui-font)}
+.fv-suggest{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:3px 9px;border-radius:var(--ui-radius-full);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2);font:400 12px/16px var(--ui-font)}
+.fv-wrap{display:flex;flex-wrap:wrap;gap:6px}
+.fv-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fv-actions.fv-primary-wide{grid-template-columns:1fr 1.6fr}
+.fv-panel{padding:10px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:var(--ui-surface)}
+.fv-stack{display:flex;flex-direction:column;gap:8px}
+.fv-grid2{display:grid;grid-template-columns:1fr 1.35fr;gap:8px}
+.fv-delete{min-height:26px;padding:2px 8px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text-2);font:400 11px/16px var(--ui-font);display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.fv-entry{display:flex;gap:8px;align-items:center}
+.fv-entry .fv-pri{flex:none}
+.fv-pad{position:relative;padding:8px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:var(--ui-surface);color:var(--ui-text)}
+.fv-sign{width:100%;height:112px;color:var(--ui-text)}
+.fv-baseline{stroke:var(--ui-border)}
+.fv-sign-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 2px 2px;border-top:1px solid var(--ui-border)}
+.fv-small{display:flex;gap:6px}
+.fv-mini{min-height:28px;padding:3px 8px;display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text-2);font:500 12px/16px var(--ui-font);cursor:pointer}
+.fv-dates{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fv-date{min-width:0;text-align:left;padding:8px 10px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text);display:flex;flex-direction:column;gap:2px;font:600 14px/18px var(--ui-font)}
+.fv-date-k{font:400 11px/16px var(--ui-font);color:var(--ui-text-3)}
+.fv-cal{padding:8px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:var(--ui-bg)}
+.fv-month{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font:600 13px/18px var(--ui-font);color:var(--ui-text)}
+.fv-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:2px}
+.fv-week{text-align:center;font:400 11px/22px var(--ui-font);color:var(--ui-text-3)}
+.fv-day{height:28px;padding:0;border:1px solid var(--ui-bg);background:var(--ui-bg);color:var(--ui-text);font:400 12px/18px var(--ui-font);border-radius:var(--ui-radius-sm);position:relative}
+.fv-inrange{background:var(--ui-primary-soft);color:var(--kit-secondary-fg);border-radius:0}
+.fv-edge{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary);font-weight:600}
+.fv-alert{border-color:var(--ui-danger)}
+.fv-alert .fv-icon{background:var(--ui-bg);border:1px solid var(--ui-danger);color:var(--ui-danger)}
+.fv-alert .fv-badge{border-color:var(--ui-danger);color:var(--ui-danger)}
+.fv-errors{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.fv-error{width:100%;min-height:44px;padding:8px 10px;display:flex;align-items:center;gap:8px;text-align:left;text-decoration:none;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text-2);font:400 12px/16px var(--ui-font)}
+.fv-error-num{width:22px;height:22px;flex:none;border-radius:var(--ui-radius-full);display:inline-flex;align-items:center;justify-content:center;background:var(--ui-surface);border:1px solid var(--ui-border);color:var(--ui-danger);font:600 11px/14px var(--ui-font)}
+.fv-error-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.fv-error-name{font:600 12px/16px var(--ui-font);color:var(--ui-text)}
+.fv-card.is-hover .fv-chip,.fv-card:not(.is-disabled) .fv-chip:hover:not(:disabled){background:var(--ui-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.fv-card.is-hover .fv-sec,.fv-card:not(.is-disabled) .fv-sec:hover:not(:disabled),.fv-card.is-hover .fv-iconbtn,.fv-card:not(.is-disabled) .fv-iconbtn:hover:not(:disabled),.fv-card.is-hover .fv-suggest,.fv-card:not(.is-disabled) .fv-suggest:hover:not(:disabled),.fv-card.is-hover .fv-delete,.fv-card:not(.is-disabled) .fv-delete:hover:not(:disabled),.fv-card.is-hover .fv-mini,.fv-card:not(.is-disabled) .fv-mini:hover:not(:disabled),.fv-card.is-hover .fv-date,.fv-card:not(.is-disabled) .fv-date:hover:not(:disabled),.fv-card.is-hover .fv-error,.fv-card:not(.is-disabled) .fv-error:hover:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.fv-card.is-hover .fv-pri,.fv-card:not(.is-disabled) .fv-pri:hover:not(:disabled),.fv-card.is-hover .fv-edge,.fv-card:not(.is-disabled) .fv-edge:hover:not(:disabled){background:var(--ui-primary-hover);border-color:var(--ui-primary-hover)}
+.fv-card.is-hover .fv-field,.fv-card:not(.is-disabled) .fv-field:hover:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary)}
+.fv-card.is-hover .fv-pad,.fv-card:not(.is-disabled) .fv-pad:hover:not(:disabled){border-color:var(--ui-primary)}
+.fv-card.is-pressed .fv-sec,.fv-card:not(.is-disabled) .fv-sec:active:not(:disabled),.fv-card.is-pressed .fv-iconbtn,.fv-card:not(.is-disabled) .fv-iconbtn:active:not(:disabled),.fv-card.is-pressed .fv-suggest,.fv-card:not(.is-disabled) .fv-suggest:active:not(:disabled),.fv-card.is-pressed .fv-delete,.fv-card:not(.is-disabled) .fv-delete:active:not(:disabled),.fv-card.is-pressed .fv-mini,.fv-card:not(.is-disabled) .fv-mini:active:not(:disabled),.fv-card.is-pressed .fv-date,.fv-card:not(.is-disabled) .fv-date:active:not(:disabled),.fv-card.is-pressed .fv-error,.fv-card:not(.is-disabled) .fv-error:active:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text)}
+.fv-card.is-pressed .fv-pri,.fv-card:not(.is-disabled) .fv-pri:active:not(:disabled),.fv-card.is-pressed .fv-edge,.fv-card:not(.is-disabled) .fv-edge:active:not(:disabled){background:var(--ui-primary-press);border-color:var(--ui-primary-press)}
+.fv-card.is-pressed .fv-chip,.fv-card:not(.is-disabled) .fv-chip:active:not(:disabled){background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary)}
+.fv-card.is-pressed .fv-field,.fv-card:not(.is-disabled) .fv-field:active:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary-press)}
+.fv-card.is-pressed .fv-pad,.fv-card:not(.is-disabled) .fv-pad:active:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary-press)}
+.fv-card.is-hover .fv-day:not(.fv-edge):not(.fv-inrange),.fv-card:not(.is-disabled) .fv-day:not(.fv-edge):not(.fv-inrange):hover:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-border)}
+.fv-card.is-hover .fv-inrange,.fv-card:not(.is-disabled) .fv-inrange:hover:not(:disabled){background:var(--ui-primary-soft);border-color:var(--ui-primary)}
+.fv-card.is-pressed .fv-day:not(.fv-edge):not(.fv-inrange),.fv-card:not(.is-disabled) .fv-day:not(.fv-edge):not(.fv-inrange):active:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-press-bg)}
+.fv-card.is-pressed .fv-inrange,.fv-card:not(.is-disabled) .fv-inrange:active:not(:disabled){background:var(--kit-surface-2);color:var(--ui-text);border-color:var(--ui-primary-press)}
+.fv-card.is-hover{border-color:var(--ui-primary)}
+.fv-card.is-pressed{border-color:var(--ui-primary-press)}
+.fv-card:not(.is-disabled) .fv-field:focus{background:var(--ui-press-bg);border-color:var(--ui-primary-press)}
+.fv-card.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.fv-card.is-disabled .fv-head,.fv-card.is-disabled .fv-icon,.fv-card.is-disabled .fv-badge,.fv-card.is-disabled .fv-field,.fv-card.is-disabled .fv-sec,.fv-card.is-disabled .fv-pri,.fv-card.is-disabled .fv-iconbtn,.fv-card.is-disabled .fv-chip,.fv-card.is-disabled .fv-suggest,.fv-card.is-disabled .fv-panel,.fv-card.is-disabled .fv-delete,.fv-card.is-disabled .fv-pad,.fv-card.is-disabled .fv-mini,.fv-card.is-disabled .fv-date,.fv-card.is-disabled .fv-cal,.fv-card.is-disabled .fv-day,.fv-card.is-disabled .fv-inrange,.fv-card.is-disabled .fv-edge,.fv-card.is-disabled .fv-error,.fv-card.is-disabled .fv-error-num{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.fv-card.is-disabled *, .fv-card.is-disabled .fv-field::placeholder{color:var(--ui-disabled-fg)}
+.fv-card.is-disabled button,.fv-card.is-disabled input,.fv-card.is-disabled a{cursor:not-allowed}
+</style>
+</head>
+<body>
+<main class="board">
+  <section class="theme">
+    <div class="ttl">亮色 Light</div>
+    <div class="stack">
+      <div class="block"><div class="cap">默认 Default</div><div class="fv-card fv-alert" role="alert">
+  <div class="fv-head">
+    <div class="fv-heading"><span class="fv-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8"/> <path d="M13 12h8"/> <path d="M13 19h8"/> <path d="m3 17 2 2 4-4"/> <path d="m3 7 2 2 4-4"/></svg></span><div><h3 class="fv-title">请修正以下问题</h3><p class="fv-sub">点击错误项可跳转到对应字段</p></div></div>
+    <span class="fv-badge">3 项错误</span>
+  </div>
+  <div class="fv-body">
+    <ul class="fv-errors"><li><a class="fv-error" href="#field-name"><span class="fv-error-num">1</span><span class="fv-error-text"><span class="fv-error-name">联系人姓名</span><span>请填写您的真实姓名</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a></li><li><a class="fv-error" href="#field-phone"><span class="fv-error-num">2</span><span class="fv-error-text"><span class="fv-error-name">手机号码</span><span>请输入 11 位有效手机号码</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a></li><li><a class="fv-error" href="#field-signature"><span class="fv-error-num">3</span><span class="fv-error-text"><span class="fv-error-name">手写签名</span><span>请完成签名后再提交预约</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a></li></ul>
+    <div class="fv-actions"><button type="button" class="fv-sec" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/> <path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg><span>保存草稿</span></button><button type="button" class="fv-pri" ><span>修正第一项</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button></div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">悬停 Hover</div><div class="fv-card fv-alert is-hover" role="alert">
+  <div class="fv-head">
+    <div class="fv-heading"><span class="fv-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8"/> <path d="M13 12h8"/> <path d="M13 19h8"/> <path d="m3 17 2 2 4-4"/> <path d="m3 7 2 2 4-4"/></svg></span><div><h3 class="fv-title">请修正以下问题</h3><p class="fv-sub">点击错误项可跳转到对应字段</p></div></div>
+    <span class="fv-badge">3 项错误</span>
+  </div>
+  <div class="fv-body">
+    <ul class="fv-errors"><li><a class="fv-error" href="#field-name"><span class="fv-error-num">1</span><span class="fv-error-text"><span class="fv-error-name">联系人姓名</span><span>请填写您的真实姓名</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a></li><li><a class="fv-error" href="#field-phone"><span class="fv-error-num">2</span><span class="fv-error-text"><span class="fv-error-name">手机号码</span><span>请输入 11 位有效手机号码</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a></li><li><a class="fv-error" href="#field-signature"><span class="fv-error-num">3</span><span class="fv-error-text"><span class="fv-error-name">手写签名</span><span>请完成签名后再提交预约</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a></li></ul>
+    <div class="fv-actions"><button type="button" class="fv-sec" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/> <path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg><span>保存草稿</span></button><button type="button" class="fv-pri" ><span>修正第一项</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button></div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">按下 Pressed</div><div class="fv-card fv-alert is-pressed" role="alert">
+  <div class="fv-head">
+    <div class="fv-heading"><span class="fv-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8"/> <path d="M13 12h8"/> <path d="M13 19h8"/> <path d="m3 17 2 2 4-4"/> <path d="m3 7 2 2 4-4"/></svg></span><div><h3 class="fv-title">请修正以下问题</h3><p class="fv-sub">点击错误项可跳转到对应字段</p></div></div>
+    <span class="fv-badge">3 项错误</span>
+  </div>
+  <div class="fv-body">
+    <ul class="fv-errors"><li><a class="fv-error" href="#field-name"><span class="fv-error-num">1</span><span class="fv-error-text"><span class="fv-error-name">联系人姓名</span><span>请填写您的真实姓名</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a></li><li><a class="fv-error" href="#field-phone"><span class="fv-error-num">2</span><span class="fv-error-text"><span class="fv-error-name">手机号码</span><span>请输入 11 位有效手机号码</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a></li><li><a class="fv-error" href="#field-signature"><span class="fv-error-num">3</span><span class="fv-error-text"><span class="fv-error-name">手写签名</span><span>请完成签名后再提交预约</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a></li></ul>
+    <div class="fv-actions"><button type="button" class="fv-sec" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/> <path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg><span>保存草稿</span></button><button type="button" class="fv-pri" ><span>修正第一项</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button></div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">禁用 Disabled</div><div class="fv-card fv-alert is-disabled" role="alert" aria-disabled="true">
+  <div class="fv-head">
+    <div class="fv-heading"><span class="fv-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8"/> <path d="M13 12h8"/> <path d="M13 19h8"/> <path d="m3 17 2 2 4-4"/> <path d="m3 7 2 2 4-4"/></svg></span><div><h3 class="fv-title">请修正以下问题</h3><p class="fv-sub">点击错误项可跳转到对应字段</p></div></div>
+    <span class="fv-badge">3 项错误</span>
+  </div>
+  <div class="fv-body">
+    <ul class="fv-errors"><li><a class="fv-error" role="link" aria-disabled="true" tabindex="-1"><span class="fv-error-num">1</span><span class="fv-error-text"><span class="fv-error-name">联系人姓名</span><span>请填写您的真实姓名</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a></li><li><a class="fv-error" role="link" aria-disabled="true" tabindex="-1"><span class="fv-error-num">2</span><span class="fv-error-text"><span class="fv-error-name">手机号码</span><span>请输入 11 位有效手机号码</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a></li><li><a class="fv-error" role="link" aria-disabled="true" tabindex="-1"><span class="fv-error-num">3</span><span class="fv-error-text"><span class="fv-error-name">手写签名</span><span>请完成签名后再提交预约</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a></li></ul>
+    <div class="fv-actions"><button disabled type="button" class="fv-sec" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/> <path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg><span>保存草稿</span></button><button disabled type="button" class="fv-pri" ><span>修正第一项</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button></div>
+  </div>
+</div></div>
+    </div>
+  </section>
+  <section class="theme dark">
+    <div class="ttl">暗色 Dark</div>
+    <div class="stack">
+      <div class="block"><div class="cap">默认 Default</div><div class="fv-card fv-alert" role="alert">
+  <div class="fv-head">
+    <div class="fv-heading"><span class="fv-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8"/> <path d="M13 12h8"/> <path d="M13 19h8"/> <path d="m3 17 2 2 4-4"/> <path d="m3 7 2 2 4-4"/></svg></span><div><h3 class="fv-title">请修正以下问题</h3><p class="fv-sub">点击错误项可跳转到对应字段</p></div></div>
+    <span class="fv-badge">3 项错误</span>
+  </div>
+  <div class="fv-body">
+    <ul class="fv-errors"><li><a class="fv-error" href="#field-name"><span class="fv-error-num">1</span><span class="fv-error-text"><span class="fv-error-name">联系人姓名</span><span>请填写您的真实姓名</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a></li><li><a class="fv-error" href="#field-phone"><span class="fv-error-num">2</span><span class="fv-error-text"><span class="fv-error-name">手机号码</span><span>请输入 11 位有效手机号码</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a></li><li><a class="fv-error" href="#field-signature"><span class="fv-error-num">3</span><span class="fv-error-text"><span class="fv-error-name">手写签名</span><span>请完成签名后再提交预约</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a></li></ul>
+    <div class="fv-actions"><button type="button" class="fv-sec" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/> <path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg><span>保存草稿</span></button><button type="button" class="fv-pri" ><span>修正第一项</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button></div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">悬停 Hover</div><div class="fv-card fv-alert is-hover" role="alert">
+  <div class="fv-head">
+    <div class="fv-heading"><span class="fv-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8"/> <path d="M13 12h8"/> <path d="M13 19h8"/> <path d="m3 17 2 2 4-4"/> <path d="m3 7 2 2 4-4"/></svg></span><div><h3 class="fv-title">请修正以下问题</h3><p class="fv-sub">点击错误项可跳转到对应字段</p></div></div>
+    <span class="fv-badge">3 项错误</span>
+  </div>
+  <div class="fv-body">
+    <ul class="fv-errors"><li><a class="fv-error" href="#field-name"><span class="fv-error-num">1</span><span class="fv-error-text"><span class="fv-error-name">联系人姓名</span><span>请填写您的真实姓名</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a></li><li><a class="fv-error" href="#field-phone"><span class="fv-error-num">2</span><span class="fv-error-text"><span class="fv-error-name">手机号码</span><span>请输入 11 位有效手机号码</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a></li><li><a class="fv-error" href="#field-signature"><span class="fv-error-num">3</span><span class="fv-error-text"><span class="fv-error-name">手写签名</span><span>请完成签名后再提交预约</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a></li></ul>
+    <div class="fv-actions"><button type="button" class="fv-sec" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/> <path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg><span>保存草稿</span></button><button type="button" class="fv-pri" ><span>修正第一项</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button></div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">按下 Pressed</div><div class="fv-card fv-alert is-pressed" role="alert">
+  <div class="fv-head">
+    <div class="fv-heading"><span class="fv-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8"/> <path d="M13 12h8"/> <path d="M13 19h8"/> <path d="m3 17 2 2 4-4"/> <path d="m3 7 2 2 4-4"/></svg></span><div><h3 class="fv-title">请修正以下问题</h3><p class="fv-sub">点击错误项可跳转到对应字段</p></div></div>
+    <span class="fv-badge">3 项错误</span>
+  </div>
+  <div class="fv-body">
+    <ul class="fv-errors"><li><a class="fv-error" href="#field-name"><span class="fv-error-num">1</span><span class="fv-error-text"><span class="fv-error-name">联系人姓名</span><span>请填写您的真实姓名</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a></li><li><a class="fv-error" href="#field-phone"><span class="fv-error-num">2</span><span class="fv-error-text"><span class="fv-error-name">手机号码</span><span>请输入 11 位有效手机号码</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a></li><li><a class="fv-error" href="#field-signature"><span class="fv-error-num">3</span><span class="fv-error-text"><span class="fv-error-name">手写签名</span><span>请完成签名后再提交预约</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a></li></ul>
+    <div class="fv-actions"><button type="button" class="fv-sec" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/> <path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg><span>保存草稿</span></button><button type="button" class="fv-pri" ><span>修正第一项</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button></div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">禁用 Disabled</div><div class="fv-card fv-alert is-disabled" role="alert" aria-disabled="true">
+  <div class="fv-head">
+    <div class="fv-heading"><span class="fv-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8"/> <path d="M13 12h8"/> <path d="M13 19h8"/> <path d="m3 17 2 2 4-4"/> <path d="m3 7 2 2 4-4"/></svg></span><div><h3 class="fv-title">请修正以下问题</h3><p class="fv-sub">点击错误项可跳转到对应字段</p></div></div>
+    <span class="fv-badge">3 项错误</span>
+  </div>
+  <div class="fv-body">
+    <ul class="fv-errors"><li><a class="fv-error" role="link" aria-disabled="true" tabindex="-1"><span class="fv-error-num">1</span><span class="fv-error-text"><span class="fv-error-name">联系人姓名</span><span>请填写您的真实姓名</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a></li><li><a class="fv-error" role="link" aria-disabled="true" tabindex="-1"><span class="fv-error-num">2</span><span class="fv-error-text"><span class="fv-error-name">手机号码</span><span>请输入 11 位有效手机号码</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a></li><li><a class="fv-error" role="link" aria-disabled="true" tabindex="-1"><span class="fv-error-num">3</span><span class="fv-error-text"><span class="fv-error-name">手写签名</span><span>请完成签名后再提交预约</span></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></a></li></ul>
+    <div class="fv-actions"><button disabled type="button" class="fv-sec" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/> <path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg><span>保存草稿</span></button><button disabled type="button" class="fv-pri" ><span>修正第一项</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button></div>
+  </div>
+</div></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

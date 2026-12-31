@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Empty table filter results</title>
+  <desc>A data table frame with an active filter chip in the header, column sort indicators, and a dashed empty body showing a funnel icon, flanked by a filter chip card on the top-left, a zero-result search magnifier on the top-right, filter sliders on the bottom-left, and a circular reset arrow on the bottom-right.</desc>
+  <path d="M58 310H422M98 322h48M334 322h48"/>
+  <rect x="134" y="104" width="212" height="180" rx="16"/>
+  <path d="M134 134H346"/>
+  <circle cx="152" cy="119" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="164" cy="119" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="176" cy="119" r="2.5" fill="currentColor" stroke="none"/>
+  <rect x="266" y="111" width="64" height="16" rx="8"/>
+  <path d="M276 119h28M313 116l6 6M319 116l-6 6"/>
+  <path d="M134 160H346"/>
+  <path d="M152 147h34M212 147h44M284 147h40"/>
+  <path d="M194 144l3-3 3 3M194 150l3 3 3-3"/>
+  <rect x="152" y="176" width="176" height="92" rx="12" stroke-dasharray="5 5"/>
+  <path d="M220 192h40l-14 17v15l-12 6v-21Z"/>
+  <path d="M206 244h68M220 256h40"/>
+  <rect x="50" y="76" width="66" height="52" rx="12"/>
+  <rect x="60" y="86" width="46" height="16" rx="8"/>
+  <path d="M68 94h18M94 91l5 5M99 91l-5 5"/>
+  <path d="M62 114h34"/>
+  <path d="M116 102h18" stroke-dasharray="4 5"/>
+  <circle cx="392" cy="96" r="24"/>
+  <path d="M409 113l15 15"/>
+  <path d="M384 88l16 16M400 88l-16 16"/>
+  <path d="M346 104h16" stroke-dasharray="4 5"/>
+  <rect x="52" y="200" width="64" height="66" rx="12"/>
+  <path d="M62 222h12M86 222h20"/>
+  <circle cx="80" cy="222" r="6"/>
+  <path d="M62 246h26M100 246h6"/>
+  <circle cx="94" cy="246" r="6"/>
+  <path d="M406 222a20 20 0 1 0 6 24"/>
+  <path d="M406 210v13h-13"/>
+  <path d="M356 234h12" stroke-dasharray="4 5"/>
+  <path d="M240 46l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z"/>
+  <path d="M176 69v10M171 74h10"/>
+  <path d="M308 63v10M303 68h10"/>
+  <circle cx="82" cy="162" r="3"/>
+  <circle cx="414" cy="174" r="3"/>
+  <circle cx="286" cy="86" r="2"/>
+</svg>

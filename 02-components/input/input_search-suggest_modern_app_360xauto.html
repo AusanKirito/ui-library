@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>input search-suggest (app 360xauto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+svg{flex:none;display:block;background:transparent}
+button,input{margin:0;font-family:var(--ui-font)}
+h3,h4,p,ul{margin:0;padding:0}
+ul{list-style:none}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,360px);gap:24px;align-items:start}
+.block{display:flex;flex-direction:column;gap:8px;min-width:0}
+.card{width:360px;max-width:100%;display:flex;flex-direction:column;gap:12px;padding:16px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);color:var(--ui-text);font:400 14px/20px var(--ui-font)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.head-left{display:flex;align-items:center;gap:8px;min-width:0}
+.head h3{font:700 15px/22px var(--ui-font);color:var(--ui-text)}
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--ui-primary);font:600 12px/16px var(--ui-font);white-space:nowrap}
+.dark .badge{color:var(--ui-text)}
+.link-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border:1px solid transparent;border-radius:var(--ui-radius-sm);background:transparent;color:var(--ui-text-2);font:500 12px/16px var(--ui-font);cursor:pointer;white-space:nowrap}
+.card:not(.is-disabled) .link-btn:hover,.card.is-hover .link-btn.is-target{background:var(--ui-hover-bg);border-color:var(--ui-border);color:var(--ui-text)}
+.card:not(.is-disabled) .link-btn:active,.card.is-press .link-btn.is-target{background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.card.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.card.is-disabled h3,.card.is-disabled h4,.card.is-disabled p,.card.is-disabled span,.card.is-disabled button,.card.is-disabled input{color:var(--ui-disabled-fg);border-color:var(--ui-disabled-border);cursor:not-allowed}
+.card.is-disabled .badge{background:var(--ui-surface);color:var(--ui-disabled-fg)}
+.search-row{display:flex;align-items:center;gap:8px;padding:4px 4px 4px 12px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-full);background:var(--ui-surface)}
+.s-ico{color:var(--ui-text-3)}
+.s-input{flex:1;min-width:0;border:0;background:transparent;color:var(--ui-text);font:400 13px/20px var(--ui-font);outline:none}
+.s-input::placeholder{color:var(--ui-text-3)}
+.s-btn{flex:none;min-height:32px;padding:4px 14px;border:1px solid var(--ui-primary);border-radius:var(--ui-radius-full);background:var(--ui-primary);color:var(--ui-on-primary);font:500 12px/18px var(--ui-font);cursor:pointer;white-space:nowrap}
+.dark .card:not(.is-disabled) .s-btn{color:var(--ui-bg)}
+.chips-wrap{display:flex;align-items:center;gap:8px}
+.chips-label{flex:none;font:600 11px/16px var(--ui-font);color:var(--ui-text-3)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.chip{display:inline-flex;align-items:center;min-height:26px;padding:2px 10px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-full);background:var(--ui-surface);color:var(--ui-text-2);font:500 12px/16px var(--ui-font);cursor:pointer;white-space:nowrap}
+.card:not(.is-disabled) .search-row:hover,.card.is-hover .search-row.is-target{border-color:var(--ui-primary);background:var(--ui-hover-bg)}
+.card:not(.is-disabled) .search-row:focus-within,.card.is-press .search-row.is-target{border-color:var(--ui-primary);background:var(--ui-press-bg);outline:var(--ui-stroke) solid var(--ui-primary);outline-offset:-1px}
+.card:not(.is-disabled) .s-btn:hover,.card.is-hover .s-btn.is-target{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover)}
+.card:not(.is-disabled) .s-btn:active,.card.is-press .s-btn.is-target{background:var(--ui-primary-press);border-color:var(--ui-primary-press)}
+.card:not(.is-disabled) .chip:hover,.card.is-hover .chip.is-target{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.card:not(.is-disabled) .chip:active,.card.is-press .chip.is-target{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text)}
+.card.is-disabled .search-row,.card.is-disabled .chip,.card.is-disabled .s-btn{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.card.is-disabled .s-ico{color:var(--ui-disabled-fg)}
+</style></head>
+<body>
+<div class="board">
+  <div class="theme">
+    <div class="ttl">Light · App 首页搜索与热词推荐栏（360×auto）</div>
+    <div class="grid">
+      <div class="block"><div class="cap">Default</div><section class="card">
+  <div class="search-row is-target">
+    <svg class="s-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input type="search" class="s-input" placeholder="搜功能、账单、优惠券或客服" value="" aria-label="首页搜索">
+    <button type="button" class="s-btn is-target">搜索</button>
+  </div>
+  <div class="chips-wrap">
+    <span class="chips-label">热搜</span>
+    <div class="chips">
+      <button type="button" class="chip is-target">年度账单</button>
+      <button type="button" class="chip">领券中心</button>
+      <button type="button" class="chip">待办清单</button>
+      <button type="button" class="chip">专属客服</button>
+    </div>
+  </div>
+</section></div>
+      <div class="block"><div class="cap">Hover</div><section class="card is-hover">
+  <div class="search-row is-target">
+    <svg class="s-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input type="search" class="s-input" placeholder="搜功能、账单、优惠券或客服" value="" aria-label="首页搜索">
+    <button type="button" class="s-btn is-target">搜索</button>
+  </div>
+  <div class="chips-wrap">
+    <span class="chips-label">热搜</span>
+    <div class="chips">
+      <button type="button" class="chip is-target">年度账单</button>
+      <button type="button" class="chip">领券中心</button>
+      <button type="button" class="chip">待办清单</button>
+      <button type="button" class="chip">专属客服</button>
+    </div>
+  </div>
+</section></div>
+      <div class="block"><div class="cap">Pressed</div><section class="card is-press">
+  <div class="search-row is-target">
+    <svg class="s-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input type="search" class="s-input" placeholder="搜功能、账单、优惠券或客服" value="" aria-label="首页搜索">
+    <button type="button" class="s-btn is-target">搜索</button>
+  </div>
+  <div class="chips-wrap">
+    <span class="chips-label">热搜</span>
+    <div class="chips">
+      <button type="button" class="chip is-target">年度账单</button>
+      <button type="button" class="chip">领券中心</button>
+      <button type="button" class="chip">待办清单</button>
+      <button type="button" class="chip">专属客服</button>
+    </div>
+  </div>
+</section></div>
+      <div class="block"><div class="cap">Disabled</div><section class="card is-disabled">
+  <div class="search-row is-target">
+    <svg class="s-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input type="search" class="s-input" placeholder="搜功能、账单、优惠券或客服" value="" aria-label="首页搜索" disabled>
+    <button type="button" class="s-btn is-target" disabled>搜索</button>
+  </div>
+  <div class="chips-wrap">
+    <span class="chips-label">热搜</span>
+    <div class="chips">
+      <button type="button" class="chip is-target" disabled>年度账单</button>
+      <button type="button" class="chip" disabled>领券中心</button>
+      <button type="button" class="chip" disabled>待办清单</button>
+      <button type="button" class="chip" disabled>专属客服</button>
+    </div>
+  </div>
+</section></div>
+    </div>
+  </div>
+  <div class="theme dark">
+    <div class="ttl">Dark · App 首页搜索与热词推荐栏（360×auto）</div>
+    <div class="grid">
+      <div class="block"><div class="cap">Default</div><section class="card">
+  <div class="search-row is-target">
+    <svg class="s-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input type="search" class="s-input" placeholder="搜功能、账单、优惠券或客服" value="" aria-label="首页搜索">
+    <button type="button" class="s-btn is-target">搜索</button>
+  </div>
+  <div class="chips-wrap">
+    <span class="chips-label">热搜</span>
+    <div class="chips">
+      <button type="button" class="chip is-target">年度账单</button>
+      <button type="button" class="chip">领券中心</button>
+      <button type="button" class="chip">待办清单</button>
+      <button type="button" class="chip">专属客服</button>
+    </div>
+  </div>
+</section></div>
+      <div class="block"><div class="cap">Hover</div><section class="card is-hover">
+  <div class="search-row is-target">
+    <svg class="s-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input type="search" class="s-input" placeholder="搜功能、账单、优惠券或客服" value="" aria-label="首页搜索">
+    <button type="button" class="s-btn is-target">搜索</button>
+  </div>
+  <div class="chips-wrap">
+    <span class="chips-label">热搜</span>
+    <div class="chips">
+      <button type="button" class="chip is-target">年度账单</button>
+      <button type="button" class="chip">领券中心</button>
+      <button type="button" class="chip">待办清单</button>
+      <button type="button" class="chip">专属客服</button>
+    </div>
+  </div>
+</section></div>
+      <div class="block"><div class="cap">Pressed</div><section class="card is-press">
+  <div class="search-row is-target">
+    <svg class="s-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input type="search" class="s-input" placeholder="搜功能、账单、优惠券或客服" value="" aria-label="首页搜索">
+    <button type="button" class="s-btn is-target">搜索</button>
+  </div>
+  <div class="chips-wrap">
+    <span class="chips-label">热搜</span>
+    <div class="chips">
+      <button type="button" class="chip is-target">年度账单</button>
+      <button type="button" class="chip">领券中心</button>
+      <button type="button" class="chip">待办清单</button>
+      <button type="button" class="chip">专属客服</button>
+    </div>
+  </div>
+</section></div>
+      <div class="block"><div class="cap">Disabled</div><section class="card is-disabled">
+  <div class="search-row is-target">
+    <svg class="s-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input type="search" class="s-input" placeholder="搜功能、账单、优惠券或客服" value="" aria-label="首页搜索" disabled>
+    <button type="button" class="s-btn is-target" disabled>搜索</button>
+  </div>
+  <div class="chips-wrap">
+    <span class="chips-label">热搜</span>
+    <div class="chips">
+      <button type="button" class="chip is-target" disabled>年度账单</button>
+      <button type="button" class="chip" disabled>领券中心</button>
+      <button type="button" class="chip" disabled>待办清单</button>
+      <button type="button" class="chip" disabled>专属客服</button>
+    </div>
+  </div>
+</section></div>
+    </div>
+  </div>
+</div>
+</body></html>

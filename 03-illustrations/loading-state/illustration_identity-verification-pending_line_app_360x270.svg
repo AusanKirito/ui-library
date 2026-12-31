@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="360" height="270" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Identity verification pending</title>
+  <desc>Two stacked horizontal identity cards, with a portrait inside scanning corners and a dashed verification scan line, an hourglass badge, and a review progress timeline below.</desc>
+  <path d="M66.03 49A16 16 0 0 1 82 34L268 34A16 16 0 0 1 284 50L284 132.25"/>
+  <path d="M236.98 190L62 190A16 16 0 0 1 46 174L46 70A16 16 0 0 1 62 54L248 54A16 16 0 0 1 264 70L264 135"/>
+  <path d="M64 82v-6a8 8 0 0 1 8-8h6"/>
+  <path d="M108 68h6a8 8 0 0 1 8 8v6"/>
+  <path d="M122 128v6a8 8 0 0 1-8 8h-6"/>
+  <path d="M78 142h-6a8 8 0 0 1-8-8v-6"/>
+  <circle cx="93" cy="94" r="11"/>
+  <path d="M75 130c0-13 7-19 18-19s18 6 18 19"/>
+  <path d="M140 73h104"/>
+  <path d="M140 87h78"/>
+  <path d="M140 105h48M140 117h34"/>
+  <rect x="208" y="102" width="36" height="34" rx="8"/>
+  <path d="M221 102v34M231 102v34"/>
+  <path d="M208 119h13M231 119h13"/>
+  <circle cx="143" cy="133" r="2" fill="currentColor" stroke="none"/>
+  <circle cx="153" cy="133" r="2" fill="currentColor" stroke="none"/>
+  <circle cx="163" cy="133" r="2" fill="currentColor" stroke="none"/>
+  <circle cx="173" cy="133" r="2" fill="currentColor" stroke="none"/>
+  <path d="M184 133h12"/>
+  <path d="M30 154h9"/>
+  <path d="M58 154L241.35 154" stroke-dasharray="6 6"/>
+  <path d="M65 173h30M107 173h30M149 173h30M191 173h28"/>
+  <circle cx="280" cy="177" r="39"/>
+  <path d="M264 153h32M264 201h32"/>
+  <path d="M269 153v7c0 8 5 12 11 17-6 5-11 9-11 17v7"/>
+  <path d="M291 153v7c0 8-5 12-11 17 6 5 11 9 11 17v7"/>
+  <path d="M273 164h14"/>
+  <path d="M274 195c0-5 3-8 6-10 3 2 6 5 6 10Z"/>
+  <circle cx="280" cy="183" r="1.5" fill="currentColor" stroke="none"/>
+  <circle cx="64" cy="214" r="8"/>
+  <path d="M60 214l3 3 5-6"/>
+  <path d="M80 214h46"/>
+  <circle cx="144" cy="214" r="8"/>
+  <circle cx="144" cy="214" r="3" fill="currentColor" stroke="none"/>
+  <path d="M160 214h48" stroke-dasharray="4 5"/>
+  <circle cx="224" cy="214" r="8"/>
+  <path d="M43 23l2.5 5.5 5.5 2.5-5.5 2.5-2.5 5.5-2.5-5.5-5.5-2.5 5.5-2.5 2.5-5.5Z"/>
+  <path d="M310 38v10M305 43h10"/>
+  <circle cx="318" cy="76" r="2.5"/>
+  <circle cx="27" cy="112" r="2.5"/>
+  <path d="M304 104v8M300 108h8"/>
+  <circle cx="315" cy="222" r="2" fill="currentColor" stroke="none"/>
+  <path d="M300 24c6-7 12 4 18-3"/>
+  <path d="M30 236H330M72 246h48M238 246h48"/>
+</svg>

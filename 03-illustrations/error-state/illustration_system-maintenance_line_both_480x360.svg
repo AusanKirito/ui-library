@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>System maintenance and service upgrade</title>
+  <desc>A central three-bay server rack with status LEDs, an upgrade progress bar, and an open maintenance hatch with an upward upgrade arrow, flanked by a precision gear on the top-left, a schedule clock on the top-right, a wrench tool card on the bottom-left, and a security shield card on the bottom-right.</desc>
+  <path d="M58 310H422M98 322h48M334 322h48"/>
+  <rect x="158" y="96" width="164" height="192" rx="16"/>
+  <path d="M158 156H322M158 216H322"/>
+  <circle cx="182" cy="126" r="5" fill="currentColor" stroke="none"/>
+  <circle cx="200" cy="126" r="5"/>
+  <path d="M228 118v16"/>
+  <path d="M240 118v16"/>
+  <path d="M252 118v16"/>
+  <path d="M264 118v16"/>
+  <path d="M276 118v16"/>
+  <path d="M288 118v16"/>
+  <path d="M300 118v16"/>
+  <circle cx="182" cy="186" r="5" fill="currentColor" stroke="none"/>
+  <circle cx="200" cy="186" r="5"/>
+  <rect x="222" y="178" width="80" height="16" rx="8"/>
+  <path d="M230 186h44"/>
+  <rect x="176" y="232" width="128" height="40" rx="8" stroke-dasharray="5 5"/>
+  <path d="M192 246h54M192 260h36"/>
+  <path d="M278 263v-20M271 250l7-7 7 7"/>
+  <path d="M180 288v10h24v-10M276 288v10h24v-10"/>
+  <circle cx="92" cy="114" r="8"/>
+  <path d="M116.54 109.23L116.54 118.77L109.64 117.59L107.01 123.93L112.73 127.98L105.98 134.73L101.93 129.01L95.59 131.64L96.77 138.54L87.23 138.54L88.41 131.64L82.07 129.01L78.02 134.73L71.27 127.98L76.99 123.93L74.36 117.59L67.46 118.77L67.46 109.23L74.36 110.41L76.99 104.07L71.27 100.02L78.02 93.27L82.07 98.99L88.41 96.36L87.23 89.46L96.77 89.46L95.59 96.36L101.93 98.99L105.98 93.27L112.73 100.02L107.01 104.07L109.64 110.41Z"/>
+  <path d="M126 114h24" stroke-dasharray="4 5"/>
+  <circle cx="388" cy="110" r="25"/>
+  <path d="M388 96v14l9 6"/>
+  <path d="M388 76v5M422 110h-5"/>
+  <path d="M330 110h24" stroke-dasharray="4 5"/>
+  <rect x="56" y="200" width="72" height="72" rx="12"/>
+  <path d="M91 232a11 11 0 0 1 15-14l-6 6 5 5 6-6a11 11 0 0 1-14 15l-18 18a4 4 0 0 1-6-6Z"/>
+  <rect x="352" y="200" width="72" height="72" rx="12"/>
+  <path d="M388 214l18 7v15c0 12-8 20-18 24-10-4-18-12-18-24v-15l18-7Z"/>
+  <path d="M380 237l5 5 11-11"/>
+  <path d="M240 42l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z"/>
+  <path d="M156 61v10M151 66h10"/>
+  <path d="M324 61v10M319 66h10"/>
+  <circle cx="74" cy="166" r="3"/>
+  <circle cx="408" cy="168" r="3"/>
+  <circle cx="142" cy="256" r="2"/>
+</svg>

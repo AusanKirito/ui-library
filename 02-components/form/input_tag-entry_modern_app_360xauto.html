@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>input tag-entry (app 360xauto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.stack{display:grid;gap:16px}
+.block{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+svg{flex:none;display:block;background:transparent}
+button,input{margin:0;font-family:var(--ui-font)}
+h3,h4,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+
+.te-card{width:360px;max-width:100%;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);color:var(--ui-text);overflow:hidden}
+.te-card *{overflow-wrap:break-word}
+.te-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:var(--ui-surface);border-bottom:1px solid var(--ui-border)}
+.te-heading{display:flex;align-items:center;gap:8px;min-width:0}
+.te-icon{width:32px;height:32px;flex:none;border-radius:var(--ui-radius-sm);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);display:inline-flex;align-items:center;justify-content:center}
+.te-title{font:700 14px/18px var(--ui-font);color:var(--ui-text)}
+.te-sub{font:400 11px/16px var(--ui-font);color:var(--ui-text-3)}
+.te-badge{flex:none;display:inline-flex;align-items:center;padding:3px 8px;border-radius:var(--ui-radius-full);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2);font:500 11px/14px var(--ui-font)}
+.te-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.te-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.te-label{font:500 12px/16px var(--ui-font);color:var(--ui-text-2)}
+.te-help{font:400 11px/16px var(--ui-font);color:var(--ui-text-3)}
+.te-field{width:100%;min-width:0;height:36px;padding:6px 10px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text);font:400 13px/18px var(--ui-font)}
+.te-field::placeholder{color:var(--ui-text-3)}
+.te-sec,.te-pri,.te-iconbtn,.te-chip,.te-suggest,.te-day,.te-error,.te-date{cursor:pointer}
+.te-sec,.te-pri{min-height:36px;padding:6px 10px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);font:500 13px/18px var(--ui-font);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.te-pri{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary);font-weight:600}
+.te-sec{background:var(--ui-bg);color:var(--ui-text)}
+.te-iconbtn{width:30px;height:30px;padding:0;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2)}
+.te-chip{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:4px 10px;border-radius:var(--ui-radius-full);border:1px solid var(--ui-primary);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);font:500 12px/16px var(--ui-font)}
+.te-suggest{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:3px 9px;border-radius:var(--ui-radius-full);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2);font:400 12px/16px var(--ui-font)}
+.te-wrap{display:flex;flex-wrap:wrap;gap:6px}
+.te-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.te-actions.te-primary-wide{grid-template-columns:1fr 1.6fr}
+.te-panel{padding:10px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:var(--ui-surface)}
+.te-stack{display:flex;flex-direction:column;gap:8px}
+.te-grid2{display:grid;grid-template-columns:1fr 1.35fr;gap:8px}
+.te-delete{min-height:26px;padding:2px 8px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text-2);font:400 11px/16px var(--ui-font);display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.te-entry{display:flex;gap:8px;align-items:center}
+.te-entry .te-pri{flex:none}
+.te-pad{position:relative;padding:8px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:var(--ui-surface);color:var(--ui-text)}
+.te-sign{width:100%;height:112px;color:var(--ui-text)}
+.te-baseline{stroke:var(--ui-border)}
+.te-sign-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 2px 2px;border-top:1px solid var(--ui-border)}
+.te-small{display:flex;gap:6px}
+.te-mini{min-height:28px;padding:3px 8px;display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text-2);font:500 12px/16px var(--ui-font);cursor:pointer}
+.te-dates{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.te-date{min-width:0;text-align:left;padding:8px 10px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text);display:flex;flex-direction:column;gap:2px;font:600 14px/18px var(--ui-font)}
+.te-date-k{font:400 11px/16px var(--ui-font);color:var(--ui-text-3)}
+.te-cal{padding:8px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:var(--ui-bg)}
+.te-month{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font:600 13px/18px var(--ui-font);color:var(--ui-text)}
+.te-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:2px}
+.te-week{text-align:center;font:400 11px/22px var(--ui-font);color:var(--ui-text-3)}
+.te-day{height:28px;padding:0;border:1px solid var(--ui-bg);background:var(--ui-bg);color:var(--ui-text);font:400 12px/18px var(--ui-font);border-radius:var(--ui-radius-sm);position:relative}
+.te-inrange{background:var(--ui-primary-soft);color:var(--kit-secondary-fg);border-radius:0}
+.te-edge{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary);font-weight:600}
+.te-alert{border-color:var(--ui-danger)}
+.te-alert .te-icon{background:var(--ui-bg);border:1px solid var(--ui-danger);color:var(--ui-danger)}
+.te-alert .te-badge{border-color:var(--ui-danger);color:var(--ui-danger)}
+.te-errors{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.te-error{width:100%;min-height:44px;padding:8px 10px;display:flex;align-items:center;gap:8px;text-align:left;text-decoration:none;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text-2);font:400 12px/16px var(--ui-font)}
+.te-error-num{width:22px;height:22px;flex:none;border-radius:var(--ui-radius-full);display:inline-flex;align-items:center;justify-content:center;background:var(--ui-surface);border:1px solid var(--ui-border);color:var(--ui-danger);font:600 11px/14px var(--ui-font)}
+.te-error-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.te-error-name{font:600 12px/16px var(--ui-font);color:var(--ui-text)}
+.te-card.is-hover .te-chip,.te-card:not(.is-disabled) .te-chip:hover:not(:disabled){background:var(--ui-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.te-card.is-hover .te-sec,.te-card:not(.is-disabled) .te-sec:hover:not(:disabled),.te-card.is-hover .te-iconbtn,.te-card:not(.is-disabled) .te-iconbtn:hover:not(:disabled),.te-card.is-hover .te-suggest,.te-card:not(.is-disabled) .te-suggest:hover:not(:disabled),.te-card.is-hover .te-delete,.te-card:not(.is-disabled) .te-delete:hover:not(:disabled),.te-card.is-hover .te-mini,.te-card:not(.is-disabled) .te-mini:hover:not(:disabled),.te-card.is-hover .te-date,.te-card:not(.is-disabled) .te-date:hover:not(:disabled),.te-card.is-hover .te-error,.te-card:not(.is-disabled) .te-error:hover:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.te-card.is-hover .te-pri,.te-card:not(.is-disabled) .te-pri:hover:not(:disabled),.te-card.is-hover .te-edge,.te-card:not(.is-disabled) .te-edge:hover:not(:disabled){background:var(--ui-primary-hover);border-color:var(--ui-primary-hover)}
+.te-card.is-hover .te-field,.te-card:not(.is-disabled) .te-field:hover:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary)}
+.te-card.is-hover .te-pad,.te-card:not(.is-disabled) .te-pad:hover:not(:disabled){border-color:var(--ui-primary)}
+.te-card.is-pressed .te-sec,.te-card:not(.is-disabled) .te-sec:active:not(:disabled),.te-card.is-pressed .te-iconbtn,.te-card:not(.is-disabled) .te-iconbtn:active:not(:disabled),.te-card.is-pressed .te-suggest,.te-card:not(.is-disabled) .te-suggest:active:not(:disabled),.te-card.is-pressed .te-delete,.te-card:not(.is-disabled) .te-delete:active:not(:disabled),.te-card.is-pressed .te-mini,.te-card:not(.is-disabled) .te-mini:active:not(:disabled),.te-card.is-pressed .te-date,.te-card:not(.is-disabled) .te-date:active:not(:disabled),.te-card.is-pressed .te-error,.te-card:not(.is-disabled) .te-error:active:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text)}
+.te-card.is-pressed .te-pri,.te-card:not(.is-disabled) .te-pri:active:not(:disabled),.te-card.is-pressed .te-edge,.te-card:not(.is-disabled) .te-edge:active:not(:disabled){background:var(--ui-primary-press);border-color:var(--ui-primary-press)}
+.te-card.is-pressed .te-chip,.te-card:not(.is-disabled) .te-chip:active:not(:disabled){background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary)}
+.te-card.is-pressed .te-field,.te-card:not(.is-disabled) .te-field:active:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary-press)}
+.te-card.is-pressed .te-pad,.te-card:not(.is-disabled) .te-pad:active:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary-press)}
+.te-card.is-hover .te-day:not(.te-edge):not(.te-inrange),.te-card:not(.is-disabled) .te-day:not(.te-edge):not(.te-inrange):hover:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-border)}
+.te-card.is-hover .te-inrange,.te-card:not(.is-disabled) .te-inrange:hover:not(:disabled){background:var(--ui-primary-soft);border-color:var(--ui-primary)}
+.te-card.is-pressed .te-day:not(.te-edge):not(.te-inrange),.te-card:not(.is-disabled) .te-day:not(.te-edge):not(.te-inrange):active:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-press-bg)}
+.te-card.is-pressed .te-inrange,.te-card:not(.is-disabled) .te-inrange:active:not(:disabled){background:var(--kit-surface-2);color:var(--ui-text);border-color:var(--ui-primary-press)}
+.te-card.is-hover{border-color:var(--ui-primary)}
+.te-card.is-pressed{border-color:var(--ui-primary-press)}
+.te-card:not(.is-disabled) .te-field:focus{background:var(--ui-press-bg);border-color:var(--ui-primary-press)}
+.te-card.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.te-card.is-disabled .te-head,.te-card.is-disabled .te-icon,.te-card.is-disabled .te-badge,.te-card.is-disabled .te-field,.te-card.is-disabled .te-sec,.te-card.is-disabled .te-pri,.te-card.is-disabled .te-iconbtn,.te-card.is-disabled .te-chip,.te-card.is-disabled .te-suggest,.te-card.is-disabled .te-panel,.te-card.is-disabled .te-delete,.te-card.is-disabled .te-pad,.te-card.is-disabled .te-mini,.te-card.is-disabled .te-date,.te-card.is-disabled .te-cal,.te-card.is-disabled .te-day,.te-card.is-disabled .te-inrange,.te-card.is-disabled .te-edge,.te-card.is-disabled .te-error,.te-card.is-disabled .te-error-num{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.te-card.is-disabled *, .te-card.is-disabled .te-field::placeholder{color:var(--ui-disabled-fg)}
+.te-card.is-disabled button,.te-card.is-disabled input,.te-card.is-disabled a{cursor:not-allowed}
+</style>
+</head>
+<body>
+<main class="board">
+  <section class="theme">
+    <div class="ttl">亮色 Light</div>
+    <div class="stack">
+      <div class="block"><div class="cap">默认 Default</div><div class="te-card">
+  <div class="te-head">
+    <div class="te-heading"><span class="te-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 3.3A2 2 0 0 0 10.2 2.7H5a2 2 0 0 0-2 2v5.2a2 2 0 0 0 .6 1.4l8.3 8.3a2 2 0 0 0 2.8 0l5.2-5.2a2 2 0 0 0 0-2.8l-8.3-8.3Z"/> <circle cx="7.5" cy="7.5" r="1.2"/></svg></span><div><h3 class="te-title">兴趣标签</h3><p class="te-sub">选择或输入你感兴趣的内容</p></div></div>
+    <span class="te-badge">4 / 6</span>
+  </div>
+  <div class="te-body">
+    <div class="te-stack"><span class="te-label">已添加标签</span><div class="te-wrap"><button type="button" class="te-chip" aria-label="移除标签 阅读"><span>阅读</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button><button type="button" class="te-chip" aria-label="移除标签 摄影"><span>摄影</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button><button type="button" class="te-chip" aria-label="移除标签 户外徒步"><span>户外徒步</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button><button type="button" class="te-chip" aria-label="移除标签 手作"><span>手作</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button></div></div>
+    <div class="te-stack">
+      <div class="te-entry"><input class="te-field" type="text" placeholder="输入新标签，例如：插花" aria-label="新标签" maxlength="10"><button type="button" class="te-pri" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>添加</span></button></div>
+      <p class="te-help">每个标签最多 10 个字，还可添加 2 个。</p>
+    </div>
+    <div class="te-stack"><span class="te-label">推荐标签</span><div class="te-wrap"><button type="button" class="te-suggest" aria-label="添加推荐标签 音乐"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>音乐</span></button><button type="button" class="te-suggest" aria-label="添加推荐标签 烹饪"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>烹饪</span></button><button type="button" class="te-suggest" aria-label="添加推荐标签 旅行"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>旅行</span></button><button type="button" class="te-suggest" aria-label="添加推荐标签 展览"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>展览</span></button></div></div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">悬停 Hover</div><div class="te-card is-hover">
+  <div class="te-head">
+    <div class="te-heading"><span class="te-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 3.3A2 2 0 0 0 10.2 2.7H5a2 2 0 0 0-2 2v5.2a2 2 0 0 0 .6 1.4l8.3 8.3a2 2 0 0 0 2.8 0l5.2-5.2a2 2 0 0 0 0-2.8l-8.3-8.3Z"/> <circle cx="7.5" cy="7.5" r="1.2"/></svg></span><div><h3 class="te-title">兴趣标签</h3><p class="te-sub">选择或输入你感兴趣的内容</p></div></div>
+    <span class="te-badge">4 / 6</span>
+  </div>
+  <div class="te-body">
+    <div class="te-stack"><span class="te-label">已添加标签</span><div class="te-wrap"><button type="button" class="te-chip" aria-label="移除标签 阅读"><span>阅读</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button><button type="button" class="te-chip" aria-label="移除标签 摄影"><span>摄影</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button><button type="button" class="te-chip" aria-label="移除标签 户外徒步"><span>户外徒步</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button><button type="button" class="te-chip" aria-label="移除标签 手作"><span>手作</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button></div></div>
+    <div class="te-stack">
+      <div class="te-entry"><input class="te-field" type="text" placeholder="输入新标签，例如：插花" aria-label="新标签" maxlength="10"><button type="button" class="te-pri" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>添加</span></button></div>
+      <p class="te-help">每个标签最多 10 个字，还可添加 2 个。</p>
+    </div>
+    <div class="te-stack"><span class="te-label">推荐标签</span><div class="te-wrap"><button type="button" class="te-suggest" aria-label="添加推荐标签 音乐"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>音乐</span></button><button type="button" class="te-suggest" aria-label="添加推荐标签 烹饪"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>烹饪</span></button><button type="button" class="te-suggest" aria-label="添加推荐标签 旅行"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>旅行</span></button><button type="button" class="te-suggest" aria-label="添加推荐标签 展览"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>展览</span></button></div></div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">按下 Pressed</div><div class="te-card is-pressed">
+  <div class="te-head">
+    <div class="te-heading"><span class="te-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 3.3A2 2 0 0 0 10.2 2.7H5a2 2 0 0 0-2 2v5.2a2 2 0 0 0 .6 1.4l8.3 8.3a2 2 0 0 0 2.8 0l5.2-5.2a2 2 0 0 0 0-2.8l-8.3-8.3Z"/> <circle cx="7.5" cy="7.5" r="1.2"/></svg></span><div><h3 class="te-title">兴趣标签</h3><p class="te-sub">选择或输入你感兴趣的内容</p></div></div>
+    <span class="te-badge">4 / 6</span>
+  </div>
+  <div class="te-body">
+    <div class="te-stack"><span class="te-label">已添加标签</span><div class="te-wrap"><button type="button" class="te-chip" aria-label="移除标签 阅读"><span>阅读</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button><button type="button" class="te-chip" aria-label="移除标签 摄影"><span>摄影</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button><button type="button" class="te-chip" aria-label="移除标签 户外徒步"><span>户外徒步</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button><button type="button" class="te-chip" aria-label="移除标签 手作"><span>手作</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button></div></div>
+    <div class="te-stack">
+      <div class="te-entry"><input class="te-field" type="text" placeholder="输入新标签，例如：插花" aria-label="新标签" maxlength="10"><button type="button" class="te-pri" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>添加</span></button></div>
+      <p class="te-help">每个标签最多 10 个字，还可添加 2 个。</p>
+    </div>
+    <div class="te-stack"><span class="te-label">推荐标签</span><div class="te-wrap"><button type="button" class="te-suggest" aria-label="添加推荐标签 音乐"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>音乐</span></button><button type="button" class="te-suggest" aria-label="添加推荐标签 烹饪"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>烹饪</span></button><button type="button" class="te-suggest" aria-label="添加推荐标签 旅行"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>旅行</span></button><button type="button" class="te-suggest" aria-label="添加推荐标签 展览"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>展览</span></button></div></div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">禁用 Disabled</div><div class="te-card is-disabled" aria-disabled="true">
+  <div class="te-head">
+    <div class="te-heading"><span class="te-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 3.3A2 2 0 0 0 10.2 2.7H5a2 2 0 0 0-2 2v5.2a2 2 0 0 0 .6 1.4l8.3 8.3a2 2 0 0 0 2.8 0l5.2-5.2a2 2 0 0 0 0-2.8l-8.3-8.3Z"/> <circle cx="7.5" cy="7.5" r="1.2"/></svg></span><div><h3 class="te-title">兴趣标签</h3><p class="te-sub">选择或输入你感兴趣的内容</p></div></div>
+    <span class="te-badge">4 / 6</span>
+  </div>
+  <div class="te-body">
+    <div class="te-stack"><span class="te-label">已添加标签</span><div class="te-wrap"><button disabled type="button" class="te-chip" aria-label="移除标签 阅读"><span>阅读</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button><button disabled type="button" class="te-chip" aria-label="移除标签 摄影"><span>摄影</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button><button disabled type="button" class="te-chip" aria-label="移除标签 户外徒步"><span>户外徒步</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button><button disabled type="button" class="te-chip" aria-label="移除标签 手作"><span>手作</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button></div></div>
+    <div class="te-stack">
+      <div class="te-entry"><input disabled class="te-field" type="text" placeholder="输入新标签，例如：插花" aria-label="新标签" maxlength="10"><button disabled type="button" class="te-pri" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>添加</span></button></div>
+      <p class="te-help">每个标签最多 10 个字，还可添加 2 个。</p>
+    </div>
+    <div class="te-stack"><span class="te-label">推荐标签</span><div class="te-wrap"><button disabled type="button" class="te-suggest" aria-label="添加推荐标签 音乐"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>音乐</span></button><button disabled type="button" class="te-suggest" aria-label="添加推荐标签 烹饪"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>烹饪</span></button><button disabled type="button" class="te-suggest" aria-label="添加推荐标签 旅行"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>旅行</span></button><button disabled type="button" class="te-suggest" aria-label="添加推荐标签 展览"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>展览</span></button></div></div>
+  </div>
+</div></div>
+    </div>
+  </section>
+  <section class="theme dark">
+    <div class="ttl">暗色 Dark</div>
+    <div class="stack">
+      <div class="block"><div class="cap">默认 Default</div><div class="te-card">
+  <div class="te-head">
+    <div class="te-heading"><span class="te-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 3.3A2 2 0 0 0 10.2 2.7H5a2 2 0 0 0-2 2v5.2a2 2 0 0 0 .6 1.4l8.3 8.3a2 2 0 0 0 2.8 0l5.2-5.2a2 2 0 0 0 0-2.8l-8.3-8.3Z"/> <circle cx="7.5" cy="7.5" r="1.2"/></svg></span><div><h3 class="te-title">兴趣标签</h3><p class="te-sub">选择或输入你感兴趣的内容</p></div></div>
+    <span class="te-badge">4 / 6</span>
+  </div>
+  <div class="te-body">
+    <div class="te-stack"><span class="te-label">已添加标签</span><div class="te-wrap"><button type="button" class="te-chip" aria-label="移除标签 阅读"><span>阅读</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button><button type="button" class="te-chip" aria-label="移除标签 摄影"><span>摄影</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button><button type="button" class="te-chip" aria-label="移除标签 户外徒步"><span>户外徒步</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button><button type="button" class="te-chip" aria-label="移除标签 手作"><span>手作</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button></div></div>
+    <div class="te-stack">
+      <div class="te-entry"><input class="te-field" type="text" placeholder="输入新标签，例如：插花" aria-label="新标签" maxlength="10"><button type="button" class="te-pri" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>添加</span></button></div>
+      <p class="te-help">每个标签最多 10 个字，还可添加 2 个。</p>
+    </div>
+    <div class="te-stack"><span class="te-label">推荐标签</span><div class="te-wrap"><button type="button" class="te-suggest" aria-label="添加推荐标签 音乐"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>音乐</span></button><button type="button" class="te-suggest" aria-label="添加推荐标签 烹饪"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>烹饪</span></button><button type="button" class="te-suggest" aria-label="添加推荐标签 旅行"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>旅行</span></button><button type="button" class="te-suggest" aria-label="添加推荐标签 展览"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>展览</span></button></div></div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">悬停 Hover</div><div class="te-card is-hover">
+  <div class="te-head">
+    <div class="te-heading"><span class="te-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 3.3A2 2 0 0 0 10.2 2.7H5a2 2 0 0 0-2 2v5.2a2 2 0 0 0 .6 1.4l8.3 8.3a2 2 0 0 0 2.8 0l5.2-5.2a2 2 0 0 0 0-2.8l-8.3-8.3Z"/> <circle cx="7.5" cy="7.5" r="1.2"/></svg></span><div><h3 class="te-title">兴趣标签</h3><p class="te-sub">选择或输入你感兴趣的内容</p></div></div>
+    <span class="te-badge">4 / 6</span>
+  </div>
+  <div class="te-body">
+    <div class="te-stack"><span class="te-label">已添加标签</span><div class="te-wrap"><button type="button" class="te-chip" aria-label="移除标签 阅读"><span>阅读</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button><button type="button" class="te-chip" aria-label="移除标签 摄影"><span>摄影</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button><button type="button" class="te-chip" aria-label="移除标签 户外徒步"><span>户外徒步</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button><button type="button" class="te-chip" aria-label="移除标签 手作"><span>手作</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button></div></div>
+    <div class="te-stack">
+      <div class="te-entry"><input class="te-field" type="text" placeholder="输入新标签，例如：插花" aria-label="新标签" maxlength="10"><button type="button" class="te-pri" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>添加</span></button></div>
+      <p class="te-help">每个标签最多 10 个字，还可添加 2 个。</p>
+    </div>
+    <div class="te-stack"><span class="te-label">推荐标签</span><div class="te-wrap"><button type="button" class="te-suggest" aria-label="添加推荐标签 音乐"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>音乐</span></button><button type="button" class="te-suggest" aria-label="添加推荐标签 烹饪"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>烹饪</span></button><button type="button" class="te-suggest" aria-label="添加推荐标签 旅行"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>旅行</span></button><button type="button" class="te-suggest" aria-label="添加推荐标签 展览"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>展览</span></button></div></div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">按下 Pressed</div><div class="te-card is-pressed">
+  <div class="te-head">
+    <div class="te-heading"><span class="te-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 3.3A2 2 0 0 0 10.2 2.7H5a2 2 0 0 0-2 2v5.2a2 2 0 0 0 .6 1.4l8.3 8.3a2 2 0 0 0 2.8 0l5.2-5.2a2 2 0 0 0 0-2.8l-8.3-8.3Z"/> <circle cx="7.5" cy="7.5" r="1.2"/></svg></span><div><h3 class="te-title">兴趣标签</h3><p class="te-sub">选择或输入你感兴趣的内容</p></div></div>
+    <span class="te-badge">4 / 6</span>
+  </div>
+  <div class="te-body">
+    <div class="te-stack"><span class="te-label">已添加标签</span><div class="te-wrap"><button type="button" class="te-chip" aria-label="移除标签 阅读"><span>阅读</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button><button type="button" class="te-chip" aria-label="移除标签 摄影"><span>摄影</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button><button type="button" class="te-chip" aria-label="移除标签 户外徒步"><span>户外徒步</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button><button type="button" class="te-chip" aria-label="移除标签 手作"><span>手作</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button></div></div>
+    <div class="te-stack">
+      <div class="te-entry"><input class="te-field" type="text" placeholder="输入新标签，例如：插花" aria-label="新标签" maxlength="10"><button type="button" class="te-pri" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>添加</span></button></div>
+      <p class="te-help">每个标签最多 10 个字，还可添加 2 个。</p>
+    </div>
+    <div class="te-stack"><span class="te-label">推荐标签</span><div class="te-wrap"><button type="button" class="te-suggest" aria-label="添加推荐标签 音乐"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>音乐</span></button><button type="button" class="te-suggest" aria-label="添加推荐标签 烹饪"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>烹饪</span></button><button type="button" class="te-suggest" aria-label="添加推荐标签 旅行"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>旅行</span></button><button type="button" class="te-suggest" aria-label="添加推荐标签 展览"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>展览</span></button></div></div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">禁用 Disabled</div><div class="te-card is-disabled" aria-disabled="true">
+  <div class="te-head">
+    <div class="te-heading"><span class="te-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 3.3A2 2 0 0 0 10.2 2.7H5a2 2 0 0 0-2 2v5.2a2 2 0 0 0 .6 1.4l8.3 8.3a2 2 0 0 0 2.8 0l5.2-5.2a2 2 0 0 0 0-2.8l-8.3-8.3Z"/> <circle cx="7.5" cy="7.5" r="1.2"/></svg></span><div><h3 class="te-title">兴趣标签</h3><p class="te-sub">选择或输入你感兴趣的内容</p></div></div>
+    <span class="te-badge">4 / 6</span>
+  </div>
+  <div class="te-body">
+    <div class="te-stack"><span class="te-label">已添加标签</span><div class="te-wrap"><button disabled type="button" class="te-chip" aria-label="移除标签 阅读"><span>阅读</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button><button disabled type="button" class="te-chip" aria-label="移除标签 摄影"><span>摄影</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button><button disabled type="button" class="te-chip" aria-label="移除标签 户外徒步"><span>户外徒步</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button><button disabled type="button" class="te-chip" aria-label="移除标签 手作"><span>手作</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></svg></button></div></div>
+    <div class="te-stack">
+      <div class="te-entry"><input disabled class="te-field" type="text" placeholder="输入新标签，例如：插花" aria-label="新标签" maxlength="10"><button disabled type="button" class="te-pri" ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>添加</span></button></div>
+      <p class="te-help">每个标签最多 10 个字，还可添加 2 个。</p>
+    </div>
+    <div class="te-stack"><span class="te-label">推荐标签</span><div class="te-wrap"><button disabled type="button" class="te-suggest" aria-label="添加推荐标签 音乐"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>音乐</span></button><button disabled type="button" class="te-suggest" aria-label="添加推荐标签 烹饪"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>烹饪</span></button><button disabled type="button" class="te-suggest" aria-label="添加推荐标签 旅行"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>旅行</span></button><button disabled type="button" class="te-suggest" aria-label="添加推荐标签 展览"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg><span>展览</span></button></div></div>
+  </div>
+</div></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

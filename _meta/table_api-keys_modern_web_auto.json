@@ -1,0 +1,53 @@
+{
+  "name": "table_api-keys_modern_web_auto",
+  "type": "table",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "后台管理",
+    "安全",
+    "系统",
+    "SaaS"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "API密钥",
+    "密钥管理",
+    "表格",
+    "权限范围",
+    "轮换吊销",
+    "api keys",
+    "table",
+    "admin",
+    "security"
+  ],
+  "file": "02-components/table/table_api-keys_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2026-12-31",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/table_api-keys_modern_web_auto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-31 轮转 components）；补缺口 P2 后台 API 密钥管理表格，含密钥前缀掩码、权限范围、最近使用、状态徽章与复制/轮换/吊销操作；四态及亮暗双版完整，纯透明底无阴影，仅用 00-tokens 变量。"
+}

@@ -1,0 +1,45 @@
+{
+  "name": "icon_undo-2_line_both_24",
+  "type": "icon",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "App 表单流程",
+    "表单",
+    "通用"
+  ],
+  "color": "currentColor",
+  "source": "Lucide",
+  "source_url": "https://github.com/lucide-icons/lucide/blob/6f86565e1bb5cd31eac606e87aa40369bf71b652/icons/undo-2.svg",
+  "license": "ISC",
+  "license_url": "https://github.com/lucide-icons/lucide/blob/6f86565e1bb5cd31eac606e87aa40369bf71b652/LICENSE",
+  "source_site": "https://lucide.dev",
+  "tags": [
+    "撤销",
+    "返回修改",
+    "回退",
+    "表单",
+    "App 表单流程",
+    "undo",
+    "revert",
+    "back",
+    "form"
+  ],
+  "file": "01-icons/line/icon_undo-2_line_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "collected_at": "2026-12-31",
+  "stroke_width": 1.5,
+  "preview": "_previews/icon_undo-2_line_both_24.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "grid_24x24": true,
+    "margin_2px": true,
+    "stroke_1_5px": true,
+    "round_cap_join": true
+  },
+  "notes": "2026-12-31 R3 collect：补缺口 App 表单流程 撤销修改 图标；描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/undo-2.svg（Lucide ISC 协议，固定提交 6f86565）。"
+}

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="360" height="270" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Daily check-in completed</title>
+  <desc>A wall calendar with every day checked off beside a trophy topped by a floating crown, with celebratory ribbons and star confetti.</desc>
+  <path d="M30 236H330M72 246h48M238 246h48"/>
+  <rect x="36" y="52" width="176" height="168" rx="16"/>
+  <path d="M36 88H212"/>
+  <path d="M68 60V44c0-5 8-5 8 0v16M172 60V44c0-5 8-5 8 0v16"/>
+  <path d="M94 70h34"/>
+  <path d="M140 76l-3-13 8 6 6-9 6 9 8-6-3 13Z"/>
+  <rect x="48" y="100" width="32" height="28" rx="8"/>
+  <path d="M57 114l5 5 10-11"/>
+  <rect x="88" y="100" width="32" height="28" rx="8"/>
+  <path d="M97 114l5 5 10-11"/>
+  <rect x="128" y="100" width="32" height="28" rx="8"/>
+  <path d="M137 114l5 5 10-11"/>
+  <rect x="168" y="100" width="32" height="28" rx="8"/>
+  <path d="M177 114l5 5 10-11"/>
+  <rect x="48" y="138" width="32" height="28" rx="8"/>
+  <path d="M57 152l5 5 10-11"/>
+  <rect x="88" y="138" width="32" height="28" rx="8"/>
+  <path d="M97 152l5 5 10-11"/>
+  <rect x="128" y="138" width="32" height="28" rx="8"/>
+  <path d="M137 152l5 5 10-11"/>
+  <rect x="168" y="138" width="32" height="28" rx="8"/>
+  <path d="M177 152l5 5 10-11"/>
+  <rect x="48" y="176" width="32" height="28" rx="8"/>
+  <path d="M57 190l5 5 10-11"/>
+  <rect x="88" y="176" width="32" height="28" rx="8"/>
+  <path d="M97 190l5 5 10-11"/>
+  <rect x="128" y="176" width="32" height="28" rx="8"/>
+  <path d="M137 190l5 5 10-11"/>
+  <rect x="168" y="176" width="32" height="28" rx="8"/>
+  <path d="M177 190l5 5 10-11"/>
+  <path d="M72 220v10M176 220v10"/>
+  <path d="M246 100h76v34c0 27-15 44-38 44s-38-17-38-44Z"/>
+  <path d="M240 100h88"/>
+  <path d="M246 112h-12a8 8 0 0 0-8 8v3c0 16 10 25 24 27"/>
+  <path d="M322 112h10c5 0 8 3 8 8v3c0 16-8 25-22 27"/>
+  <path d="M284.00 120.00L288.11 130.34L299.22 131.06L290.66 138.16L293.40 148.94L284.00 143.00L274.60 148.94L277.34 138.16L268.78 131.06L279.89 130.34Z"/>
+  <path d="M278 178v14h-8v8h28v-8h-8v-14"/>
+  <rect x="256" y="200" width="56" height="16" rx="8"/>
+  <rect x="246" y="216" width="76" height="16" rx="8"/>
+  <path d="M272 223h24"/>
+  <path d="M264 78l-4-26 14 11 10-17 10 17 14-11-4 26Z"/>
+  <path d="M264 86h40"/>
+  <path d="M32 34c8-10 14 6 22-4s12-4 16 2"/>
+  <path d="M132 17l3 6 6 3-6 3-3 6-3-6-6-3 6-3 3-6Z"/>
+  <path d="M216 32c6-9 12 3 18-5s10-3 12-1"/>
+  <path d="M224 61v10M219 66h10"/>
+  <path d="M332 33v10M327 38h10"/>
+  <circle cx="190" cy="26" r="2" fill="currentColor" stroke="none"/>
+  <circle cx="94" cy="22" r="2.5"/>
+  <path d="M334 66l6 5-5 7-6-5Z"/>
+  <path d="M20 116v8M16 120h8"/>
+  <circle cx="22" cy="174" r="2.5"/>
+  <path d="M330 178c8 5-4 13 4 20"/>
+  <circle cx="232" cy="194" r="2" fill="currentColor" stroke="none"/>
+  <circle cx="336" cy="214" r="2.5"/>
+</svg>

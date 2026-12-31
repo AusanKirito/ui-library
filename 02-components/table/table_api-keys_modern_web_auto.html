@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>table api-keys (web auto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.stack{display:grid;gap:16px}
+.block{display:flex;flex-direction:column;gap:8px}
+svg{flex:none;display:block;background:transparent}
+button,input{margin:0;font-family:var(--ui-font)}
+h3,h4,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+
+.ak-card{width:100%;max-width:960px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);color:var(--ui-text);overflow:hidden}
+.ak-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;border-bottom:1px solid var(--ui-border);background:var(--ui-surface)}
+.ak-title-wrap{display:flex;align-items:center;gap:10px}
+.ak-icon{width:34px;height:34px;border-radius:var(--ui-radius-sm);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);display:inline-flex;align-items:center;justify-content:center}
+.ak-title{font:700 15px/20px var(--ui-font);color:var(--ui-text)}
+.ak-sub{font:400 12px/18px var(--ui-font);color:var(--ui-text-3)}
+.ak-btn{min-height:36px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2);font:500 13px/20px var(--ui-font);cursor:pointer;white-space:nowrap}
+.ak-btn.is-primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.ak-btn.is-danger{background:var(--ui-bg);border-color:var(--ui-danger);color:var(--ui-danger)}
+.ak-table{width:100%;border-collapse:collapse;font:400 13px/20px var(--ui-font)}
+.ak-table th{text-align:left;padding:10px 12px;white-space:nowrap;font:600 12px/16px var(--ui-font);color:var(--ui-text-3);background:var(--ui-surface);border-bottom:1px solid var(--ui-border)}
+.ak-table td{padding:12px 12px;border-bottom:1px solid var(--ui-border);vertical-align:middle}
+.ak-table tr:last-child td{border-bottom:0}
+.ak-name{font:600 13px/18px var(--ui-font);color:var(--ui-text)}
+.ak-code{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:2px 8px;border-radius:var(--ui-radius-sm);background:var(--ui-surface);border:1px solid var(--ui-border);font:500 12px/18px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ui-text-2)}
+.ak-scope{display:inline-flex;align-items:center;padding:2px 8px;white-space:nowrap;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);font:500 12px/16px var(--ui-font)}
+.ak-status{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font:500 12px/16px var(--ui-font)}
+.ak-dot{width:8px;height:8px;border-radius:var(--ui-radius-full);display:inline-block}
+.ak-status.is-ok{color:var(--ui-success)}.ak-status.is-ok .ak-dot{background:var(--ui-success)}
+.ak-status.is-warn{color:var(--ui-warning)}.ak-status.is-warn .ak-dot{background:var(--ui-warning)}
+.ak-status.is-off{color:var(--ui-danger)}.ak-status.is-off .ak-dot{background:var(--ui-danger)}
+.ak-ops{display:flex;align-items:center;gap:6px}
+.ak-icon-btn{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2);cursor:pointer}
+.ak-icon-btn.is-danger{color:var(--ui-danger);border-color:var(--ui-danger)}
+.ak-card:not(.is-disabled) .ak-btn:hover:not(:disabled),.ak-card.is-hover .ak-btn.is-primary.is-target{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.ak-card:not(.is-disabled) .ak-btn:active:not(:disabled),.ak-card.is-pressed .ak-btn.is-primary.is-target{background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary)}
+.ak-card:not(.is-disabled) .ak-icon-btn:hover:not(:disabled),.ak-card.is-hover .ak-icon-btn.is-target{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.ak-card:not(.is-disabled) .ak-icon-btn:active:not(:disabled),.ak-card.is-pressed .ak-icon-btn.is-target{background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text)}
+.ak-card.is-hover tr.is-row-target td{background:var(--ui-hover-bg)}
+.ak-card.is-pressed tr.is-row-target td{background:var(--ui-press-bg)}
+.ak-card.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.ak-card.is-disabled .ak-head,.ak-card.is-disabled .ak-table th,.ak-card.is-disabled .ak-code,.ak-card.is-disabled .ak-scope,.ak-card.is-disabled .ak-icon{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.ak-card.is-disabled .ak-title,.ak-card.is-disabled .ak-sub,.ak-card.is-disabled .ak-name,.ak-card.is-disabled .ak-status{color:var(--ui-disabled-fg)}
+.ak-card.is-disabled .ak-dot{background:var(--ui-disabled-fg)}
+.ak-card.is-disabled .ak-btn,.ak-card.is-disabled .ak-icon-btn{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+
+</style>
+</head>
+<body>
+<main class="board">
+
+  <section class="theme">
+    <div class="ttl">亮色 Light</div>
+    <div class="stack">
+      <div class="block"><div class="cap">默认 Default</div><div class="ak-card">
+  <div class="ak-head">
+    <div class="ak-title-wrap">
+      <span class="ak-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.85 12.15 19 4"/><path d="M18 5l2 2"/><path d="M15 8l2 2"/></svg></span>
+      <div>
+        <h3 class="ak-title">API 密钥管理</h3>
+        <p class="ak-sub">共 3 个密钥 · 生产环境建议每 90 天轮换一次</p>
+      </div>
+    </div>
+    <button type="button" class="ak-btn is-primary is-target"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span>新建密钥</span></button>
+  </div>
+  <table class="ak-table">
+    <thead>
+      <tr><th>密钥名称</th><th>密钥前缀</th><th>权限范围</th><th>最近使用</th><th>状态</th><th>操作</th></tr>
+    </thead>
+    <tbody>
+      <tr class="is-row-target">
+        <td><div class="ak-name">Production Billing</div></td>
+        <td><span class="ak-code">sk_live_••••9a3f</span></td>
+        <td><span class="ak-scope">orders:write</span></td>
+        <td style="white-space:nowrap">2 分钟前</td>
+        <td><span class="ak-status is-ok"><i class="ak-dot"></i>启用中</span></td>
+        <td><div class="ak-ops">
+          <button type="button" class="ak-icon-btn is-target" aria-label="复制前缀"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          <button type="button" class="ak-icon-btn" aria-label="轮换密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+          <button type="button" class="ak-icon-btn is-danger" aria-label="吊销密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+        </div></td>
+      </tr>
+      <tr>
+        <td><div class="ak-name">CI Release Bot</div></td>
+        <td><span class="ak-code">sk_ci_••••4d2c</span></td>
+        <td><span class="ak-scope">deploy:read</span></td>
+        <td style="white-space:nowrap">3 小时前</td>
+        <td><span class="ak-status is-warn"><i class="ak-dot"></i>7 天后过期</span></td>
+        <td><div class="ak-ops">
+          <button type="button" class="ak-icon-btn" aria-label="复制前缀"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          <button type="button" class="ak-icon-btn" aria-label="轮换密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+          <button type="button" class="ak-icon-btn is-danger" aria-label="吊销密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+        </div></td>
+      </tr>
+      <tr>
+        <td><div class="ak-name">Legacy Analytics</div></td>
+        <td><span class="ak-code">sk_old_••••1b0e</span></td>
+        <td><span class="ak-scope">metrics:read</span></td>
+        <td style="white-space:nowrap">2026-11-18</td>
+        <td><span class="ak-status is-off"><i class="ak-dot"></i>已吊销</span></td>
+        <td><div class="ak-ops">
+          <button type="button" class="ak-icon-btn" aria-label="复制前缀"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          <button type="button" class="ak-icon-btn" aria-label="轮换密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+          <button type="button" class="ak-icon-btn is-danger" aria-label="删除记录"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+        </div></td>
+      </tr>
+    </tbody>
+  </table>
+</div></div>
+      <div class="block"><div class="cap">悬停 Hover</div><div class="ak-card is-hover">
+  <div class="ak-head">
+    <div class="ak-title-wrap">
+      <span class="ak-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.85 12.15 19 4"/><path d="M18 5l2 2"/><path d="M15 8l2 2"/></svg></span>
+      <div>
+        <h3 class="ak-title">API 密钥管理</h3>
+        <p class="ak-sub">共 3 个密钥 · 生产环境建议每 90 天轮换一次</p>
+      </div>
+    </div>
+    <button type="button" class="ak-btn is-primary is-target"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span>新建密钥</span></button>
+  </div>
+  <table class="ak-table">
+    <thead>
+      <tr><th>密钥名称</th><th>密钥前缀</th><th>权限范围</th><th>最近使用</th><th>状态</th><th>操作</th></tr>
+    </thead>
+    <tbody>
+      <tr class="is-row-target">
+        <td><div class="ak-name">Production Billing</div></td>
+        <td><span class="ak-code">sk_live_••••9a3f</span></td>
+        <td><span class="ak-scope">orders:write</span></td>
+        <td>2 分钟前</td>
+        <td><span class="ak-status is-ok"><i class="ak-dot"></i>启用中</span></td>
+        <td><div class="ak-ops">
+          <button type="button" class="ak-icon-btn is-target" aria-label="复制前缀"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          <button type="button" class="ak-icon-btn" aria-label="轮换密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+          <button type="button" class="ak-icon-btn is-danger" aria-label="吊销密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+        </div></td>
+      </tr>
+      <tr>
+        <td><div class="ak-name">CI Release Bot</div></td>
+        <td><span class="ak-code">sk_ci_••••4d2c</span></td>
+        <td><span class="ak-scope">deploy:read</span></td>
+        <td>3 小时前</td>
+        <td><span class="ak-status is-warn"><i class="ak-dot"></i>7 天后过期</span></td>
+        <td><div class="ak-ops">
+          <button type="button" class="ak-icon-btn" aria-label="复制前缀"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          <button type="button" class="ak-icon-btn" aria-label="轮换密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+          <button type="button" class="ak-icon-btn is-danger" aria-label="吊销密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+        </div></td>
+      </tr>
+      <tr>
+        <td><div class="ak-name">Legacy Analytics</div></td>
+        <td><span class="ak-code">sk_old_••••1b0e</span></td>
+        <td><span class="ak-scope">metrics:read</span></td>
+        <td>2026-11-18</td>
+        <td><span class="ak-status is-off"><i class="ak-dot"></i>已吊销</span></td>
+        <td><div class="ak-ops">
+          <button type="button" class="ak-icon-btn" aria-label="复制前缀"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          <button type="button" class="ak-icon-btn" aria-label="轮换密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+          <button type="button" class="ak-icon-btn is-danger" aria-label="删除记录"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+        </div></td>
+      </tr>
+    </tbody>
+  </table>
+</div></div>
+      <div class="block"><div class="cap">按下 Pressed</div><div class="ak-card is-pressed">
+  <div class="ak-head">
+    <div class="ak-title-wrap">
+      <span class="ak-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.85 12.15 19 4"/><path d="M18 5l2 2"/><path d="M15 8l2 2"/></svg></span>
+      <div>
+        <h3 class="ak-title">API 密钥管理</h3>
+        <p class="ak-sub">共 3 个密钥 · 生产环境建议每 90 天轮换一次</p>
+      </div>
+    </div>
+    <button type="button" class="ak-btn is-primary is-target"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span>新建密钥</span></button>
+  </div>
+  <table class="ak-table">
+    <thead>
+      <tr><th>密钥名称</th><th>密钥前缀</th><th>权限范围</th><th>最近使用</th><th>状态</th><th>操作</th></tr>
+    </thead>
+    <tbody>
+      <tr class="is-row-target">
+        <td><div class="ak-name">Production Billing</div></td>
+        <td><span class="ak-code">sk_live_••••9a3f</span></td>
+        <td><span class="ak-scope">orders:write</span></td>
+        <td>2 分钟前</td>
+        <td><span class="ak-status is-ok"><i class="ak-dot"></i>启用中</span></td>
+        <td><div class="ak-ops">
+          <button type="button" class="ak-icon-btn is-target" aria-label="复制前缀"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          <button type="button" class="ak-icon-btn" aria-label="轮换密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+          <button type="button" class="ak-icon-btn is-danger" aria-label="吊销密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+        </div></td>
+      </tr>
+      <tr>
+        <td><div class="ak-name">CI Release Bot</div></td>
+        <td><span class="ak-code">sk_ci_••••4d2c</span></td>
+        <td><span class="ak-scope">deploy:read</span></td>
+        <td>3 小时前</td>
+        <td><span class="ak-status is-warn"><i class="ak-dot"></i>7 天后过期</span></td>
+        <td><div class="ak-ops">
+          <button type="button" class="ak-icon-btn" aria-label="复制前缀"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          <button type="button" class="ak-icon-btn" aria-label="轮换密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+          <button type="button" class="ak-icon-btn is-danger" aria-label="吊销密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+        </div></td>
+      </tr>
+      <tr>
+        <td><div class="ak-name">Legacy Analytics</div></td>
+        <td><span class="ak-code">sk_old_••••1b0e</span></td>
+        <td><span class="ak-scope">metrics:read</span></td>
+        <td>2026-11-18</td>
+        <td><span class="ak-status is-off"><i class="ak-dot"></i>已吊销</span></td>
+        <td><div class="ak-ops">
+          <button type="button" class="ak-icon-btn" aria-label="复制前缀"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          <button type="button" class="ak-icon-btn" aria-label="轮换密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+          <button type="button" class="ak-icon-btn is-danger" aria-label="删除记录"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+        </div></td>
+      </tr>
+    </tbody>
+  </table>
+</div></div>
+      <div class="block"><div class="cap">禁用 Disabled</div><div class="ak-card is-disabled">
+  <div class="ak-head">
+    <div class="ak-title-wrap">
+      <span class="ak-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.85 12.15 19 4"/><path d="M18 5l2 2"/><path d="M15 8l2 2"/></svg></span>
+      <div>
+        <h3 class="ak-title">API 密钥管理</h3>
+        <p class="ak-sub">共 3 个密钥 · 生产环境建议每 90 天轮换一次</p>
+      </div>
+    </div>
+    <button type="button" class="ak-btn is-primary is-target" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span>新建密钥</span></button>
+  </div>
+  <table class="ak-table">
+    <thead>
+      <tr><th>密钥名称</th><th>密钥前缀</th><th>权限范围</th><th>最近使用</th><th>状态</th><th>操作</th></tr>
+    </thead>
+    <tbody>
+      <tr class="is-row-target">
+        <td><div class="ak-name">Production Billing</div></td>
+        <td><span class="ak-code">sk_live_••••9a3f</span></td>
+        <td><span class="ak-scope">orders:write</span></td>
+        <td>2 分钟前</td>
+        <td><span class="ak-status is-ok"><i class="ak-dot"></i>启用中</span></td>
+        <td><div class="ak-ops">
+          <button type="button" class="ak-icon-btn is-target" aria-label="复制前缀" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          <button type="button" class="ak-icon-btn" aria-label="轮换密钥" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+          <button type="button" class="ak-icon-btn is-danger" aria-label="吊销密钥" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+        </div></td>
+      </tr>
+      <tr>
+        <td><div class="ak-name">CI Release Bot</div></td>
+        <td><span class="ak-code">sk_ci_••••4d2c</span></td>
+        <td><span class="ak-scope">deploy:read</span></td>
+        <td>3 小时前</td>
+        <td><span class="ak-status is-warn"><i class="ak-dot"></i>7 天后过期</span></td>
+        <td><div class="ak-ops">
+          <button type="button" class="ak-icon-btn" aria-label="复制前缀" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          <button type="button" class="ak-icon-btn" aria-label="轮换密钥" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+          <button type="button" class="ak-icon-btn is-danger" aria-label="吊销密钥" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+        </div></td>
+      </tr>
+      <tr>
+        <td><div class="ak-name">Legacy Analytics</div></td>
+        <td><span class="ak-code">sk_old_••••1b0e</span></td>
+        <td><span class="ak-scope">metrics:read</span></td>
+        <td>2026-11-18</td>
+        <td><span class="ak-status is-off"><i class="ak-dot"></i>已吊销</span></td>
+        <td><div class="ak-ops">
+          <button type="button" class="ak-icon-btn" aria-label="复制前缀" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          <button type="button" class="ak-icon-btn" aria-label="轮换密钥" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+          <button type="button" class="ak-icon-btn is-danger" aria-label="删除记录" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+        </div></td>
+      </tr>
+    </tbody>
+  </table>
+</div></div>
+    </div>
+  </section>
+
+  <section class="theme dark">
+    <div class="ttl">暗色 Dark (.dark)</div>
+    <div class="stack">
+      <div class="block"><div class="cap">默认 Default</div><div class="ak-card">
+  <div class="ak-head">
+    <div class="ak-title-wrap">
+      <span class="ak-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.85 12.15 19 4"/><path d="M18 5l2 2"/><path d="M15 8l2 2"/></svg></span>
+      <div>
+        <h3 class="ak-title">API 密钥管理</h3>
+        <p class="ak-sub">共 3 个密钥 · 生产环境建议每 90 天轮换一次</p>
+      </div>
+    </div>
+    <button type="button" class="ak-btn is-primary is-target"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span>新建密钥</span></button>
+  </div>
+  <table class="ak-table">
+    <thead>
+      <tr><th>密钥名称</th><th>密钥前缀</th><th>权限范围</th><th>最近使用</th><th>状态</th><th>操作</th></tr>
+    </thead>
+    <tbody>
+      <tr class="is-row-target">
+        <td><div class="ak-name">Production Billing</div></td>
+        <td><span class="ak-code">sk_live_••••9a3f</span></td>
+        <td><span class="ak-scope">orders:write</span></td>
+        <td>2 分钟前</td>
+        <td><span class="ak-status is-ok"><i class="ak-dot"></i>启用中</span></td>
+        <td><div class="ak-ops">
+          <button type="button" class="ak-icon-btn is-target" aria-label="复制前缀"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          <button type="button" class="ak-icon-btn" aria-label="轮换密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+          <button type="button" class="ak-icon-btn is-danger" aria-label="吊销密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+        </div></td>
+      </tr>
+      <tr>
+        <td><div class="ak-name">CI Release Bot</div></td>
+        <td><span class="ak-code">sk_ci_••••4d2c</span></td>
+        <td><span class="ak-scope">deploy:read</span></td>
+        <td>3 小时前</td>
+        <td><span class="ak-status is-warn"><i class="ak-dot"></i>7 天后过期</span></td>
+        <td><div class="ak-ops">
+          <button type="button" class="ak-icon-btn" aria-label="复制前缀"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          <button type="button" class="ak-icon-btn" aria-label="轮换密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+          <button type="button" class="ak-icon-btn is-danger" aria-label="吊销密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+        </div></td>
+      </tr>
+      <tr>
+        <td><div class="ak-name">Legacy Analytics</div></td>
+        <td><span class="ak-code">sk_old_••••1b0e</span></td>
+        <td><span class="ak-scope">metrics:read</span></td>
+        <td>2026-11-18</td>
+        <td><span class="ak-status is-off"><i class="ak-dot"></i>已吊销</span></td>
+        <td><div class="ak-ops">
+          <button type="button" class="ak-icon-btn" aria-label="复制前缀"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          <button type="button" class="ak-icon-btn" aria-label="轮换密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+          <button type="button" class="ak-icon-btn is-danger" aria-label="删除记录"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+        </div></td>
+      </tr>
+    </tbody>
+  </table>
+</div></div>
+      <div class="block"><div class="cap">悬停 Hover</div><div class="ak-card is-hover">
+  <div class="ak-head">
+    <div class="ak-title-wrap">
+      <span class="ak-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.85 12.15 19 4"/><path d="M18 5l2 2"/><path d="M15 8l2 2"/></svg></span>
+      <div>
+        <h3 class="ak-title">API 密钥管理</h3>
+        <p class="ak-sub">共 3 个密钥 · 生产环境建议每 90 天轮换一次</p>
+      </div>
+    </div>
+    <button type="button" class="ak-btn is-primary is-target"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span>新建密钥</span></button>
+  </div>
+  <table class="ak-table">
+    <thead>
+      <tr><th>密钥名称</th><th>密钥前缀</th><th>权限范围</th><th>最近使用</th><th>状态</th><th>操作</th></tr>
+    </thead>
+    <tbody>
+      <tr class="is-row-target">
+        <td><div class="ak-name">Production Billing</div></td>
+        <td><span class="ak-code">sk_live_••••9a3f</span></td>
+        <td><span class="ak-scope">orders:write</span></td>
+        <td>2 分钟前</td>
+        <td><span class="ak-status is-ok"><i class="ak-dot"></i>启用中</span></td>
+        <td><div class="ak-ops">
+          <button type="button" class="ak-icon-btn is-target" aria-label="复制前缀"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          <button type="button" class="ak-icon-btn" aria-label="轮换密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+          <button type="button" class="ak-icon-btn is-danger" aria-label="吊销密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+        </div></td>
+      </tr>
+      <tr>
+        <td><div class="ak-name">CI Release Bot</div></td>
+        <td><span class="ak-code">sk_ci_••••4d2c</span></td>
+        <td><span class="ak-scope">deploy:read</span></td>
+        <td>3 小时前</td>
+        <td><span class="ak-status is-warn"><i class="ak-dot"></i>7 天后过期</span></td>
+        <td><div class="ak-ops">
+          <button type="button" class="ak-icon-btn" aria-label="复制前缀"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          <button type="button" class="ak-icon-btn" aria-label="轮换密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+          <button type="button" class="ak-icon-btn is-danger" aria-label="吊销密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+        </div></td>
+      </tr>
+      <tr>
+        <td><div class="ak-name">Legacy Analytics</div></td>
+        <td><span class="ak-code">sk_old_••••1b0e</span></td>
+        <td><span class="ak-scope">metrics:read</span></td>
+        <td>2026-11-18</td>
+        <td><span class="ak-status is-off"><i class="ak-dot"></i>已吊销</span></td>
+        <td><div class="ak-ops">
+          <button type="button" class="ak-icon-btn" aria-label="复制前缀"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          <button type="button" class="ak-icon-btn" aria-label="轮换密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+          <button type="button" class="ak-icon-btn is-danger" aria-label="删除记录"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+        </div></td>
+      </tr>
+    </tbody>
+  </table>
+</div></div>
+      <div class="block"><div class="cap">按下 Pressed</div><div class="ak-card is-pressed">
+  <div class="ak-head">
+    <div class="ak-title-wrap">
+      <span class="ak-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.85 12.15 19 4"/><path d="M18 5l2 2"/><path d="M15 8l2 2"/></svg></span>
+      <div>
+        <h3 class="ak-title">API 密钥管理</h3>
+        <p class="ak-sub">共 3 个密钥 · 生产环境建议每 90 天轮换一次</p>
+      </div>
+    </div>
+    <button type="button" class="ak-btn is-primary is-target"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span>新建密钥</span></button>
+  </div>
+  <table class="ak-table">
+    <thead>
+      <tr><th>密钥名称</th><th>密钥前缀</th><th>权限范围</th><th>最近使用</th><th>状态</th><th>操作</th></tr>
+    </thead>
+    <tbody>
+      <tr class="is-row-target">
+        <td><div class="ak-name">Production Billing</div></td>
+        <td><span class="ak-code">sk_live_••••9a3f</span></td>
+        <td><span class="ak-scope">orders:write</span></td>
+        <td>2 分钟前</td>
+        <td><span class="ak-status is-ok"><i class="ak-dot"></i>启用中</span></td>
+        <td><div class="ak-ops">
+          <button type="button" class="ak-icon-btn is-target" aria-label="复制前缀"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          <button type="button" class="ak-icon-btn" aria-label="轮换密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+          <button type="button" class="ak-icon-btn is-danger" aria-label="吊销密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+        </div></td>
+      </tr>
+      <tr>
+        <td><div class="ak-name">CI Release Bot</div></td>
+        <td><span class="ak-code">sk_ci_••••4d2c</span></td>
+        <td><span class="ak-scope">deploy:read</span></td>
+        <td>3 小时前</td>
+        <td><span class="ak-status is-warn"><i class="ak-dot"></i>7 天后过期</span></td>
+        <td><div class="ak-ops">
+          <button type="button" class="ak-icon-btn" aria-label="复制前缀"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          <button type="button" class="ak-icon-btn" aria-label="轮换密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+          <button type="button" class="ak-icon-btn is-danger" aria-label="吊销密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+        </div></td>
+      </tr>
+      <tr>
+        <td><div class="ak-name">Legacy Analytics</div></td>
+        <td><span class="ak-code">sk_old_••••1b0e</span></td>
+        <td><span class="ak-scope">metrics:read</span></td>
+        <td>2026-11-18</td>
+        <td><span class="ak-status is-off"><i class="ak-dot"></i>已吊销</span></td>
+        <td><div class="ak-ops">
+          <button type="button" class="ak-icon-btn" aria-label="复制前缀"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          <button type="button" class="ak-icon-btn" aria-label="轮换密钥"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+          <button type="button" class="ak-icon-btn is-danger" aria-label="删除记录"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+        </div></td>
+      </tr>
+    </tbody>
+  </table>
+</div></div>
+      <div class="block"><div class="cap">禁用 Disabled</div><div class="ak-card is-disabled">
+  <div class="ak-head">
+    <div class="ak-title-wrap">
+      <span class="ak-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.85 12.15 19 4"/><path d="M18 5l2 2"/><path d="M15 8l2 2"/></svg></span>
+      <div>
+        <h3 class="ak-title">API 密钥管理</h3>
+        <p class="ak-sub">共 3 个密钥 · 生产环境建议每 90 天轮换一次</p>
+      </div>
+    </div>
+    <button type="button" class="ak-btn is-primary is-target" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span>新建密钥</span></button>
+  </div>
+  <table class="ak-table">
+    <thead>
+      <tr><th>密钥名称</th><th>密钥前缀</th><th>权限范围</th><th>最近使用</th><th>状态</th><th>操作</th></tr>
+    </thead>
+    <tbody>
+      <tr class="is-row-target">
+        <td><div class="ak-name">Production Billing</div></td>
+        <td><span class="ak-code">sk_live_••••9a3f</span></td>
+        <td><span class="ak-scope">orders:write</span></td>
+        <td>2 分钟前</td>
+        <td><span class="ak-status is-ok"><i class="ak-dot"></i>启用中</span></td>
+        <td><div class="ak-ops">
+          <button type="button" class="ak-icon-btn is-target" aria-label="复制前缀" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          <button type="button" class="ak-icon-btn" aria-label="轮换密钥" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+          <button type="button" class="ak-icon-btn is-danger" aria-label="吊销密钥" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+        </div></td>
+      </tr>
+      <tr>
+        <td><div class="ak-name">CI Release Bot</div></td>
+        <td><span class="ak-code">sk_ci_••••4d2c</span></td>
+        <td><span class="ak-scope">deploy:read</span></td>
+        <td>3 小时前</td>
+        <td><span class="ak-status is-warn"><i class="ak-dot"></i>7 天后过期</span></td>
+        <td><div class="ak-ops">
+          <button type="button" class="ak-icon-btn" aria-label="复制前缀" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          <button type="button" class="ak-icon-btn" aria-label="轮换密钥" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+          <button type="button" class="ak-icon-btn is-danger" aria-label="吊销密钥" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+        </div></td>
+      </tr>
+      <tr>
+        <td><div class="ak-name">Legacy Analytics</div></td>
+        <td><span class="ak-code">sk_old_••••1b0e</span></td>
+        <td><span class="ak-scope">metrics:read</span></td>
+        <td>2026-11-18</td>
+        <td><span class="ak-status is-off"><i class="ak-dot"></i>已吊销</span></td>
+        <td><div class="ak-ops">
+          <button type="button" class="ak-icon-btn" aria-label="复制前缀" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          <button type="button" class="ak-icon-btn" aria-label="轮换密钥" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+          <button type="button" class="ak-icon-btn is-danger" aria-label="删除记录" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+        </div></td>
+      </tr>
+    </tbody>
+  </table>
+</div></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

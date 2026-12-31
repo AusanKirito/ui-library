@@ -1,0 +1,53 @@
+{
+  "name": "card_service-health_modern_web_auto",
+  "type": "card",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "后台管理",
+    "系统",
+    "数据分析",
+    "SaaS"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "服务健康",
+    "节点监控",
+    "SLA",
+    "可用率",
+    "运维面板",
+    "service health",
+    "status",
+    "monitoring",
+    "admin"
+  ],
+  "file": "02-components/card/card_service-health_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2026-12-31",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/card_service-health_modern_web_auto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-31 轮转 components）；补缺口 Web 后台核心服务健康与节点状态监控卡，含 SLA 指标、P95 延迟、16 格纯色状态条与实时诊断入口；四态及亮暗双版完整，纯透明底无阴影，仅用 00-tokens 变量。"
+}

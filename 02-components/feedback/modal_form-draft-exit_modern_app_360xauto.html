@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>modal form-draft-exit (app 360xauto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+svg{flex:none;display:block;background:transparent}
+button{margin:0;font-family:var(--ui-font)}
+h3,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,360px);gap:24px;align-items:start}
+.block{display:flex;flex-direction:column;gap:8px;min-width:0}
+.modal{width:360px;max-width:100%;display:flex;flex-direction:column;gap:14px;padding:18px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);color:var(--ui-text);font:400 13px/20px var(--ui-font)}
+.m-head{display:flex;align-items:flex-start;gap:10px}
+.m-icon{width:36px;height:36px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-sm);background:var(--ui-primary-soft);color:var(--ui-primary)}
+.dark .m-icon{color:var(--ui-text)}
+.m-titles{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.m-titles h3{font:700 15px/22px var(--ui-font);color:var(--ui-text)}
+.m-sub{font:400 12px/18px var(--ui-font);color:var(--ui-text-3)}
+.mono{font-family:var(--ui-font-mono)}
+.close-btn{width:28px;height:28px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-sm);border:1px solid transparent;background:transparent;color:var(--ui-text-3);cursor:pointer}
+.m-body{font:400 13px/20px var(--ui-font);color:var(--ui-text-2);padding:10px 12px;border-radius:var(--ui-radius-sm);background:var(--ui-surface);border:1px solid var(--ui-border)}
+.m-actions{display:flex;flex-direction:column;gap:8px}
+.m-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.btn{width:100%;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border-radius:var(--ui-radius-sm);border:1px solid transparent;font:600 13px/18px var(--ui-font);cursor:pointer}
+.btn-primary{background:var(--ui-primary);color:var(--ui-on-primary)}
+.btn-secondary{background:var(--ui-bg);border-color:var(--ui-border);color:var(--ui-text)}
+.btn-danger{background:var(--ui-bg);border-color:var(--ui-danger);color:var(--ui-danger)}
+.modal:not(.is-disabled) .btn-primary:hover,.modal.is-hover .btn-primary.is-target{background:var(--ui-primary-hover)}
+.modal:not(.is-disabled) .btn-primary:active,.modal.is-press .btn-primary.is-target{background:var(--ui-primary-press)}
+.modal:not(.is-disabled) .btn-secondary:hover,.modal:not(.is-disabled) .close-btn:hover{background:var(--ui-hover-bg);border-color:var(--ui-border);color:var(--ui-text)}
+.modal:not(.is-disabled) .btn-secondary:active,.modal:not(.is-disabled) .close-btn:active{background:var(--ui-press-bg);border-color:var(--ui-primary)}
+.modal:not(.is-disabled) .btn-danger:hover{background:var(--ui-hover-bg)}
+.modal:not(.is-disabled) .btn-danger:active{background:var(--ui-press-bg)}
+.modal.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.modal.is-disabled .m-icon,.modal.is-disabled .m-body,.modal.is-disabled .btn,.modal.is-disabled .close-btn{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.modal.is-disabled h3,.modal.is-disabled .m-sub{color:var(--ui-disabled-fg)}
+</style></head><body>
+<div class="board">
+  <div class="theme">
+    <div class="ttl">Light · 草稿保存与退出确认弹层</div>
+    <div class="grid">
+      <div class="block"><div class="cap">Default</div>
+<section class="modal " role="dialog" aria-label="保存草稿并退出确认">
+  <div class="m-head">
+    <div class="m-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg></div>
+    <div class="m-titles">
+      <h3>保存当前表单草稿？</h3>
+      <p class="m-sub">已完成第 2 / 3 步，上次暂存于 <span class="mono">17:28</span></p>
+    </div>
+    <button type="button" class="close-btn" aria-label="关闭"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  </div>
+  <p class="m-body">退出后未保存的证件核对与收件地址将会丢失。保存为草稿后，可在首页「继续填写」入口随时恢复。</p>
+  <div class="m-actions">
+    <button type="button" class="btn btn-primary">保存草稿并退出</button>
+    <div class="m-row">
+      <button type="button" class="btn btn-secondary">继续填写</button>
+      <button type="button" class="btn btn-danger">放弃填写</button>
+    </div>
+  </div>
+</section></div>
+      <div class="block"><div class="cap">Hover</div>
+<section class="modal is-hover" role="dialog" aria-label="保存草稿并退出确认">
+  <div class="m-head">
+    <div class="m-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg></div>
+    <div class="m-titles">
+      <h3>保存当前表单草稿？</h3>
+      <p class="m-sub">已完成第 2 / 3 步，上次暂存于 <span class="mono">17:28</span></p>
+    </div>
+    <button type="button" class="close-btn" aria-label="关闭"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  </div>
+  <p class="m-body">退出后未保存的证件核对与收件地址将会丢失。保存为草稿后，可在首页「继续填写」入口随时恢复。</p>
+  <div class="m-actions">
+    <button type="button" class="btn btn-primary is-target">保存草稿并退出</button>
+    <div class="m-row">
+      <button type="button" class="btn btn-secondary">继续填写</button>
+      <button type="button" class="btn btn-danger">放弃填写</button>
+    </div>
+  </div>
+</section></div>
+      <div class="block"><div class="cap">Pressed</div>
+<section class="modal is-press" role="dialog" aria-label="保存草稿并退出确认">
+  <div class="m-head">
+    <div class="m-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg></div>
+    <div class="m-titles">
+      <h3>保存当前表单草稿？</h3>
+      <p class="m-sub">已完成第 2 / 3 步，上次暂存于 <span class="mono">17:28</span></p>
+    </div>
+    <button type="button" class="close-btn" aria-label="关闭"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  </div>
+  <p class="m-body">退出后未保存的证件核对与收件地址将会丢失。保存为草稿后，可在首页「继续填写」入口随时恢复。</p>
+  <div class="m-actions">
+    <button type="button" class="btn btn-primary is-target">保存草稿并退出</button>
+    <div class="m-row">
+      <button type="button" class="btn btn-secondary">继续填写</button>
+      <button type="button" class="btn btn-danger">放弃填写</button>
+    </div>
+  </div>
+</section></div>
+      <div class="block"><div class="cap">Disabled</div>
+<section class="modal is-disabled" role="dialog" aria-label="保存草稿并退出确认">
+  <div class="m-head">
+    <div class="m-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg></div>
+    <div class="m-titles">
+      <h3>保存当前表单草稿？</h3>
+      <p class="m-sub">已完成第 2 / 3 步，上次暂存于 <span class="mono">17:28</span></p>
+    </div>
+    <button type="button" class="close-btn" aria-label="关闭" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  </div>
+  <p class="m-body">退出后未保存的证件核对与收件地址将会丢失。保存为草稿后，可在首页「继续填写」入口随时恢复。</p>
+  <div class="m-actions">
+    <button type="button" class="btn btn-primary" disabled>保存草稿并退出</button>
+    <div class="m-row">
+      <button type="button" class="btn btn-secondary" disabled>继续填写</button>
+      <button type="button" class="btn btn-danger" disabled>放弃填写</button>
+    </div>
+  </div>
+</section></div>
+    </div>
+  </div>
+  <div class="theme dark">
+    <div class="ttl">Dark · 草稿保存与退出确认弹层</div>
+    <div class="grid">
+      <div class="block"><div class="cap">Default</div>
+<section class="modal " role="dialog" aria-label="保存草稿并退出确认">
+  <div class="m-head">
+    <div class="m-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg></div>
+    <div class="m-titles">
+      <h3>保存当前表单草稿？</h3>
+      <p class="m-sub">已完成第 2 / 3 步，上次暂存于 <span class="mono">17:28</span></p>
+    </div>
+    <button type="button" class="close-btn" aria-label="关闭"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  </div>
+  <p class="m-body">退出后未保存的证件核对与收件地址将会丢失。保存为草稿后，可在首页「继续填写」入口随时恢复。</p>
+  <div class="m-actions">
+    <button type="button" class="btn btn-primary">保存草稿并退出</button>
+    <div class="m-row">
+      <button type="button" class="btn btn-secondary">继续填写</button>
+      <button type="button" class="btn btn-danger">放弃填写</button>
+    </div>
+  </div>
+</section></div>
+      <div class="block"><div class="cap">Hover</div>
+<section class="modal is-hover" role="dialog" aria-label="保存草稿并退出确认">
+  <div class="m-head">
+    <div class="m-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg></div>
+    <div class="m-titles">
+      <h3>保存当前表单草稿？</h3>
+      <p class="m-sub">已完成第 2 / 3 步，上次暂存于 <span class="mono">17:28</span></p>
+    </div>
+    <button type="button" class="close-btn" aria-label="关闭"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  </div>
+  <p class="m-body">退出后未保存的证件核对与收件地址将会丢失。保存为草稿后，可在首页「继续填写」入口随时恢复。</p>
+  <div class="m-actions">
+    <button type="button" class="btn btn-primary is-target">保存草稿并退出</button>
+    <div class="m-row">
+      <button type="button" class="btn btn-secondary">继续填写</button>
+      <button type="button" class="btn btn-danger">放弃填写</button>
+    </div>
+  </div>
+</section></div>
+      <div class="block"><div class="cap">Pressed</div>
+<section class="modal is-press" role="dialog" aria-label="保存草稿并退出确认">
+  <div class="m-head">
+    <div class="m-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg></div>
+    <div class="m-titles">
+      <h3>保存当前表单草稿？</h3>
+      <p class="m-sub">已完成第 2 / 3 步，上次暂存于 <span class="mono">17:28</span></p>
+    </div>
+    <button type="button" class="close-btn" aria-label="关闭"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  </div>
+  <p class="m-body">退出后未保存的证件核对与收件地址将会丢失。保存为草稿后，可在首页「继续填写」入口随时恢复。</p>
+  <div class="m-actions">
+    <button type="button" class="btn btn-primary is-target">保存草稿并退出</button>
+    <div class="m-row">
+      <button type="button" class="btn btn-secondary">继续填写</button>
+      <button type="button" class="btn btn-danger">放弃填写</button>
+    </div>
+  </div>
+</section></div>
+      <div class="block"><div class="cap">Disabled</div>
+<section class="modal is-disabled" role="dialog" aria-label="保存草稿并退出确认">
+  <div class="m-head">
+    <div class="m-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg></div>
+    <div class="m-titles">
+      <h3>保存当前表单草稿？</h3>
+      <p class="m-sub">已完成第 2 / 3 步，上次暂存于 <span class="mono">17:28</span></p>
+    </div>
+    <button type="button" class="close-btn" aria-label="关闭" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  </div>
+  <p class="m-body">退出后未保存的证件核对与收件地址将会丢失。保存为草稿后，可在首页「继续填写」入口随时恢复。</p>
+  <div class="m-actions">
+    <button type="button" class="btn btn-primary" disabled>保存草稿并退出</button>
+    <div class="m-row">
+      <button type="button" class="btn btn-secondary" disabled>继续填写</button>
+      <button type="button" class="btn btn-danger" disabled>放弃填写</button>
+    </div>
+  </div>
+</section></div>
+    </div>
+  </div>
+</div>
+</body></html>

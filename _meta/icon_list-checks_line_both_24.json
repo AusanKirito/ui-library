@@ -1,0 +1,45 @@
+{
+  "name": "icon_list-checks_line_both_24",
+  "type": "icon",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "App 表单流程",
+    "表单",
+    "通用"
+  ],
+  "color": "currentColor",
+  "source": "Lucide",
+  "source_url": "https://github.com/lucide-icons/lucide/blob/6f86565e1bb5cd31eac606e87aa40369bf71b652/icons/list-checks.svg",
+  "license": "ISC",
+  "license_url": "https://github.com/lucide-icons/lucide/blob/6f86565e1bb5cd31eac606e87aa40369bf71b652/LICENSE",
+  "source_site": "https://lucide.dev",
+  "tags": [
+    "校验清单",
+    "信息核对",
+    "表单汇总",
+    "步骤检查",
+    "App 表单流程",
+    "list-checks",
+    "checklist",
+    "verify",
+    "review"
+  ],
+  "file": "01-icons/line/icon_list-checks_line_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "collected_at": "2026-12-31",
+  "stroke_width": 1.5,
+  "preview": "_previews/icon_list-checks_line_both_24.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "grid_24x24": true,
+    "margin_2px": true,
+    "stroke_1_5px": true,
+    "round_cap_join": true
+  },
+  "notes": "2026-12-31 R3 collect：补缺口 App 表单流程 校验清单 图标；描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/list-checks.svg（Lucide ISC 协议，固定提交 6f86565）。"
+}

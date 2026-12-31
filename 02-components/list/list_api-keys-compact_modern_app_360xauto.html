@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>list api-keys-compact (app 360xauto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.stack{display:grid;gap:16px}
+.block{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+svg{flex:none;display:block;background:transparent}
+button{margin:0;font-family:var(--ui-font)}
+h3,h4,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+
+.akc-card{width:360px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);color:var(--ui-text);overflow:hidden}
+.akc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:var(--ui-surface);border-bottom:1px solid var(--ui-border)}
+.akc-head-l{display:flex;align-items:center;gap:8px}
+.akc-ico{width:28px;height:28px;border-radius:var(--ui-radius-sm);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);display:inline-flex;align-items:center;justify-content:center}
+.akc-ttl{font:700 14px/18px var(--ui-font);color:var(--ui-text)}
+.akc-cnt{padding:2px 8px;border-radius:var(--ui-radius-full);background:var(--ui-bg);border:1px solid var(--ui-border);color:var(--ui-text-2);font:600 11px/14px var(--ui-font)}
+.akc-list{display:flex;flex-direction:column;gap:10px;padding:12px 16px}
+.akc-item{padding:12px;border-radius:var(--ui-radius-md);border:1px solid var(--ui-border);background:var(--ui-surface);display:flex;flex-direction:column;gap:8px}
+.akc-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.akc-name{font:600 13px/18px var(--ui-font);color:var(--ui-text)}
+.akc-st{padding:2px 8px;border-radius:var(--ui-radius-full);border:1px solid var(--ui-success);color:var(--ui-success);background:var(--ui-bg);font:600 11px/14px var(--ui-font)}
+.akc-st.is-warn{border-color:var(--ui-warning);color:var(--ui-warning)}
+.akc-code{font:500 12px/16px var(--ui-font-mono);color:var(--ui-text-2);background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);padding:5px 8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.akc-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font:400 11px/15px var(--ui-font);color:var(--ui-text-3)}
+.akc-acts{display:flex;align-items:center;gap:6px}
+.akc-btn{min-height:28px;padding:4px 9px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2);font:500 11px/14px var(--ui-font);display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.akc-card:not(.is-disabled) .akc-btn:hover:not(:disabled),.akc-card.is-hover .akc-btn.is-target{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.akc-card:not(.is-disabled) .akc-btn:active:not(:disabled),.akc-card.is-pressed .akc-btn.is-target{background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text)}
+.akc-card.is-hover .akc-item.is-target{border-color:var(--ui-primary);background:var(--ui-hover-bg)}
+.akc-card.is-pressed .akc-item.is-target{border-color:var(--ui-primary-press);background:var(--ui-press-bg)}
+.akc-card.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.akc-card.is-disabled .akc-head,.akc-card.is-disabled .akc-item,.akc-card.is-disabled .akc-code,.akc-card.is-disabled .akc-ico,.akc-card.is-disabled .akc-cnt,.akc-card.is-disabled .akc-st,.akc-card.is-disabled .akc-btn{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.akc-card.is-disabled .akc-ttl,.akc-card.is-disabled .akc-name,.akc-card.is-disabled .akc-meta{color:var(--ui-disabled-fg)}
+</style>
+</head>
+<body>
+<main class="board">
+  <section class="theme">
+    <div class="ttl">亮色 Light</div>
+    <div class="stack">
+      <div class="block"><div class="cap">默认 Default</div><div class="akc-card">
+  <div class="akc-head">
+    <div class="akc-head-l">
+      <span class="akc-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg></span>
+      <h3 class="akc-ttl">API 密钥列表</h3>
+    </div>
+    <span class="akc-cnt">2 枚启用</span>
+  </div>
+  <div class="akc-list">
+    <div class="akc-item is-target">
+      <div class="akc-row"><span class="akc-name">生产环境主密钥</span><span class="akc-st">生效中</span></div>
+      <div class="akc-code"><span>sk_live_••••9f2a</span><span>只读+写入</span></div>
+      <div class="akc-meta">
+        <span>最近调用 2 分钟前</span>
+        <div class="akc-acts">
+          <button type="button" class="akc-btn is-target"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/> <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>复制</span></button>
+          <button type="button" class="akc-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 5.05 3.2 8.72 7.5 10 4.3-1.28 7.5-4.95 7.5-10v-6L12 2.5Z"/> <path d="m9 12 2 2 4-4"/></svg><span>核验</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="akc-item">
+      <div class="akc-row"><span class="akc-name">Webhook 验签密钥</span><span class="akc-st is-warn">7 天后过期</span></div>
+      <div class="akc-code"><span>whsec_••••4c8e</span><span>仅验签</span></div>
+      <div class="akc-meta">
+        <span>最近调用 18 分钟前</span>
+        <div class="akc-acts">
+          <button type="button" class="akc-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/> <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>复制</span></button>
+          <button type="button" class="akc-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 5.05 3.2 8.72 7.5 10 4.3-1.28 7.5-4.95 7.5-10v-6L12 2.5Z"/> <path d="m9 12 2 2 4-4"/></svg><span>轮换</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">悬停 Hover</div><div class="akc-card is-hover">
+  <div class="akc-head">
+    <div class="akc-head-l">
+      <span class="akc-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg></span>
+      <h3 class="akc-ttl">API 密钥列表</h3>
+    </div>
+    <span class="akc-cnt">2 枚启用</span>
+  </div>
+  <div class="akc-list">
+    <div class="akc-item is-target">
+      <div class="akc-row"><span class="akc-name">生产环境主密钥</span><span class="akc-st">生效中</span></div>
+      <div class="akc-code"><span>sk_live_••••9f2a</span><span>只读+写入</span></div>
+      <div class="akc-meta">
+        <span>最近调用 2 分钟前</span>
+        <div class="akc-acts">
+          <button type="button" class="akc-btn is-target"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/> <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>复制</span></button>
+          <button type="button" class="akc-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 5.05 3.2 8.72 7.5 10 4.3-1.28 7.5-4.95 7.5-10v-6L12 2.5Z"/> <path d="m9 12 2 2 4-4"/></svg><span>核验</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="akc-item">
+      <div class="akc-row"><span class="akc-name">Webhook 验签密钥</span><span class="akc-st is-warn">7 天后过期</span></div>
+      <div class="akc-code"><span>whsec_••••4c8e</span><span>仅验签</span></div>
+      <div class="akc-meta">
+        <span>最近调用 18 分钟前</span>
+        <div class="akc-acts">
+          <button type="button" class="akc-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/> <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>复制</span></button>
+          <button type="button" class="akc-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 5.05 3.2 8.72 7.5 10 4.3-1.28 7.5-4.95 7.5-10v-6L12 2.5Z"/> <path d="m9 12 2 2 4-4"/></svg><span>轮换</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">按下 Pressed</div><div class="akc-card is-pressed">
+  <div class="akc-head">
+    <div class="akc-head-l">
+      <span class="akc-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg></span>
+      <h3 class="akc-ttl">API 密钥列表</h3>
+    </div>
+    <span class="akc-cnt">2 枚启用</span>
+  </div>
+  <div class="akc-list">
+    <div class="akc-item is-target">
+      <div class="akc-row"><span class="akc-name">生产环境主密钥</span><span class="akc-st">生效中</span></div>
+      <div class="akc-code"><span>sk_live_••••9f2a</span><span>只读+写入</span></div>
+      <div class="akc-meta">
+        <span>最近调用 2 分钟前</span>
+        <div class="akc-acts">
+          <button type="button" class="akc-btn is-target"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/> <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>复制</span></button>
+          <button type="button" class="akc-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 5.05 3.2 8.72 7.5 10 4.3-1.28 7.5-4.95 7.5-10v-6L12 2.5Z"/> <path d="m9 12 2 2 4-4"/></svg><span>核验</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="akc-item">
+      <div class="akc-row"><span class="akc-name">Webhook 验签密钥</span><span class="akc-st is-warn">7 天后过期</span></div>
+      <div class="akc-code"><span>whsec_••••4c8e</span><span>仅验签</span></div>
+      <div class="akc-meta">
+        <span>最近调用 18 分钟前</span>
+        <div class="akc-acts">
+          <button type="button" class="akc-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/> <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>复制</span></button>
+          <button type="button" class="akc-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 5.05 3.2 8.72 7.5 10 4.3-1.28 7.5-4.95 7.5-10v-6L12 2.5Z"/> <path d="m9 12 2 2 4-4"/></svg><span>轮换</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">禁用 Disabled</div><div class="akc-card is-disabled">
+  <div class="akc-head">
+    <div class="akc-head-l">
+      <span class="akc-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg></span>
+      <h3 class="akc-ttl">API 密钥列表</h3>
+    </div>
+    <span class="akc-cnt">2 枚启用</span>
+  </div>
+  <div class="akc-list">
+    <div class="akc-item is-target">
+      <div class="akc-row"><span class="akc-name">生产环境主密钥</span><span class="akc-st">生效中</span></div>
+      <div class="akc-code"><span>sk_live_••••9f2a</span><span>只读+写入</span></div>
+      <div class="akc-meta">
+        <span>最近调用 2 分钟前</span>
+        <div class="akc-acts">
+          <button type="button" class="akc-btn is-target" disabled><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/> <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>复制</span></button>
+          <button type="button" class="akc-btn" disabled><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 5.05 3.2 8.72 7.5 10 4.3-1.28 7.5-4.95 7.5-10v-6L12 2.5Z"/> <path d="m9 12 2 2 4-4"/></svg><span>核验</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="akc-item">
+      <div class="akc-row"><span class="akc-name">Webhook 验签密钥</span><span class="akc-st is-warn">7 天后过期</span></div>
+      <div class="akc-code"><span>whsec_••••4c8e</span><span>仅验签</span></div>
+      <div class="akc-meta">
+        <span>最近调用 18 分钟前</span>
+        <div class="akc-acts">
+          <button type="button" class="akc-btn" disabled><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/> <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>复制</span></button>
+          <button type="button" class="akc-btn" disabled><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 5.05 3.2 8.72 7.5 10 4.3-1.28 7.5-4.95 7.5-10v-6L12 2.5Z"/> <path d="m9 12 2 2 4-4"/></svg><span>轮换</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div>
+    </div>
+  </section>
+  <section class="theme dark">
+    <div class="ttl">暗色 Dark</div>
+    <div class="stack">
+      <div class="block"><div class="cap">默认 Default</div><div class="akc-card">
+  <div class="akc-head">
+    <div class="akc-head-l">
+      <span class="akc-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg></span>
+      <h3 class="akc-ttl">API 密钥列表</h3>
+    </div>
+    <span class="akc-cnt">2 枚启用</span>
+  </div>
+  <div class="akc-list">
+    <div class="akc-item is-target">
+      <div class="akc-row"><span class="akc-name">生产环境主密钥</span><span class="akc-st">生效中</span></div>
+      <div class="akc-code"><span>sk_live_••••9f2a</span><span>只读+写入</span></div>
+      <div class="akc-meta">
+        <span>最近调用 2 分钟前</span>
+        <div class="akc-acts">
+          <button type="button" class="akc-btn is-target"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/> <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>复制</span></button>
+          <button type="button" class="akc-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 5.05 3.2 8.72 7.5 10 4.3-1.28 7.5-4.95 7.5-10v-6L12 2.5Z"/> <path d="m9 12 2 2 4-4"/></svg><span>核验</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="akc-item">
+      <div class="akc-row"><span class="akc-name">Webhook 验签密钥</span><span class="akc-st is-warn">7 天后过期</span></div>
+      <div class="akc-code"><span>whsec_••••4c8e</span><span>仅验签</span></div>
+      <div class="akc-meta">
+        <span>最近调用 18 分钟前</span>
+        <div class="akc-acts">
+          <button type="button" class="akc-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/> <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>复制</span></button>
+          <button type="button" class="akc-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 5.05 3.2 8.72 7.5 10 4.3-1.28 7.5-4.95 7.5-10v-6L12 2.5Z"/> <path d="m9 12 2 2 4-4"/></svg><span>轮换</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">悬停 Hover</div><div class="akc-card is-hover">
+  <div class="akc-head">
+    <div class="akc-head-l">
+      <span class="akc-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg></span>
+      <h3 class="akc-ttl">API 密钥列表</h3>
+    </div>
+    <span class="akc-cnt">2 枚启用</span>
+  </div>
+  <div class="akc-list">
+    <div class="akc-item is-target">
+      <div class="akc-row"><span class="akc-name">生产环境主密钥</span><span class="akc-st">生效中</span></div>
+      <div class="akc-code"><span>sk_live_••••9f2a</span><span>只读+写入</span></div>
+      <div class="akc-meta">
+        <span>最近调用 2 分钟前</span>
+        <div class="akc-acts">
+          <button type="button" class="akc-btn is-target"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/> <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>复制</span></button>
+          <button type="button" class="akc-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 5.05 3.2 8.72 7.5 10 4.3-1.28 7.5-4.95 7.5-10v-6L12 2.5Z"/> <path d="m9 12 2 2 4-4"/></svg><span>核验</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="akc-item">
+      <div class="akc-row"><span class="akc-name">Webhook 验签密钥</span><span class="akc-st is-warn">7 天后过期</span></div>
+      <div class="akc-code"><span>whsec_••••4c8e</span><span>仅验签</span></div>
+      <div class="akc-meta">
+        <span>最近调用 18 分钟前</span>
+        <div class="akc-acts">
+          <button type="button" class="akc-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/> <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>复制</span></button>
+          <button type="button" class="akc-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 5.05 3.2 8.72 7.5 10 4.3-1.28 7.5-4.95 7.5-10v-6L12 2.5Z"/> <path d="m9 12 2 2 4-4"/></svg><span>轮换</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">按下 Pressed</div><div class="akc-card is-pressed">
+  <div class="akc-head">
+    <div class="akc-head-l">
+      <span class="akc-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg></span>
+      <h3 class="akc-ttl">API 密钥列表</h3>
+    </div>
+    <span class="akc-cnt">2 枚启用</span>
+  </div>
+  <div class="akc-list">
+    <div class="akc-item is-target">
+      <div class="akc-row"><span class="akc-name">生产环境主密钥</span><span class="akc-st">生效中</span></div>
+      <div class="akc-code"><span>sk_live_••••9f2a</span><span>只读+写入</span></div>
+      <div class="akc-meta">
+        <span>最近调用 2 分钟前</span>
+        <div class="akc-acts">
+          <button type="button" class="akc-btn is-target"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/> <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>复制</span></button>
+          <button type="button" class="akc-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 5.05 3.2 8.72 7.5 10 4.3-1.28 7.5-4.95 7.5-10v-6L12 2.5Z"/> <path d="m9 12 2 2 4-4"/></svg><span>核验</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="akc-item">
+      <div class="akc-row"><span class="akc-name">Webhook 验签密钥</span><span class="akc-st is-warn">7 天后过期</span></div>
+      <div class="akc-code"><span>whsec_••••4c8e</span><span>仅验签</span></div>
+      <div class="akc-meta">
+        <span>最近调用 18 分钟前</span>
+        <div class="akc-acts">
+          <button type="button" class="akc-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/> <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>复制</span></button>
+          <button type="button" class="akc-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 5.05 3.2 8.72 7.5 10 4.3-1.28 7.5-4.95 7.5-10v-6L12 2.5Z"/> <path d="m9 12 2 2 4-4"/></svg><span>轮换</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">禁用 Disabled</div><div class="akc-card is-disabled">
+  <div class="akc-head">
+    <div class="akc-head-l">
+      <span class="akc-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg></span>
+      <h3 class="akc-ttl">API 密钥列表</h3>
+    </div>
+    <span class="akc-cnt">2 枚启用</span>
+  </div>
+  <div class="akc-list">
+    <div class="akc-item is-target">
+      <div class="akc-row"><span class="akc-name">生产环境主密钥</span><span class="akc-st">生效中</span></div>
+      <div class="akc-code"><span>sk_live_••••9f2a</span><span>只读+写入</span></div>
+      <div class="akc-meta">
+        <span>最近调用 2 分钟前</span>
+        <div class="akc-acts">
+          <button type="button" class="akc-btn is-target" disabled><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/> <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>复制</span></button>
+          <button type="button" class="akc-btn" disabled><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 5.05 3.2 8.72 7.5 10 4.3-1.28 7.5-4.95 7.5-10v-6L12 2.5Z"/> <path d="m9 12 2 2 4-4"/></svg><span>核验</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="akc-item">
+      <div class="akc-row"><span class="akc-name">Webhook 验签密钥</span><span class="akc-st is-warn">7 天后过期</span></div>
+      <div class="akc-code"><span>whsec_••••4c8e</span><span>仅验签</span></div>
+      <div class="akc-meta">
+        <span>最近调用 18 分钟前</span>
+        <div class="akc-acts">
+          <button type="button" class="akc-btn" disabled><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/> <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>复制</span></button>
+          <button type="button" class="akc-btn" disabled><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 5.05 3.2 8.72 7.5 10 4.3-1.28 7.5-4.95 7.5-10v-6L12 2.5Z"/> <path d="m9 12 2 2 4-4"/></svg><span>轮换</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

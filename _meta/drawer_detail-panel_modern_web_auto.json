@@ -1,0 +1,47 @@
+{
+  "name": "drawer_detail-panel_modern_web_auto",
+  "type": "drawer",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "后台管理"
+  ],
+  "color": "design-tokens (CSS variables)",
+  "source": "Flowbite",
+  "source_url": "https://github.com/themesberg/flowbite/blob/dd2f17a538f518db61c44a43630011bf94df6d4f/content/components/drawer.md",
+  "license": "MIT",
+  "license_url": "https://github.com/themesberg/flowbite/blob/dd2f17a538f518db61c44a43630011bf94df6d4f/LICENSE.md",
+  "source_site": "https://flowbite.com",
+  "tags": [
+    "详情抽屉",
+    "右侧抽屉",
+    "实例详情",
+    "服务运维详情",
+    "detail drawer",
+    "right drawer",
+    "instance details"
+  ],
+  "file": "02-components/feedback/drawer_detail-panel_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2026-12-31",
+  "preview": "_previews/drawer_detail-panel_modern_web_auto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "2026-12-31 collect：补缺口 P2 Web 后台右侧详情抽屉；基于 Flowbite Right drawer 的触发按钮、顶部栏、关闭按钮、内容区与底部操作栏适配，补充状态标签、分段实例摘要与开关交互（Escape 可关闭）；默认展开静态展示，根元素添加 overlay 类可固定到视口右侧；移除上游背景板与遮罩，叠加使用时由承载页面提供不透明底层。 引用 00-tokens/tokens.css，纯透明底、无半透明与阴影；支持 default / hover / pressed / disabled 四态（可用 data-state 固定展示）及亮暗主题。上游文件：content/components/drawer.md。"
+}

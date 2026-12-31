@@ -1,0 +1,50 @@
+{
+  "name": "list_horizontal-cards_modern_app_360xauto",
+  "type": "list",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "App 首页",
+    "内容",
+    "营销"
+  ],
+  "color": "design-tokens (CSS variables)",
+  "source": "HyperUI",
+  "source_url": "https://github.com/markmead/hyperui/blob/main/public/examples/marketing/blog-cards/1.html",
+  "license": "MIT",
+  "license_url": "https://github.com/markmead/hyperui/blob/main/LICENSE",
+  "source_site": "https://www.hyperui.dev",
+  "tags": [
+    "横向卡片流",
+    "精选专题",
+    "滑动列表",
+    "App 首页",
+    "内容推荐",
+    "horizontal cards",
+    "carousel list",
+    "featured feed"
+  ],
+  "file": "02-components/list/list_horizontal-cards_modern_app_360xauto.html",
+  "size": "360xauto",
+  "format": "html",
+  "collected_at": "2026-12-31",
+  "preview": "_previews/list_horizontal-cards_modern_app_360xauto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "2026-12-31 R2 collect：补缺口 P1 App 首页横向滑动精选卡片流；基于 HyperUI Blog Cards 适配，移除外链图片改为内联 00-tokens 几何缩略图，纯透明底无半透明阴影，含 Default/Hover/Pressed/Disabled 四态与 Light/Dark 双版。上游文件：public/examples/marketing/blog-cards/1.html。"
+}

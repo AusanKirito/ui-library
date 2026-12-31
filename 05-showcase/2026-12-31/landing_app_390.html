@@ -1,0 +1,1388 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=390,initial-scale=1"><title>迅达云商 SwiftCommerce · Web 落地页（App 390）· 2026-12-31</title><link rel="stylesheet" href="../../00-tokens/tokens.css"><style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--ui-bg);color:var(--ui-text);font-family:var(--ui-font);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,p{margin:0}
+svg.ic{display:block;flex:none}
+.illus-svg{display:block;width:100%;height:auto;color:var(--ui-text-2)}
+.dark .illus-svg{color:var(--ui-text)}
+
+/* Header */
+.topbar{border-bottom:1px solid var(--ui-border);background:var(--ui-bg)}
+.topbar-in{max-width:1280px;margin:0 auto;height:68px;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--ui-text)}
+.brand-mark{width:34px;height:34px;border-radius:var(--ui-radius-sm);background:var(--ui-primary);color:var(--ui-on-primary);display:flex;align-items:center;justify-content:center}
+.brand small{display:block;font-size:11px;font-weight:500;color:var(--ui-text-3);line-height:1.2}
+.nav-links{display:flex;align-items:center;gap:8px}
+.nav-links a{padding:8px 14px;border-radius:var(--ui-radius-sm);font-size:14px;font-weight:500;color:var(--ui-text-2)}
+.nav-links a.active{color:var(--ui-primary);background:var(--ui-primary-soft)}
+.nav-cta{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:var(--ui-radius-sm);font-size:14px;font-weight:600;border:1px solid transparent;cursor:pointer}
+.btn-lg{height:46px;padding:0 22px;font-size:15px}
+.btn-primary{background:var(--ui-primary);color:var(--ui-on-primary)}
+.btn-outline{background:var(--ui-bg);color:var(--ui-text);border-color:var(--ui-border)}
+.btn-soft{background:var(--ui-primary-soft);color:var(--ui-primary)}
+
+/* Containers & Sections */
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.sec{padding:64px 0}
+.sec-surface{background:var(--ui-surface);border-top:1px solid var(--ui-border);border-bottom:1px solid var(--ui-border)}
+.sec-dark{background:var(--ui-bg);color:var(--ui-text);border-top:1px solid var(--ui-border);border-bottom:1px solid var(--ui-border)}
+.sec-head{max-width:720px;margin-bottom:32px}
+.sec-head.center{margin:0 auto 36px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--ui-primary);font-size:12px;font-weight:600;margin-bottom:12px}
+.sec-head h2{font-size:32px;line-height:1.25;letter-spacing:-0.02em;margin-bottom:10px}
+.sec-head p{font-size:15px;color:var(--ui-text-2)}
+
+/* Hero */
+.hero-sec{padding:36px 0 60px}
+.hero-strip{margin-bottom:36px}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1.15fr;gap:48px;align-items:center}
+.hero-copy h1{font-size:46px;line-height:1.15;letter-spacing:-0.025em;margin-bottom:16px;color:var(--ui-text)}
+.hero-copy h1 span{color:var(--ui-primary)}
+.hero-copy .lead{font-size:17px;line-height:1.65;color:var(--ui-text-2);margin-bottom:24px}
+.hero-actions{display:flex;align-items:center;gap:12px;margin-bottom:28px;flex-wrap:wrap}
+.hero-proof{display:flex;align-items:center;gap:14px;padding-top:20px;border-top:1px solid var(--ui-border)}
+.avatars{display:flex}
+.av{width:32px;height:32px;border-radius:var(--ui-radius-full);border:2px solid var(--ui-bg);background:var(--ui-primary-soft);color:var(--ui-primary);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-left:-8px}
+.av:first-child{margin-left:0;background:var(--ui-primary);color:var(--ui-on-primary)}
+.hero-proof p{font-size:13px;color:var(--ui-text-2)}
+.hero-proof b{color:var(--ui-text)}
+.hero-art{background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);padding:20px}
+.hero-art-cap{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--ui-border);font-size:12px;color:var(--ui-text-3)}
+.hero-art-cap span{display:inline-flex;align-items:center;gap:6px}
+
+/* Feature Grid */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat-card{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);padding:24px;display:flex;flex-direction:column;gap:12px}
+.feat-ic{width:42px;height:42px;border-radius:var(--ui-radius-sm);background:var(--ui-primary-soft);color:var(--ui-primary);display:flex;align-items:center;justify-content:center}
+.feat-card h3{font-size:17px;font-weight:700;color:var(--ui-text)}
+.feat-card p{font-size:14px;color:var(--ui-text-2);line-height:1.6}
+
+/* Icon Strip */
+.icon-strip{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;margin-top:28px}
+.ic-chip{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.ic-pair{display:flex;align-items:center;gap:10px;color:var(--ui-text)}
+.ic-pair .fill-c{color:var(--ui-primary)}
+.ic-chip span{font-size:12px;color:var(--ui-text-2);font-weight:500}
+
+/* Embed wrapper */
+.embed-box{width:100%}
+.embed-stack{display:grid;gap:24px}
+
+/* Dark Resilience Section */
+.resil-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:28px;align-items:start}
+.resil-col{display:grid;gap:16px}
+.illus-card{background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);padding:20px;display:grid;grid-template-columns:180px 1fr;gap:16px;align-items:center}
+.illus-card h4{font-size:15px;margin-bottom:6px;color:var(--ui-text)}
+.illus-card p{font-size:13px;color:var(--ui-text-2);line-height:1.55}
+
+/* Footer */
+.site-footer{background:var(--ui-surface);border-top:1px solid var(--ui-border);padding:48px 0 32px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px;padding-bottom:32px;border-bottom:1px solid var(--ui-border)}
+.foot-col h4{font-size:13px;font-weight:700;color:var(--ui-text);margin-bottom:12px}
+.foot-col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13px;color:var(--ui-text-2)}
+.foot-bottom{padding-top:20px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--ui-text-3);gap:12px;flex-wrap:wrap}
+
+/* App 390 Overrides */
+.app .topbar-in{height:56px;padding:0 16px}
+.app .nav-links{display:none}
+.app .nav-cta .btn-outline{display:none}
+.app .nav-cta .btn{height:34px;padding:0 12px;font-size:13px}
+.app .wrap{padding:0 16px}
+.app .sec{padding:36px 0}
+.app .hero-sec{padding:20px 0 36px}
+.app .hero-strip{margin-bottom:20px}
+.app .hero-grid{grid-template-columns:1fr;gap:24px}
+.app .hero-copy h1{font-size:28px}
+.app .hero-copy .lead{font-size:14px}
+.app .hero-actions{flex-direction:column;align-items:stretch}
+.app .hero-actions .btn{width:100%}
+.app .sec-head h2{font-size:23px}
+.app .feat-grid{grid-template-columns:1fr;gap:12px}
+.app .feat-card{padding:16px}
+.app .icon-strip{grid-template-columns:repeat(4,1fr);gap:8px}
+.app .resil-grid{grid-template-columns:1fr;gap:20px}
+.app .illus-card{grid-template-columns:1fr;text-align:center}
+.app .illus-card .illus-svg{max-width:220px;margin:0 auto}
+.app .foot-grid{grid-template-columns:1fr 1fr;gap:20px}
+.app .foot-brand{grid-column:1 / -1}
+</style></head><body class="app"><template id="style-0"><style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+svg{flex:none;display:block;background:transparent}
+button,input{margin:0;font-family:var(--ui-font)}
+h3,h4,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+
+.stack{display:grid;gap:16px}
+.block{display:flex;flex-direction:column;gap:8px}
+.hms{width:100%;max-width:960px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 16px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-full);color:var(--ui-text)}
+.hms-tag{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);font:600 12px/16px var(--ui-font);white-space:nowrap}
+.hms-items{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.hms-item{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.hms-item strong{font:700 16px/20px var(--ui-font);color:var(--ui-text)}
+.hms-item span{font:400 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.hms-dot{width:4px;height:4px;border-radius:var(--ui-radius-full);background:var(--ui-border)}
+.hms-cta{min-height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 16px;border-radius:var(--ui-radius-full);border:1px solid var(--ui-primary);background:var(--ui-primary);color:var(--ui-on-primary);font:500 13px/20px var(--ui-font);cursor:pointer;white-space:nowrap}
+.hms:not(.is-disabled) .hms-cta:hover:not(:disabled),.hms.is-hover .hms-cta{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover)}
+.hms:not(.is-disabled) .hms-cta:active:not(:disabled),.hms.is-pressed .hms-cta{background:var(--ui-primary-press);border-color:var(--ui-primary-press)}
+.hms.is-hover{border-color:var(--ui-primary);background:var(--ui-hover-bg)}
+.hms.is-pressed{border-color:var(--ui-primary-press);background:var(--ui-press-bg)}
+.hms.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border)}
+.hms.is-disabled .hms-tag,.hms.is-disabled .hms-cta{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.hms.is-disabled .hms-item strong,.hms.is-disabled .hms-item span{color:var(--ui-disabled-fg)}
+
+
+*,*::before,*::after{box-sizing:border-box}
+:host{display:block;min-width:0;width:100%;font-family:var(--ui-font);color:var(--ui-text);font-size:var(--kit-text-sm);line-height:1.5}
+.inner{min-width:0;width:100%;color:var(--ui-text);
+--kit-primary:var(--ui-primary);--kit-primary-fg:var(--ui-on-primary);
+--kit-secondary:var(--ui-primary-soft);--kit-bg:var(--ui-bg);--kit-surface:var(--ui-surface);
+--kit-border:var(--ui-border);--kit-text:var(--ui-text);--kit-text-2:var(--ui-text-2);--kit-text-3:var(--ui-text-3);}
+.inner.dark{--kit-surface-2:var(--ui-border);}
+.inner:not(.dark){--kit-surface-2:var(--ui-press-bg);}
+[data-root]{width:100%!important;max-width:100%!important;margin:0!important}
+*,*::before,*::after{transition:none!important;animation:none!important}
+</style></template><template id="style-1"><style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+svg{flex:none;display:block;background:transparent}
+button,input{margin:0;font-family:var(--ui-font)}
+h3,h4,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+
+.stack{display:grid;gap:16px}
+.block{display:flex;flex-direction:column;gap:8px}
+.trb{width:100%;max-width:960px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:20px 24px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);color:var(--ui-text)}
+.trb-main{display:flex;flex-direction:column;gap:12px;flex:1;min-width:280px}
+.trb-head{display:flex;align-items:center;gap:10px}
+.trb-ico{width:38px;height:38px;border-radius:var(--ui-radius-md);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);display:inline-flex;align-items:center;justify-content:center}
+.trb-head h3{font:700 16px/22px var(--ui-font);color:var(--ui-text)}
+.trb-head p{font:400 13px/18px var(--ui-font);color:var(--ui-text-3);margin-top:2px}
+.trb-badges{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.trb-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-surface);color:var(--ui-text-2);font:500 12px/16px var(--ui-font);white-space:nowrap}
+.trb-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.trb-btn{min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 16px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-surface);color:var(--ui-text-2);font:500 13px/20px var(--ui-font);cursor:pointer;white-space:nowrap}
+.trb-btn.is-primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.trb:not(.is-disabled) .trb-btn.is-primary:hover:not(:disabled),.trb.is-hover .trb-btn.is-primary{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover)}
+.trb:not(.is-disabled) .trb-btn.is-primary:active:not(:disabled),.trb.is-pressed .trb-btn.is-primary{background:var(--ui-primary-press);border-color:var(--ui-primary-press)}
+.trb:not(.is-disabled) .trb-btn:not(.is-primary):hover:not(:disabled),.trb.is-hover .trb-btn:not(.is-primary){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.trb:not(.is-disabled) .trb-btn:not(.is-primary):active:not(:disabled),.trb.is-pressed .trb-btn:not(.is-primary){background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text)}
+.trb.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border)}
+.trb.is-disabled .trb-ico,.trb.is-disabled .trb-badge,.trb.is-disabled .trb-btn{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.trb.is-disabled h3,.trb.is-disabled p{color:var(--ui-disabled-fg)}
+
+
+*,*::before,*::after{box-sizing:border-box}
+:host{display:block;min-width:0;width:100%;font-family:var(--ui-font);color:var(--ui-text);font-size:var(--kit-text-sm);line-height:1.5}
+.inner{min-width:0;width:100%;color:var(--ui-text);
+--kit-primary:var(--ui-primary);--kit-primary-fg:var(--ui-on-primary);
+--kit-secondary:var(--ui-primary-soft);--kit-bg:var(--ui-bg);--kit-surface:var(--ui-surface);
+--kit-border:var(--ui-border);--kit-text:var(--ui-text);--kit-text-2:var(--ui-text-2);--kit-text-3:var(--ui-text-3);}
+.inner.dark{--kit-surface-2:var(--ui-border);}
+.inner:not(.dark){--kit-surface-2:var(--ui-press-bg);}
+[data-root]{width:100%!important;max-width:100%!important;margin:0!important}
+*,*::before,*::after{transition:none!important;animation:none!important}
+</style></template><template id="style-2"><style>
+html, body { background: transparent; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: var(--kit-space-4); font-family: var(--ui-font); font-size: var(--kit-text-sm); color: var(--ui-text); line-height: 1.5; background: transparent; }
+h2, h3, h4, p, ul, ol, dl, dt, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input { font-family: var(--ui-font); font-size: var(--kit-text-sm); color: inherit; }
+svg { display: block; flex-shrink: 0; }
+.ui-item { width: 100%; max-width: 960px; margin: 0 auto; background: transparent; border: var(--ui-stroke) solid var(--ui-border); border-radius: var(--ui-radius-lg); padding: 24px; color: var(--ui-text); }
+.ui-item :focus-visible { outline: var(--ui-stroke-strong) solid var(--ui-focus); outline-offset: 2px; }
+.ui-item:not([data-state="disabled"]):hover, .ui-item[data-state="hover"], .ui-item.is-hover { border-color: var(--ui-primary); }
+.ui-item:not([data-state="disabled"]):active, .ui-item[data-state="pressed"], .ui-item.is-press { border-color: var(--ui-primary-press); outline: 1px solid var(--ui-primary-press); outline-offset: -2px; }
+.ui-item[data-state="disabled"], .ui-item[aria-disabled="true"] { border-color: var(--ui-disabled-border); border-style: dashed; color: var(--ui-disabled-fg); cursor: not-allowed; pointer-events: none; outline: none; }
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) * { color: var(--ui-disabled-fg) !important; border-color: var(--ui-disabled-border) !important; cursor: not-allowed !important; }
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .btn-primary,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .btn-secondary,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .pill-badge,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .col-featured,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .qr-box,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .panel-soft,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .field-input { background: var(--ui-disabled-bg) !important; }
+.btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: var(--kit-space-2); padding: 10px 18px; border-radius: var(--ui-radius-sm); border: var(--ui-stroke) solid var(--ui-primary); background: var(--ui-primary); color: var(--ui-on-primary); font-weight: var(--kit-font-medium); cursor: pointer; text-decoration: none; }
+.ui-item:not([data-state="disabled"]) .btn-primary:hover, .ui-item[data-state="hover"] .btn-primary, .ui-item.is-hover .btn-primary { background: var(--ui-primary-hover); border-color: var(--ui-primary-hover); }
+.ui-item:not([data-state="disabled"]) .btn-primary:active, .ui-item[data-state="pressed"] .btn-primary, .ui-item.is-press .btn-primary { background: var(--ui-primary-press); border-color: var(--ui-primary-press); }
+.btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: var(--kit-space-2); padding: 10px 16px; border-radius: var(--ui-radius-sm); border: var(--ui-stroke) solid var(--ui-border); background: transparent; color: var(--ui-text); font-weight: var(--kit-font-medium); cursor: pointer; text-decoration: none; }
+.ui-item:not([data-state="disabled"]) .btn-secondary:hover, .ui-item[data-state="hover"] .btn-secondary, .ui-item.is-hover .btn-secondary { background: var(--ui-hover-bg); border-color: var(--ui-primary); color: var(--ui-primary); }
+.ui-item:not([data-state="disabled"]) .btn-secondary:active, .ui-item[data-state="pressed"] .btn-secondary, .ui-item.is-press .btn-secondary { background: var(--ui-press-bg); border-color: var(--ui-primary-press); }
+.pill-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--ui-radius-full); background: var(--ui-primary-soft); color: var(--kit-secondary-fg); font-size: var(--kit-text-xs); font-weight: var(--kit-font-medium); }
+.chk-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 24px; align-items: start; }
+.panel-soft { border: var(--ui-stroke) solid var(--ui-border); border-radius: var(--ui-radius-md); padding: var(--kit-space-4); background: var(--ui-surface); display: flex; flex-direction: column; gap: var(--kit-space-3); }
+.section-hd { display: flex; justify-content: space-between; align-items: center; gap: var(--kit-space-2); }
+.section-title { font-size: var(--kit-text-md); font-weight: var(--kit-font-bold); color: var(--ui-text); display: inline-flex; align-items: center; gap: var(--kit-space-2); }
+.link-btn { background: transparent; border: 0; color: var(--ui-primary); font-size: var(--kit-text-xs); font-weight: var(--kit-font-medium); cursor: pointer; padding: 2px 4px; }
+.addr-line { font-size: var(--kit-text-sm); color: var(--ui-text); font-weight: var(--kit-font-medium); }
+.addr-sub { font-size: var(--kit-text-xs); color: var(--ui-text-2); margin-top: 2px; }
+.item-list { display: flex; flex-direction: column; gap: var(--kit-space-3); }
+.cart-row { display: flex; justify-content: space-between; align-items: center; gap: var(--kit-space-3); padding-top: var(--kit-space-3); border-top: 1px solid var(--ui-border); }
+.cart-row:first-child { padding-top: 0; border-top: 0; }
+.cart-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cart-name { font-size: var(--kit-text-sm); font-weight: var(--kit-font-medium); color: var(--ui-text); }
+.cart-meta { font-size: var(--kit-text-xs); color: var(--ui-text-3); }
+.cart-price { font-size: var(--kit-text-sm); font-weight: var(--kit-font-bold); color: var(--ui-text); white-space: nowrap; }
+.sum-rows { display: flex; flex-direction: column; gap: var(--kit-space-2); }
+.sum-row { display: flex; justify-content: space-between; font-size: var(--kit-text-sm); color: var(--ui-text-2); }
+.sum-row.discount span:last-child { color: var(--ui-success); font-weight: var(--kit-font-medium); }
+.sum-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: var(--kit-space-3); border-top: 1px solid var(--ui-border); }
+.sum-total-label { font-size: var(--kit-text-sm); font-weight: var(--kit-font-bold); color: var(--ui-text); }
+.sum-total-val { font-size: var(--kit-text-lg); font-weight: var(--kit-font-bold); color: var(--ui-primary); }
+.chk-left { display: flex; flex-direction: column; gap: var(--kit-space-4); }
+.full-btn { width: 100%; }
+.safe-tip { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: var(--kit-text-xs); color: var(--ui-text-3); }
+@media (max-width: 760px) { .chk-grid { grid-template-columns: 1fr; } }
+
+*,*::before,*::after{box-sizing:border-box}
+:host{display:block;min-width:0;width:100%;font-family:var(--ui-font);color:var(--ui-text);font-size:var(--kit-text-sm);line-height:1.5}
+.inner{min-width:0;width:100%;color:var(--ui-text);
+--kit-primary:var(--ui-primary);--kit-primary-fg:var(--ui-on-primary);
+--kit-secondary:var(--ui-primary-soft);--kit-bg:var(--ui-bg);--kit-surface:var(--ui-surface);
+--kit-border:var(--ui-border);--kit-text:var(--ui-text);--kit-text-2:var(--ui-text-2);--kit-text-3:var(--ui-text-3);}
+.inner.dark{--kit-surface-2:var(--ui-border);}
+.inner:not(.dark){--kit-surface-2:var(--ui-press-bg);}
+[data-root]{width:100%!important;max-width:100%!important;margin:0!important}
+*,*::before,*::after{transition:none!important;animation:none!important}
+</style></template><template id="style-3"><style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+svg{flex:none;display:block;background:transparent}
+button,input{margin:0;font-family:var(--ui-font)}
+h3,h4,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+
+.stack{display:grid;gap:16px}
+.block{display:flex;flex-direction:column;gap:8px}
+.bat{width:100%;max-width:960px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 16px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);color:var(--ui-text)}
+.bat-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bat-check{width:20px;height:20px;border-radius:var(--ui-radius-sm);background:var(--ui-primary);color:var(--ui-on-primary);display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ui-primary)}
+.bat-count{font:700 14px/20px var(--ui-font);color:var(--ui-text)}
+.bat-pill{display:inline-flex;align-items:center;padding:2px 10px;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);font:500 12px/18px var(--ui-font)}
+.bat-divider{width:1px;height:20px;background:var(--ui-border)}
+.bat-link{border:0;background:transparent;color:var(--ui-primary);font:500 13px/20px var(--ui-font);cursor:pointer;padding:4px 8px;border-radius:var(--ui-radius-sm)}
+.bat-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bat-btn{min-height:36px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-surface);color:var(--ui-text-2);font:500 13px/20px var(--ui-font);cursor:pointer;white-space:nowrap}
+.bat-btn.is-primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.bat-btn.is-danger{background:var(--ui-bg);border-color:var(--ui-danger);color:var(--ui-danger)}
+.bat-icon-btn{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-3);cursor:pointer}
+.bat:not(.is-disabled) .bat-btn:hover:not(:disabled),.bat.is-hover .bat-btn.is-target{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.bat:not(.is-disabled) .bat-btn.is-primary:hover:not(:disabled),.bat.is-hover .bat-btn.is-primary.is-target{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.bat:not(.is-disabled) .bat-btn:active:not(:disabled),.bat.is-pressed .bat-btn.is-target{background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text)}
+.bat:not(.is-disabled) .bat-btn.is-primary:active:not(:disabled),.bat.is-pressed .bat-btn.is-primary.is-target{background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary)}
+.bat:not(.is-disabled) .bat-link:hover:not(:disabled),.bat.is-hover .bat-link.is-target{background:var(--ui-primary-soft)}
+.bat.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.bat.is-disabled .bat-check,.bat.is-disabled .bat-pill{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.bat.is-disabled .bat-count,.bat.is-disabled .bat-link{color:var(--ui-disabled-fg);cursor:not-allowed}
+.bat.is-disabled .bat-btn,.bat.is-disabled .bat-icon-btn{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+
+
+*,*::before,*::after{box-sizing:border-box}
+:host{display:block;min-width:0;width:100%;font-family:var(--ui-font);color:var(--ui-text);font-size:var(--kit-text-sm);line-height:1.5}
+.inner{min-width:0;width:100%;color:var(--ui-text);
+--kit-primary:var(--ui-primary);--kit-primary-fg:var(--ui-on-primary);
+--kit-secondary:var(--ui-primary-soft);--kit-bg:var(--ui-bg);--kit-surface:var(--ui-surface);
+--kit-border:var(--ui-border);--kit-text:var(--ui-text);--kit-text-2:var(--ui-text-2);--kit-text-3:var(--ui-text-3);}
+.inner.dark{--kit-surface-2:var(--ui-border);}
+.inner:not(.dark){--kit-surface-2:var(--ui-press-bg);}
+[data-root]{width:100%!important;max-width:100%!important;margin:0!important}
+*,*::before,*::after{transition:none!important;animation:none!important}
+</style></template><template id="style-4"><style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+svg{flex:none;display:block;background:transparent}
+button,input{margin:0;font-family:var(--ui-font)}
+h3,h4,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+
+.grid2{display:grid;grid-template-columns:repeat(2,420px);gap:20px;align-items:stretch}
+.block{display:flex;flex-direction:column;gap:8px}
+.pay{width:420px;max-width:100%;display:flex;flex-direction:column;gap:14px;padding:20px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);color:var(--ui-text)}
+.pay-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.pay-title-wrap{display:flex;align-items:center;gap:10px}
+.pay-badge-ico{width:38px;height:38px;border-radius:var(--ui-radius-full);display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ui-danger);background:var(--ui-surface);color:var(--ui-danger)}
+.pay-title-wrap h3{font:700 16px/22px var(--ui-font);color:var(--ui-text)}
+.pay-title-wrap p{font:400 12px/18px var(--ui-font);color:var(--ui-text-3);margin-top:2px}
+.pay-close{width:32px;height:32px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-3);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.pay-status-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:var(--ui-radius-sm);background:var(--ui-surface);border:1px solid var(--ui-border)}
+.pay-status-left{display:flex;align-items:center;gap:8px;font:500 12px/18px var(--ui-font);color:var(--ui-text-2)}
+.pay-step{padding:2px 8px;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);font:500 11px/16px var(--ui-font);white-space:nowrap}
+.pay-meta{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:12px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-bg);font:400 13px/18px var(--ui-font)}
+.pay-meta span{color:var(--ui-text-3)}
+.pay-meta strong{color:var(--ui-text);font-weight:600;text-align:right}
+.pay-meta .is-err{color:var(--ui-danger)}
+.pay-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay-btn{min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-surface);color:var(--ui-text-2);font:500 13px/20px var(--ui-font);cursor:pointer;white-space:nowrap}
+.pay-btn.is-primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.pay-foot{display:flex;align-items:center;justify-content:space-between;font:400 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.pay-link{border:0;background:transparent;color:var(--ui-text-3);font:500 12px/16px var(--ui-font);cursor:pointer;padding:2px 4px;border-radius:var(--ui-radius-sm)}
+.pay:not(.is-disabled) .pay-btn.is-primary:hover:not(:disabled),.pay.is-hover .pay-btn.is-primary{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover)}
+.pay:not(.is-disabled) .pay-btn.is-primary:active:not(:disabled),.pay.is-pressed .pay-btn.is-primary{background:var(--ui-primary-press);border-color:var(--ui-primary-press)}
+.pay:not(.is-disabled) .pay-btn:not(.is-primary):hover:not(:disabled),.pay.is-hover .pay-btn:not(.is-primary){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.pay:not(.is-disabled) .pay-btn:not(.is-primary):active:not(:disabled),.pay.is-pressed .pay-btn:not(.is-primary){background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text)}
+.pay.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border)}
+.pay.is-disabled .pay-badge-ico,.pay.is-disabled .pay-step,.pay.is-disabled .pay-btn,.pay.is-disabled .pay-close{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.pay.is-disabled h3,.pay.is-disabled strong,.pay.is-disabled .is-err,.pay.is-disabled .pay-link{color:var(--ui-disabled-fg);cursor:not-allowed}
+
+
+*,*::before,*::after{box-sizing:border-box}
+:host{display:block;min-width:0;width:100%;font-family:var(--ui-font);color:var(--ui-text);font-size:var(--kit-text-sm);line-height:1.5}
+.inner{min-width:0;width:100%;color:var(--ui-text);
+--kit-primary:var(--ui-primary);--kit-primary-fg:var(--ui-on-primary);
+--kit-secondary:var(--ui-primary-soft);--kit-bg:var(--ui-bg);--kit-surface:var(--ui-surface);
+--kit-border:var(--ui-border);--kit-text:var(--ui-text);--kit-text-2:var(--ui-text-2);--kit-text-3:var(--ui-text-3);}
+.inner.dark{--kit-surface-2:var(--ui-border);}
+.inner:not(.dark){--kit-surface-2:var(--ui-press-bg);}
+[data-root]{width:100%!important;max-width:100%!important;margin:0!important}
+*,*::before,*::after{transition:none!important;animation:none!important}
+</style></template><template id="style-5"><style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+svg{flex:none;display:block;background:transparent}
+button,input{margin:0;font-family:var(--ui-font)}
+h3,h4,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+
+.grid2{display:grid;grid-template-columns:repeat(2,360px);gap:20px;align-items:stretch}
+.block{display:flex;flex-direction:column;gap:8px}
+.cpn{width:360px;display:flex;flex-direction:column;gap:14px;padding:16px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);color:var(--ui-text)}
+.cpn-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:16px 12px;background:var(--ui-surface);border:1px dashed var(--ui-border);border-radius:var(--ui-radius-sm)}
+.cpn-ico{width:40px;height:40px;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);display:inline-flex;align-items:center;justify-content:center}
+.cpn-empty h3{font:700 15px/22px var(--ui-font);color:var(--ui-text)}
+.cpn-empty p{font:400 12px/18px var(--ui-font);color:var(--ui-text-3)}
+.cpn-redeem{display:flex;gap:8px}
+.cpn-input{flex:1;min-width:0;height:38px;padding:0 12px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text);font:400 13px/20px var(--ui-font)}
+.cpn-btn{min-height:38px;padding:0 14px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-primary);background:var(--ui-primary);color:var(--ui-on-primary);font:500 13px/20px var(--ui-font);cursor:pointer;white-space:nowrap}
+.cpn-btn-ghost{width:100%;min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-surface);color:var(--ui-text-2);font:500 13px/20px var(--ui-font);cursor:pointer}
+.cpn-sep{display:flex;align-items:center;justify-content:space-between;font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.cpn-expired{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-disabled-bg);color:var(--ui-text-3)}
+.cpn-amt{font:700 20px/24px var(--ui-font);color:var(--ui-disabled-fg);white-space:nowrap}
+.cpn-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cpn-info strong{font:600 13px/18px var(--ui-font);color:var(--ui-text-2)}
+.cpn-info span{font:400 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.cpn-tag{padding:2px 8px;border-radius:var(--ui-radius-full);border:1px solid var(--ui-disabled-border);background:var(--ui-bg);color:var(--ui-disabled-fg);font:500 11px/16px var(--ui-font);white-space:nowrap}
+.cpn:not(.is-disabled) .cpn-btn:hover:not(:disabled),.cpn.is-hover .cpn-btn{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover)}
+.cpn:not(.is-disabled) .cpn-btn:active:not(:disabled),.cpn.is-pressed .cpn-btn{background:var(--ui-primary-press);border-color:var(--ui-primary-press)}
+.cpn:not(.is-disabled) .cpn-btn-ghost:hover:not(:disabled),.cpn.is-hover .cpn-btn-ghost{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.cpn:not(.is-disabled) .cpn-btn-ghost:active:not(:disabled),.cpn.is-pressed .cpn-btn-ghost{background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text)}
+.cpn.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border)}
+.cpn.is-disabled .cpn-ico,.cpn.is-disabled .cpn-input,.cpn.is-disabled .cpn-btn,.cpn.is-disabled .cpn-btn-ghost{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.cpn.is-disabled h3,.cpn.is-disabled strong{color:var(--ui-disabled-fg)}
+
+
+*,*::before,*::after{box-sizing:border-box}
+:host{display:block;min-width:0;width:100%;font-family:var(--ui-font);color:var(--ui-text);font-size:var(--kit-text-sm);line-height:1.5}
+.inner{min-width:0;width:100%;color:var(--ui-text);
+--kit-primary:var(--ui-primary);--kit-primary-fg:var(--ui-on-primary);
+--kit-secondary:var(--ui-primary-soft);--kit-bg:var(--ui-bg);--kit-surface:var(--ui-surface);
+--kit-border:var(--ui-border);--kit-text:var(--ui-text);--kit-text-2:var(--ui-text-2);--kit-text-3:var(--ui-text-3);}
+.inner.dark{--kit-surface-2:var(--ui-border);}
+.inner:not(.dark){--kit-surface-2:var(--ui-press-bg);}
+[data-root]{width:100%!important;max-width:100%!important;margin:0!important}
+*,*::before,*::after{transition:none!important;animation:none!important}
+</style></template><template id="style-6"><style>
+html, body { background: transparent; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: var(--kit-space-4); font-family: var(--ui-font); font-size: var(--kit-text-sm); color: var(--ui-text); line-height: 1.5; background: transparent; }
+h2, h3, h4, p, ul, ol, dl, dt, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input { font-family: var(--ui-font); font-size: var(--kit-text-sm); color: inherit; }
+svg { display: block; flex-shrink: 0; }
+.ui-item { width: 100%; max-width: 960px; margin: 0 auto; background: transparent; border: var(--ui-stroke) solid var(--ui-border); border-radius: var(--ui-radius-lg); padding: 24px; color: var(--ui-text); }
+.ui-item :focus-visible { outline: var(--ui-stroke-strong) solid var(--ui-focus); outline-offset: 2px; }
+.ui-item:not([data-state="disabled"]):hover, .ui-item[data-state="hover"], .ui-item.is-hover { border-color: var(--ui-primary); }
+.ui-item:not([data-state="disabled"]):active, .ui-item[data-state="pressed"], .ui-item.is-press { border-color: var(--ui-primary-press); outline: 1px solid var(--ui-primary-press); outline-offset: -2px; }
+.ui-item[data-state="disabled"], .ui-item[aria-disabled="true"] { border-color: var(--ui-disabled-border); border-style: dashed; color: var(--ui-disabled-fg); cursor: not-allowed; pointer-events: none; outline: none; }
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) * { color: var(--ui-disabled-fg) !important; border-color: var(--ui-disabled-border) !important; cursor: not-allowed !important; }
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .btn-primary,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .btn-secondary,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .pill-badge,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .col-featured,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .qr-box,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .panel-soft,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .field-input { background: var(--ui-disabled-bg) !important; }
+.btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: var(--kit-space-2); padding: 10px 18px; border-radius: var(--ui-radius-sm); border: var(--ui-stroke) solid var(--ui-primary); background: var(--ui-primary); color: var(--ui-on-primary); font-weight: var(--kit-font-medium); cursor: pointer; text-decoration: none; }
+.ui-item:not([data-state="disabled"]) .btn-primary:hover, .ui-item[data-state="hover"] .btn-primary, .ui-item.is-hover .btn-primary { background: var(--ui-primary-hover); border-color: var(--ui-primary-hover); }
+.ui-item:not([data-state="disabled"]) .btn-primary:active, .ui-item[data-state="pressed"] .btn-primary, .ui-item.is-press .btn-primary { background: var(--ui-primary-press); border-color: var(--ui-primary-press); }
+.btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: var(--kit-space-2); padding: 10px 16px; border-radius: var(--ui-radius-sm); border: var(--ui-stroke) solid var(--ui-border); background: transparent; color: var(--ui-text); font-weight: var(--kit-font-medium); cursor: pointer; text-decoration: none; }
+.ui-item:not([data-state="disabled"]) .btn-secondary:hover, .ui-item[data-state="hover"] .btn-secondary, .ui-item.is-hover .btn-secondary { background: var(--ui-hover-bg); border-color: var(--ui-primary); color: var(--ui-primary); }
+.ui-item:not([data-state="disabled"]) .btn-secondary:active, .ui-item[data-state="pressed"] .btn-secondary, .ui-item.is-press .btn-secondary { background: var(--ui-press-bg); border-color: var(--ui-primary-press); }
+.pill-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--ui-radius-full); background: var(--ui-primary-soft); color: var(--kit-secondary-fg); font-size: var(--kit-text-xs); font-weight: var(--kit-font-medium); }
+.cmp-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--kit-space-4); margin-bottom: var(--kit-space-4); flex-wrap: wrap; }
+.cmp-title { font-size: var(--kit-text-lg); font-weight: var(--kit-font-bold); color: var(--ui-text); }
+.cmp-sub { font-size: var(--kit-text-xs); color: var(--ui-text-3); margin-top: 4px; }
+.table-scroll { width: 100%; overflow-x: auto; }
+.cmp-table { width: 100%; border-collapse: collapse; text-align: left; }
+.cmp-table th, .cmp-table td { padding: var(--kit-space-3) var(--kit-space-4); border-bottom: 1px solid var(--ui-border); font-size: var(--kit-text-sm); vertical-align: middle; }
+.cmp-table thead th { font-weight: var(--kit-font-bold); color: var(--ui-text); border-bottom: var(--ui-stroke-strong) solid var(--ui-border); }
+.cmp-table tbody tr:last-child td { border-bottom: 0; }
+.ui-item:not([data-state="disabled"]) .cmp-table tbody tr:hover td { background: var(--ui-hover-bg); }
+.col-featured { background: var(--ui-surface); }
+.plan-price { display: block; font-size: var(--kit-text-xs); font-weight: var(--kit-font-medium); color: var(--ui-text-3); margin-top: 2px; }
+.col-featured .plan-price { color: var(--ui-primary); }
+.cell-center { text-align: center; }
+.icon-yes { color: var(--ui-success); margin: 0 auto; }
+.icon-no { color: var(--ui-text-3); margin: 0 auto; }
+.feat-name { font-weight: var(--kit-font-medium); color: var(--ui-text); }
+.feat-hint { display: block; font-size: var(--kit-text-xs); color: var(--ui-text-3); }
+
+*,*::before,*::after{box-sizing:border-box}
+:host{display:block;min-width:0;width:100%;font-family:var(--ui-font);color:var(--ui-text);font-size:var(--kit-text-sm);line-height:1.5}
+.inner{min-width:0;width:100%;color:var(--ui-text);
+--kit-primary:var(--ui-primary);--kit-primary-fg:var(--ui-on-primary);
+--kit-secondary:var(--ui-primary-soft);--kit-bg:var(--ui-bg);--kit-surface:var(--ui-surface);
+--kit-border:var(--ui-border);--kit-text:var(--ui-text);--kit-text-2:var(--ui-text-2);--kit-text-3:var(--ui-text-3);}
+.inner.dark{--kit-surface-2:var(--ui-border);}
+.inner:not(.dark){--kit-surface-2:var(--ui-press-bg);}
+[data-root]{width:100%!important;max-width:100%!important;margin:0!important}
+*,*::before,*::after{transition:none!important;animation:none!important}
+</style></template><template id="style-7"><style>
+html, body { background: transparent; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: var(--kit-space-4); font-family: var(--ui-font); font-size: var(--kit-text-sm); color: var(--ui-text); line-height: 1.5; background: transparent; }
+h2, h3, h4, p, ul, ol, dl, dt, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input { font-family: var(--ui-font); font-size: var(--kit-text-sm); color: inherit; }
+svg { display: block; flex-shrink: 0; }
+.ui-item { width: 100%; max-width: 960px; margin: 0 auto; background: transparent; border: var(--ui-stroke) solid var(--ui-border); border-radius: var(--ui-radius-lg); padding: 24px; color: var(--ui-text); }
+.ui-item :focus-visible { outline: var(--ui-stroke-strong) solid var(--ui-focus); outline-offset: 2px; }
+.ui-item:not([data-state="disabled"]):hover, .ui-item[data-state="hover"], .ui-item.is-hover { border-color: var(--ui-primary); }
+.ui-item:not([data-state="disabled"]):active, .ui-item[data-state="pressed"], .ui-item.is-press { border-color: var(--ui-primary-press); outline: 1px solid var(--ui-primary-press); outline-offset: -2px; }
+.ui-item[data-state="disabled"], .ui-item[aria-disabled="true"] { border-color: var(--ui-disabled-border); border-style: dashed; color: var(--ui-disabled-fg); cursor: not-allowed; pointer-events: none; outline: none; }
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) * { color: var(--ui-disabled-fg) !important; border-color: var(--ui-disabled-border) !important; cursor: not-allowed !important; }
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .btn-primary,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .btn-secondary,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .pill-badge,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .col-featured,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .qr-box,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .panel-soft,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .field-input { background: var(--ui-disabled-bg) !important; }
+.btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: var(--kit-space-2); padding: 10px 18px; border-radius: var(--ui-radius-sm); border: var(--ui-stroke) solid var(--ui-primary); background: var(--ui-primary); color: var(--ui-on-primary); font-weight: var(--kit-font-medium); cursor: pointer; text-decoration: none; }
+.ui-item:not([data-state="disabled"]) .btn-primary:hover, .ui-item[data-state="hover"] .btn-primary, .ui-item.is-hover .btn-primary { background: var(--ui-primary-hover); border-color: var(--ui-primary-hover); }
+.ui-item:not([data-state="disabled"]) .btn-primary:active, .ui-item[data-state="pressed"] .btn-primary, .ui-item.is-press .btn-primary { background: var(--ui-primary-press); border-color: var(--ui-primary-press); }
+.btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: var(--kit-space-2); padding: 10px 16px; border-radius: var(--ui-radius-sm); border: var(--ui-stroke) solid var(--ui-border); background: transparent; color: var(--ui-text); font-weight: var(--kit-font-medium); cursor: pointer; text-decoration: none; }
+.ui-item:not([data-state="disabled"]) .btn-secondary:hover, .ui-item[data-state="hover"] .btn-secondary, .ui-item.is-hover .btn-secondary { background: var(--ui-hover-bg); border-color: var(--ui-primary); color: var(--ui-primary); }
+.ui-item:not([data-state="disabled"]) .btn-secondary:active, .ui-item[data-state="pressed"] .btn-secondary, .ui-item.is-press .btn-secondary { background: var(--ui-press-bg); border-color: var(--ui-primary-press); }
+.pill-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--ui-radius-full); background: var(--ui-primary-soft); color: var(--kit-secondary-fg); font-size: var(--kit-text-xs); font-weight: var(--kit-font-medium); }
+.cta-grid { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
+.cta-copy { display: flex; flex-direction: column; gap: var(--kit-space-3); }
+.cta-title { font-size: var(--kit-text-lg); font-weight: var(--kit-font-bold); color: var(--ui-text); line-height: 1.35; }
+.cta-desc { font-size: var(--kit-text-sm); color: var(--ui-text-2); max-width: 540px; }
+.cta-perks { display: flex; flex-wrap: wrap; gap: var(--kit-space-3); font-size: var(--kit-text-xs); color: var(--ui-text-3); }
+.cta-perk { display: inline-flex; align-items: center; gap: 6px; }
+.cta-perk svg { color: var(--ui-success); }
+.cta-actions { display: flex; flex-wrap: wrap; gap: var(--kit-space-3); padding-top: var(--kit-space-1); }
+.qr-box { display: flex; flex-direction: column; align-items: center; gap: var(--kit-space-2); padding: var(--kit-space-4); border: var(--ui-stroke) solid var(--ui-border); border-radius: var(--ui-radius-md); background: var(--ui-surface); min-width: 148px; }
+.qr-frame { width: 88px; height: 88px; border: var(--ui-stroke) solid var(--ui-border); border-radius: var(--ui-radius-sm); background: var(--ui-bg); display: flex; align-items: center; justify-content: center; color: var(--ui-text); }
+.qr-caption { font-size: var(--kit-text-xs); color: var(--ui-text-2); font-weight: var(--kit-font-medium); }
+.qr-sub { font-size: var(--kit-text-xs); color: var(--ui-text-3); }
+@media (max-width: 680px) { .cta-grid { grid-template-columns: 1fr; } .qr-box { flex-direction: row; justify-content: flex-start; } }
+
+*,*::before,*::after{box-sizing:border-box}
+:host{display:block;min-width:0;width:100%;font-family:var(--ui-font);color:var(--ui-text);font-size:var(--kit-text-sm);line-height:1.5}
+.inner{min-width:0;width:100%;color:var(--ui-text);
+--kit-primary:var(--ui-primary);--kit-primary-fg:var(--ui-on-primary);
+--kit-secondary:var(--ui-primary-soft);--kit-bg:var(--ui-bg);--kit-surface:var(--ui-surface);
+--kit-border:var(--ui-border);--kit-text:var(--ui-text);--kit-text-2:var(--ui-text-2);--kit-text-3:var(--ui-text-3);}
+.inner.dark{--kit-surface-2:var(--ui-border);}
+.inner:not(.dark){--kit-surface-2:var(--ui-press-bg);}
+[data-root]{width:100%!important;max-width:100%!important;margin:0!important}
+*,*::before,*::after{transition:none!important;animation:none!important}
+</style></template><template id="style-8"><style>
+html, body { background: transparent; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: var(--kit-space-4); font-family: var(--ui-font); font-size: var(--kit-text-sm); color: var(--ui-text); line-height: 1.5; background: transparent; }
+h2, h3, h4, p, ul, ol, dl, dt, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input { font-family: var(--ui-font); font-size: var(--kit-text-sm); color: inherit; }
+svg { display: block; flex-shrink: 0; }
+.ui-item { width: 100%; max-width: 960px; margin: 0 auto; background: transparent; border: var(--ui-stroke) solid var(--ui-border); border-radius: var(--ui-radius-lg); padding: 24px; color: var(--ui-text); }
+.ui-item :focus-visible { outline: var(--ui-stroke-strong) solid var(--ui-focus); outline-offset: 2px; }
+.ui-item:not([data-state="disabled"]):hover, .ui-item[data-state="hover"], .ui-item.is-hover { border-color: var(--ui-primary); }
+.ui-item:not([data-state="disabled"]):active, .ui-item[data-state="pressed"], .ui-item.is-press { border-color: var(--ui-primary-press); outline: 1px solid var(--ui-primary-press); outline-offset: -2px; }
+.ui-item[data-state="disabled"], .ui-item[aria-disabled="true"] { border-color: var(--ui-disabled-border); border-style: dashed; color: var(--ui-disabled-fg); cursor: not-allowed; pointer-events: none; outline: none; }
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) * { color: var(--ui-disabled-fg) !important; border-color: var(--ui-disabled-border) !important; cursor: not-allowed !important; }
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .btn-primary,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .btn-secondary,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .pill-badge,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .col-featured,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .qr-box,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .panel-soft,
+.ui-item:is([data-state="disabled"], [aria-disabled="true"]) .field-input { background: var(--ui-disabled-bg) !important; }
+.btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: var(--kit-space-2); padding: 10px 18px; border-radius: var(--ui-radius-sm); border: var(--ui-stroke) solid var(--ui-primary); background: var(--ui-primary); color: var(--ui-on-primary); font-weight: var(--kit-font-medium); cursor: pointer; text-decoration: none; }
+.ui-item:not([data-state="disabled"]) .btn-primary:hover, .ui-item[data-state="hover"] .btn-primary, .ui-item.is-hover .btn-primary { background: var(--ui-primary-hover); border-color: var(--ui-primary-hover); }
+.ui-item:not([data-state="disabled"]) .btn-primary:active, .ui-item[data-state="pressed"] .btn-primary, .ui-item.is-press .btn-primary { background: var(--ui-primary-press); border-color: var(--ui-primary-press); }
+.btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: var(--kit-space-2); padding: 10px 16px; border-radius: var(--ui-radius-sm); border: var(--ui-stroke) solid var(--ui-border); background: transparent; color: var(--ui-text); font-weight: var(--kit-font-medium); cursor: pointer; text-decoration: none; }
+.ui-item:not([data-state="disabled"]) .btn-secondary:hover, .ui-item[data-state="hover"] .btn-secondary, .ui-item.is-hover .btn-secondary { background: var(--ui-hover-bg); border-color: var(--ui-primary); color: var(--ui-primary); }
+.ui-item:not([data-state="disabled"]) .btn-secondary:active, .ui-item[data-state="pressed"] .btn-secondary, .ui-item.is-press .btn-secondary { background: var(--ui-press-bg); border-color: var(--ui-primary-press); }
+.pill-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--ui-radius-full); background: var(--ui-primary-soft); color: var(--kit-secondary-fg); font-size: var(--kit-text-xs); font-weight: var(--kit-font-medium); }
+.demo-wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; align-items: center; }
+.demo-title { font-size: var(--kit-text-lg); font-weight: var(--kit-font-bold); color: var(--ui-text); margin-bottom: var(--kit-space-2); }
+.demo-desc { font-size: var(--kit-text-sm); color: var(--ui-text-2); }
+.demo-form { display: flex; flex-direction: column; gap: var(--kit-space-3); }
+.mode-tabs { display: inline-flex; gap: var(--kit-space-2); }
+.mode-tab { padding: 6px 12px; border-radius: var(--ui-radius-full); border: var(--ui-stroke) solid var(--ui-border); background: transparent; color: var(--ui-text-2); font-size: var(--kit-text-xs); font-weight: var(--kit-font-medium); cursor: pointer; }
+.mode-tab.is-active { background: var(--ui-primary-soft); border-color: var(--ui-primary); color: var(--kit-secondary-fg); }
+.input-row { display: flex; gap: var(--kit-space-2); }
+.field-input { flex: 1; min-width: 0; padding: 10px var(--kit-space-3); border: var(--ui-stroke) solid var(--ui-border); border-radius: var(--ui-radius-sm); background: var(--ui-surface); color: var(--ui-text); font-size: var(--kit-text-sm); }
+.field-input::placeholder { color: var(--ui-text-3); }
+.ui-item:not([data-state="disabled"]) .field-input:hover, .ui-item[data-state="hover"] .field-input { border-color: var(--ui-primary); }
+.ui-item:not([data-state="disabled"]) .field-input:focus { outline: var(--ui-stroke-strong) solid var(--ui-focus); outline-offset: 1px; border-color: var(--ui-primary); }
+.demo-footnote { display: flex; align-items: center; gap: 6px; font-size: var(--kit-text-xs); color: var(--ui-text-3); }
+@media (max-width: 720px) { .demo-wrap { grid-template-columns: 1fr; } .input-row { flex-direction: column; } }
+
+*,*::before,*::after{box-sizing:border-box}
+:host{display:block;min-width:0;width:100%;font-family:var(--ui-font);color:var(--ui-text);font-size:var(--kit-text-sm);line-height:1.5}
+.inner{min-width:0;width:100%;color:var(--ui-text);
+--kit-primary:var(--ui-primary);--kit-primary-fg:var(--ui-on-primary);
+--kit-secondary:var(--ui-primary-soft);--kit-bg:var(--ui-bg);--kit-surface:var(--ui-surface);
+--kit-border:var(--ui-border);--kit-text:var(--ui-text);--kit-text-2:var(--ui-text-2);--kit-text-3:var(--ui-text-3);}
+.inner.dark{--kit-surface-2:var(--ui-border);}
+.inner:not(.dark){--kit-surface-2:var(--ui-press-bg);}
+[data-root]{width:100%!important;max-width:100%!important;margin:0!important}
+*,*::before,*::after{transition:none!important;animation:none!important}
+</style></template>
+    <header class="topbar">
+      <div class="topbar-in">
+        <a class="brand" href="#top">
+          <span class="brand-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="18" height="18" class="ic" data-asset="icon_rocket_fill_both_24">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M20.37 3.63C21.5 7.88 19.24 11.98 13.37 16.01L7.99 10.63C12.02 4.76 16.12 2.5 20.37 3.63Z M13.71 8.44a1.85 1.85 0 1 0 3.7 0a1.85 1.85 0 1 0 -3.7 0Z"/>
+  <path d="M11 5.44C8.21 4.34 5.7 5.93 3.36 8.76C4.6 9.64 6.19 10.03 7.67 9.75C8.56 8.16 9.69 6.67 11 5.44Z"/>
+  <path d="M18.56 13C19.66 15.79 18.07 18.3 15.24 20.64C14.36 19.4 13.97 17.81 14.25 16.33C15.84 15.44 17.33 14.31 18.56 13Z"/>
+  <path d="M7.67 12.44L11.56 16.33C10.19 17.49 8.56 17.49 6.93 17.07C6.51 15.44 6.51 13.81 7.67 12.44Z"/>
+</svg></span>
+          <span>迅达云商 SwiftCommerce<small>极速结算与同城履约 SaaS</small></span>
+        </a>
+        <nav class="nav-links" aria-label="主导航">
+          <a href="#features" class="active">核心能力</a>
+          <a href="#checkout">结算体验</a>
+          <a href="#resilience">暗色容错</a>
+          <a href="#pricing">版本对比</a>
+          <a href="#demo">预约演示</a>
+        </nav>
+        <div class="nav-cta">
+          <a href="#demo" class="btn btn-outline">登录工作台</a>
+          <a href="#demo" class="btn btn-primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="16" height="16" class="ic" data-asset="icon_zap_fill_both_24">
+  <path d="M14.35 2.85c.56-.74 1.7-.2 1.51.71l-1.3 5.94h4.5c.94 0 1.43 1.12.79 1.81L9.65 21.15c-.57.72-1.7.18-1.5-.72l1.35-6.18H4.95c-.95 0-1.43-1.13-.78-1.81L14.35 2.85Z"/>
+</svg>免费试用</a>
+        </div>
+      </div>
+    </header>
+    
+    <section class="hero-sec" id="top">
+      <div class="wrap">
+        <div class="hero-strip">
+          <div class="embed" data-asset="card_hero-metrics-strip_modern_web_auto" data-css="style-0"><template shadowrootmode="open"><div class="inner "><div class="hms" data-root="">
+<span class="hms-tag"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path></svg>2026 极速达 3.0 已上线</span>
+<div class="hms-items">
+<div class="hms-item"><strong>99.98%</strong><span>准时履约率</span></div>
+<span aria-hidden="true" class="hms-dot"></span>
+<div class="hms-item"><strong>30 分钟</strong><span>同城平均送达</span></div>
+<span aria-hidden="true" class="hms-dot"></span>
+<div class="hms-item"><strong>120 万+</strong><span>活跃认证商户</span></div>
+<span aria-hidden="true" class="hms-dot"></span>
+<div class="hms-item"><strong>4.9 / 5</strong><span>企业客户满意度</span></div>
+</div>
+<button class="hms-cta" type="button">查看实测报告<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+</div></div><style>
+.ui-item{padding:16px!important}
+.hms,.trb,.bat{flex-direction:column!important;align-items:stretch!important;border-radius:var(--ui-radius-lg)!important;gap:12px!important}
+.hms-metrics,.tb-badges,.bat-actions,.cta-grid,.demo-grid,.checkout-grid{grid-template-columns:1fr!important;flex-direction:column!important}
+.hms-metrics{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+.tb-actions,.bat-left,.bat-right{flex-wrap:wrap!important}
+.cmp-table-wrap{overflow-x:auto!important}
+table{font-size:12px!important}
+th,td{padding:8px 6px!important}
+</style></template></div>
+        </div>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="14" height="14" class="ic" data-asset="icon_sparkles_fill_both_24">
+  <path d="M9.52 5.47Q10 4.35 10.48 5.47C12.4 10.12 12.85 10.61 17.07 12.72Q18.09 13.25 17.07 13.78C12.85 15.89 12.4 16.39 10.48 21.03Q10 22.15 9.52 21.03C7.6 16.39 7.15 15.89 2.93 13.78Q1.91 13.25 2.93 12.72C7.15 10.61 7.6 10.12 9.52 5.47Z"/>
+  <path d="M18.29 2.44Q18.5 1.99 18.71 2.44C19.54 4.26 19.73 4.46 21.56 5.29Q22.01 5.5 21.56 5.71C19.73 6.54 19.54 6.74 18.71 8.56Q18.5 9.01 18.29 8.56C17.46 6.74 17.27 6.54 15.44 5.71Q14.99 5.5 15.44 5.29C17.27 4.46 17.46 4.26 18.29 2.44Z"/>
+  <path d="M19.36 15.52Q19.5 15.23 19.64 15.52C20.17 16.7 20.3 16.83 21.48 17.36Q21.77 17.5 21.48 17.64C20.3 18.17 20.17 18.3 19.64 19.48Q19.5 19.77 19.36 19.48C18.83 18.3 18.7 18.17 17.52 17.64Q17.23 17.5 17.52 17.36C18.7 16.83 18.83 16.7 19.36 15.52Z"/>
+</svg>2026 极速履约引擎 v4.2 正式发布</span>
+            <h1>让每一笔电商订单<br><span>毫秒结算，半小时达</span></h1>
+            <p class="lead">迅达云商将双栏极速结算、智能优惠券核销、多通道支付容错与同城即时运力融为一体，帮助零售品牌与 O2O 商家以更低研发成本实现高转化履约。</p>
+            <div class="hero-actions">
+              <a href="#demo" class="btn btn-primary btn-lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" class="ic" data-asset="icon_rocket_line_both_24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></svg>免费接入 14 天</a>
+              <a href="#checkout" class="btn btn-outline btn-lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" class="ic" data-asset="icon_laptop_line_both_24"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z" /><path d="M20.054 15.987H3.946" /></svg>查看在线结算演示</a>
+            </div>
+            <div class="hero-proof">
+              <div class="avatars">
+                <span class="av">林</span><span class="av">陈</span><span class="av">周</span><span class="av">吴</span>
+              </div>
+              <p>已服务 <b>3,800+</b> 连锁零售与即时电商团队 · 支付成功率 <b>99.94%</b></p>
+            </div>
+          </div>
+          <div class="hero-art">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="illus-svg" data-asset="illustration_hero-express-checkout_line_web_960x600">
+  <title>Express checkout and same-city delivery hero</title>
+  <desc>A wide web landing-page hero illustration showing an e-commerce checkout dashboard in the center with order items, coupon strip, payment card, and delivery route map, flanked by a security shield badge and parcel boxes on the left and a flash delivery timer badge and express delivery scooter on the right.</desc>
+  <!-- Ground baseline -->
+  <path d="M64 524H896M148 542h84M728 542h84"/>
+
+  <!-- Center checkout browser window -->
+  <rect x="260" y="96" width="440" height="392" rx="16"/>
+  <path d="M260 144h440"/>
+  <circle cx="288" cy="120" r="5"/>
+  <circle cx="308" cy="120" r="5"/>
+  <circle cx="328" cy="120" r="5"/>
+  <rect x="356" y="110" width="212" height="20" rx="8"/>
+  <path d="M372 120h88"/>
+  <rect x="644" y="110" width="36" height="20" rx="8"/>
+  <path d="M656 120h12"/>
+
+  <!-- Left column inside window: order items + coupon + total + CTA -->
+  <rect x="284" y="168" width="204" height="54" rx="12"/>
+  <rect x="296" y="180" width="30" height="30" rx="8"/>
+  <path d="M304 195l5 5 9-10"/>
+  <path d="M338 189h72M338 203h48"/>
+  <rect x="430" y="186" width="46" height="18" rx="8"/>
+  <path d="M442 195h22"/>
+
+  <rect x="284" y="234" width="204" height="54" rx="12"/>
+  <rect x="296" y="246" width="30" height="30" rx="8"/>
+  <path d="M305 261h12M311 255v12"/>
+  <path d="M338 255h68M338 269h44"/>
+  <rect x="430" y="252" width="46" height="18" rx="8"/>
+  <path d="M442 261h22"/>
+
+  <!-- Coupon applied strip -->
+  <rect x="284" y="302" width="204" height="40" rx="8" stroke-dasharray="6 5"/>
+  <circle cx="304" cy="322" r="8"/>
+  <path d="M301 325l6-6"/>
+  <path d="M324 322h92"/>
+  <path d="M460 322l5 5 10-10"/>
+
+  <!-- Summary divider & CTA -->
+  <path d="M284 360h204" stroke-dasharray="4 5"/>
+  <path d="M284 380h64M432 380h56"/>
+  <path d="M284 402h82M420 402h68"/>
+  <rect x="284" y="424" width="204" height="40" rx="12"/>
+  <path d="M340 444h76M406 436l10 8-10 8"/>
+
+  <!-- Right column inside window: payment card + route map + ETA -->
+  <rect x="506" y="168" width="170" height="104" rx="12"/>
+  <path d="M506 196h170"/>
+  <rect x="522" y="210" width="28" height="20" rx="8"/>
+  <path d="M624 214a12 12 0 0 1 0 16M634 210a18 18 0 0 1 0 24"/>
+  <path d="M522 250h40M572 250h40M622 250h36"/>
+
+  <!-- Delivery route mini-map -->
+  <rect x="506" y="288" width="170" height="114" rx="12"/>
+  <path d="M532 372c18-38 42-20 62-42 14-16 32-18 54-16" stroke-dasharray="5 5"/>
+  <circle cx="532" cy="372" r="7"/>
+  <path d="M640 314c0-9 7-16 16-16s16 7 16 16c0 11-16 22-16 22s-16-11-16-22Z"/>
+  <circle cx="656" cy="314" r="5"/>
+  <circle cx="590" cy="336" r="10"/>
+  <path d="M586 336l3 3 6-6"/>
+  <path d="M522 386h44"/>
+
+  <!-- ETA badge -->
+  <rect x="506" y="418" width="170" height="46" rx="12"/>
+  <circle cx="532" cy="441" r="11"/>
+  <path d="M532 435v6l4 3"/>
+  <path d="M556 435h86M556 448h56"/>
+
+  <!-- Left top: Security shield card -->
+  <rect x="104" y="132" width="112" height="112" rx="16"/>
+  <path d="M160 156l32 12v22c0 19-13 34-32 40-19-6-32-21-32-40v-22l32-12Z"/>
+  <path d="M148 189l8 8 17-18"/>
+  <path d="M216 188h32" stroke-dasharray="4 5"/>
+
+  <!-- Left bottom: Express parcel boxes -->
+  <rect x="92" y="388" width="136" height="136" rx="12"/>
+  <path d="M92 424h136M146 388v36M174 388v36"/>
+  <rect x="112" y="446" width="56" height="42" rx="8"/>
+  <path d="M122 460h36M122 474h24"/>
+  <path d="M188 450v36M198 450v36M208 450v36"/>
+  <rect x="120" y="324" width="84" height="64" rx="12"/>
+  <path d="M150 324v22h24v-22"/>
+  <path d="M136 364h52"/>
+  <path d="M64 352h36M72 368h26"/>
+
+  <!-- Right top: Flash delivery timer card -->
+  <rect x="744" y="132" width="112" height="112" rx="16"/>
+  <circle cx="800" cy="188" r="32" stroke-dasharray="6 5"/>
+  <path d="M804 166l-16 24h14l-6 22 18-26h-14l4-20Z"/>
+  <path d="M712 188h32" stroke-dasharray="4 5"/>
+
+  <!-- Right bottom: Same-city express delivery scooter -->
+  <circle cx="766" cy="494" r="28"/>
+  <circle cx="766" cy="494" r="9"/>
+  <circle cx="856" cy="494" r="28"/>
+  <circle cx="856" cy="494" r="9"/>
+  <!-- Scooter frame & fairing -->
+  <path d="M766 494h54l16-44h-42c-16 0-28 12-28 28v16Z"/>
+  <path d="M836 450l14-44h18"/>
+  <path d="M846 420h26c8 0 14 6 14 14v12"/>
+  <path d="M856 494l-14-44"/>
+  <!-- Rear insulated delivery box -->
+  <rect x="734" y="394" width="66" height="56" rx="12"/>
+  <path d="M734 414h66"/>
+  <path d="M767 424l-7 10h7l-3 10 9-12h-7l1-8Z"/>
+  <!-- Speed lines -->
+  <path d="M708 412h16M700 432h24M712 452h18"/>
+
+  <!-- Decorative sparkles & dots -->
+  <path d="M160 88v14M153 95h14"/>
+  <path d="M800 84v14M793 91h14"/>
+  <path d="M480 54l4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10Z"/>
+  <path d="M226 276l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z"/>
+  <path d="M740 296l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z"/>
+  <circle cx="84" cy="276" r="4"/>
+  <circle cx="242" cy="108" r="3"/>
+  <circle cx="722" cy="104" r="3"/>
+  <circle cx="876" cy="296" r="4"/>
+</svg>
+            <div class="hero-art-cap">
+              <span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" class="ic" data-asset="icon_globe_line_both_24"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg> 960×600 透明底线性主视觉插画（00-tokens currentColor）</span>
+              <span>MIT · self-made</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="sec sec-surface" id="trust">
+      <div class="wrap">
+        <div class="embed" data-asset="card_trust-banner_modern_web_auto" data-css="style-1"><template shadowrootmode="open"><div class="inner "><div class="trb" data-root="">
+<div class="trb-main">
+<div class="trb-head">
+<span class="trb-ico"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="18"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg></span>
+<div>
+<h3>金融级交易安全与合规保障</h3>
+<p>全链路加密传输与多活灾备架构，为同城零售与企业结算提供 99.99% SLA 承诺</p>
+</div>
+</div>
+<div class="trb-badges">
+<span class="trb-badge"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16"><rect height="10" rx="2" width="16" x="4" y="11"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>ISO/IEC 27001 认证</span>
+<span class="trb-badge"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="18"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>国家等保三级</span>
+<span class="trb-badge"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16"><rect height="14" rx="2" width="20" x="2" y="5"></rect><path d="M2 10h20"></path></svg>PCI-DSS 支付合规</span>
+<span class="trb-badge"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16"><path d="M13 2 3 14h9l-1 8 10-12h-9z"></path></svg>7×24 分钟级应急响应</span>
+<span class="trb-badge"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8"></path><path d="M3.6 15h16.8"></path><path d="M12 3a13.5 13.5 0 0 1 0 18"></path><path d="M12 3a13.5 13.5 0 0 0 0 18"></path></svg>全国 300+ 城市节点</span>
+</div>
+</div>
+<div class="trb-actions">
+<button class="trb-btn is-primary" type="button">预约方案顾问<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+<button class="trb-btn" type="button">安全白皮书</button>
+</div>
+</div></div><style>
+.ui-item{padding:16px!important}
+.hms,.trb,.bat{flex-direction:column!important;align-items:stretch!important;border-radius:var(--ui-radius-lg)!important;gap:12px!important}
+.hms-metrics,.tb-badges,.bat-actions,.cta-grid,.demo-grid,.checkout-grid{grid-template-columns:1fr!important;flex-direction:column!important}
+.hms-metrics{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+.tb-actions,.bat-left,.bat-right{flex-wrap:wrap!important}
+.cmp-table-wrap{overflow-x:auto!important}
+table{font-size:12px!important}
+th,td{padding:8px 6px!important}
+</style></template></div>
+      </div>
+    </section>
+    
+    <section class="sec" id="features">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="14" height="14" class="ic" data-asset="icon_layers_line_both_24">
+  <path d="M11.05 3.25a2 2 0 0 1 1.9 0l7.45 3.85a.85.85 0 0 1 0 1.5l-7.45 3.85a2 2 0 0 1-1.9 0L3.6 8.6a.85.85 0 0 1 0-1.5l7.45-3.85Z"/>
+  <path d="m3 12 9 4.5 9-4.5"/>
+  <path d="m3 16.25 9 4.5 9-4.5"/>
+</svg>全栈产品能力</span>
+          <h2>从下单结算到骑手签收，一站式闭环</h2>
+          <p>覆盖前端交互组件、支付通道风控、商家批量运营与多端分析图表，全部基于统一设计令牌构建。</p>
+        </div>
+        <div class="feat-grid"><article class="feat-card"><div class="feat-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" class="ic" data-asset="icon_zap_line_both_24"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg></div><h3>毫秒级极速结算</h3><p>单页双栏结算架构与智能地址预填，将移动端下单转化率平均提升 28%。</p></article><article class="feat-card"><div class="feat-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22" class="ic" data-asset="icon_cloud_line_both_24">
+  <path d="M7 18.75h10.25c2.2 0 3.65-1.55 3.65-3.6 0-2.1-1.55-3.65-3.6-3.75C16.55 7.9 14.1 5.5 11.1 5.5c-3.05 0-5.2 2.2-5.45 5.05C3.9 11.3 3 12.85 3 14.7c0 2.4 1.65 4.05 4 4.05Z"/>
+</svg></div><h3>多云高可用集群</h3><p>全国 32 个边缘接入节点自动容灾，大促峰值 10 万 TPS 稳定承载零抖动。</p></article><article class="feat-card"><div class="feat-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22" class="ic" data-asset="icon_code_line_both_24">
+  <path d="m7.5 7-4.5 5 4.5 5"/>
+  <path d="m16.5 7 4.5 5-4.5 5"/>
+  <path d="m13.75 4.5-3.5 15"/>
+</svg></div><h3>开箱即用 SDK 与 API</h3><p>提供 TypeScript / React / Vue / 小程序统一接入组件，30 分钟完成上线。</p></article><article class="feat-card"><div class="feat-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22" class="ic" data-asset="icon_cpu_line_both_24">
+  <rect x="6" y="6" width="12" height="12" rx="2"/>
+  <rect x="9.5" y="9.5" width="5" height="5" rx="1"/>
+  <path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"/>
+</svg></div><h3>同城运力智能调度</h3><p>结合实时路况与骑手热力图动态派单，核心商圈平均 26 分钟极速送达。</p></article><article class="feat-card"><div class="feat-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22" class="ic" data-asset="icon_bar-chart-2_line_both_24">
+  <rect x="3" y="13.5" width="3.5" height="7" rx="0.75"/>
+  <rect x="10.25" y="9" width="3.5" height="11.5" rx="0.75"/>
+  <rect x="17.5" y="3.5" width="3.5" height="17" rx="0.75"/>
+</svg></div><h3>全链路营收分析</h3><p>实时监控支付成功率、客单价、优惠券核销与履约时效，异常波动秒级预警。</p></article><article class="feat-card"><div class="feat-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" class="ic" data-asset="icon_smartphone_line_both_24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /><path d="M12 18h.01" /></svg></div><h3>全端一致设计系统</h3><p>Web、iOS、Android 与小程序共享同一套 00-tokens 亮暗令牌，零维护割裂。</p></article></div>
+        <div class="icon-strip"><div class="ic-chip"><div class="ic-pair"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" class="ic" data-asset="icon_rocket_line_both_24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></svg><span class="fill-c"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="20" height="20" class="ic" data-asset="icon_rocket_fill_both_24">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M20.37 3.63C21.5 7.88 19.24 11.98 13.37 16.01L7.99 10.63C12.02 4.76 16.12 2.5 20.37 3.63Z M13.71 8.44a1.85 1.85 0 1 0 3.7 0a1.85 1.85 0 1 0 -3.7 0Z"/>
+  <path d="M11 5.44C8.21 4.34 5.7 5.93 3.36 8.76C4.6 9.64 6.19 10.03 7.67 9.75C8.56 8.16 9.69 6.67 11 5.44Z"/>
+  <path d="M18.56 13C19.66 15.79 18.07 18.3 15.24 20.64C14.36 19.4 13.97 17.81 14.25 16.33C15.84 15.44 17.33 14.31 18.56 13Z"/>
+  <path d="M7.67 12.44L11.56 16.33C10.19 17.49 8.56 17.49 6.93 17.07C6.51 15.44 6.51 13.81 7.67 12.44Z"/>
+</svg></span></div><span>极速上线</span></div><div class="ic-chip"><div class="ic-pair"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" class="ic" data-asset="icon_sparkles_line_both_24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /><path d="M20 2v4" /><path d="M22 4h-4" /><circle cx="4" cy="20" r="2" /></svg><span class="fill-c"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="20" height="20" class="ic" data-asset="icon_sparkles_fill_both_24">
+  <path d="M9.52 5.47Q10 4.35 10.48 5.47C12.4 10.12 12.85 10.61 17.07 12.72Q18.09 13.25 17.07 13.78C12.85 15.89 12.4 16.39 10.48 21.03Q10 22.15 9.52 21.03C7.6 16.39 7.15 15.89 2.93 13.78Q1.91 13.25 2.93 12.72C7.15 10.61 7.6 10.12 9.52 5.47Z"/>
+  <path d="M18.29 2.44Q18.5 1.99 18.71 2.44C19.54 4.26 19.73 4.46 21.56 5.29Q22.01 5.5 21.56 5.71C19.73 6.54 19.54 6.74 18.71 8.56Q18.5 9.01 18.29 8.56C17.46 6.74 17.27 6.54 15.44 5.71Q14.99 5.5 15.44 5.29C17.27 4.46 17.46 4.26 18.29 2.44Z"/>
+  <path d="M19.36 15.52Q19.5 15.23 19.64 15.52C20.17 16.7 20.3 16.83 21.48 17.36Q21.77 17.5 21.48 17.64C20.3 18.17 20.17 18.3 19.64 19.48Q19.5 19.77 19.36 19.48C18.83 18.3 18.7 18.17 17.52 17.64Q17.23 17.5 17.52 17.36C18.7 16.83 18.83 16.7 19.36 15.52Z"/>
+</svg></span></div><span>智能推荐</span></div><div class="ic-chip"><div class="ic-pair"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" class="ic" data-asset="icon_globe_line_both_24"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg><span class="fill-c"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="20" height="20" class="ic" data-asset="icon_globe_fill_both_24">
+  <path d="M12 2.5Q13.17 2.86 13.4 3.05Q13.63 3.23 13.81 3.41Q13.98 3.59 14.12 3.78Q14.26 3.96 14.38 4.14Q14.5 4.32 14.61 4.51Q14.71 4.69 14.81 4.87Q14.9 5.05 14.98 5.23Q15.06 5.42 15.14 5.6Q15.21 5.78 15.28 5.96Q15.35 6.15 15.41 6.33Q15.47 6.51 15.52 6.69Q15.58 6.88 15.63 7.06Q15.68 7.24 15.72 7.42Q15.77 7.6 15.81 7.79Q15.85 7.97 15.88 8.15Q15.92 8.33 15.95 8.52Q15.99 8.7 16.01 8.88Q16.04 9.06 16.07 9.24Q16.09 9.43 16.11 9.61Q16.13 9.79 16.15 9.97Q16.17 10.16 16.18 10.34Q16.2 10.52 16.21 10.7Q16.22 10.89 16.23 11.07L16.24 11.25L7.76 11.25Q7.78 10.89 7.79 10.7Q7.8 10.52 7.82 10.34Q7.83 10.16 7.85 9.97Q7.87 9.79 7.89 9.61Q7.91 9.43 7.93 9.24Q7.96 9.06 7.99 8.88Q8.01 8.7 8.05 8.52Q8.08 8.33 8.12 8.15Q8.15 7.97 8.19 7.79Q8.23 7.6 8.28 7.42Q8.32 7.24 8.37 7.06Q8.42 6.88 8.48 6.69Q8.53 6.51 8.59 6.33Q8.65 6.15 8.72 5.96Q8.79 5.78 8.86 5.6Q8.94 5.42 9.02 5.23Q9.1 5.05 9.19 4.87Q9.29 4.69 9.39 4.51Q9.5 4.32 9.62 4.14Q9.74 3.96 9.88 3.78Q10.02 3.59 10.19 3.41Q10.37 3.23 10.6 3.05Q10.83 2.86 11.42 2.68L12 2.5Z"/>
+  <path d="M 12 21.5 Q 13.17 21.14 13.4 20.95 Q 13.63 20.77 13.81 20.59 Q 13.98 20.41 14.12 20.22 Q 14.26 20.04 14.38 19.86 Q 14.5 19.68 14.61 19.49 Q 14.71 19.31 14.81 19.13 Q 14.9 18.95 14.98 18.77 Q 15.06 18.58 15.14 18.4 Q 15.21 18.22 15.28 18.04 Q 15.35 17.85 15.41 17.67 Q 15.47 17.49 15.52 17.31 Q 15.58 17.12 15.63 16.94 Q 15.68 16.76 15.72 16.58 Q 15.77 16.4 15.81 16.21 Q 15.85 16.03 15.88 15.85 Q 15.92 15.67 15.95 15.48 Q 15.99 15.3 16.01 15.12 Q 16.04 14.94 16.07 14.76 Q 16.09 14.57 16.11 14.39 Q 16.13 14.21 16.15 14.03 Q 16.17 13.84 16.18 13.66 Q 16.2 13.48 16.21 13.3 Q 16.22 13.11 16.23 12.93 L 16.24 12.75 L 7.76 12.75 Q 7.78 13.11 7.79 13.3 Q 7.8 13.48 7.82 13.66 Q 7.83 13.84 7.85 14.03 Q 7.87 14.21 7.89 14.39 Q 7.91 14.57 7.93 14.76 Q 7.96 14.94 7.99 15.12 Q 8.01 15.3 8.05 15.48 Q 8.08 15.67 8.12 15.85 Q 8.15 16.03 8.19 16.21 Q 8.23 16.4 8.28 16.58 Q 8.32 16.76 8.37 16.94 Q 8.42 17.12 8.48 17.31 Q 8.53 17.49 8.59 17.67 Q 8.65 17.85 8.72 18.04 Q 8.79 18.22 8.86 18.4 Q 8.94 18.58 9.02 18.77 Q 9.1 18.95 9.19 19.13 Q 9.29 19.31 9.39 19.49 Q 9.5 19.68 9.62 19.86 Q 9.74 20.04 9.88 20.22 Q 10.02 20.41 10.19 20.59 Q 10.37 20.77 10.6 20.95 Q 10.83 21.14 11.42 21.32 L 12 21.5 Z"/>
+  <path d="M2.53 11.25Q2.56 10.96 2.58 10.81Q2.59 10.67 2.62 10.52Q2.64 10.38 2.67 10.23Q2.7 10.08 2.73 9.94Q2.76 9.79 2.8 9.65Q2.83 9.5 2.88 9.35Q2.92 9.21 2.97 9.06Q3.01 8.92 3.07 8.77Q3.12 8.62 3.18 8.48Q3.24 8.33 3.3 8.19Q3.36 8.04 3.43 7.9Q3.5 7.75 3.58 7.6Q3.66 7.46 3.74 7.31Q3.82 7.17 3.91 7.02Q4 6.88 4.1 6.73Q4.2 6.58 4.3 6.44Q4.41 6.29 4.52 6.15Q4.63 6 4.76 5.85Q4.88 5.71 5.02 5.56Q5.15 5.42 5.3 5.27Q5.44 5.12 5.6 4.98Q5.76 4.83 5.94 4.69Q6.12 4.54 6.31 4.4L6.51 4.25L8.04 4.25Q7.87 4.54 7.79 4.69Q7.71 4.83 7.64 4.98Q7.57 5.12 7.5 5.27Q7.44 5.42 7.38 5.56Q7.32 5.71 7.26 5.85Q7.2 6 7.15 6.15Q7.1 6.29 7.06 6.44Q7.01 6.58 6.97 6.73Q6.92 6.88 6.88 7.02Q6.84 7.17 6.8 7.31Q6.77 7.46 6.73 7.6Q6.7 7.75 6.67 7.9Q6.64 8.04 6.61 8.19Q6.58 8.33 6.55 8.48Q6.53 8.62 6.5 8.77Q6.48 8.92 6.46 9.06Q6.44 9.21 6.42 9.35Q6.4 9.5 6.38 9.65Q6.37 9.79 6.35 9.94Q6.34 10.08 6.33 10.23Q6.31 10.38 6.3 10.52Q6.29 10.67 6.28 10.81Q6.28 10.96 6.27 11.1L6.26 11.25Z"/>
+  <path d="M 2.53 12.75 Q 2.56 13.04 2.58 13.19 Q 2.59 13.33 2.62 13.48 Q 2.64 13.62 2.67 13.77 Q 2.7 13.92 2.73 14.06 Q 2.76 14.21 2.8 14.35 Q 2.83 14.5 2.88 14.65 Q 2.92 14.79 2.97 14.94 Q 3.01 15.08 3.07 15.23 Q 3.12 15.38 3.18 15.52 Q 3.24 15.67 3.3 15.81 Q 3.36 15.96 3.43 16.1 Q 3.5 16.25 3.58 16.4 Q 3.66 16.54 3.74 16.69 Q 3.82 16.83 3.91 16.98 Q 4 17.12 4.1 17.27 Q 4.2 17.42 4.3 17.56 Q 4.41 17.71 4.52 17.85 Q 4.63 18 4.76 18.15 Q 4.88 18.29 5.02 18.44 Q 5.15 18.58 5.3 18.73 Q 5.44 18.88 5.6 19.02 Q 5.76 19.17 5.94 19.31 Q 6.12 19.46 6.31 19.6 L 6.51 19.75 L 8.04 19.75 Q 7.87 19.46 7.79 19.31 Q 7.71 19.17 7.64 19.02 Q 7.57 18.88 7.5 18.73 Q 7.44 18.58 7.38 18.44 Q 7.32 18.29 7.26 18.15 Q 7.2 18 7.15 17.85 Q 7.1 17.71 7.06 17.56 Q 7.01 17.42 6.97 17.27 Q 6.92 17.12 6.88 16.98 Q 6.84 16.83 6.8 16.69 Q 6.77 16.54 6.73 16.4 Q 6.7 16.25 6.67 16.1 Q 6.64 15.96 6.61 15.81 Q 6.58 15.67 6.55 15.52 Q 6.53 15.38 6.5 15.23 Q 6.48 15.08 6.46 14.94 Q 6.44 14.79 6.42 14.65 Q 6.4 14.5 6.38 14.35 Q 6.37 14.21 6.35 14.06 Q 6.34 13.92 6.33 13.77 Q 6.31 13.62 6.3 13.48 Q 6.29 13.33 6.28 13.19 Q 6.28 13.04 6.27 12.9 L 6.26 12.75 Z"/>
+  <path d="M 21.47 11.25 Q 21.44 10.96 21.42 10.81 Q 21.41 10.67 21.38 10.52 Q 21.36 10.38 21.33 10.23 Q 21.3 10.08 21.27 9.94 Q 21.24 9.79 21.2 9.65 Q 21.17 9.5 21.12 9.35 Q 21.08 9.21 21.03 9.06 Q 20.99 8.92 20.93 8.77 Q 20.88 8.62 20.82 8.48 Q 20.76 8.33 20.7 8.19 Q 20.64 8.04 20.57 7.9 Q 20.5 7.75 20.42 7.6 Q 20.34 7.46 20.26 7.31 Q 20.18 7.17 20.09 7.02 Q 20 6.88 19.9 6.73 Q 19.8 6.58 19.7 6.44 Q 19.59 6.29 19.48 6.15 Q 19.37 6 19.24 5.85 Q 19.12 5.71 18.98 5.56 Q 18.85 5.42 18.7 5.27 Q 18.56 5.12 18.4 4.98 Q 18.24 4.83 18.06 4.69 Q 17.88 4.54 17.69 4.4 L 17.49 4.25 L 15.96 4.25 Q 16.13 4.54 16.21 4.69 Q 16.29 4.83 16.36 4.98 Q 16.43 5.12 16.5 5.27 Q 16.56 5.42 16.62 5.56 Q 16.68 5.71 16.74 5.85 Q 16.8 6 16.85 6.15 Q 16.9 6.29 16.94 6.44 Q 16.99 6.58 17.03 6.73 Q 17.08 6.88 17.12 7.02 Q 17.16 7.17 17.2 7.31 Q 17.23 7.46 17.27 7.6 Q 17.3 7.75 17.33 7.9 Q 17.36 8.04 17.39 8.19 Q 17.42 8.33 17.45 8.48 Q 17.47 8.62 17.5 8.77 Q 17.52 8.92 17.54 9.06 Q 17.56 9.21 17.58 9.35 Q 17.6 9.5 17.62 9.65 Q 17.63 9.79 17.65 9.94 Q 17.66 10.08 17.67 10.23 Q 17.69 10.38 17.7 10.52 Q 17.71 10.67 17.72 10.81 Q 17.72 10.96 17.73 11.1 L 17.74 11.25 Z"/>
+  <path d="M 21.47 12.75 Q 21.44 13.04 21.42 13.19 Q 21.41 13.33 21.38 13.48 Q 21.36 13.62 21.33 13.77 Q 21.3 13.92 21.27 14.06 Q 21.24 14.21 21.2 14.35 Q 21.17 14.5 21.12 14.65 Q 21.08 14.79 21.03 14.94 Q 20.99 15.08 20.93 15.23 Q 20.88 15.38 20.82 15.52 Q 20.76 15.67 20.7 15.81 Q 20.64 15.96 20.57 16.1 Q 20.5 16.25 20.42 16.4 Q 20.34 16.54 20.26 16.69 Q 20.18 16.83 20.09 16.98 Q 20 17.12 19.9 17.27 Q 19.8 17.42 19.7 17.56 Q 19.59 17.71 19.48 17.85 Q 19.37 18 19.24 18.15 Q 19.12 18.29 18.98 18.44 Q 18.85 18.58 18.7 18.73 Q 18.56 18.88 18.4 19.02 Q 18.24 19.17 18.06 19.31 Q 17.88 19.46 17.69 19.6 L 17.49 19.75 L 15.96 19.75 Q 16.13 19.46 16.21 19.31 Q 16.29 19.17 16.36 19.02 Q 16.43 18.88 16.5 18.73 Q 16.56 18.58 16.62 18.44 Q 16.68 18.29 16.74 18.15 Q 16.8 18 16.85 17.85 Q 16.9 17.71 16.94 17.56 Q 16.99 17.42 17.03 17.27 Q 17.08 17.12 17.12 16.98 Q 17.16 16.83 17.2 16.69 Q 17.23 16.54 17.27 16.4 Q 17.3 16.25 17.33 16.1 Q 17.36 15.96 17.39 15.81 Q 17.42 15.67 17.45 15.52 Q 17.47 15.38 17.5 15.23 Q 17.52 15.08 17.54 14.94 Q 17.56 14.79 17.58 14.65 Q 17.6 14.5 17.62 14.35 Q 17.63 14.21 17.65 14.06 Q 17.66 13.92 17.67 13.77 Q 17.69 13.62 17.7 13.48 Q 17.71 13.33 17.72 13.19 Q 17.72 13.04 17.73 12.9 L 17.74 12.75 Z"/>
+</svg></span></div><span>全球支付</span></div><div class="ic-chip"><div class="ic-pair"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20" class="ic" data-asset="icon_terminal_line_both_24">
+  <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+  <path d="m7.5 9 3 3-3 3"/>
+  <path d="M13.5 15h3.5"/>
+</svg><span class="fill-c"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="20" height="20" class="ic" data-asset="icon_terminal_fill_both_24">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M5 3.5H19A2.5 2.5 0 0 1 21.5 6V18A2.5 2.5 0 0 1 19 20.5H5A2.5 2.5 0 0 1 2.5 18V6A2.5 2.5 0 0 1 5 3.5Z M6.58 9.42L9.16 12L6.58 14.58A0.95 0.95 0 0 0 7.92 15.92L11.84 12L7.92 8.08A0.95 0.95 0 0 0 6.58 9.42Z M13.5 16.2L17 16.2A0.95 0.95 0 0 0 17 14.3L13.5 14.3A0.95 0.95 0 0 0 13.5 16.2Z"/>
+</svg></span></div><span>命令行工具</span></div><div class="ic-chip"><div class="ic-pair"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20" class="ic" data-asset="icon_layers_line_both_24">
+  <path d="M11.05 3.25a2 2 0 0 1 1.9 0l7.45 3.85a.85.85 0 0 1 0 1.5l-7.45 3.85a2 2 0 0 1-1.9 0L3.6 8.6a.85.85 0 0 1 0-1.5l7.45-3.85Z"/>
+  <path d="m3 12 9 4.5 9-4.5"/>
+  <path d="m3 16.25 9 4.5 9-4.5"/>
+</svg><span class="fill-c"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="20" height="20" class="ic" data-asset="icon_layers_fill_both_24">
+  <path d="M10.98 2.8a2.2 2.2 0 0 1 2.04 0l7.6 3.85a1.15 1.15 0 0 1 0 2.05l-7.6 3.85a2.2 2.2 0 0 1-2.04 0l-7.6-3.85a1.15 1.15 0 0 1 0-2.05l7.6-3.85Z"/>
+  <path d="M3.03 12.94L12 17.42L20.97 12.94A1.05 1.05 0 0 0 20.03 11.06L12 15.08L3.97 11.06A1.05 1.05 0 0 0 3.03 12.94Z"/>
+  <path d="M3.03 17.34L12 21.82L20.97 17.34A1.05 1.05 0 0 0 20.03 15.46L12 19.48L3.97 15.46A1.05 1.05 0 0 0 3.03 17.34Z"/>
+</svg></span></div><span>模块化架构</span></div><div class="ic-chip"><div class="ic-pair"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20" class="ic" data-asset="icon_pie-chart_line_both_24">
+  <path d="M10.75 4.75a8 8 0 1 0 8 8h-8v-8Z"/>
+  <path d="M13.75 2.9v6.85h6.85A6.85 6.85 0 0 0 13.75 2.9Z"/>
+</svg><span class="fill-c"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="20" height="20" class="ic" data-asset="icon_pie-chart_fill_both_24">
+  <path d="M10.75 3.75a8.75 8.75 0 1 0 8.75 8.75h-8.75V3.75Z"/>
+  <path d="M13.25 2.5a8 8 0 0 1 8 8h-8V2.5Z"/>
+</svg></span></div><span>转化漏斗</span></div><div class="ic-chip"><div class="ic-pair"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" class="ic" data-asset="icon_laptop_line_both_24"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z" /><path d="M20.054 15.987H3.946" /></svg><span class="fill-c"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="20" height="20" class="ic" data-asset="icon_laptop_fill_both_24">
+  <path d="M6 4H18A2 2 0 0 1 20 6V14A2 2 0 0 1 18 16H6A2 2 0 0 1 4 14V6A2 2 0 0 1 6 4Z"/>
+  <path d="M3.5 17.5h5.9l.65 1h3.9l.65-1h5.9c.69 0 1.25.56 1.25 1.25S21.19 20 20.5 20h-17c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25Z"/>
+</svg></span></div><span>商家工作台</span></div><div class="ic-chip"><div class="ic-pair"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" class="ic" data-asset="icon_smartphone_line_both_24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /><path d="M12 18h.01" /></svg><span class="fill-c"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="20" height="20" class="ic" data-asset="icon_smartphone_fill_both_24">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M7.75 2.5H16.25A2.5 2.5 0 0 1 18.75 5V19A2.5 2.5 0 0 1 16.25 21.5H7.75A2.5 2.5 0 0 1 5.25 19V5A2.5 2.5 0 0 1 7.75 2.5Z M11.25 4.5H12.75A0.75 0.75 0 0 1 13.5 5.25V5.25A0.75 0.75 0 0 1 12.75 6H11.25A0.75 0.75 0 0 1 10.5 5.25V5.25A0.75 0.75 0 0 1 11.25 4.5Z M11 17.75H13A0.75 0.75 0 0 1 13.75 18.5V18.5A0.75 0.75 0 0 1 13 19.25H11A0.75 0.75 0 0 1 10.25 18.5V18.5A0.75 0.75 0 0 1 11 17.75Z"/>
+</svg></span></div><span>买家移动端</span></div></div>
+      </div>
+    </section>
+    
+    <section class="sec sec-surface" id="checkout">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="14" height="14" class="ic" data-asset="icon_code_line_both_24">
+  <path d="m7.5 7-4.5 5 4.5 5"/>
+  <path d="m16.5 7 4.5 5-4.5 5"/>
+  <path d="m13.75 4.5-3.5 15"/>
+</svg>实战组件体验</span>
+          <h2>开箱即用的双栏结算与商家批量履约工具</h2>
+          <p>买家端提供清晰直观的费用拆解与配送选择，商家后台支持跨页批量导出、指派运力与状态流转。</p>
+        </div>
+        <div class="embed-stack">
+          <div class="embed-box"><div class="embed" data-asset="card_checkout-two-column_modern_web_auto" data-css="style-2"><template shadowrootmode="open"><div class="inner "><section aria-label="桌面双栏结算" class="ui-item" data-root="" data-state="default">
+<div class="chk-grid">
+<div class="chk-left">
+<div class="panel-soft">
+<div class="section-hd">
+<h3 class="section-title">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            收货地址与同城配送
+          </h3>
+<button class="link-btn" type="button">更换地址</button>
+</div>
+<div>
+<div class="addr-line">林清扬 · 138****6219</div>
+<div class="addr-sub">上海市徐汇区漕河泾开发区桂平路 391 号 A 座 1204 室 · 预计 35 分钟送达</div>
+</div>
+</div>
+<div class="panel-soft">
+<div class="section-hd">
+<h3 class="section-title">商品清单（2 件）</h3>
+<span class="pill-badge">满减已生效</span>
+</div>
+<ul class="item-list">
+<li class="cart-row">
+<div class="cart-info">
+<span class="cart-name">精品冷萃咖啡礼盒（6 瓶装）</span>
+<span class="cart-meta">规格：浅烘果香 · ×1</span>
+</div>
+<span class="cart-price">¥128.00</span>
+</li>
+<li class="cart-row">
+<div class="cart-info">
+<span class="cart-name">燕麦拿铁随行杯套装</span>
+<span class="cart-meta">规格：350ml 陶瓷内胆 · ×1</span>
+</div>
+<span class="cart-price">¥89.00</span>
+</li>
+</ul>
+</div>
+</div>
+<aside aria-label="费用摘要" class="panel-soft">
+<div class="section-hd">
+<h3 class="section-title">费用摘要</h3>
+</div>
+<div class="sum-rows">
+<div class="sum-row"><span>商品总额</span><span>¥217.00</span></div>
+<div class="sum-row"><span>同城极速配送</span><span>¥6.00</span></div>
+<div class="sum-row discount"><span>新客满减券</span><span>-¥30.00</span></div>
+</div>
+<div class="sum-total">
+<span class="sum-total-label">实付金额</span>
+<span class="sum-total-val">¥193.00</span>
+</div>
+<button class="btn-primary full-btn" type="button">提交订单并支付</button>
+<p class="safe-tip">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="14"><rect height="11" rx="2" ry="2" width="18" x="3" y="11"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        全链路加密支付 · 支持开具电子发票
+      </p>
+</aside>
+</div>
+</section></div><style>
+.ui-item{padding:16px!important}
+.hms,.trb,.bat{flex-direction:column!important;align-items:stretch!important;border-radius:var(--ui-radius-lg)!important;gap:12px!important}
+.hms-metrics,.tb-badges,.bat-actions,.cta-grid,.demo-grid,.checkout-grid{grid-template-columns:1fr!important;flex-direction:column!important}
+.hms-metrics{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+.tb-actions,.bat-left,.bat-right{flex-wrap:wrap!important}
+.cmp-table-wrap{overflow-x:auto!important}
+table{font-size:12px!important}
+th,td{padding:8px 6px!important}
+</style></template></div></div>
+          <div class="embed-box"><div class="embed" data-asset="nav_bulk-action-toolbar_modern_web_auto" data-css="style-3"><template shadowrootmode="open"><div class="inner "><div aria-label="表格全宽批量操作栏" class="bat" data-root="" role="toolbar">
+<div class="bat-left">
+<span class="bat-check"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<span class="bat-count">已选 18 条订单</span>
+<span class="bat-pill">跨页共 124 条</span>
+<span aria-hidden="true" class="bat-divider"></span>
+<button class="bat-link" type="button">全选全部 124 条</button>
+</div>
+<div class="bat-actions">
+<button class="bat-btn is-primary" type="button"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 20h14"></path></svg>批量导出 CSV</button>
+<button class="bat-btn" type="button"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"></path><circle cx="7.5" cy="7.5" fill="currentColor" r=".5"></circle></svg>修改状态</button>
+<button class="bat-btn" type="button"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>分配负责人</button>
+<button class="bat-btn is-danger" type="button"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>批量删除</button>
+<button aria-label="取消选择" class="bat-icon-btn" type="button"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+</div>
+</div></div><style>
+.ui-item{padding:16px!important}
+.hms,.trb,.bat{flex-direction:column!important;align-items:stretch!important;border-radius:var(--ui-radius-lg)!important;gap:12px!important}
+.hms-metrics,.tb-badges,.bat-actions,.cta-grid,.demo-grid,.checkout-grid{grid-template-columns:1fr!important;flex-direction:column!important}
+.hms-metrics{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+.tb-actions,.bat-left,.bat-right{flex-wrap:wrap!important}
+.cmp-table-wrap{overflow-x:auto!important}
+table{font-size:12px!important}
+th,td{padding:8px 6px!important}
+</style></template></div></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="sec sec-dark dark" id="resilience">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="14" height="14" class="ic" data-asset="icon_terminal_line_both_24">
+  <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+  <path d="m7.5 9 3 3-3 3"/>
+  <path d="M13.5 15h3.5"/>
+</svg>暗色主题 · 异常态与空态兜底</span>
+          <h2>支付波动与卡券失效场景，依然从容转化</h2>
+          <p>原生支持亮暗双主题切换。遇到银行通道抖动或无可用优惠券时，提供清晰的错误指引、一键重试与领券激活入口。</p>
+        </div>
+        <div class="resil-grid">
+          <div class="resil-col">
+            <div class="embed" data-asset="modal_payment-status_modern_both_auto" data-css="style-4"><template shadowrootmode="open"><div class="inner dark"><div aria-label="支付状态与失败重试弹窗" class="pay" data-root="" role="dialog">
+<div class="pay-head">
+<div class="pay-title-wrap">
+<span class="pay-badge-ico"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="20"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg></span>
+<div>
+<h3>支付未完成，请重试</h3>
+<p>银行通道响应超时，未产生重复扣款</p>
+</div>
+</div>
+<button aria-label="关闭" class="pay-close" type="button"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+</div>
+<div class="pay-status-bar">
+<div class="pay-status-left"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>正在核验支付通道回执（预计 10 秒）</span></div>
+<span class="pay-step">通道确认中</span>
+</div>
+<div class="pay-meta">
+<span>订单编号</span><strong>ORD-20261230-8942</strong>
+<span>应付金额</span><strong>¥128.50</strong>
+<span>异常代码</span><strong class="is-err">ERR_BANK_TIMEOUT</strong>
+</div>
+<div class="pay-actions">
+<button class="pay-btn is-primary" type="button"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>重新支付</button>
+<button class="pay-btn" type="button"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16"><rect height="14" rx="2" width="20" x="2" y="5"></rect><path d="M2 10h20"></path></svg>更换支付方式</button>
+</div>
+<div class="pay-foot">
+<span>订单保留 14:32，超时自动关闭</span>
+<button class="pay-link" type="button">取消订单</button>
+</div>
+</div></div><style>
+.ui-item{padding:16px!important}
+.hms,.trb,.bat{flex-direction:column!important;align-items:stretch!important;border-radius:var(--ui-radius-lg)!important;gap:12px!important}
+.hms-metrics,.tb-badges,.bat-actions,.cta-grid,.demo-grid,.checkout-grid{grid-template-columns:1fr!important;flex-direction:column!important}
+.hms-metrics{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+.tb-actions,.bat-left,.bat-right{flex-wrap:wrap!important}
+.cmp-table-wrap{overflow-x:auto!important}
+table{font-size:12px!important}
+th,td{padding:8px 6px!important}
+</style></template></div>
+            <div class="illus-card">
+              <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="illus-svg" data-asset="illustration_payment-failed_line_both_480x360">
+  <title>Payment failed</title>
+  <desc>A payment card in the center with a magnetic stripe, EMV chip, and card number lines, accompanied by a circular error cross badge on the top-right, a warning signal card on the top-left, a transaction receipt stub on the bottom-left, and a circular retry arrow on the bottom-right.</desc>
+  <!-- Ground baseline -->
+  <path d="M64 308H416M104 320h44M332 320h44"/>
+
+  <!-- Center payment card -->
+  <rect x="132" y="130" width="216" height="142" rx="16"/>
+  <path d="M132 166h216M132 184h216"/>
+  <!-- EMV chip -->
+  <rect x="156" y="200" width="36" height="28" rx="8"/>
+  <path d="M156 214h36M174 200v28"/>
+  <!-- Card number segments & meta -->
+  <path d="M210 210h34M256 210h34M302 210h24"/>
+  <path d="M156 248h68M268 248h58"/>
+
+  <!-- Top-right error cross badge -->
+  <circle cx="382" cy="96" r="28"/>
+  <path d="M370 84l24 24M394 84l-24 24"/>
+  <path d="M382 56v6M422 96h-6M382 136v-6"/>
+
+  <!-- Top-left warning signal card -->
+  <rect x="70" y="72" width="60" height="48" rx="12"/>
+  <path d="M100 84v14"/>
+  <circle cx="100" cy="107" r="2"/>
+  <path d="M130 96h24" stroke-dasharray="4 5"/>
+
+  <!-- Bottom-left transaction receipt stub -->
+  <rect x="66" y="202" width="48" height="70" rx="8"/>
+  <path d="M78 220h24M78 234h24M78 248h16"/>
+  <path d="M98 254l6 6M104 254l-6 6"/>
+
+  <!-- Bottom-right retry circular arrow -->
+  <path d="M398 214a22 22 0 1 0 10 28"/>
+  <path d="M398 202v14h-14"/>
+
+  <!-- Decorative sparkles & dots -->
+  <path d="M240 62l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8Z"/>
+  <path d="M180 80v10M175 85h10"/>
+  <path d="M312 68v10M307 73h10"/>
+  <circle cx="88" cy="160" r="3"/>
+  <circle cx="416" cy="168" r="3"/>
+  <circle cx="290" cy="96" r="2"/>
+</svg></div>
+              <div>
+                <h4>支付异常状态插画 · 480×360</h4>
+                <p>纯透明底 currentColor 线稿，在暗色面板上自动适配浅色令牌，直观传达银行卡失败原因与重试引导。</p>
+              </div>
+            </div>
+          </div>
+          <div class="resil-col">
+            <div class="embed" data-asset="card_coupon-empty-expired_modern_app_360xauto" data-css="style-5"><template shadowrootmode="open"><div class="inner dark"><div class="cpn" data-root="">
+<div class="cpn-empty">
+<span class="cpn-ico"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="18"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2"></path><path d="M13 17v2"></path><path d="M13 11v2"></path></svg></span>
+<h3>当前订单暂无可用优惠券</h3>
+<p>可输入兑换码即时激活，或前往领券中心领取同城满减券</p>
+</div>
+<div class="cpn-redeem">
+<input aria-label="优惠券兑换码" class="cpn-input" type="text" value="FAST2026"/>
+<button class="cpn-btn" type="button">兑换</button>
+</div>
+<div class="cpn-sep"><span>不可用 / 已过期（1）</span><span>不满足当前订单</span></div>
+<div class="cpn-expired">
+<span class="cpn-amt">¥30</span>
+<div class="cpn-info"><strong>满 ¥199 减 ¥30 极速达专享券</strong><span>已于 2026-12-25 过期</span></div>
+<span class="cpn-tag">已过期</span>
+</div>
+<button class="cpn-btn-ghost" type="button">去领券中心看看<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+</div></div><style>
+.ui-item{padding:16px!important}
+.hms,.trb,.bat{flex-direction:column!important;align-items:stretch!important;border-radius:var(--ui-radius-lg)!important;gap:12px!important}
+.hms-metrics,.tb-badges,.bat-actions,.cta-grid,.demo-grid,.checkout-grid{grid-template-columns:1fr!important;flex-direction:column!important}
+.hms-metrics{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+.tb-actions,.bat-left,.bat-right{flex-wrap:wrap!important}
+.cmp-table-wrap{overflow-x:auto!important}
+table{font-size:12px!important}
+th,td{padding:8px 6px!important}
+</style></template></div>
+            <div class="illus-card">
+              <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="illus-svg" data-asset="illustration_empty-coupons_line_both_480x360">
+  <title>Empty coupons</title>
+  <desc>A horizontal coupon ticket with semicircular side notches, a dashed vertical stub divider, a percent symbol on the left stub, and an empty dashed placeholder frame on the right body, flanked by an empty wallet badge on the top-left, an expired clock badge on the top-right, a small price tag on the bottom-left, and a search magnifier on the bottom-right.</desc>
+  <!-- Ground baseline -->
+  <path d="M64 308H416M104 320h44M332 320h44"/>
+
+  <!-- Stacked background coupon peek -->
+  <path d="M148 134v-8a12 12 0 0 1 12-12h160a12 12 0 0 1 12 12v8"/>
+
+  <!-- Main horizontal coupon ticket with left & right semicircular notches -->
+  <path d="M138 134h204a16 16 0 0 1 16 16v34a14 14 0 0 0 0 28v34a16 16 0 0 1-16 16H138a16 16 0 0 1-16-16v-34a14 14 0 0 0 0-28v-34a16 16 0 0 1 16-16Z"/>
+  <!-- Perforation divider -->
+  <path d="M208 148v100" stroke-dasharray="5 5"/>
+  <!-- Left stub: percent symbol -->
+  <circle cx="154" cy="184" r="6"/>
+  <circle cx="182" cy="212" r="6"/>
+  <path d="M184 180l-32 36"/>
+  <!-- Right body: empty dashed placeholder + muted lines -->
+  <rect x="228" y="160" width="108" height="44" rx="8" stroke-dasharray="5 5"/>
+  <path d="M264 182h36"/>
+  <path d="M228 224h76M228 240h48"/>
+
+  <!-- Top-left empty wallet card -->
+  <rect x="70" y="72" width="60" height="46" rx="12"/>
+  <path d="M108 90h22v12h-22a6 6 0 0 1 0-12Z"/>
+  <circle cx="114" cy="96" r="2"/>
+
+  <!-- Top-right expired clock badge -->
+  <circle cx="384" cy="94" r="26"/>
+  <path d="M384 80v14l9 6"/>
+  <path d="M384 58v5M420 94h-5"/>
+
+  <!-- Bottom-left small price tag -->
+  <path d="M74 222a8 8 0 0 1 8-8h16a8 8 0 0 1 8 8v34l-16 14-16-14v-34Z"/>
+  <circle cx="90" cy="230" r="3"/>
+  <path d="M84 246h12"/>
+
+  <!-- Bottom-right search magnifier -->
+  <circle cx="390" cy="232" r="18"/>
+  <path d="M403 245l14 14"/>
+  <path d="M383 232h14"/>
+
+  <!-- Decorative sparkles & dots -->
+  <path d="M240 60l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8Z"/>
+  <path d="M174 78v10M169 83h10"/>
+  <path d="M316 70v10M311 75h10"/>
+  <circle cx="88" cy="166" r="3"/>
+  <circle cx="416" cy="172" r="3"/>
+  <circle cx="300" cy="100" r="2"/>
+</svg></div>
+              <div>
+                <h4>无可用优惠券插画 · 480×360</h4>
+                <p>搭配兑换码即时激活与领券中心入口，避免用户在结算页因无券可用而流失。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="sec" id="pricing">
+      <div class="wrap">
+        <div class="sec-head center">
+          <span class="eyebrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="14" height="14" class="ic" data-asset="icon_pie-chart_line_both_24">
+  <path d="M10.75 4.75a8 8 0 1 0 8 8h-8v-8Z"/>
+  <path d="M13.75 2.9v6.85h6.85A6.85 6.85 0 0 0 13.75 2.9Z"/>
+</svg>版本与方案对比</span>
+          <h2>按业务规模灵活选型，透明计费无隐性成本</h2>
+          <p>无论初创电商品牌还是全国连锁即时零售集团，都能找到匹配的技术支持与 SLA 保障。</p>
+        </div>
+        <div class="embed-box">
+          <div class="embed" data-asset="table_feature-comparison_modern_web_auto" data-css="style-6"><template shadowrootmode="open"><div class="inner "><section aria-label="版本核心功能对比" class="ui-item" data-root="" data-state="default">
+<div class="cmp-head">
+<div>
+<h2 class="cmp-title">版本核心能力对比</h2>
+<p class="cmp-sub">全版本均支持亮暗双主题与 MIT 开源组件规范，按团队协作规模灵活升级。</p>
+</div>
+<span class="pill-badge">推荐 · 专业版</span>
+</div>
+<div class="table-scroll">
+<table class="cmp-table">
+<thead>
+<tr>
+<th style="width:38%">核心能力</th>
+<th class="cell-center">基础版<span class="plan-price">免费</span></th>
+<th class="cell-center col-featured">专业版<span class="plan-price">¥199 / 月</span></th>
+<th class="cell-center">企业版<span class="plan-price">按需定制</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="feat-name">基础图标与组件库</span><span class="feat-hint">400+ 标准化透明底素材</span></td>
+<td class="cell-center"><svg class="icon-yes" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="18"><path d="M20 6 9 17l-5-5"></path></svg></td>
+<td class="cell-center col-featured"><svg class="icon-yes" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="18"><path d="M20 6 9 17l-5-5"></path></svg></td>
+<td class="cell-center"><svg class="icon-yes" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="18"><path d="M20 6 9 17l-5-5"></path></svg></td>
+</tr>
+<tr>
+<td><span class="feat-name">设计令牌实时同步</span><span class="feat-hint">CSS Variables / JSON 多端导出</span></td>
+<td class="cell-center">单项目</td>
+<td class="cell-center col-featured">不限项目</td>
+<td class="cell-center">不限项目 + 私有源</td>
+</tr>
+<tr>
+<td><span class="feat-name">团队成员席位</span><span class="feat-hint">支持细粒度角色权限控制</span></td>
+<td class="cell-center">最多 3 人</td>
+<td class="cell-center col-featured">最多 25 人</td>
+<td class="cell-center">不限席位</td>
+</tr>
+<tr>
+<td><span class="feat-name">专属品牌插画定制与 SLA 支持</span><span class="feat-hint">7×24 响应与私有化部署</span></td>
+<td class="cell-center"><svg class="icon-no" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="18"><path d="M5 12h14"></path></svg></td>
+<td class="cell-center col-featured">工作日支持</td>
+<td class="cell-center"><svg class="icon-yes" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="18"><path d="M20 6 9 17l-5-5"></path></svg></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section></div><style>
+.ui-item{padding:16px!important}
+.hms,.trb,.bat{flex-direction:column!important;align-items:stretch!important;border-radius:var(--ui-radius-lg)!important;gap:12px!important}
+.hms-metrics,.tb-badges,.bat-actions,.cta-grid,.demo-grid,.checkout-grid{grid-template-columns:1fr!important;flex-direction:column!important}
+.hms-metrics{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+.tb-actions,.bat-left,.bat-right{flex-wrap:wrap!important}
+.cmp-table-wrap{overflow-x:auto!important}
+table{font-size:12px!important}
+th,td{padding:8px 6px!important}
+</style></template></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="sec sec-surface" id="download">
+      <div class="wrap">
+        <div class="embed" data-asset="card_app-download-cta_modern_web_auto" data-css="style-7"><template shadowrootmode="open"><div class="inner "><section aria-label="下载客户端与新客优惠" class="ui-item" data-root="" data-state="default">
+<div class="cta-grid">
+<div class="cta-copy">
+<div>
+<span class="pill-badge">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="14"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+          新客专享 · 限时立减 ¥30
+        </span>
+</div>
+<h2 class="cta-title">下载移动端 App，随时追踪订单与同城极速配送</h2>
+<p class="cta-desc">支持 iOS 与 Android 双端实时同步。首次登录客户端自动发放满 ¥99 减 ¥30 无门槛体验券，免运费直达。</p>
+<div class="cta-perks">
+<span class="cta-perk"><svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="14"><path d="M20 6 9 17l-5-5"></path></svg>30 分钟同城达</span>
+<span class="cta-perk"><svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="14"><path d="M20 6 9 17l-5-5"></path></svg>Web / App 资产云同步</span>
+<span class="cta-perk"><svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="14"><path d="M20 6 9 17l-5-5"></path></svg>7 天无理由退换</span>
+</div>
+<div class="cta-actions">
+<button class="btn-primary" type="button">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16"><rect height="20" rx="2" ry="2" width="12" x="6" y="2"></rect><path d="M12 18h.01"></path></svg>
+          App Store 下载
+        </button>
+<button class="btn-secondary" type="button">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+          Android 客户端
+        </button>
+</div>
+</div>
+<div class="qr-box">
+<div aria-label="扫码下载二维码" class="qr-frame">
+<svg fill="none" height="56" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="56"><rect height="6" rx="1" width="6" x="3" y="3"></rect><rect height="6" rx="1" width="6" x="15" y="3"></rect><rect height="6" rx="1" width="6" x="3" y="15"></rect><path d="M15 15h2v2h-2zM19 15h2v2h-2zM15 19h2v2h-2zM19 19h2v2h-2zM11 3v4M11 11h2M3 11h4M11 15v6"></path></svg>
+</div>
+<div>
+<div class="qr-caption">扫码立即下载</div>
+<div class="qr-sub">支持微信 / 浏览器识别</div>
+</div>
+</div>
+</div>
+</section></div><style>
+.ui-item{padding:16px!important}
+.hms,.trb,.bat{flex-direction:column!important;align-items:stretch!important;border-radius:var(--ui-radius-lg)!important;gap:12px!important}
+.hms-metrics,.tb-badges,.bat-actions,.cta-grid,.demo-grid,.checkout-grid{grid-template-columns:1fr!important;flex-direction:column!important}
+.hms-metrics{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+.tb-actions,.bat-left,.bat-right{flex-wrap:wrap!important}
+.cmp-table-wrap{overflow-x:auto!important}
+table{font-size:12px!important}
+th,td{padding:8px 6px!important}
+</style></template></div>
+      </div>
+    </section>
+    
+    <section class="sec" id="demo">
+      <div class="wrap">
+        <div class="embed" data-asset="input_newsletter-demo_modern_web_auto" data-css="style-8"><template shadowrootmode="open"><div class="inner "><section aria-label="预约产品演示或订阅更新" class="ui-item" data-root="" data-state="default">
+<div class="demo-wrap">
+<div>
+<span class="pill-badge" style="margin-bottom: var(--kit-space-2);">产品动态 &amp; 1对1 演示</span>
+<h2 class="demo-title">抢先体验最新版本，或预约方案顾问演示</h2>
+<p class="demo-desc">输入工作邮箱即可每周获取设计系统更新日志，或直接预约 20 分钟企业级接入演示。</p>
+</div>
+<form class="demo-form" onsubmit="return false">
+<div aria-label="提交类型" class="mode-tabs" role="tablist">
+<button aria-selected="true" class="mode-tab is-active" role="tab" type="button">预约产品演示</button>
+<button aria-selected="false" class="mode-tab" role="tab" type="button">订阅更新周报</button>
+</div>
+<div class="input-row">
+<input aria-label="工作邮箱" class="field-input" placeholder="name@company.com" type="email" value="product@acme.cn"/>
+<button class="btn-primary" type="submit">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"></path><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"></path></svg>
+          立即预约
+        </button>
+</div>
+<p class="demo-footnote">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="14"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+        承诺不发送垃圾邮件，随时可一键退订；工作日 2 小时内响应。
+      </p>
+</form>
+</div>
+</section></div><style>
+.ui-item{padding:16px!important}
+.hms,.trb,.bat{flex-direction:column!important;align-items:stretch!important;border-radius:var(--ui-radius-lg)!important;gap:12px!important}
+.hms-metrics,.tb-badges,.bat-actions,.cta-grid,.demo-grid,.checkout-grid{grid-template-columns:1fr!important;flex-direction:column!important}
+.hms-metrics{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+.tb-actions,.bat-left,.bat-right{flex-wrap:wrap!important}
+.cmp-table-wrap{overflow-x:auto!important}
+table{font-size:12px!important}
+th,td{padding:8px 6px!important}
+</style></template></div>
+      </div>
+    </section>
+    
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <div class="brand" style="margin-bottom:10px">
+              <span class="brand-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="18" height="18" class="ic" data-asset="icon_rocket_fill_both_24">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M20.37 3.63C21.5 7.88 19.24 11.98 13.37 16.01L7.99 10.63C12.02 4.76 16.12 2.5 20.37 3.63Z M13.71 8.44a1.85 1.85 0 1 0 3.7 0a1.85 1.85 0 1 0 -3.7 0Z"/>
+  <path d="M11 5.44C8.21 4.34 5.7 5.93 3.36 8.76C4.6 9.64 6.19 10.03 7.67 9.75C8.56 8.16 9.69 6.67 11 5.44Z"/>
+  <path d="M18.56 13C19.66 15.79 18.07 18.3 15.24 20.64C14.36 19.4 13.97 17.81 14.25 16.33C15.84 15.44 17.33 14.31 18.56 13Z"/>
+  <path d="M7.67 12.44L11.56 16.33C10.19 17.49 8.56 17.49 6.93 17.07C6.51 15.44 6.51 13.81 7.67 12.44Z"/>
+</svg></span>
+              <span>迅达云商 SwiftCommerce</span>
+            </div>
+            <p style="font-size:13px;color:var(--ui-text-2);max-width:300px;line-height:1.6">基于公开 UI 素材库 00-tokens 统一设计令牌拼装的第十一期静态展示页（Web 落地页）。页面品牌、指标与价格均为示例数据。</p>
+          </div>
+          <div class="foot-col">
+            <h4>产品矩阵</h4>
+            <ul><li>双栏极速结算</li><li>同城即时运力</li><li>智能卡券营销</li><li>多通道支付容错</li></ul>
+          </div>
+          <div class="foot-col">
+            <h4>开发者资源</h4>
+            <ul><li>设计令牌 00-tokens</li><li>API 参考文档</li><li>React / Vue SDK</li><li>服务状态监控</li></ul>
+          </div>
+          <div class="foot-col">
+            <h4>安全与合规</h4>
+            <ul><li>ISO 27001 认证</li><li>等保三级合规</li><li>PCI-DSS 支付安全</li><li>MIT 开源协议</li></ul>
+          </div>
+        </div>
+        <div class="foot-bottom">
+          <span>© 2026 迅达云商 SwiftCommerce · UI 素材库展示页（2026-12-31 · App 390）</span>
+          <span>本期：Web 落地页　|　下期：Web 后台</span>
+        </div>
+      </div>
+    </footer>
+    
+<script>
+document.querySelectorAll('.embed[data-css]').forEach(h => {
+  const t = document.getElementById(h.dataset.css);
+  if (t && h.shadowRoot) h.shadowRoot.prepend(t.content.cloneNode(true));
+});
+</script>
+</body></html>

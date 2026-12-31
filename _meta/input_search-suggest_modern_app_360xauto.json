@@ -1,0 +1,50 @@
+{
+  "name": "input_search-suggest_modern_app_360xauto",
+  "type": "input",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "App 首页",
+    "通用",
+    "导航"
+  ],
+  "color": "design-tokens (CSS variables)",
+  "source": "Flowbite",
+  "source_url": "https://github.com/themesberg/flowbite/blob/main/content/forms/search-input.md",
+  "license": "MIT",
+  "license_url": "https://github.com/themesberg/flowbite/blob/main/LICENSE",
+  "source_site": "https://flowbite.com",
+  "tags": [
+    "搜索栏",
+    "热词推荐",
+    "搜索建议",
+    "App 首页",
+    "移动端输入",
+    "search suggest",
+    "hot keywords",
+    "mobile search"
+  ],
+  "file": "02-components/input/input_search-suggest_modern_app_360xauto.html",
+  "size": "360xauto",
+  "format": "html",
+  "collected_at": "2026-12-31",
+  "preview": "_previews/input_search-suggest_modern_app_360xauto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "2026-12-31 R2 collect：补缺口 P1 App 首页搜索带热词推荐栏；基于 Flowbite Search Input 适配，使用 00-tokens/tokens.css 变量，纯透明底无半透明阴影，含 Default/Hover/Pressed/Disabled 四态与 Light/Dark 双版。上游文件：content/forms/search-input.md。"
+}

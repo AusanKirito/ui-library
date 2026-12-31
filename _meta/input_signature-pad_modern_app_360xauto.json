@@ -1,0 +1,50 @@
+{
+  "name": "input_signature-pad_modern_app_360xauto",
+  "type": "input",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "App 表单流程",
+    "预约服务",
+    "资料填写"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "手写签名",
+    "电子签署",
+    "预约协议",
+    "表单流程",
+    "signature",
+    "sign",
+    "form"
+  ],
+  "file": "02-components/form/input_signature-pad_modern_app_360xauto.html",
+  "size": "360xauto",
+  "format": "html",
+  "collected_at": "2026-12-31",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/input_signature-pad_modern_app_360xauto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-31 第三轮轮转 components）；补缺口P2 手写电子签名组件，复用 signature、eraser、undo-2 图标，提供签名区、撤销、清除、重签和确认操作。四态及亮暗双版完整，纯透明底无阴影，仅用 00-tokens 变量。"
+}

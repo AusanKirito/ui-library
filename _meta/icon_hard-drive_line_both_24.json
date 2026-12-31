@@ -1,0 +1,43 @@
+{
+  "name": "icon_hard-drive_line_both_24",
+  "type": "icon",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "后台管理",
+    "系统"
+  ],
+  "color": "currentColor",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "tags": [
+    "磁盘",
+    "硬盘",
+    "磁盘存储",
+    "存储容量",
+    "后台管理",
+    "hard drive",
+    "disk",
+    "storage",
+    "volume"
+  ],
+  "file": "01-icons/line/icon_hard-drive_line_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "collected_at": "2026-12-31",
+  "grid": "24x24",
+  "padding": "2px",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparent": true,
+    "tokens_only": true
+  },
+  "notes": "自创（2026-12-31 轮转 icons）；24 网格、内边距 2px；线性描边 1.5px（icon-default 令牌），round 端点/拐角；补充 Web 后台运维、系统管理、安全与研发协作图标 hard-drive",
+  "stroke_width": 1.5,
+  "preview": "_previews/icon_hard-drive_line_both_24.png"
+}

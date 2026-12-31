@@ -1,0 +1,46 @@
+{
+  "name": "icon_crown_line_both_24",
+  "type": "icon",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "App 首页",
+    "营销",
+    "电商"
+  ],
+  "color": "currentColor",
+  "source": "Lucide",
+  "source_url": "https://github.com/lucide-icons/lucide/blob/main/icons/crown.svg",
+  "license": "ISC",
+  "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+  "source_site": "https://lucide.dev",
+  "tags": [
+    "会员",
+    "VIP",
+    "皇冠",
+    "尊享权益",
+    "等级",
+    "App 首页",
+    "crown",
+    "vip",
+    "membership",
+    "premium"
+  ],
+  "file": "01-icons/line/icon_crown_line_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "collected_at": "2026-12-31",
+  "stroke_width": 1.5,
+  "preview": "_previews/icon_crown_line_both_24.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "grid_24x24": true,
+    "margin_2px": true,
+    "stroke_1_5px": true,
+    "round_cap_join": true
+  },
+  "notes": "2026-12-31 R2 collect：补缺口 App 首页 会员皇冠 图标；描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/crown.svg（Lucide ISC 协议）。"
+}

@@ -1,0 +1,51 @@
+{
+  "name": "toggle_webhook-events_modern_web_auto",
+  "type": "toggle",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "后台管理",
+    "安全",
+    "系统",
+    "表单"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "开关组",
+    "事件订阅",
+    "Webhook配置",
+    "权限开关",
+    "toggle group",
+    "webhook events",
+    "settings"
+  ],
+  "file": "02-components/form/toggle_webhook-events_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2026-12-31",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/toggle_webhook-events_modern_web_auto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-31 轮转 components）；补缺口 toggle 类型偏少与后台 Webhook 事件订阅配置，含分组开关、事件命名空间标签、已启用计数与恢复默认/保存操作；四态及亮暗双版完整，纯透明底无阴影，仅用 00-tokens 变量。"
+}

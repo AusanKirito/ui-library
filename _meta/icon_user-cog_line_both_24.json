@@ -1,0 +1,41 @@
+{
+  "name": "icon_user-cog_line_both_24",
+  "type": "icon",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "后台管理",
+    "安全"
+  ],
+  "color": "currentColor",
+  "source": "Lucide",
+  "source_url": "https://github.com/lucide-icons/lucide/blob/6f86565e1bb5cd31eac606e87aa40369bf71b652/icons/user-cog.svg",
+  "license": "ISC",
+  "license_url": "https://github.com/lucide-icons/lucide/blob/6f86565e1bb5cd31eac606e87aa40369bf71b652/LICENSE",
+  "source_site": "https://lucide.dev",
+  "tags": [
+    "用户配置",
+    "角色配置",
+    "成员设置",
+    "user-cog",
+    "user settings",
+    "user administration"
+  ],
+  "file": "01-icons/line/icon_user-cog_line_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "collected_at": "2026-12-31",
+  "preview": "_previews/icon_user-cog_line_both_24.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "grid_24x24": true,
+    "margin_2px": true,
+    "stroke_1_5px": true,
+    "round_cap_join": true
+  },
+  "notes": "2026-12-31 collect：补缺口 P1 Web 后台 用户角色与权限配置图标 图标；描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/user-cog.svg。",
+  "stroke_width": 1.5
+}

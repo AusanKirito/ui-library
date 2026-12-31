@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web 后台实例详情抽屉</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+html,body { background:transparent; margin:0; }
+*,*::before,*::after { box-sizing:border-box; }
+body { padding:var(--kit-space-4); font-family:var(--ui-font); font-size:var(--kit-text-sm); color:var(--ui-text); line-height:1.5; }
+.ui-detail-panel { width:100%; max-width:960px; margin:0 auto; background:transparent; color:var(--ui-text); font-family:var(--ui-font); font-size:var(--kit-text-sm); line-height:1.5; }
+.ui-detail-panel *, .ui-detail-panel *::before, .ui-detail-panel *::after { box-sizing:border-box; }
+.ui-detail-panel :where(h2,h3,h4,p,ul,dl,dt,dd,figure) { margin:0; padding:0; }
+.ui-detail-panel ul { list-style:none; }
+.ui-detail-panel svg { display:block; flex-shrink:0; }
+.ui-detail-panel button,.ui-detail-panel input,.ui-detail-panel select { font-family:var(--ui-font); font-size:var(--kit-text-sm); }
+.ui-detail-panel button { font-weight:var(--kit-font-medium); cursor:pointer; }
+.ui-detail-panel a { color:var(--ui-text-2); text-decoration:none; }
+.ui-detail-panel :focus-visible { outline:var(--ui-stroke-strong) solid var(--ui-focus); outline-offset:2px; }
+.ui-detail-panel .btn { display:inline-flex; align-items:center; justify-content:center; gap:var(--kit-space-2); min-height:38px; padding:var(--kit-space-2) var(--kit-space-3); border:1px solid var(--ui-border); border-radius:var(--ui-radius-sm); background:transparent; color:var(--ui-text); white-space:nowrap; line-height:1.4; }
+.ui-detail-panel .btn.primary { background:var(--ui-primary); border-color:var(--ui-primary); color:var(--ui-on-primary); }
+.ui-detail-panel .field { min-width:0; min-height:38px; padding:var(--kit-space-2) var(--kit-space-3); border:1px solid var(--ui-border); border-radius:var(--ui-radius-sm); background:var(--ui-bg); color:var(--ui-text); }
+.ui-detail-panel .field::placeholder { color:var(--ui-text-3); }
+.ui-detail-panel .muted { color:var(--ui-text-3); font-size:var(--kit-text-xs); }
+.ui-detail-panel .badge { display:inline-flex; align-items:center; gap:4px; padding:2px 10px; border-radius:var(--ui-radius-full); background:var(--ui-primary-soft); color:var(--kit-secondary-fg); font-size:var(--kit-text-xs); font-weight:var(--kit-font-medium); }
+.ui-detail-panel .status { font-size:var(--kit-text-xs); color:var(--ui-text-3); }
+
+.ui-detail-panel:not([data-state="disabled"]) .btn:hover, .ui-detail-panel[data-state="hover"] .btn { background:var(--ui-hover-bg); border-color:var(--ui-primary); color:var(--ui-text); }
+.ui-detail-panel:not([data-state="disabled"]) .btn.primary:hover, .ui-detail-panel[data-state="hover"] .btn.primary { background:var(--ui-primary-hover); border-color:var(--ui-primary-hover); color:var(--ui-on-primary); }
+.ui-detail-panel:not([data-state="disabled"]) .field:hover, .ui-detail-panel[data-state="hover"] .field { border-color:var(--ui-primary); background:var(--ui-hover-bg); }
+.ui-detail-panel:not([data-state="disabled"]) a:hover, .ui-detail-panel[data-state="hover"] a { color:var(--ui-primary); text-decoration:underline; text-underline-offset:3px; }
+.ui-detail-panel:not([data-state="disabled"]) .btn:active, .ui-detail-panel[data-state="pressed"] .btn { background:var(--ui-press-bg); border-color:var(--ui-primary-press); color:var(--ui-text); outline:1px solid var(--ui-primary-press); outline-offset:-2px; }
+.ui-detail-panel:not([data-state="disabled"]) .btn.primary:active, .ui-detail-panel[data-state="pressed"] .btn.primary { background:var(--ui-primary-press); border-color:var(--ui-primary-press); color:var(--ui-on-primary); outline:1px solid var(--ui-on-primary); outline-offset:-4px; }
+.ui-detail-panel:not([data-state="disabled"]) .field:active, .ui-detail-panel[data-state="pressed"] .field { background:var(--ui-press-bg); border-color:var(--ui-primary-press); }
+.ui-detail-panel:not([data-state="disabled"]) a:active, .ui-detail-panel[data-state="pressed"] a { color:var(--ui-text); text-decoration:underline; text-decoration-thickness:2px; }
+.ui-detail-panel[data-state="disabled"], .ui-detail-panel[data-state="disabled"] *, .ui-detail-panel [disabled]:not(optgroup) { color:var(--ui-disabled-fg) !important; cursor:not-allowed !important; }
+.ui-detail-panel[data-state="disabled"] { pointer-events:none; }
+.ui-detail-panel[data-state="disabled"] .btn, .ui-detail-panel[data-state="disabled"] .field, .ui-detail-panel[data-state="disabled"] .badge,
+.ui-detail-panel .btn:disabled, .ui-detail-panel .field:disabled { background:var(--ui-disabled-bg) !important; border-color:var(--ui-disabled-border) !important; outline:none; }
+.ui-detail-panel[data-state="disabled"] .panel, .ui-detail-panel[data-state="disabled"] .panel2 { border-color:var(--ui-disabled-border); border-style:dashed; }
+
+.ui-detail-panel { max-width:440px; }
+.ui-detail-panel [hidden] { display:none !important; }
+.ui-detail-panel .drawer { display:flex; flex-direction:column; width:100%; max-height:100vh; border:var(--ui-stroke) solid var(--ui-border); border-inline-end:var(--ui-stroke) solid var(--ui-border); border-radius:var(--ui-radius-lg); background:transparent; overflow:hidden; }
+.ui-detail-panel.overlay .drawer { position:fixed; top:0; right:0; bottom:0; z-index:50; width:440px; max-width:100%; max-height:100vh; border-radius:var(--ui-radius-lg) 0 0 var(--ui-radius-lg); }
+.ui-detail-panel .drawer-head { padding:20px 24px; border-bottom:1px solid var(--ui-border); }
+.ui-detail-panel .title-row { display:flex; justify-content:space-between; align-items:flex-start; gap:var(--kit-space-3); }
+.ui-detail-panel h2 { font-size:20px; font-weight:var(--kit-font-bold); margin-top:4px; }
+.ui-detail-panel .icon-btn { width:38px; padding:0; }
+.ui-detail-panel .badges { display:flex; align-items:center; gap:var(--kit-space-2); margin-top:var(--kit-space-3); flex-wrap:wrap; }
+.ui-detail-panel .drawer-body { padding:16px 24px; overflow:auto; flex:1; display:flex; flex-direction:column; gap:20px; }
+.ui-detail-panel h3 { font-size:var(--kit-text-sm); font-weight:var(--kit-font-bold); margin-bottom:var(--kit-space-2); }
+.ui-detail-panel dl>div { display:grid; grid-template-columns:120px minmax(0,1fr); gap:var(--kit-space-3); padding:7px 0; border-bottom:1px solid var(--ui-border); }
+.ui-detail-panel dl>div:last-child { border-bottom:0; }
+.ui-detail-panel dt { color:var(--ui-text-3); }
+.ui-detail-panel dd { text-align:right; overflow-wrap:anywhere; color:var(--ui-text); }
+.ui-detail-panel .drawer-actions { display:flex; justify-content:flex-end; gap:var(--kit-space-2); padding:var(--kit-space-4) 24px; border-top:1px solid var(--ui-border); position:sticky; bottom:0; }
+.ui-detail-panel:not([data-state="disabled"]) .drawer:hover,.ui-detail-panel[data-state="hover"] .drawer { border-color:var(--ui-primary); }
+.ui-detail-panel[data-state="pressed"] .drawer { border-color:var(--ui-primary-press); }
+</style>
+</head>
+<body>
+<div class="ui-detail-panel" data-state="default">
+ <div class="launcher" hidden><button type="button" class="btn" data-open aria-controls="detail-drawer" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /><rect width="20" height="8" x="2" y="14" rx="2" ry="2" /><line x1="6" x2="6.01" y1="6" y2="6" /><line x1="6" x2="6.01" y1="18" y2="18" /></svg> 打开实例详情</button></div>
+ <aside class="panel drawer" id="detail-drawer" role="dialog" aria-modal="false" aria-labelledby="detail-drawer-title" tabindex="-1">
+  <header class="drawer-head">
+   <div class="title-row"><div><p class="muted">实例运维 / 服务详情</p><h2 id="detail-drawer-title">生产环境实例 01</h2></div><button type="button" class="btn icon-btn" data-close aria-label="关闭详情抽屉"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 17.94 6M18 18 6.06 6"/></svg></button></div>
+   <div class="badges"><span class="badge">运行正常</span><span class="muted">更新于 2026-12-31 02:00</span></div>
+  </header>
+  <div class="drawer-body">
+   <section><h3>实例信息</h3>
+    <dl>
+     <div><dt>所属区域</dt><dd>华东 2（上海）</dd></div>
+     <div><dt>实例规格</dt><dd>c6.large</dd></div>
+     <div><dt>IP 地址</dt><dd>203.0.113.24</dd></div>
+     <div><dt>近 30 天可用率</dt><dd>99.98%</dd></div>
+    </dl>
+   </section>
+   <section><h3>配置摘要</h3>
+    <dl>
+     <div><dt>负责人</dt><dd>平台运维组</dd></div>
+     <div><dt>发布分支</dt><dd>release / v2.4.0</dd></div>
+    </dl>
+   </section>
+   <p class="status" role="status">以上为示例数据。</p>
+  </div>
+  <footer class="drawer-actions"><button type="button" class="btn" data-action="logs">查看日志</button><button type="button" class="btn primary" data-action="edit">编辑实例</button></footer>
+ </aside>
+</div>
+<script>
+(function(){
+ var root=document.querySelector('.ui-detail-panel'), panel=root.querySelector('.drawer'), launcher=root.querySelector('.launcher'), open=root.querySelector('[data-open]');
+ function close(){panel.hidden=true;launcher.hidden=false;open.setAttribute('aria-expanded','false');open.focus();}
+ root.querySelector('[data-close]').addEventListener('click',close);
+ open.addEventListener('click',function(){panel.hidden=false;launcher.hidden=true;open.setAttribute('aria-expanded','true');panel.focus();});
+ root.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)close();});
+ root.querySelectorAll('[data-action]').forEach(function(b){b.addEventListener('click',function(){
+  root.querySelector('.status').textContent='已触发：'+b.textContent.trim();
+  root.dispatchEvent(new CustomEvent('ui:drawer-action',{bubbles:true,detail:{action:b.getAttribute('data-action')}}));
+ });});
+})();
+
+document.querySelectorAll('.ui-detail-panel').forEach(function(root){
+ function sync(){
+  var disabled=root.getAttribute('data-state')==='disabled'||root.getAttribute('aria-disabled')==='true';
+  root.querySelectorAll('button,input,select').forEach(function(el){
+   if(disabled){ if(!el.disabled){el.disabled=true;el.setAttribute('data-root-disabled','');} }
+   else if(el.hasAttribute('data-root-disabled')){el.disabled=false;el.removeAttribute('data-root-disabled');}
+  });
+  root.querySelectorAll('a').forEach(function(el){
+   if(disabled){el.setAttribute('aria-disabled','true');el.setAttribute('tabindex','-1');}
+   else {el.removeAttribute('aria-disabled');el.removeAttribute('tabindex');}
+  });
+ }
+ sync();
+ new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-state','aria-disabled']});
+});
+</script>
+</body>
+</html>

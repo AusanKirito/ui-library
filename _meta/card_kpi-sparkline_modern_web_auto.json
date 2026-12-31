@@ -1,0 +1,49 @@
+{
+  "name": "card_kpi-sparkline_modern_web_auto",
+  "type": "card",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "后台管理",
+    "数据分析"
+  ],
+  "color": "design-tokens (CSS variables)",
+  "source": "HyperUI",
+  "source_url": "https://github.com/markmead/hyperui/blob/bd3c26a53b55d9704669987dc20e10fadc1a9361/public/examples/application/stats/7.html",
+  "license": "MIT",
+  "license_url": "https://github.com/markmead/hyperui/blob/bd3c26a53b55d9704669987dc20e10fadc1a9361/LICENSE",
+  "source_site": "https://www.hyperui.dev",
+  "tags": [
+    "KPI趋势卡",
+    "迷你折线图",
+    "月度营收",
+    "客户流失率",
+    "环比涨跌",
+    "kpi sparkline",
+    "sparkline",
+    "revenue trend"
+  ],
+  "file": "02-components/card/card_kpi-sparkline_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2026-12-31",
+  "preview": "_previews/card_kpi-sparkline_modern_web_auto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "2026-12-31 collect：补缺口 P1 Web 后台 KPI 指标趋势卡；基于 HyperUI 带迷你趋势图的统计卡适配，保留上游示例数据，将 Chart.js canvas 改为内联 SVG 折线，移除外部脚本；中文文案。 引用 00-tokens/tokens.css，纯透明底、无半透明与阴影；支持 default / hover / pressed / disabled 四态（可用 data-state 固定展示）及亮暗主题。上游文件：public/examples/application/stats/7.html。"
+}

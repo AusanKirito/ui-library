@@ -1,0 +1,51 @@
+{
+  "name": "card_bill-todo-summary_modern_app_360xauto",
+  "type": "card",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "App 首页",
+    "生活服务",
+    "效率工具",
+    "消费账单"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "账单概览",
+    "待办清单",
+    "提醒徽章",
+    "打卡进度",
+    "bill summary",
+    "todo",
+    "app home"
+  ],
+  "file": "02-components/card/card_bill-todo-summary_modern_app_360xauto.html",
+  "size": "360xauto",
+  "format": "html",
+  "collected_at": "2026-12-31",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/card_bill-todo-summary_modern_app_360xauto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-31 第二轮轮转 components）；补缺口 App 首页账单与待办打卡聚合卡，复用 receipt/bell-ring/list-todo 图标，整合本月支出、今日待办进度条与快捷打卡入口；四态及亮暗双版完整，纯透明底无阴影，仅用 00-tokens 变量。"
+}

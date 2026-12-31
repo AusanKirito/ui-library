@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>toggle webhook-events (web auto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.stack{display:grid;gap:16px}
+.block{display:flex;flex-direction:column;gap:8px}
+svg{flex:none;display:block;background:transparent}
+button,input{margin:0;font-family:var(--ui-font)}
+h3,h4,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+
+.tg-card{width:100%;max-width:720px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);color:var(--ui-text);overflow:hidden}
+.tg-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;border-bottom:1px solid var(--ui-border);background:var(--ui-surface)}
+.tg-head-l{display:flex;align-items:center;gap:10px}
+.tg-ico{width:34px;height:34px;border-radius:var(--ui-radius-sm);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);display:inline-flex;align-items:center;justify-content:center}
+.tg-ttl{font:700 15px/20px var(--ui-font);color:var(--ui-text)}
+.tg-sub{font:400 12px/18px var(--ui-font);color:var(--ui-text-3)}
+.tg-list{display:grid}
+.tg-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;border-bottom:1px solid var(--ui-border)}
+.tg-row:last-child{border-bottom:0}
+.tg-info{display:flex;flex-direction:column;gap:2px}
+.tg-name{font:600 14px/20px var(--ui-font);color:var(--ui-text);display:flex;align-items:center;gap:8px}
+.tg-tag{padding:1px 8px;border-radius:var(--ui-radius-full);background:var(--ui-surface);border:1px solid var(--ui-border);font:500 11px/16px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ui-text-3)}
+.tg-desc{font:400 12px/18px var(--ui-font);color:var(--ui-text-3)}
+.tg-switch{position:relative;width:44px;height:24px;border-radius:var(--ui-radius-full);border:1px solid var(--ui-border);background:var(--ui-surface);padding:2px;cursor:pointer;display:inline-flex;align-items:center;flex-shrink:0}
+.tg-switch.is-on{background:var(--ui-primary);border-color:var(--ui-primary);justify-content:flex-end}
+.tg-knob{width:18px;height:18px;border-radius:var(--ui-radius-full);background:var(--ui-on-primary);border:1px solid var(--ui-border);display:block}
+.tg-switch.is-on .tg-knob{border-color:var(--ui-on-primary)}
+.tg-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-top:1px solid var(--ui-border);background:var(--ui-surface)}
+.tg-count{font:500 12px/18px var(--ui-font);color:var(--ui-text-3)}
+.tg-actions{display:flex;align-items:center;gap:8px}
+.tg-btn{min-height:34px;display:inline-flex;align-items:center;padding:6px 14px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2);font:500 13px/18px var(--ui-font);cursor:pointer}
+.tg-btn.is-primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.tg-card:not(.is-disabled) .tg-switch.is-on:hover:not(:disabled),.tg-card.is-hover .tg-switch.is-on.is-target{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover)}
+.tg-card:not(.is-disabled) .tg-switch.is-on:active:not(:disabled),.tg-card.is-pressed .tg-switch.is-on.is-target{background:var(--ui-primary-press);border-color:var(--ui-primary-press)}
+.tg-card:not(.is-disabled) .tg-btn.is-primary:hover:not(:disabled),.tg-card.is-hover .tg-btn.is-primary.is-target{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover)}
+.tg-card:not(.is-disabled) .tg-btn.is-primary:active:not(:disabled),.tg-card.is-pressed .tg-btn.is-primary.is-target{background:var(--ui-primary-press);border-color:var(--ui-primary-press)}
+.tg-card.is-hover .tg-row.is-row-target{background:var(--ui-hover-bg)}
+.tg-card.is-pressed .tg-row.is-row-target{background:var(--ui-press-bg)}
+.tg-card.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.tg-card.is-disabled .tg-head,.tg-card.is-disabled .tg-foot,.tg-card.is-disabled .tg-ico,.tg-card.is-disabled .tg-tag,.tg-card.is-disabled .tg-switch,.tg-card.is-disabled .tg-btn{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.tg-card.is-disabled .tg-knob{background:var(--ui-disabled-fg);border-color:var(--ui-disabled-fg)}
+.tg-card.is-disabled .tg-ttl,.tg-card.is-disabled .tg-sub,.tg-card.is-disabled .tg-name,.tg-card.is-disabled .tg-desc,.tg-card.is-disabled .tg-count{color:var(--ui-disabled-fg)}
+.tg-card.is-disabled .tg-switch,.tg-card.is-disabled .tg-btn{cursor:not-allowed}
+
+</style>
+</head>
+<body>
+<main class="board">
+
+  <section class="theme">
+    <div class="ttl">亮色 Light</div>
+    <div class="stack">
+      <div class="block"><div class="cap">默认 Default</div><div class="tg-card">
+  <div class="tg-head">
+    <div class="tg-head-l">
+      <span class="tg-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg></span>
+      <div>
+        <h3 class="tg-ttl">Webhook 事件订阅开关</h3>
+        <p class="tg-sub">选择需要推送至目标回调地址的系统事件</p>
+      </div>
+    </div>
+  </div>
+  <div class="tg-list">
+    <div class="tg-row is-row-target">
+      <div class="tg-info">
+        <div class="tg-name">安全与权限变更 <span class="tg-tag">audit.role.*</span></div>
+        <div class="tg-desc">包含成员角色调整、API 密钥创建或吊销事件</div>
+      </div>
+      <button type="button" role="switch" aria-checked="true" aria-label="安全与权限变更" class="tg-switch is-on is-target"><span class="tg-knob"></span></button>
+    </div>
+    <div class="tg-row">
+      <div class="tg-info">
+        <div class="tg-name">账单与支付异常 <span class="tg-tag">billing.invoice.*</span></div>
+        <div class="tg-desc">扣款失败、续费预警与企业开票状态更新</div>
+      </div>
+      <button type="button" role="switch" aria-checked="true" aria-label="账单与支付异常" class="tg-switch is-on"><span class="tg-knob"></span></button>
+    </div>
+    <div class="tg-row">
+      <div class="tg-info">
+        <div class="tg-name">自动化部署流水线 <span class="tg-tag">deploy.release.*</span></div>
+        <div class="tg-desc">版本发布成功、健康检查失败与自动回滚通知</div>
+      </div>
+      <button type="button" role="switch" aria-checked="false" aria-label="自动化部署流水线" class="tg-switch"><span class="tg-knob"></span></button>
+    </div>
+  </div>
+  <div class="tg-foot">
+    <span class="tg-count">已启用 2 / 3 组事件订阅</span>
+    <div class="tg-actions">
+      <button type="button" class="tg-btn">恢复默认</button>
+      <button type="button" class="tg-btn is-primary is-target">保存订阅</button>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">悬停 Hover</div><div class="tg-card is-hover">
+  <div class="tg-head">
+    <div class="tg-head-l">
+      <span class="tg-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg></span>
+      <div>
+        <h3 class="tg-ttl">Webhook 事件订阅开关</h3>
+        <p class="tg-sub">选择需要推送至目标回调地址的系统事件</p>
+      </div>
+    </div>
+  </div>
+  <div class="tg-list">
+    <div class="tg-row is-row-target">
+      <div class="tg-info">
+        <div class="tg-name">安全与权限变更 <span class="tg-tag">audit.role.*</span></div>
+        <div class="tg-desc">包含成员角色调整、API 密钥创建或吊销事件</div>
+      </div>
+      <button type="button" role="switch" aria-checked="true" aria-label="安全与权限变更" class="tg-switch is-on is-target"><span class="tg-knob"></span></button>
+    </div>
+    <div class="tg-row">
+      <div class="tg-info">
+        <div class="tg-name">账单与支付异常 <span class="tg-tag">billing.invoice.*</span></div>
+        <div class="tg-desc">扣款失败、续费预警与企业开票状态更新</div>
+      </div>
+      <button type="button" role="switch" aria-checked="true" aria-label="账单与支付异常" class="tg-switch is-on"><span class="tg-knob"></span></button>
+    </div>
+    <div class="tg-row">
+      <div class="tg-info">
+        <div class="tg-name">自动化部署流水线 <span class="tg-tag">deploy.release.*</span></div>
+        <div class="tg-desc">版本发布成功、健康检查失败与自动回滚通知</div>
+      </div>
+      <button type="button" role="switch" aria-checked="false" aria-label="自动化部署流水线" class="tg-switch"><span class="tg-knob"></span></button>
+    </div>
+  </div>
+  <div class="tg-foot">
+    <span class="tg-count">已启用 2 / 3 组事件订阅</span>
+    <div class="tg-actions">
+      <button type="button" class="tg-btn">恢复默认</button>
+      <button type="button" class="tg-btn is-primary is-target">保存订阅</button>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">按下 Pressed</div><div class="tg-card is-pressed">
+  <div class="tg-head">
+    <div class="tg-head-l">
+      <span class="tg-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg></span>
+      <div>
+        <h3 class="tg-ttl">Webhook 事件订阅开关</h3>
+        <p class="tg-sub">选择需要推送至目标回调地址的系统事件</p>
+      </div>
+    </div>
+  </div>
+  <div class="tg-list">
+    <div class="tg-row is-row-target">
+      <div class="tg-info">
+        <div class="tg-name">安全与权限变更 <span class="tg-tag">audit.role.*</span></div>
+        <div class="tg-desc">包含成员角色调整、API 密钥创建或吊销事件</div>
+      </div>
+      <button type="button" role="switch" aria-checked="true" aria-label="安全与权限变更" class="tg-switch is-on is-target"><span class="tg-knob"></span></button>
+    </div>
+    <div class="tg-row">
+      <div class="tg-info">
+        <div class="tg-name">账单与支付异常 <span class="tg-tag">billing.invoice.*</span></div>
+        <div class="tg-desc">扣款失败、续费预警与企业开票状态更新</div>
+      </div>
+      <button type="button" role="switch" aria-checked="true" aria-label="账单与支付异常" class="tg-switch is-on"><span class="tg-knob"></span></button>
+    </div>
+    <div class="tg-row">
+      <div class="tg-info">
+        <div class="tg-name">自动化部署流水线 <span class="tg-tag">deploy.release.*</span></div>
+        <div class="tg-desc">版本发布成功、健康检查失败与自动回滚通知</div>
+      </div>
+      <button type="button" role="switch" aria-checked="false" aria-label="自动化部署流水线" class="tg-switch"><span class="tg-knob"></span></button>
+    </div>
+  </div>
+  <div class="tg-foot">
+    <span class="tg-count">已启用 2 / 3 组事件订阅</span>
+    <div class="tg-actions">
+      <button type="button" class="tg-btn">恢复默认</button>
+      <button type="button" class="tg-btn is-primary is-target">保存订阅</button>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">禁用 Disabled</div><div class="tg-card is-disabled">
+  <div class="tg-head">
+    <div class="tg-head-l">
+      <span class="tg-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg></span>
+      <div>
+        <h3 class="tg-ttl">Webhook 事件订阅开关</h3>
+        <p class="tg-sub">选择需要推送至目标回调地址的系统事件</p>
+      </div>
+    </div>
+  </div>
+  <div class="tg-list">
+    <div class="tg-row is-row-target">
+      <div class="tg-info">
+        <div class="tg-name">安全与权限变更 <span class="tg-tag">audit.role.*</span></div>
+        <div class="tg-desc">包含成员角色调整、API 密钥创建或吊销事件</div>
+      </div>
+      <button type="button" role="switch" aria-checked="true" aria-label="安全与权限变更" class="tg-switch is-on is-target" disabled><span class="tg-knob"></span></button>
+    </div>
+    <div class="tg-row">
+      <div class="tg-info">
+        <div class="tg-name">账单与支付异常 <span class="tg-tag">billing.invoice.*</span></div>
+        <div class="tg-desc">扣款失败、续费预警与企业开票状态更新</div>
+      </div>
+      <button type="button" role="switch" aria-checked="true" aria-label="账单与支付异常" class="tg-switch is-on" disabled><span class="tg-knob"></span></button>
+    </div>
+    <div class="tg-row">
+      <div class="tg-info">
+        <div class="tg-name">自动化部署流水线 <span class="tg-tag">deploy.release.*</span></div>
+        <div class="tg-desc">版本发布成功、健康检查失败与自动回滚通知</div>
+      </div>
+      <button type="button" role="switch" aria-checked="false" aria-label="自动化部署流水线" class="tg-switch" disabled><span class="tg-knob"></span></button>
+    </div>
+  </div>
+  <div class="tg-foot">
+    <span class="tg-count">已启用 2 / 3 组事件订阅</span>
+    <div class="tg-actions">
+      <button type="button" class="tg-btn" disabled>恢复默认</button>
+      <button type="button" class="tg-btn is-primary is-target" disabled>保存订阅</button>
+    </div>
+  </div>
+</div></div>
+    </div>
+  </section>
+
+  <section class="theme dark">
+    <div class="ttl">暗色 Dark (.dark)</div>
+    <div class="stack">
+      <div class="block"><div class="cap">默认 Default</div><div class="tg-card">
+  <div class="tg-head">
+    <div class="tg-head-l">
+      <span class="tg-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg></span>
+      <div>
+        <h3 class="tg-ttl">Webhook 事件订阅开关</h3>
+        <p class="tg-sub">选择需要推送至目标回调地址的系统事件</p>
+      </div>
+    </div>
+  </div>
+  <div class="tg-list">
+    <div class="tg-row is-row-target">
+      <div class="tg-info">
+        <div class="tg-name">安全与权限变更 <span class="tg-tag">audit.role.*</span></div>
+        <div class="tg-desc">包含成员角色调整、API 密钥创建或吊销事件</div>
+      </div>
+      <button type="button" role="switch" aria-checked="true" aria-label="安全与权限变更" class="tg-switch is-on is-target"><span class="tg-knob"></span></button>
+    </div>
+    <div class="tg-row">
+      <div class="tg-info">
+        <div class="tg-name">账单与支付异常 <span class="tg-tag">billing.invoice.*</span></div>
+        <div class="tg-desc">扣款失败、续费预警与企业开票状态更新</div>
+      </div>
+      <button type="button" role="switch" aria-checked="true" aria-label="账单与支付异常" class="tg-switch is-on"><span class="tg-knob"></span></button>
+    </div>
+    <div class="tg-row">
+      <div class="tg-info">
+        <div class="tg-name">自动化部署流水线 <span class="tg-tag">deploy.release.*</span></div>
+        <div class="tg-desc">版本发布成功、健康检查失败与自动回滚通知</div>
+      </div>
+      <button type="button" role="switch" aria-checked="false" aria-label="自动化部署流水线" class="tg-switch"><span class="tg-knob"></span></button>
+    </div>
+  </div>
+  <div class="tg-foot">
+    <span class="tg-count">已启用 2 / 3 组事件订阅</span>
+    <div class="tg-actions">
+      <button type="button" class="tg-btn">恢复默认</button>
+      <button type="button" class="tg-btn is-primary is-target">保存订阅</button>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">悬停 Hover</div><div class="tg-card is-hover">
+  <div class="tg-head">
+    <div class="tg-head-l">
+      <span class="tg-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg></span>
+      <div>
+        <h3 class="tg-ttl">Webhook 事件订阅开关</h3>
+        <p class="tg-sub">选择需要推送至目标回调地址的系统事件</p>
+      </div>
+    </div>
+  </div>
+  <div class="tg-list">
+    <div class="tg-row is-row-target">
+      <div class="tg-info">
+        <div class="tg-name">安全与权限变更 <span class="tg-tag">audit.role.*</span></div>
+        <div class="tg-desc">包含成员角色调整、API 密钥创建或吊销事件</div>
+      </div>
+      <button type="button" role="switch" aria-checked="true" aria-label="安全与权限变更" class="tg-switch is-on is-target"><span class="tg-knob"></span></button>
+    </div>
+    <div class="tg-row">
+      <div class="tg-info">
+        <div class="tg-name">账单与支付异常 <span class="tg-tag">billing.invoice.*</span></div>
+        <div class="tg-desc">扣款失败、续费预警与企业开票状态更新</div>
+      </div>
+      <button type="button" role="switch" aria-checked="true" aria-label="账单与支付异常" class="tg-switch is-on"><span class="tg-knob"></span></button>
+    </div>
+    <div class="tg-row">
+      <div class="tg-info">
+        <div class="tg-name">自动化部署流水线 <span class="tg-tag">deploy.release.*</span></div>
+        <div class="tg-desc">版本发布成功、健康检查失败与自动回滚通知</div>
+      </div>
+      <button type="button" role="switch" aria-checked="false" aria-label="自动化部署流水线" class="tg-switch"><span class="tg-knob"></span></button>
+    </div>
+  </div>
+  <div class="tg-foot">
+    <span class="tg-count">已启用 2 / 3 组事件订阅</span>
+    <div class="tg-actions">
+      <button type="button" class="tg-btn">恢复默认</button>
+      <button type="button" class="tg-btn is-primary is-target">保存订阅</button>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">按下 Pressed</div><div class="tg-card is-pressed">
+  <div class="tg-head">
+    <div class="tg-head-l">
+      <span class="tg-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg></span>
+      <div>
+        <h3 class="tg-ttl">Webhook 事件订阅开关</h3>
+        <p class="tg-sub">选择需要推送至目标回调地址的系统事件</p>
+      </div>
+    </div>
+  </div>
+  <div class="tg-list">
+    <div class="tg-row is-row-target">
+      <div class="tg-info">
+        <div class="tg-name">安全与权限变更 <span class="tg-tag">audit.role.*</span></div>
+        <div class="tg-desc">包含成员角色调整、API 密钥创建或吊销事件</div>
+      </div>
+      <button type="button" role="switch" aria-checked="true" aria-label="安全与权限变更" class="tg-switch is-on is-target"><span class="tg-knob"></span></button>
+    </div>
+    <div class="tg-row">
+      <div class="tg-info">
+        <div class="tg-name">账单与支付异常 <span class="tg-tag">billing.invoice.*</span></div>
+        <div class="tg-desc">扣款失败、续费预警与企业开票状态更新</div>
+      </div>
+      <button type="button" role="switch" aria-checked="true" aria-label="账单与支付异常" class="tg-switch is-on"><span class="tg-knob"></span></button>
+    </div>
+    <div class="tg-row">
+      <div class="tg-info">
+        <div class="tg-name">自动化部署流水线 <span class="tg-tag">deploy.release.*</span></div>
+        <div class="tg-desc">版本发布成功、健康检查失败与自动回滚通知</div>
+      </div>
+      <button type="button" role="switch" aria-checked="false" aria-label="自动化部署流水线" class="tg-switch"><span class="tg-knob"></span></button>
+    </div>
+  </div>
+  <div class="tg-foot">
+    <span class="tg-count">已启用 2 / 3 组事件订阅</span>
+    <div class="tg-actions">
+      <button type="button" class="tg-btn">恢复默认</button>
+      <button type="button" class="tg-btn is-primary is-target">保存订阅</button>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">禁用 Disabled</div><div class="tg-card is-disabled">
+  <div class="tg-head">
+    <div class="tg-head-l">
+      <span class="tg-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg></span>
+      <div>
+        <h3 class="tg-ttl">Webhook 事件订阅开关</h3>
+        <p class="tg-sub">选择需要推送至目标回调地址的系统事件</p>
+      </div>
+    </div>
+  </div>
+  <div class="tg-list">
+    <div class="tg-row is-row-target">
+      <div class="tg-info">
+        <div class="tg-name">安全与权限变更 <span class="tg-tag">audit.role.*</span></div>
+        <div class="tg-desc">包含成员角色调整、API 密钥创建或吊销事件</div>
+      </div>
+      <button type="button" role="switch" aria-checked="true" aria-label="安全与权限变更" class="tg-switch is-on is-target" disabled><span class="tg-knob"></span></button>
+    </div>
+    <div class="tg-row">
+      <div class="tg-info">
+        <div class="tg-name">账单与支付异常 <span class="tg-tag">billing.invoice.*</span></div>
+        <div class="tg-desc">扣款失败、续费预警与企业开票状态更新</div>
+      </div>
+      <button type="button" role="switch" aria-checked="true" aria-label="账单与支付异常" class="tg-switch is-on" disabled><span class="tg-knob"></span></button>
+    </div>
+    <div class="tg-row">
+      <div class="tg-info">
+        <div class="tg-name">自动化部署流水线 <span class="tg-tag">deploy.release.*</span></div>
+        <div class="tg-desc">版本发布成功、健康检查失败与自动回滚通知</div>
+      </div>
+      <button type="button" role="switch" aria-checked="false" aria-label="自动化部署流水线" class="tg-switch" disabled><span class="tg-knob"></span></button>
+    </div>
+  </div>
+  <div class="tg-foot">
+    <span class="tg-count">已启用 2 / 3 组事件订阅</span>
+    <div class="tg-actions">
+      <button type="button" class="tg-btn" disabled>恢复默认</button>
+      <button type="button" class="tg-btn is-primary is-target" disabled>保存订阅</button>
+    </div>
+  </div>
+</div></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>list service-status-compact (app 360xauto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.stack{display:grid;gap:16px}
+.block{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+svg{flex:none;display:block;background:transparent}
+button{margin:0;font-family:var(--ui-font)}
+h3,h4,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+
+.ssc-card{width:360px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);color:var(--ui-text);overflow:hidden}
+.ssc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:var(--ui-surface);border-bottom:1px solid var(--ui-border)}
+.ssc-head-l{display:flex;align-items:center;gap:8px}
+.ssc-ico{width:28px;height:28px;border-radius:var(--ui-radius-sm);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);display:inline-flex;align-items:center;justify-content:center}
+.ssc-ttl{font:700 14px/18px var(--ui-font);color:var(--ui-text)}
+.ssc-diag{min-height:28px;padding:4px 10px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2);font:500 12px/16px var(--ui-font);display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.ssc-list{display:flex;flex-direction:column;gap:8px;padding:12px 16px}
+.ssc-row{padding:10px 12px;border-radius:var(--ui-radius-md);border:1px solid var(--ui-border);background:var(--ui-surface);display:flex;flex-direction:column;gap:8px}
+.ssc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ssc-name{display:flex;align-items:center;gap:6px;font:600 13px/18px var(--ui-font);color:var(--ui-text)}
+.ssc-dot{width:8px;height:8px;border-radius:var(--ui-radius-full);background:var(--ui-success)}
+.ssc-dot.is-warn{background:var(--ui-warning)}
+.ssc-sla{font:700 12px/16px var(--ui-font-mono);color:var(--ui-success)}
+.ssc-sla.is-warn{color:var(--ui-warning)}
+.ssc-btm{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ssc-bars{display:grid;grid-template-columns:repeat(8,12px);gap:4px}
+.ssc-bar{height:12px;border-radius:var(--ui-radius-sm);background:var(--ui-success)}
+.ssc-bar.is-warn{background:var(--ui-warning)}
+.ssc-lat{font:400 11px/15px var(--ui-font);color:var(--ui-text-3)}
+.ssc-card:not(.is-disabled) .ssc-diag:hover:not(:disabled),.ssc-card.is-hover .ssc-diag{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.ssc-card:not(.is-disabled) .ssc-diag:active:not(:disabled),.ssc-card.is-pressed .ssc-diag{background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text)}
+.ssc-card.is-hover .ssc-row.is-target{border-color:var(--ui-primary);background:var(--ui-hover-bg)}
+.ssc-card.is-pressed .ssc-row.is-target{border-color:var(--ui-primary-press);background:var(--ui-press-bg)}
+.ssc-card.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.ssc-card.is-disabled .ssc-head,.ssc-card.is-disabled .ssc-row,.ssc-card.is-disabled .ssc-ico,.ssc-card.is-disabled .ssc-diag{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.ssc-card.is-disabled .ssc-dot,.ssc-card.is-disabled .ssc-bar{background:var(--ui-disabled-border)}
+.ssc-card.is-disabled .ssc-ttl,.ssc-card.is-disabled .ssc-name,.ssc-card.is-disabled .ssc-sla,.ssc-card.is-disabled .ssc-lat{color:var(--ui-disabled-fg)}
+</style>
+</head>
+<body>
+<main class="board">
+  <section class="theme">
+    <div class="ttl">亮色 Light</div>
+    <div class="stack">
+      <div class="block"><div class="cap">默认 Default</div><div class="ssc-card">
+  <div class="ssc-head">
+    <div class="ssc-head-l">
+      <span class="ssc-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /><rect width="20" height="8" x="2" y="14" rx="2" ry="2" /><line x1="6" x2="6.01" y1="6" y2="6" /><line x1="6" x2="6.01" y1="18" y2="18" /></svg></span>
+      <h3 class="ssc-ttl">节点健康监控</h3>
+    </div>
+    <button type="button" class="ssc-diag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg><span>诊断</span></button>
+  </div>
+  <div class="ssc-list">
+    <div class="ssc-row is-target">
+      <div class="ssc-top"><span class="ssc-name"><span class="ssc-dot"></span>API 接入网关</span><span class="ssc-sla">99.98%</span></div>
+      <div class="ssc-btm"><div class="ssc-bars"><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span></div><span class="ssc-lat">P95 · 28ms</span></div>
+    </div>
+    <div class="ssc-row">
+      <div class="ssc-top"><span class="ssc-name"><span class="ssc-dot"></span>对象存储集群</span><span class="ssc-sla">99.95%</span></div>
+      <div class="ssc-btm"><div class="ssc-bars"><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span></div><span class="ssc-lat">P95 · 41ms</span></div>
+    </div>
+    <div class="ssc-row">
+      <div class="ssc-top"><span class="ssc-name"><span class="ssc-dot is-warn"></span>异步消息队列</span><span class="ssc-sla is-warn">99.62%</span></div>
+      <div class="ssc-btm"><div class="ssc-bars"><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar is-warn"></span><span class="ssc-bar is-warn"></span></div><span class="ssc-lat">P95 · 118ms</span></div>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">悬停 Hover</div><div class="ssc-card is-hover">
+  <div class="ssc-head">
+    <div class="ssc-head-l">
+      <span class="ssc-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /><rect width="20" height="8" x="2" y="14" rx="2" ry="2" /><line x1="6" x2="6.01" y1="6" y2="6" /><line x1="6" x2="6.01" y1="18" y2="18" /></svg></span>
+      <h3 class="ssc-ttl">节点健康监控</h3>
+    </div>
+    <button type="button" class="ssc-diag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg><span>诊断</span></button>
+  </div>
+  <div class="ssc-list">
+    <div class="ssc-row is-target">
+      <div class="ssc-top"><span class="ssc-name"><span class="ssc-dot"></span>API 接入网关</span><span class="ssc-sla">99.98%</span></div>
+      <div class="ssc-btm"><div class="ssc-bars"><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span></div><span class="ssc-lat">P95 · 28ms</span></div>
+    </div>
+    <div class="ssc-row">
+      <div class="ssc-top"><span class="ssc-name"><span class="ssc-dot"></span>对象存储集群</span><span class="ssc-sla">99.95%</span></div>
+      <div class="ssc-btm"><div class="ssc-bars"><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span></div><span class="ssc-lat">P95 · 41ms</span></div>
+    </div>
+    <div class="ssc-row">
+      <div class="ssc-top"><span class="ssc-name"><span class="ssc-dot is-warn"></span>异步消息队列</span><span class="ssc-sla is-warn">99.62%</span></div>
+      <div class="ssc-btm"><div class="ssc-bars"><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar is-warn"></span><span class="ssc-bar is-warn"></span></div><span class="ssc-lat">P95 · 118ms</span></div>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">按下 Pressed</div><div class="ssc-card is-pressed">
+  <div class="ssc-head">
+    <div class="ssc-head-l">
+      <span class="ssc-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /><rect width="20" height="8" x="2" y="14" rx="2" ry="2" /><line x1="6" x2="6.01" y1="6" y2="6" /><line x1="6" x2="6.01" y1="18" y2="18" /></svg></span>
+      <h3 class="ssc-ttl">节点健康监控</h3>
+    </div>
+    <button type="button" class="ssc-diag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg><span>诊断</span></button>
+  </div>
+  <div class="ssc-list">
+    <div class="ssc-row is-target">
+      <div class="ssc-top"><span class="ssc-name"><span class="ssc-dot"></span>API 接入网关</span><span class="ssc-sla">99.98%</span></div>
+      <div class="ssc-btm"><div class="ssc-bars"><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span></div><span class="ssc-lat">P95 · 28ms</span></div>
+    </div>
+    <div class="ssc-row">
+      <div class="ssc-top"><span class="ssc-name"><span class="ssc-dot"></span>对象存储集群</span><span class="ssc-sla">99.95%</span></div>
+      <div class="ssc-btm"><div class="ssc-bars"><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span></div><span class="ssc-lat">P95 · 41ms</span></div>
+    </div>
+    <div class="ssc-row">
+      <div class="ssc-top"><span class="ssc-name"><span class="ssc-dot is-warn"></span>异步消息队列</span><span class="ssc-sla is-warn">99.62%</span></div>
+      <div class="ssc-btm"><div class="ssc-bars"><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar is-warn"></span><span class="ssc-bar is-warn"></span></div><span class="ssc-lat">P95 · 118ms</span></div>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">禁用 Disabled</div><div class="ssc-card is-disabled">
+  <div class="ssc-head">
+    <div class="ssc-head-l">
+      <span class="ssc-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /><rect width="20" height="8" x="2" y="14" rx="2" ry="2" /><line x1="6" x2="6.01" y1="6" y2="6" /><line x1="6" x2="6.01" y1="18" y2="18" /></svg></span>
+      <h3 class="ssc-ttl">节点健康监控</h3>
+    </div>
+    <button type="button" class="ssc-diag" disabled><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg><span>诊断</span></button>
+  </div>
+  <div class="ssc-list">
+    <div class="ssc-row is-target">
+      <div class="ssc-top"><span class="ssc-name"><span class="ssc-dot"></span>API 接入网关</span><span class="ssc-sla">99.98%</span></div>
+      <div class="ssc-btm"><div class="ssc-bars"><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span></div><span class="ssc-lat">P95 · 28ms</span></div>
+    </div>
+    <div class="ssc-row">
+      <div class="ssc-top"><span class="ssc-name"><span class="ssc-dot"></span>对象存储集群</span><span class="ssc-sla">99.95%</span></div>
+      <div class="ssc-btm"><div class="ssc-bars"><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span></div><span class="ssc-lat">P95 · 41ms</span></div>
+    </div>
+    <div class="ssc-row">
+      <div class="ssc-top"><span class="ssc-name"><span class="ssc-dot is-warn"></span>异步消息队列</span><span class="ssc-sla is-warn">99.62%</span></div>
+      <div class="ssc-btm"><div class="ssc-bars"><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar is-warn"></span><span class="ssc-bar is-warn"></span></div><span class="ssc-lat">P95 · 118ms</span></div>
+    </div>
+  </div>
+</div></div>
+    </div>
+  </section>
+  <section class="theme dark">
+    <div class="ttl">暗色 Dark</div>
+    <div class="stack">
+      <div class="block"><div class="cap">默认 Default</div><div class="ssc-card">
+  <div class="ssc-head">
+    <div class="ssc-head-l">
+      <span class="ssc-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /><rect width="20" height="8" x="2" y="14" rx="2" ry="2" /><line x1="6" x2="6.01" y1="6" y2="6" /><line x1="6" x2="6.01" y1="18" y2="18" /></svg></span>
+      <h3 class="ssc-ttl">节点健康监控</h3>
+    </div>
+    <button type="button" class="ssc-diag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg><span>诊断</span></button>
+  </div>
+  <div class="ssc-list">
+    <div class="ssc-row is-target">
+      <div class="ssc-top"><span class="ssc-name"><span class="ssc-dot"></span>API 接入网关</span><span class="ssc-sla">99.98%</span></div>
+      <div class="ssc-btm"><div class="ssc-bars"><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span></div><span class="ssc-lat">P95 · 28ms</span></div>
+    </div>
+    <div class="ssc-row">
+      <div class="ssc-top"><span class="ssc-name"><span class="ssc-dot"></span>对象存储集群</span><span class="ssc-sla">99.95%</span></div>
+      <div class="ssc-btm"><div class="ssc-bars"><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span></div><span class="ssc-lat">P95 · 41ms</span></div>
+    </div>
+    <div class="ssc-row">
+      <div class="ssc-top"><span class="ssc-name"><span class="ssc-dot is-warn"></span>异步消息队列</span><span class="ssc-sla is-warn">99.62%</span></div>
+      <div class="ssc-btm"><div class="ssc-bars"><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar is-warn"></span><span class="ssc-bar is-warn"></span></div><span class="ssc-lat">P95 · 118ms</span></div>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">悬停 Hover</div><div class="ssc-card is-hover">
+  <div class="ssc-head">
+    <div class="ssc-head-l">
+      <span class="ssc-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /><rect width="20" height="8" x="2" y="14" rx="2" ry="2" /><line x1="6" x2="6.01" y1="6" y2="6" /><line x1="6" x2="6.01" y1="18" y2="18" /></svg></span>
+      <h3 class="ssc-ttl">节点健康监控</h3>
+    </div>
+    <button type="button" class="ssc-diag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg><span>诊断</span></button>
+  </div>
+  <div class="ssc-list">
+    <div class="ssc-row is-target">
+      <div class="ssc-top"><span class="ssc-name"><span class="ssc-dot"></span>API 接入网关</span><span class="ssc-sla">99.98%</span></div>
+      <div class="ssc-btm"><div class="ssc-bars"><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span></div><span class="ssc-lat">P95 · 28ms</span></div>
+    </div>
+    <div class="ssc-row">
+      <div class="ssc-top"><span class="ssc-name"><span class="ssc-dot"></span>对象存储集群</span><span class="ssc-sla">99.95%</span></div>
+      <div class="ssc-btm"><div class="ssc-bars"><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span></div><span class="ssc-lat">P95 · 41ms</span></div>
+    </div>
+    <div class="ssc-row">
+      <div class="ssc-top"><span class="ssc-name"><span class="ssc-dot is-warn"></span>异步消息队列</span><span class="ssc-sla is-warn">99.62%</span></div>
+      <div class="ssc-btm"><div class="ssc-bars"><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar is-warn"></span><span class="ssc-bar is-warn"></span></div><span class="ssc-lat">P95 · 118ms</span></div>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">按下 Pressed</div><div class="ssc-card is-pressed">
+  <div class="ssc-head">
+    <div class="ssc-head-l">
+      <span class="ssc-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /><rect width="20" height="8" x="2" y="14" rx="2" ry="2" /><line x1="6" x2="6.01" y1="6" y2="6" /><line x1="6" x2="6.01" y1="18" y2="18" /></svg></span>
+      <h3 class="ssc-ttl">节点健康监控</h3>
+    </div>
+    <button type="button" class="ssc-diag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg><span>诊断</span></button>
+  </div>
+  <div class="ssc-list">
+    <div class="ssc-row is-target">
+      <div class="ssc-top"><span class="ssc-name"><span class="ssc-dot"></span>API 接入网关</span><span class="ssc-sla">99.98%</span></div>
+      <div class="ssc-btm"><div class="ssc-bars"><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span></div><span class="ssc-lat">P95 · 28ms</span></div>
+    </div>
+    <div class="ssc-row">
+      <div class="ssc-top"><span class="ssc-name"><span class="ssc-dot"></span>对象存储集群</span><span class="ssc-sla">99.95%</span></div>
+      <div class="ssc-btm"><div class="ssc-bars"><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span></div><span class="ssc-lat">P95 · 41ms</span></div>
+    </div>
+    <div class="ssc-row">
+      <div class="ssc-top"><span class="ssc-name"><span class="ssc-dot is-warn"></span>异步消息队列</span><span class="ssc-sla is-warn">99.62%</span></div>
+      <div class="ssc-btm"><div class="ssc-bars"><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar is-warn"></span><span class="ssc-bar is-warn"></span></div><span class="ssc-lat">P95 · 118ms</span></div>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">禁用 Disabled</div><div class="ssc-card is-disabled">
+  <div class="ssc-head">
+    <div class="ssc-head-l">
+      <span class="ssc-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /><rect width="20" height="8" x="2" y="14" rx="2" ry="2" /><line x1="6" x2="6.01" y1="6" y2="6" /><line x1="6" x2="6.01" y1="18" y2="18" /></svg></span>
+      <h3 class="ssc-ttl">节点健康监控</h3>
+    </div>
+    <button type="button" class="ssc-diag" disabled><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg><span>诊断</span></button>
+  </div>
+  <div class="ssc-list">
+    <div class="ssc-row is-target">
+      <div class="ssc-top"><span class="ssc-name"><span class="ssc-dot"></span>API 接入网关</span><span class="ssc-sla">99.98%</span></div>
+      <div class="ssc-btm"><div class="ssc-bars"><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span></div><span class="ssc-lat">P95 · 28ms</span></div>
+    </div>
+    <div class="ssc-row">
+      <div class="ssc-top"><span class="ssc-name"><span class="ssc-dot"></span>对象存储集群</span><span class="ssc-sla">99.95%</span></div>
+      <div class="ssc-btm"><div class="ssc-bars"><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span></div><span class="ssc-lat">P95 · 41ms</span></div>
+    </div>
+    <div class="ssc-row">
+      <div class="ssc-top"><span class="ssc-name"><span class="ssc-dot is-warn"></span>异步消息队列</span><span class="ssc-sla is-warn">99.62%</span></div>
+      <div class="ssc-btm"><div class="ssc-bars"><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar"></span><span class="ssc-bar is-warn"></span><span class="ssc-bar is-warn"></span></div><span class="ssc-lat">P95 · 118ms</span></div>
+    </div>
+  </div>
+</div></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

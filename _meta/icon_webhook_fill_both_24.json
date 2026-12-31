@@ -1,0 +1,42 @@
+{
+  "name": "icon_webhook_fill_both_24",
+  "type": "icon",
+  "style": "fill",
+  "platform": "both",
+  "scene": [
+    "后台管理",
+    "系统",
+    "工具"
+  ],
+  "color": "currentColor",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "tags": [
+    "Webhook",
+    "事件回调",
+    "订阅推送",
+    "后台管理",
+    "webhook",
+    "callback",
+    "integration",
+    "solid"
+  ],
+  "file": "01-icons/fill/icon_webhook_fill_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "collected_at": "2026-12-31",
+  "grid": "24x24",
+  "padding": "2px",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparent": true,
+    "tokens_only": true
+  },
+  "notes": "自创（2026-12-31 轮转 icons）；24 网格、内边距 2px；实心造型 fill=currentColor，纯透明底；补缺口 collect webhook fill 配对",
+  "preview": "_previews/icon_webhook_fill_both_24.png"
+}

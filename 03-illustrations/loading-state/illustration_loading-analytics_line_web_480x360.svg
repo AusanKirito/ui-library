@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Loading analytics dashboard</title>
+  <desc>A web analytics dashboard browser window displaying three KPI skeleton cards, a rising skeleton bar chart, and a circular loading spinner panel, connected to a live telemetry pulse card on the top-left, syncing arrows on the top-right, a database cylinder on the bottom-left, and a streaming progress card on the bottom-right.</desc>
+  <path d="M58 310H422M98 322h48M334 322h48"/>
+  <rect x="116" y="94" width="248" height="188" rx="16"/>
+  <path d="M116 124H364"/>
+  <circle cx="134" cy="109" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="146" cy="109" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="158" cy="109" r="2.5" fill="currentColor" stroke="none"/>
+  <rect x="198" y="101" width="88" height="16" rx="8"/>
+  <path d="M212 109h42"/>
+  <rect x="132" y="138" width="66" height="32" rx="8"/>
+  <path d="M144 149h24M144 160h38"/>
+  <rect x="206" y="138" width="66" height="32" rx="8"/>
+  <path d="M218 149h24M218 160h38"/>
+  <rect x="280" y="138" width="66" height="32" rx="8"/>
+  <path d="M292 149h24M292 160h38"/>
+  <rect x="132" y="182" width="138" height="84" rx="12"/>
+  <path d="M146 196v56h110"/>
+  <path d="M158 252V240a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6V252"/>
+  <path d="M182 252V226a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6V252"/>
+  <path d="M206 252V234a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6V252"/>
+  <path d="M230 252V216a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6V252" stroke-dasharray="4 4"/>
+  <rect x="282" y="182" width="66" height="84" rx="12"/>
+  <circle cx="315" cy="214" r="17" stroke-dasharray="4 5"/>
+  <path d="M315.00 197.00A17 17 0 1 1 309.19 229.97"/>
+  <circle cx="315" cy="197" r="2.5" fill="currentColor" stroke="none"/>
+  <path d="M296 245h38M304 255h22"/>
+  <rect x="44" y="82" width="56" height="46" rx="12"/>
+  <path d="M53 105h8l5-10 6 20 5-12 4 2h10"/>
+  <path d="M100 105h16" stroke-dasharray="4 4"/>
+  <path d="M386.97 95.13A21 21 0 0 1 425.73 96.82"/>
+  <path d="M426 88v10h-10"/>
+  <path d="M425.03 112.87A21 21 0 0 1 386.27 111.18"/>
+  <path d="M386 120v-10h10"/>
+  <path d="M364 104h16" stroke-dasharray="4 4"/>
+  <ellipse cx="72" cy="206" rx="24" ry="8"/>
+  <path d="M48 206V258A24 8 0 0 0 96 258V206"/>
+  <path d="M48 232A24 8 0 0 0 96 232"/>
+  <circle cx="58" cy="223.4" r="2" fill="currentColor" stroke="none"/>
+  <path d="M66 225h18"/>
+  <circle cx="58" cy="249.4" r="2" fill="currentColor" stroke="none"/>
+  <path d="M66 251h18"/>
+  <path d="M96 232h20" stroke-dasharray="4 4"/>
+  <rect x="380" y="204" width="56" height="60" rx="12"/>
+  <circle cx="395" cy="224" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="408" cy="224" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="421" cy="224" r="2.5"/>
+  <rect x="390" y="240" width="36" height="12" rx="8"/>
+  <path d="M396 246h18"/>
+  <path d="M364 234h16" stroke-dasharray="4 4"/>
+  <path d="M240 40l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z"/>
+  <path d="M162 61v10M157 66h10"/>
+  <path d="M318 61v10M313 66h10"/>
+  <circle cx="72" cy="164" r="3"/>
+  <circle cx="408" cy="166" r="3"/>
+  <circle cx="102" cy="286" r="2"/>
+</svg>

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>card member-assets (app 360xauto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.stack{display:grid;gap:16px}
+.block{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+svg{flex:none;display:block;background:transparent}
+button{margin:0;font-family:var(--ui-font)}
+h3,h4,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+
+.ma-card{width:360px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);color:var(--ui-text);overflow:hidden}
+.ma-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;background:var(--ui-surface);border-bottom:1px solid var(--ui-border)}
+.ma-tier{display:flex;align-items:center;gap:8px}
+.ma-crown{width:32px;height:32px;border-radius:var(--ui-radius-sm);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);display:inline-flex;align-items:center;justify-content:center}
+.ma-tier-name{font:700 14px/18px var(--ui-font);color:var(--ui-text)}
+.ma-tier-sub{font:400 11px/16px var(--ui-font);color:var(--ui-text-3)}
+.ma-link{min-height:30px;display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:var(--ui-radius-full);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2);font:500 12px/16px var(--ui-font);cursor:pointer}
+.ma-body{padding:16px;display:flex;flex-direction:column;gap:14px}
+.ma-bal-row{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.ma-bal-lbl{font:500 12px/16px var(--ui-font);color:var(--ui-text-3);display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.ma-bal-val{font:700 24px/30px var(--ui-font);color:var(--ui-text);letter-spacing:-0.02em}
+.ma-gain{display:inline-flex;align-items:center;padding:3px 8px;border-radius:var(--ui-radius-full);border:1px solid var(--ui-success);color:var(--ui-success);background:var(--ui-surface);font:600 11px/14px var(--ui-font)}
+.ma-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ma-m{padding:10px;border-radius:var(--ui-radius-md);border:1px solid var(--ui-border);background:var(--ui-surface);display:flex;flex-direction:column;gap:4px}
+.ma-m-k{font:400 11px/14px var(--ui-font);color:var(--ui-text-3);display:flex;align-items:center;gap:4px}
+.ma-m-v{font:700 14px/18px var(--ui-font);color:var(--ui-text)}
+.ma-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ma-btn-pri{min-height:38px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-primary);background:var(--ui-primary);color:var(--ui-on-primary);font:600 13px/18px var(--ui-font);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ma-btn-sec{min-height:38px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text);font:500 13px/18px var(--ui-font);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ma-card:not(.is-disabled) .ma-btn-pri:hover:not(:disabled),.ma-card.is-hover .ma-btn-pri{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover)}
+.ma-card:not(.is-disabled) .ma-btn-pri:active:not(:disabled),.ma-card.is-pressed .ma-btn-pri{background:var(--ui-primary-press);border-color:var(--ui-primary-press)}
+.ma-card:not(.is-disabled) .ma-btn-sec:hover:not(:disabled),.ma-card.is-hover .ma-btn-sec,.ma-card:not(.is-disabled) .ma-link:hover:not(:disabled),.ma-card.is-hover .ma-link{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.ma-card:not(.is-disabled) .ma-btn-sec:active:not(:disabled),.ma-card.is-pressed .ma-btn-sec{background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text)}
+.ma-card.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.ma-card.is-disabled .ma-head,.ma-card.is-disabled .ma-m{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border)}
+.ma-card.is-disabled .ma-crown,.ma-card.is-disabled .ma-gain,.ma-card.is-disabled .ma-link,.ma-card.is-disabled .ma-btn-pri,.ma-card.is-disabled .ma-btn-sec{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.ma-card.is-disabled .ma-tier-name,.ma-card.is-disabled .ma-tier-sub,.ma-card.is-disabled .ma-bal-lbl,.ma-card.is-disabled .ma-bal-val,.ma-card.is-disabled .ma-m-k,.ma-card.is-disabled .ma-m-v{color:var(--ui-disabled-fg)}
+</style>
+</head>
+<body>
+<main class="board">
+  <section class="theme">
+    <div class="ttl">亮色 Light</div>
+    <div class="stack">
+      <div class="block"><div class="cap">默认 Default</div><div class="ma-card">
+  <div class="ma-head">
+    <div class="ma-tier">
+      <span class="ma-crown"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" /><path d="M5 21h14" /></svg></span>
+      <div>
+        <div class="ma-tier-name">星耀会员 Lv.4</div>
+        <div class="ma-tier-sub">距下一等级还差 320 成长值</div>
+      </div>
+    </div>
+    <button type="button" class="ma-link">权益中心<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+  </div>
+  <div class="ma-body">
+    <div class="ma-bal-row">
+      <div>
+        <div class="ma-bal-lbl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.05 7.55L5.5 4.1Q5.35 3.25 6.2 3.55L9.6 5.1C10.55 4.9 11.5 4.8 12.5 4.8C16.8 4.8 19.5 7.1 20 10H21V14.5H19.65C19.05 15.65 18.25 16.5 17.25 17.15V20.25H13.75V18.5H9.25V20.25H5.75V17.3C3.85 15.95 3 14.05 3 11.65C3 9.65 4.2 8.1 6.05 7.55Z"/> <path d="M12 9H16"/> <path d="M7.5 10.25V10.35"/></svg><span>储蓄零钱余额 (元)</span></div>
+        <div class="ma-bal-val">¥12,680.40</div>
+      </div>
+      <span class="ma-gain">本月 +¥128.50</span>
+    </div>
+    <div class="ma-metrics">
+      <div class="ma-m"><span class="ma-m-k"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /><path d="M4 22h16" /><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></svg><span>成就积分</span></span><span class="ma-m-v">4,860</span></div>
+      <div class="ma-m"><span class="ma-m-k">可用礼券</span><span class="ma-m-v">6 张</span></div>
+      <div class="ma-m"><span class="ma-m-k">免单特权</span><span class="ma-m-v">剩 2 次</span></div>
+    </div>
+    <div class="ma-actions">
+      <button type="button" class="ma-btn-pri"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.05 7.55L5.5 4.1Q5.35 3.25 6.2 3.55L9.6 5.1C10.55 4.9 11.5 4.8 12.5 4.8C16.8 4.8 19.5 7.1 20 10H21V14.5H19.65C19.05 15.65 18.25 16.5 17.25 17.15V20.25H13.75V18.5H9.25V20.25H5.75V17.3C3.85 15.95 3 14.05 3 11.65C3 9.65 4.2 8.1 6.05 7.55Z"/> <path d="M12 9H16"/> <path d="M7.5 10.25V10.35"/></svg><span>快捷存入</span></button>
+      <button type="button" class="ma-btn-sec"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /><path d="M4 22h16" /><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></svg><span>积分兑换</span></button>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">悬停 Hover</div><div class="ma-card is-hover">
+  <div class="ma-head">
+    <div class="ma-tier">
+      <span class="ma-crown"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" /><path d="M5 21h14" /></svg></span>
+      <div>
+        <div class="ma-tier-name">星耀会员 Lv.4</div>
+        <div class="ma-tier-sub">距下一等级还差 320 成长值</div>
+      </div>
+    </div>
+    <button type="button" class="ma-link">权益中心<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+  </div>
+  <div class="ma-body">
+    <div class="ma-bal-row">
+      <div>
+        <div class="ma-bal-lbl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.05 7.55L5.5 4.1Q5.35 3.25 6.2 3.55L9.6 5.1C10.55 4.9 11.5 4.8 12.5 4.8C16.8 4.8 19.5 7.1 20 10H21V14.5H19.65C19.05 15.65 18.25 16.5 17.25 17.15V20.25H13.75V18.5H9.25V20.25H5.75V17.3C3.85 15.95 3 14.05 3 11.65C3 9.65 4.2 8.1 6.05 7.55Z"/> <path d="M12 9H16"/> <path d="M7.5 10.25V10.35"/></svg><span>储蓄零钱余额 (元)</span></div>
+        <div class="ma-bal-val">¥12,680.40</div>
+      </div>
+      <span class="ma-gain">本月 +¥128.50</span>
+    </div>
+    <div class="ma-metrics">
+      <div class="ma-m"><span class="ma-m-k"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /><path d="M4 22h16" /><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></svg><span>成就积分</span></span><span class="ma-m-v">4,860</span></div>
+      <div class="ma-m"><span class="ma-m-k">可用礼券</span><span class="ma-m-v">6 张</span></div>
+      <div class="ma-m"><span class="ma-m-k">免单特权</span><span class="ma-m-v">剩 2 次</span></div>
+    </div>
+    <div class="ma-actions">
+      <button type="button" class="ma-btn-pri"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.05 7.55L5.5 4.1Q5.35 3.25 6.2 3.55L9.6 5.1C10.55 4.9 11.5 4.8 12.5 4.8C16.8 4.8 19.5 7.1 20 10H21V14.5H19.65C19.05 15.65 18.25 16.5 17.25 17.15V20.25H13.75V18.5H9.25V20.25H5.75V17.3C3.85 15.95 3 14.05 3 11.65C3 9.65 4.2 8.1 6.05 7.55Z"/> <path d="M12 9H16"/> <path d="M7.5 10.25V10.35"/></svg><span>快捷存入</span></button>
+      <button type="button" class="ma-btn-sec"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /><path d="M4 22h16" /><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></svg><span>积分兑换</span></button>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">按下 Pressed</div><div class="ma-card is-pressed">
+  <div class="ma-head">
+    <div class="ma-tier">
+      <span class="ma-crown"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" /><path d="M5 21h14" /></svg></span>
+      <div>
+        <div class="ma-tier-name">星耀会员 Lv.4</div>
+        <div class="ma-tier-sub">距下一等级还差 320 成长值</div>
+      </div>
+    </div>
+    <button type="button" class="ma-link">权益中心<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+  </div>
+  <div class="ma-body">
+    <div class="ma-bal-row">
+      <div>
+        <div class="ma-bal-lbl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.05 7.55L5.5 4.1Q5.35 3.25 6.2 3.55L9.6 5.1C10.55 4.9 11.5 4.8 12.5 4.8C16.8 4.8 19.5 7.1 20 10H21V14.5H19.65C19.05 15.65 18.25 16.5 17.25 17.15V20.25H13.75V18.5H9.25V20.25H5.75V17.3C3.85 15.95 3 14.05 3 11.65C3 9.65 4.2 8.1 6.05 7.55Z"/> <path d="M12 9H16"/> <path d="M7.5 10.25V10.35"/></svg><span>储蓄零钱余额 (元)</span></div>
+        <div class="ma-bal-val">¥12,680.40</div>
+      </div>
+      <span class="ma-gain">本月 +¥128.50</span>
+    </div>
+    <div class="ma-metrics">
+      <div class="ma-m"><span class="ma-m-k"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /><path d="M4 22h16" /><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></svg><span>成就积分</span></span><span class="ma-m-v">4,860</span></div>
+      <div class="ma-m"><span class="ma-m-k">可用礼券</span><span class="ma-m-v">6 张</span></div>
+      <div class="ma-m"><span class="ma-m-k">免单特权</span><span class="ma-m-v">剩 2 次</span></div>
+    </div>
+    <div class="ma-actions">
+      <button type="button" class="ma-btn-pri"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.05 7.55L5.5 4.1Q5.35 3.25 6.2 3.55L9.6 5.1C10.55 4.9 11.5 4.8 12.5 4.8C16.8 4.8 19.5 7.1 20 10H21V14.5H19.65C19.05 15.65 18.25 16.5 17.25 17.15V20.25H13.75V18.5H9.25V20.25H5.75V17.3C3.85 15.95 3 14.05 3 11.65C3 9.65 4.2 8.1 6.05 7.55Z"/> <path d="M12 9H16"/> <path d="M7.5 10.25V10.35"/></svg><span>快捷存入</span></button>
+      <button type="button" class="ma-btn-sec"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /><path d="M4 22h16" /><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></svg><span>积分兑换</span></button>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">禁用 Disabled</div><div class="ma-card is-disabled">
+  <div class="ma-head">
+    <div class="ma-tier">
+      <span class="ma-crown"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" /><path d="M5 21h14" /></svg></span>
+      <div>
+        <div class="ma-tier-name">星耀会员 Lv.4</div>
+        <div class="ma-tier-sub">距下一等级还差 320 成长值</div>
+      </div>
+    </div>
+    <button type="button" class="ma-link" disabled>权益中心<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+  </div>
+  <div class="ma-body">
+    <div class="ma-bal-row">
+      <div>
+        <div class="ma-bal-lbl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.05 7.55L5.5 4.1Q5.35 3.25 6.2 3.55L9.6 5.1C10.55 4.9 11.5 4.8 12.5 4.8C16.8 4.8 19.5 7.1 20 10H21V14.5H19.65C19.05 15.65 18.25 16.5 17.25 17.15V20.25H13.75V18.5H9.25V20.25H5.75V17.3C3.85 15.95 3 14.05 3 11.65C3 9.65 4.2 8.1 6.05 7.55Z"/> <path d="M12 9H16"/> <path d="M7.5 10.25V10.35"/></svg><span>储蓄零钱余额 (元)</span></div>
+        <div class="ma-bal-val">¥12,680.40</div>
+      </div>
+      <span class="ma-gain">本月 +¥128.50</span>
+    </div>
+    <div class="ma-metrics">
+      <div class="ma-m"><span class="ma-m-k"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /><path d="M4 22h16" /><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></svg><span>成就积分</span></span><span class="ma-m-v">4,860</span></div>
+      <div class="ma-m"><span class="ma-m-k">可用礼券</span><span class="ma-m-v">6 张</span></div>
+      <div class="ma-m"><span class="ma-m-k">免单特权</span><span class="ma-m-v">剩 2 次</span></div>
+    </div>
+    <div class="ma-actions">
+      <button type="button" class="ma-btn-pri" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.05 7.55L5.5 4.1Q5.35 3.25 6.2 3.55L9.6 5.1C10.55 4.9 11.5 4.8 12.5 4.8C16.8 4.8 19.5 7.1 20 10H21V14.5H19.65C19.05 15.65 18.25 16.5 17.25 17.15V20.25H13.75V18.5H9.25V20.25H5.75V17.3C3.85 15.95 3 14.05 3 11.65C3 9.65 4.2 8.1 6.05 7.55Z"/> <path d="M12 9H16"/> <path d="M7.5 10.25V10.35"/></svg><span>快捷存入</span></button>
+      <button type="button" class="ma-btn-sec" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /><path d="M4 22h16" /><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></svg><span>积分兑换</span></button>
+    </div>
+  </div>
+</div></div>
+    </div>
+  </section>
+  <section class="theme dark">
+    <div class="ttl">暗色 Dark</div>
+    <div class="stack">
+      <div class="block"><div class="cap">默认 Default</div><div class="ma-card">
+  <div class="ma-head">
+    <div class="ma-tier">
+      <span class="ma-crown"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" /><path d="M5 21h14" /></svg></span>
+      <div>
+        <div class="ma-tier-name">星耀会员 Lv.4</div>
+        <div class="ma-tier-sub">距下一等级还差 320 成长值</div>
+      </div>
+    </div>
+    <button type="button" class="ma-link">权益中心<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+  </div>
+  <div class="ma-body">
+    <div class="ma-bal-row">
+      <div>
+        <div class="ma-bal-lbl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.05 7.55L5.5 4.1Q5.35 3.25 6.2 3.55L9.6 5.1C10.55 4.9 11.5 4.8 12.5 4.8C16.8 4.8 19.5 7.1 20 10H21V14.5H19.65C19.05 15.65 18.25 16.5 17.25 17.15V20.25H13.75V18.5H9.25V20.25H5.75V17.3C3.85 15.95 3 14.05 3 11.65C3 9.65 4.2 8.1 6.05 7.55Z"/> <path d="M12 9H16"/> <path d="M7.5 10.25V10.35"/></svg><span>储蓄零钱余额 (元)</span></div>
+        <div class="ma-bal-val">¥12,680.40</div>
+      </div>
+      <span class="ma-gain">本月 +¥128.50</span>
+    </div>
+    <div class="ma-metrics">
+      <div class="ma-m"><span class="ma-m-k"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /><path d="M4 22h16" /><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></svg><span>成就积分</span></span><span class="ma-m-v">4,860</span></div>
+      <div class="ma-m"><span class="ma-m-k">可用礼券</span><span class="ma-m-v">6 张</span></div>
+      <div class="ma-m"><span class="ma-m-k">免单特权</span><span class="ma-m-v">剩 2 次</span></div>
+    </div>
+    <div class="ma-actions">
+      <button type="button" class="ma-btn-pri"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.05 7.55L5.5 4.1Q5.35 3.25 6.2 3.55L9.6 5.1C10.55 4.9 11.5 4.8 12.5 4.8C16.8 4.8 19.5 7.1 20 10H21V14.5H19.65C19.05 15.65 18.25 16.5 17.25 17.15V20.25H13.75V18.5H9.25V20.25H5.75V17.3C3.85 15.95 3 14.05 3 11.65C3 9.65 4.2 8.1 6.05 7.55Z"/> <path d="M12 9H16"/> <path d="M7.5 10.25V10.35"/></svg><span>快捷存入</span></button>
+      <button type="button" class="ma-btn-sec"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /><path d="M4 22h16" /><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></svg><span>积分兑换</span></button>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">悬停 Hover</div><div class="ma-card is-hover">
+  <div class="ma-head">
+    <div class="ma-tier">
+      <span class="ma-crown"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" /><path d="M5 21h14" /></svg></span>
+      <div>
+        <div class="ma-tier-name">星耀会员 Lv.4</div>
+        <div class="ma-tier-sub">距下一等级还差 320 成长值</div>
+      </div>
+    </div>
+    <button type="button" class="ma-link">权益中心<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+  </div>
+  <div class="ma-body">
+    <div class="ma-bal-row">
+      <div>
+        <div class="ma-bal-lbl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.05 7.55L5.5 4.1Q5.35 3.25 6.2 3.55L9.6 5.1C10.55 4.9 11.5 4.8 12.5 4.8C16.8 4.8 19.5 7.1 20 10H21V14.5H19.65C19.05 15.65 18.25 16.5 17.25 17.15V20.25H13.75V18.5H9.25V20.25H5.75V17.3C3.85 15.95 3 14.05 3 11.65C3 9.65 4.2 8.1 6.05 7.55Z"/> <path d="M12 9H16"/> <path d="M7.5 10.25V10.35"/></svg><span>储蓄零钱余额 (元)</span></div>
+        <div class="ma-bal-val">¥12,680.40</div>
+      </div>
+      <span class="ma-gain">本月 +¥128.50</span>
+    </div>
+    <div class="ma-metrics">
+      <div class="ma-m"><span class="ma-m-k"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /><path d="M4 22h16" /><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></svg><span>成就积分</span></span><span class="ma-m-v">4,860</span></div>
+      <div class="ma-m"><span class="ma-m-k">可用礼券</span><span class="ma-m-v">6 张</span></div>
+      <div class="ma-m"><span class="ma-m-k">免单特权</span><span class="ma-m-v">剩 2 次</span></div>
+    </div>
+    <div class="ma-actions">
+      <button type="button" class="ma-btn-pri"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.05 7.55L5.5 4.1Q5.35 3.25 6.2 3.55L9.6 5.1C10.55 4.9 11.5 4.8 12.5 4.8C16.8 4.8 19.5 7.1 20 10H21V14.5H19.65C19.05 15.65 18.25 16.5 17.25 17.15V20.25H13.75V18.5H9.25V20.25H5.75V17.3C3.85 15.95 3 14.05 3 11.65C3 9.65 4.2 8.1 6.05 7.55Z"/> <path d="M12 9H16"/> <path d="M7.5 10.25V10.35"/></svg><span>快捷存入</span></button>
+      <button type="button" class="ma-btn-sec"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /><path d="M4 22h16" /><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></svg><span>积分兑换</span></button>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">按下 Pressed</div><div class="ma-card is-pressed">
+  <div class="ma-head">
+    <div class="ma-tier">
+      <span class="ma-crown"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" /><path d="M5 21h14" /></svg></span>
+      <div>
+        <div class="ma-tier-name">星耀会员 Lv.4</div>
+        <div class="ma-tier-sub">距下一等级还差 320 成长值</div>
+      </div>
+    </div>
+    <button type="button" class="ma-link">权益中心<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+  </div>
+  <div class="ma-body">
+    <div class="ma-bal-row">
+      <div>
+        <div class="ma-bal-lbl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.05 7.55L5.5 4.1Q5.35 3.25 6.2 3.55L9.6 5.1C10.55 4.9 11.5 4.8 12.5 4.8C16.8 4.8 19.5 7.1 20 10H21V14.5H19.65C19.05 15.65 18.25 16.5 17.25 17.15V20.25H13.75V18.5H9.25V20.25H5.75V17.3C3.85 15.95 3 14.05 3 11.65C3 9.65 4.2 8.1 6.05 7.55Z"/> <path d="M12 9H16"/> <path d="M7.5 10.25V10.35"/></svg><span>储蓄零钱余额 (元)</span></div>
+        <div class="ma-bal-val">¥12,680.40</div>
+      </div>
+      <span class="ma-gain">本月 +¥128.50</span>
+    </div>
+    <div class="ma-metrics">
+      <div class="ma-m"><span class="ma-m-k"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /><path d="M4 22h16" /><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></svg><span>成就积分</span></span><span class="ma-m-v">4,860</span></div>
+      <div class="ma-m"><span class="ma-m-k">可用礼券</span><span class="ma-m-v">6 张</span></div>
+      <div class="ma-m"><span class="ma-m-k">免单特权</span><span class="ma-m-v">剩 2 次</span></div>
+    </div>
+    <div class="ma-actions">
+      <button type="button" class="ma-btn-pri"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.05 7.55L5.5 4.1Q5.35 3.25 6.2 3.55L9.6 5.1C10.55 4.9 11.5 4.8 12.5 4.8C16.8 4.8 19.5 7.1 20 10H21V14.5H19.65C19.05 15.65 18.25 16.5 17.25 17.15V20.25H13.75V18.5H9.25V20.25H5.75V17.3C3.85 15.95 3 14.05 3 11.65C3 9.65 4.2 8.1 6.05 7.55Z"/> <path d="M12 9H16"/> <path d="M7.5 10.25V10.35"/></svg><span>快捷存入</span></button>
+      <button type="button" class="ma-btn-sec"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /><path d="M4 22h16" /><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></svg><span>积分兑换</span></button>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">禁用 Disabled</div><div class="ma-card is-disabled">
+  <div class="ma-head">
+    <div class="ma-tier">
+      <span class="ma-crown"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" /><path d="M5 21h14" /></svg></span>
+      <div>
+        <div class="ma-tier-name">星耀会员 Lv.4</div>
+        <div class="ma-tier-sub">距下一等级还差 320 成长值</div>
+      </div>
+    </div>
+    <button type="button" class="ma-link" disabled>权益中心<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+  </div>
+  <div class="ma-body">
+    <div class="ma-bal-row">
+      <div>
+        <div class="ma-bal-lbl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.05 7.55L5.5 4.1Q5.35 3.25 6.2 3.55L9.6 5.1C10.55 4.9 11.5 4.8 12.5 4.8C16.8 4.8 19.5 7.1 20 10H21V14.5H19.65C19.05 15.65 18.25 16.5 17.25 17.15V20.25H13.75V18.5H9.25V20.25H5.75V17.3C3.85 15.95 3 14.05 3 11.65C3 9.65 4.2 8.1 6.05 7.55Z"/> <path d="M12 9H16"/> <path d="M7.5 10.25V10.35"/></svg><span>储蓄零钱余额 (元)</span></div>
+        <div class="ma-bal-val">¥12,680.40</div>
+      </div>
+      <span class="ma-gain">本月 +¥128.50</span>
+    </div>
+    <div class="ma-metrics">
+      <div class="ma-m"><span class="ma-m-k"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /><path d="M4 22h16" /><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></svg><span>成就积分</span></span><span class="ma-m-v">4,860</span></div>
+      <div class="ma-m"><span class="ma-m-k">可用礼券</span><span class="ma-m-v">6 张</span></div>
+      <div class="ma-m"><span class="ma-m-k">免单特权</span><span class="ma-m-v">剩 2 次</span></div>
+    </div>
+    <div class="ma-actions">
+      <button type="button" class="ma-btn-pri" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.05 7.55L5.5 4.1Q5.35 3.25 6.2 3.55L9.6 5.1C10.55 4.9 11.5 4.8 12.5 4.8C16.8 4.8 19.5 7.1 20 10H21V14.5H19.65C19.05 15.65 18.25 16.5 17.25 17.15V20.25H13.75V18.5H9.25V20.25H5.75V17.3C3.85 15.95 3 14.05 3 11.65C3 9.65 4.2 8.1 6.05 7.55Z"/> <path d="M12 9H16"/> <path d="M7.5 10.25V10.35"/></svg><span>快捷存入</span></button>
+      <button type="button" class="ma-btn-sec" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /><path d="M4 22h16" /><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></svg><span>积分兑换</span></button>
+    </div>
+  </div>
+</div></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

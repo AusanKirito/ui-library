@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="360" height="270" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Form draft saved</title>
+  <desc>A folded-corner multi-step form with a checked bookmark ribbon, a three-step progress indicator and partially filled fields, accompanied by a saved-document folder, a save badge and a pencil.</desc>
+  <path d="M158 30L226 30L252 56L252 210A12 12 0 0 1 240 222L112 222A12 12 0 0 1 109.45 221.73M100 155.04L100 42A12 12 0 0 1 112 30L120 30"/>
+  <path d="M226 30V44A12 12 0 0 0 238 56H252"/>
+  <path d="M124 21H154V76L139 66L124 76Z"/>
+  <path d="M132 43l5 5 10-11"/>
+  <circle cx="121" cy="94" r="9"/>
+  <path d="M117 94l3 3 6-6"/>
+  <path d="M137 94h19"/>
+  <circle cx="173" cy="94" r="9"/>
+  <circle cx="173" cy="94" r="3" fill="currentColor" stroke="none"/>
+  <path d="M190 94h21" stroke-dasharray="3 5"/>
+  <circle cx="228" cy="94" r="9"/>
+  <path d="M116 117h38"/>
+  <rect x="116" y="125" width="120" height="30" rx="8"/>
+  <path d="M128 140h66"/>
+  <path d="M214 140l5 5 8-10"/>
+  <path d="M116 169h48"/>
+  <rect x="116" y="177" width="120" height="30" rx="8"/>
+  <path d="M128 192h44"/>
+  <path d="M181 184v16"/>
+  <path d="M42 145L42 126A8 8 0 0 1 50 118L76 118L90 132L90 155"/>
+  <path d="M76 118v8a6 6 0 0 0 6 6h8"/>
+  <path d="M52 140L76 140M58.07 149L68 149"/>
+  <path d="M30 214V158A8 8 0 0 1 38 150H52L62 160H99A8 8 0 0 1 107 168V214A8 8 0 0 1 99 222H38A8 8 0 0 1 30 214Z"/>
+  <path d="M30 174H107"/>
+  <path d="M57 190h22"/>
+  <circle cx="58" cy="76" r="27"/>
+  <rect x="44" y="62" width="28" height="28" rx="8"/>
+  <path d="M51 62v10h12V62"/>
+  <path d="M50 90V81h16v9"/>
+  <path d="M266 194L268.54 167.29L304.05 110.47A12 12 0 0 1 324.4 123.19L288.89 180.01Z"/>
+  <path d="M268.54 167.29L288.89 180.01"/>
+  <path d="M296.63 122.34L316.98 135.06"/>
+  <path d="M267.27 180.64L277.45 187"/>
+  <path d="M260 209c9 7 17-5 26 1s17-3 27 2"/>
+  <path d="M292 39l3 6 6 3-6 3-3 6-3-6-6-3 6-3 3-6Z"/>
+  <path d="M177 42h27"/>
+  <circle cx="34" cy="116" r="2.5"/>
+  <path d="M48 30v8M44 34h8"/>
+  <circle cx="322" cy="174" r="2.5"/>
+  <path d="M270 112v8M266 116h8"/>
+  <circle cx="278" cy="218" r="2" fill="currentColor" stroke="none"/>
+  <path d="M30 236H330M72 246h48M238 246h48"/>
+</svg>

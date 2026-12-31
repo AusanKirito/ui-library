@@ -1,0 +1,52 @@
+{
+  "name": "list_webhook-deliveries_modern_web_auto",
+  "type": "list",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "后台管理",
+    "系统",
+    "工具",
+    "SaaS"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "Webhook",
+    "投递失败",
+    "重放",
+    "事件列表",
+    "回调日志",
+    "webhook deliveries",
+    "retry",
+    "admin"
+  ],
+  "file": "02-components/data-display/list_webhook-deliveries_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2026-12-31",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/list_webhook-deliveries_modern_web_auto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-31 轮转 components）；补缺口 P2 Webhook 投递失败与重放列表，含 HTTP 状态码徽章、目标端点、耗时、重试次数、批量重试与单条重放/查看载荷；四态及亮暗双版完整，纯透明底无阴影，仅用 00-tokens 变量。"
+}

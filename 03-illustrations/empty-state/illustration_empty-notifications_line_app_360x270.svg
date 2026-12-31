@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="360" height="270" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>No new notifications</title>
+  <desc>A peaceful sleeping notification bell hanging inside an arched frame, accompanied by an empty chat bubble, a crescent moon, a drifting paper airplane, flowers, and gentle breeze lines.</desc>
+  <path d="M32 236H328M78 246h44M240 246h44"/>
+  <path d="M103 226V104C103 54 136 18 180 18s77 36 77 86v122"/>
+  <path d="M94 226h18M248 226h18M180 18v27"/>
+  <circle cx="180" cy="52" r="7"/>
+  <path d="M180 59c-27 0-42 20-42 47v27c0 19-10 28-19 37-5 6-2 12 6 12h110c8 0 11-6 6-12-9-9-19-18-19-37v-27c0-27-15-47-42-47Z"/>
+  <path d="M123 168h114"/>
+  <path d="M168 182c0 11 5 17 12 17s12-6 12-17"/>
+  <path d="M155 122c4 5 10 5 14 0M191 122c4 5 10 5 14 0"/>
+  <path d="M174 137c3 4 9 4 12 0"/>
+  <path d="M151 101c2-13 9-21 18-25"/>
+  <path d="M42 74h40a12 12 0 0 1 12 12v26a12 12 0 0 1-12 12H62l-14 12v-12h-6a12 12 0 0 1-12-12V86a12 12 0 0 1 12-12Z"/>
+  <path d="M46 99h32" stroke-dasharray="1 8"/>
+  <path d="M334 62l-26 62-14-25-27-11Z"/>
+  <path d="M334 62l-40 37 2 18 10-9"/>
+  <path d="M286 112c-17 8-17 22-3 25 17 3 30-5 40 3" stroke-dasharray="4 6"/>
+  <path d="M76 22c-17 0-28 12-26 26 2 12 13 20 25 17 5-1 9-3 12-7-18 1-27-20-11-36Z"/>
+  <path d="M270 30h12l-12 13h12M292 20h7l-7 8h7"/>
+  <path d="M58 226v-38"/>
+  <path d="M58 226c-1-15-10-23-23-23 0 14 9 23 23 23Z"/>
+  <path d="M58 211c2-13 11-20 23-19-1 13-10 20-23 19Z"/>
+  <path d="M48 169c0 14 3 19 10 19s10-5 10-19l-5 5-5-8-5 8Z"/>
+  <path d="M76 226v-15"/>
+  <path d="M76 218c7-10 15-12 21-10-2 9-10 13-21 10Z"/>
+  <path d="M266 194h44c12 0 14-14 5-16-6-1-10 4-8 8"/>
+  <path d="M264 208h60c9 0 12 9 6 13-4 2-8 0-9-3"/>
+  <path d="M276 180h20"/>
+  <path d="M294 150l2.5 5.5 5.5 2.5-5.5 2.5-2.5 5.5-2.5-5.5-5.5-2.5 5.5-2.5 2.5-5.5Z"/>
+  <circle cx="92" cy="154" r="2.5"/>
+  <path d="M38 158v8M34 162h8"/>
+  <circle cx="180" cy="211" r="2" fill="currentColor" stroke="none"/>
+  <circle cx="334" cy="158" r="2"/>
+</svg>

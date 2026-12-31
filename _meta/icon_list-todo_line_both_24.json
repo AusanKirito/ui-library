@@ -1,0 +1,46 @@
+{
+  "name": "icon_list-todo_line_both_24",
+  "type": "icon",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "App 首页",
+    "工具",
+    "后台管理"
+  ],
+  "color": "currentColor",
+  "source": "Lucide",
+  "source_url": "https://github.com/lucide-icons/lucide/blob/main/icons/list-todo.svg",
+  "license": "ISC",
+  "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+  "source_site": "https://lucide.dev",
+  "tags": [
+    "待办",
+    "任务清单",
+    "日程打卡",
+    "核对列表",
+    "效率",
+    "App 首页",
+    "list-todo",
+    "tasks",
+    "checklist",
+    "todo"
+  ],
+  "file": "01-icons/line/icon_list-todo_line_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "collected_at": "2026-12-31",
+  "stroke_width": 1.5,
+  "preview": "_previews/icon_list-todo_line_both_24.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "grid_24x24": true,
+    "margin_2px": true,
+    "stroke_1_5px": true,
+    "round_cap_join": true
+  },
+  "notes": "2026-12-31 R2 collect：补缺口 App 首页 待办清单 图标；描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/list-todo.svg（Lucide ISC 协议）。"
+}

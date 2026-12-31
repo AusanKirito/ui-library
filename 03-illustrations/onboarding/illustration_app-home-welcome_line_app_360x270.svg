@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="360" height="270" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Welcome to your app home</title>
+  <desc>A smartphone showing a personalized home screen with a welcoming heart banner and local service shortcuts, surrounded by a morning sun and cloud, a steaming coffee cup, a star-shaped welcome badge in a speech bubble, and a potted plant.</desc>
+  <path d="M32 236H328M76 246h48M236 246h48"/>
+  <rect x="122" y="28" width="116" height="194" rx="16"/>
+  <path d="M170 39h20"/>
+  <circle cx="200" cy="39" r="1.5" fill="currentColor" stroke="none"/>
+  <path d="M243 66v18M117 76v14"/>
+  <circle cx="145" cy="61" r="11"/>
+  <circle cx="145" cy="58" r="3.5"/>
+  <path d="M138 68c1-5 4-6 7-6s6 1 7 6"/>
+  <path d="M164 57h48M164 66h30"/>
+  <rect x="134" y="82" width="92" height="52" rx="12"/>
+  <path d="M160 122c-12-8-17-14-17-21 0-9 11-12 17-4 6-8 17-5 17 4 0 7-5 13-17 21Z"/>
+  <path d="M186 101h28M186 111h18"/>
+  <rect x="134" y="144" width="40" height="36" rx="8"/>
+  <path d="M143 162l11-10 11 10M146 160v12h16v-12M152 172v-7h5v7"/>
+  <rect x="186" y="144" width="40" height="36" rx="8"/>
+  <path d="M206 173s-10-10-10-16a10 10 0 0 1 20 0c0 6-10 16-10 16Z"/>
+  <circle cx="206" cy="157" r="3"/>
+  <path d="M122 190H238"/>
+  <path d="M143 200l5-4 5 4v5h-10Z"/>
+  <circle cx="180" cy="201" r="4"/>
+  <path d="M214 196h8M214 201h8M214 206h8"/>
+  <path d="M169 213h22"/>
+  <path d="M48 69a17 17 0 0 1 32-7"/>
+  <path d="M63 35v-5M42 43l-4-4M33 62h-7M38 82l-5 3M86 36l4-4M94 53h7"/>
+  <path d="M48 104h44c7 0 12-5 12-11s-5-11-12-11h-1c-3-9-10-14-18-14-9 0-16 6-18 15h-7c-6 0-11 5-11 11s5 10 11 10Z"/>
+  <path d="M42 176h56v25c0 15-10 23-28 23s-28-8-28-23Z"/>
+  <ellipse cx="70" cy="176" rx="28" ry="6"/>
+  <path d="M98 184h4c9 0 13 5 13 11s-5 12-13 12h-6"/>
+  <path d="M34 226h72"/>
+  <path d="M70 211c-7-5-10-8-10-11 0-5 6-7 10-2 4-5 10-3 10 2 0 3-3 6-10 11Z"/>
+  <path d="M58 160c-5-6 5-9 0-16M74 160c-5-6 5-9 0-16M88 161c-4-5 4-8 0-13"/>
+  <path d="M268 42h44a12 12 0 0 1 12 12v28a12 12 0 0 1-12 12h-32l-16 12v-12a12 12 0 0 1-12-12V54a12 12 0 0 1 12-12Z"/>
+  <path d="M290.00 52.00L294.11 62.34L305.22 63.06L296.66 70.16L299.40 80.94L290.00 75.00L280.60 80.94L283.34 70.16L274.78 63.06L285.89 62.34Z"/>
+  <path d="M266 200l3 22c1 5 4 6 8 6h30c4 0 7-1 8-6l3-22"/>
+  <rect x="262" y="188" width="60" height="12" rx="8"/>
+  <path d="M292 188v-40"/>
+  <path d="M292 168c-2-18 10-32 28-32 2 19-10 32-28 32Z"/>
+  <path d="M292 180c-17 0-28-11-28-27 16 0 27 10 28 27Z"/>
+  <path d="M292 148c-8-8-8-20 0-28 8 8 8 20 0 28Z"/>
+  <path d="M282 212h20"/>
+  <path d="M60 118v8M56 122h8"/>
+  <path d="M316 15l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z"/>
+  <circle cx="292" cy="120" r="2.5"/>
+  <circle cx="94" cy="126" r="2" fill="currentColor" stroke="none"/>
+  <path d="M248 120v8M244 124h8"/>
+</svg>

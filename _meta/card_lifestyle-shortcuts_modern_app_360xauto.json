@@ -1,0 +1,53 @@
+{
+  "name": "card_lifestyle-shortcuts_modern_app_360xauto",
+  "type": "card",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "App 首页",
+    "生活服务",
+    "工具",
+    "个人中心"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "生活服务",
+    "快捷入口",
+    "天气提醒",
+    "带伞提醒",
+    "闹钟",
+    "客服",
+    "shortcuts",
+    "lifestyle",
+    "app home"
+  ],
+  "file": "02-components/card/card_lifestyle-shortcuts_modern_app_360xauto.html",
+  "size": "360xauto",
+  "format": "html",
+  "collected_at": "2026-12-31",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/card_lifestyle-shortcuts_modern_app_360xauto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2026-12-31 第二轮轮转 components）；补缺口 App 首页生活服务快捷磁贴卡（2×2 带实时状态角标），复用 sun/umbrella/alarm-clock/headset 图标，与通用八宫格 nav_quick-actions 区分；四态及亮暗双版完整，纯透明底无阴影，仅用 00-tokens 变量。"
+}

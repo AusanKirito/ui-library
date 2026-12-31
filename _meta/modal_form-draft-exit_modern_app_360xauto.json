@@ -1,0 +1,50 @@
+{
+  "name": "modal_form-draft-exit_modern_app_360xauto",
+  "type": "modal",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "App 表单流程",
+    "表单",
+    "反馈弹窗"
+  ],
+  "color": "design-tokens (CSS variables)",
+  "source": "Flowbite",
+  "source_url": "https://github.com/themesberg/flowbite/blob/97756fb1808542313a8c4e8e7d26983d40334179/content/components/modal.md",
+  "license": "MIT",
+  "license_url": "https://github.com/themesberg/flowbite/blob/97756fb1808542313a8c4e8e7d26983d40334179/LICENSE",
+  "source_site": "https://flowbite.com",
+  "tags": [
+    "草稿保存",
+    "退出确认",
+    "弹层",
+    "多步骤表单",
+    "App 表单流程",
+    "draft exit modal",
+    "unsaved changes",
+    "confirm dialog"
+  ],
+  "file": "02-components/feedback/modal_form-draft-exit_modern_app_360xauto.html",
+  "size": "360xauto",
+  "format": "html",
+  "collected_at": "2026-12-31",
+  "preview": "_previews/modal_form-draft-exit_modern_app_360xauto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "2026-12-31 R3 collect：补缺口 P1 草稿保存与退出确认弹层；基于 Flowbite Pop-up Modal（MIT 协议，固定提交 97756fb）适配，提供进度与暂存时间提示（--ui-font-mono）及「保存草稿并退出 / 继续填写 / 放弃填写」三操作；全部使用 00-tokens/tokens.css 变量，纯透明底无半透明阴影，含 Default/Hover/Pressed/Disabled 四态与 Light/Dark 双版。"
+}

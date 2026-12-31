@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KPI 指标趋势卡</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+html,body { background:transparent; margin:0; }
+*,*::before,*::after { box-sizing:border-box; }
+body { padding:var(--kit-space-4); font-family:var(--ui-font); font-size:var(--kit-text-sm); color:var(--ui-text); line-height:1.5; }
+.ui-kpi-sparkline { width:100%; max-width:960px; margin:0 auto; background:transparent; color:var(--ui-text); font-family:var(--ui-font); font-size:var(--kit-text-sm); line-height:1.5; }
+.ui-kpi-sparkline *, .ui-kpi-sparkline *::before, .ui-kpi-sparkline *::after { box-sizing:border-box; }
+.ui-kpi-sparkline :where(h2,h3,h4,p,ul,dl,dt,dd,figure) { margin:0; padding:0; }
+.ui-kpi-sparkline ul { list-style:none; }
+.ui-kpi-sparkline svg { display:block; flex-shrink:0; }
+.ui-kpi-sparkline button,.ui-kpi-sparkline input,.ui-kpi-sparkline select { font-family:var(--ui-font); font-size:var(--kit-text-sm); }
+.ui-kpi-sparkline button { font-weight:var(--kit-font-medium); cursor:pointer; }
+.ui-kpi-sparkline a { color:var(--ui-text-2); text-decoration:none; }
+.ui-kpi-sparkline :focus-visible { outline:var(--ui-stroke-strong) solid var(--ui-focus); outline-offset:2px; }
+.ui-kpi-sparkline .btn { display:inline-flex; align-items:center; justify-content:center; gap:var(--kit-space-2); min-height:38px; padding:var(--kit-space-2) var(--kit-space-3); border:1px solid var(--ui-border); border-radius:var(--ui-radius-sm); background:transparent; color:var(--ui-text); white-space:nowrap; line-height:1.4; }
+.ui-kpi-sparkline .btn.primary { background:var(--ui-primary); border-color:var(--ui-primary); color:var(--ui-on-primary); }
+.ui-kpi-sparkline .field { min-width:0; min-height:38px; padding:var(--kit-space-2) var(--kit-space-3); border:1px solid var(--ui-border); border-radius:var(--ui-radius-sm); background:var(--ui-bg); color:var(--ui-text); }
+.ui-kpi-sparkline .field::placeholder { color:var(--ui-text-3); }
+.ui-kpi-sparkline .muted { color:var(--ui-text-3); font-size:var(--kit-text-xs); }
+.ui-kpi-sparkline .badge { display:inline-flex; align-items:center; gap:4px; padding:2px 10px; border-radius:var(--ui-radius-full); background:var(--ui-primary-soft); color:var(--kit-secondary-fg); font-size:var(--kit-text-xs); font-weight:var(--kit-font-medium); }
+.ui-kpi-sparkline .status { font-size:var(--kit-text-xs); color:var(--ui-text-3); }
+
+.ui-kpi-sparkline:not([data-state="disabled"]) .btn:hover, .ui-kpi-sparkline[data-state="hover"] .btn { background:var(--ui-hover-bg); border-color:var(--ui-primary); color:var(--ui-text); }
+.ui-kpi-sparkline:not([data-state="disabled"]) .btn.primary:hover, .ui-kpi-sparkline[data-state="hover"] .btn.primary { background:var(--ui-primary-hover); border-color:var(--ui-primary-hover); color:var(--ui-on-primary); }
+.ui-kpi-sparkline:not([data-state="disabled"]) .field:hover, .ui-kpi-sparkline[data-state="hover"] .field { border-color:var(--ui-primary); background:var(--ui-hover-bg); }
+.ui-kpi-sparkline:not([data-state="disabled"]) a:hover, .ui-kpi-sparkline[data-state="hover"] a { color:var(--ui-primary); text-decoration:underline; text-underline-offset:3px; }
+.ui-kpi-sparkline:not([data-state="disabled"]) .btn:active, .ui-kpi-sparkline[data-state="pressed"] .btn { background:var(--ui-press-bg); border-color:var(--ui-primary-press); color:var(--ui-text); outline:1px solid var(--ui-primary-press); outline-offset:-2px; }
+.ui-kpi-sparkline:not([data-state="disabled"]) .btn.primary:active, .ui-kpi-sparkline[data-state="pressed"] .btn.primary { background:var(--ui-primary-press); border-color:var(--ui-primary-press); color:var(--ui-on-primary); outline:1px solid var(--ui-on-primary); outline-offset:-4px; }
+.ui-kpi-sparkline:not([data-state="disabled"]) .field:active, .ui-kpi-sparkline[data-state="pressed"] .field { background:var(--ui-press-bg); border-color:var(--ui-primary-press); }
+.ui-kpi-sparkline:not([data-state="disabled"]) a:active, .ui-kpi-sparkline[data-state="pressed"] a { color:var(--ui-text); text-decoration:underline; text-decoration-thickness:2px; }
+.ui-kpi-sparkline[data-state="disabled"], .ui-kpi-sparkline[data-state="disabled"] *, .ui-kpi-sparkline [disabled]:not(optgroup) { color:var(--ui-disabled-fg) !important; cursor:not-allowed !important; }
+.ui-kpi-sparkline[data-state="disabled"] { pointer-events:none; }
+.ui-kpi-sparkline[data-state="disabled"] .btn, .ui-kpi-sparkline[data-state="disabled"] .field, .ui-kpi-sparkline[data-state="disabled"] .badge,
+.ui-kpi-sparkline .btn:disabled, .ui-kpi-sparkline .field:disabled { background:var(--ui-disabled-bg) !important; border-color:var(--ui-disabled-border) !important; outline:none; }
+.ui-kpi-sparkline[data-state="disabled"] .panel, .ui-kpi-sparkline[data-state="disabled"] .panel2 { border-color:var(--ui-disabled-border); border-style:dashed; }
+
+.ui-kpi-sparkline { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--kit-space-4); max-width:960px; }
+.ui-kpi-sparkline .panel { border:var(--ui-stroke) solid var(--ui-border); border-radius:var(--ui-radius-lg); padding:24px; background:transparent; min-width:0; }
+.ui-kpi-sparkline .head,.ui-kpi-sparkline .axis,.ui-kpi-sparkline .actions { display:flex; align-items:center; justify-content:space-between; gap:var(--kit-space-2); }
+.ui-kpi-sparkline h2 { font-size:var(--kit-text-md); font-weight:var(--kit-font-medium); }
+.ui-kpi-sparkline .values { display:flex; align-items:baseline; flex-wrap:wrap; gap:var(--kit-space-3); margin-top:var(--kit-space-3); }
+.ui-kpi-sparkline .values strong { font-weight:var(--kit-font-bold); font-size:32px; line-height:1.3; }
+.ui-kpi-sparkline .spark { width:100%; height:auto; max-height:120px; margin-top:var(--kit-space-3); color:var(--ui-primary); }
+.ui-kpi-sparkline .spark.churn { color:var(--ui-danger); }
+.ui-kpi-sparkline .spark polyline { stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+.ui-kpi-sparkline .spark circle { fill:currentColor; }
+.ui-kpi-sparkline .spark .base { stroke:var(--ui-border); stroke-width:1; }
+.ui-kpi-sparkline .axis { color:var(--ui-text-3); font-size:var(--kit-text-xs); }
+.ui-kpi-sparkline .actions { border-top:1px solid var(--ui-border); margin-top:var(--kit-space-3); padding-top:var(--kit-space-3); }
+.ui-kpi-sparkline[data-state="disabled"] .spark { color:var(--ui-disabled-fg); }
+.ui-kpi-sparkline:not([data-state="disabled"]) .panel:hover,.ui-kpi-sparkline[data-state="hover"] .panel { border-color:var(--ui-primary); }
+.ui-kpi-sparkline[data-state="pressed"] .panel { border-color:var(--ui-primary-press); }
+@media(max-width:640px){.ui-kpi-sparkline{grid-template-columns:1fr}.ui-kpi-sparkline .panel{padding:var(--kit-space-4)}}
+</style>
+</head>
+<body>
+<section class="ui-kpi-sparkline" data-state="default" aria-label="月度营收与客户流失率趋势">
+ <article class="panel">
+  <div class="head"><h2>月度营收</h2><span class="badge">↑ 上升 12.4%</span></div>
+  <div class="values"><strong>$48,204</strong><span class="muted">上期 $42,910</span></div>
+  <svg class="spark revenue" viewBox="0 0 340 82" role="img" aria-label="近六个月月度营收，从 28000 美元上升至 48204 美元"><line class="base" x1="4" y1="78" x2="336" y2="78"/><polyline points="8.0,70.0 72.8,54.6 137.6,62.3 202.4,41.7 267.2,34.0 332.0,18.0" fill="none"/><circle cx="8.0" cy="70.0" r="2.5" /><circle cx="72.8" cy="54.6" r="2.5" /><circle cx="137.6" cy="62.3" r="2.5" /><circle cx="202.4" cy="41.7" r="2.5" /><circle cx="267.2" cy="34.0" r="2.5" /><circle cx="332.0" cy="18.0" r="4" /></svg>
+  <div class="axis"><span>近 6 个月</span><span>本月</span></div>
+  <div class="actions"><span class="status" role="status">示例数据</span><button type="button" class="btn" data-detail>查看营收详情</button></div>
+ </article>
+ <article class="panel">
+  <div class="head"><h2>客户流失率</h2><span class="badge">↓ 下降 2.6%</span></div>
+  <div class="values"><strong>1.8%</strong><span class="muted">上期 2.1%</span></div>
+  <svg class="spark churn" viewBox="0 0 340 82" role="img" aria-label="近六个月客户流失率，从 2.9% 下降至 1.8%"><line class="base" x1="4" y1="78" x2="336" y2="78"/><polyline points="8.0,18.0 72.8,27.5 137.6,22.7 202.4,46.4 267.2,55.8 332.0,70.0" fill="none"/><circle cx="8.0" cy="18.0" r="2.5" /><circle cx="72.8" cy="27.5" r="2.5" /><circle cx="137.6" cy="22.7" r="2.5" /><circle cx="202.4" cy="46.4" r="2.5" /><circle cx="267.2" cy="55.8" r="2.5" /><circle cx="332.0" cy="70.0" r="4" /></svg>
+  <div class="axis"><span>近 6 个月</span><span>本月</span></div>
+  <div class="actions"><span class="status" role="status">示例数据</span><button type="button" class="btn" data-detail>查看流失率详情</button></div>
+ </article>
+</section>
+<script>
+document.querySelectorAll('.ui-kpi-sparkline [data-detail]').forEach(function(b){
+ b.addEventListener('click',function(){
+  var p=b.closest('.panel');
+  p.querySelector('.status').textContent=p.querySelector('svg').getAttribute('aria-label');
+  p.dispatchEvent(new CustomEvent('ui:detail',{bubbles:true,detail:{title:p.querySelector('h2').textContent}}));
+ });
+});
+
+document.querySelectorAll('.ui-kpi-sparkline').forEach(function(root){
+ function sync(){
+  var disabled=root.getAttribute('data-state')==='disabled'||root.getAttribute('aria-disabled')==='true';
+  root.querySelectorAll('button,input,select').forEach(function(el){
+   if(disabled){ if(!el.disabled){el.disabled=true;el.setAttribute('data-root-disabled','');} }
+   else if(el.hasAttribute('data-root-disabled')){el.disabled=false;el.removeAttribute('data-root-disabled');}
+  });
+  root.querySelectorAll('a').forEach(function(el){
+   if(disabled){el.setAttribute('aria-disabled','true');el.setAttribute('tabindex','-1');}
+   else {el.removeAttribute('aria-disabled');el.removeAttribute('tabindex');}
+  });
+ }
+ sync();
+ new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-state','aria-disabled']});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "name": "icon_file-spreadsheet_line_both_24",
+  "type": "icon",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "后台管理",
+    "工具"
+  ],
+  "color": "currentColor",
+  "source": "Lucide",
+  "source_url": "https://github.com/lucide-icons/lucide/blob/6f86565e1bb5cd31eac606e87aa40369bf71b652/icons/file-spreadsheet.svg",
+  "license": "ISC",
+  "license_url": "https://github.com/lucide-icons/lucide/blob/6f86565e1bb5cd31eac606e87aa40369bf71b652/LICENSE",
+  "source_site": "https://lucide.dev",
+  "tags": [
+    "电子表格",
+    "报表导出",
+    "表格文件",
+    "file-spreadsheet",
+    "spreadsheet",
+    "export report"
+  ],
+  "file": "01-icons/line/icon_file-spreadsheet_line_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "collected_at": "2026-12-31",
+  "preview": "_previews/icon_file-spreadsheet_line_both_24.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "grid_24x24": true,
+    "margin_2px": true,
+    "stroke_1_5px": true,
+    "round_cap_join": true
+  },
+  "notes": "2026-12-31 collect：补缺口 P2 Web 后台 报表与电子表格导出 图标；描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/file-spreadsheet.svg。",
+  "stroke_width": 1.5
+}

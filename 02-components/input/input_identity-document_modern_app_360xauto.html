@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>input identity-document (app 360xauto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+svg{flex:none;display:block;background:transparent}
+button{margin:0;font-family:var(--ui-font)}
+h3,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,360px);gap:24px;align-items:start}
+.block{display:flex;flex-direction:column;gap:8px;min-width:0}
+.card{width:360px;max-width:100%;display:flex;flex-direction:column;gap:12px;padding:16px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);color:var(--ui-text);font:400 13px/18px var(--ui-font)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.head-left{display:flex;align-items:center;gap:8px;color:var(--ui-primary)}
+.head h3{font:700 15px/22px var(--ui-font);color:var(--ui-text)}
+.desc{color:var(--ui-text-2);font:400 12px/18px var(--ui-font)}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--ui-radius-full);font:600 11px/16px var(--ui-font);white-space:nowrap}
+.badge-ok{background:var(--ui-surface);border:1px solid var(--ui-success);color:var(--ui-success)}
+.badge-muted{background:var(--ui-disabled-bg);border:1px solid var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.slot{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:var(--ui-radius-sm);border:1px dashed var(--ui-border);background:var(--ui-surface);color:var(--ui-text);text-align:left;cursor:pointer;min-width:0}
+.slot-done{border-style:solid;border-color:var(--ui-success);background:var(--ui-bg)}
+.slot-top{display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%}
+.slot-tag{font:600 12px/16px var(--ui-font);color:var(--ui-text)}
+.slot-ok{display:inline-flex;align-items:center;gap:2px;font:600 11px/16px var(--ui-font);color:var(--ui-success)}
+.slot-prog{font:600 11px/16px var(--ui-font-mono);color:var(--ui-primary)}
+.slot-title{font:500 11px/16px var(--ui-font-mono);color:var(--ui-text-2);word-break:break-all}
+.slot-meta{font:400 11px/15px var(--ui-font);color:var(--ui-text-3)}
+.slot-mid{display:flex;align-items:center;gap:6px;font:500 12px/16px var(--ui-font);color:var(--ui-primary)}
+.bar{display:block;width:100%;height:6px;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);overflow:hidden}
+.bar-fill{display:block;height:100%;border-radius:var(--ui-radius-full);background:var(--ui-primary)}
+.ocr-box{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:var(--ui-radius-sm);background:var(--ui-surface);border:1px solid var(--ui-border)}
+.ocr-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.ocr-k{font:500 12px/18px var(--ui-font);color:var(--ui-text-3);white-space:nowrap}
+.ocr-v{font:600 12px/18px var(--ui-font);color:var(--ui-text);text-align:right}
+.mono{font-family:var(--ui-font-mono)}
+.err-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:var(--ui-radius-sm);background:var(--ui-surface);border:1px solid var(--ui-warning)}
+.err-text{display:flex;align-items:flex-start;gap:6px;color:var(--ui-warning);font:500 11px/16px var(--ui-font);min-width:0}
+.retry-btn{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text);font:600 12px/16px var(--ui-font);cursor:pointer;white-space:nowrap}
+.card:not(.is-disabled) .slot:hover,.card.is-hover .slot.is-target{background:var(--ui-hover-bg);border-color:var(--ui-primary)}
+.card:not(.is-disabled) .slot:active,.card.is-press .slot.is-target{background:var(--ui-press-bg);border-color:var(--ui-primary-press)}
+.card:not(.is-disabled) .retry-btn:hover,.card.is-hover .retry-btn.is-target{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.card:not(.is-disabled) .retry-btn:active,.card.is-press .retry-btn.is-target{background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text)}
+.card.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.card.is-disabled .head-left,.card.is-disabled h3,.card.is-disabled .desc,.card.is-disabled .slot-tag,.card.is-disabled .slot-ok,.card.is-disabled .slot-prog,.card.is-disabled .slot-title,.card.is-disabled .slot-meta,.card.is-disabled .slot-mid,.card.is-disabled .ocr-k,.card.is-disabled .ocr-v,.card.is-disabled .err-text,.card.is-disabled .retry-btn{color:var(--ui-disabled-fg)}
+.card.is-disabled .slot,.card.is-disabled .ocr-box,.card.is-disabled .err-bar,.card.is-disabled .retry-btn{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);cursor:not-allowed}
+.card.is-disabled .bar{background:var(--ui-disabled-border)}
+.card.is-disabled .bar-fill{background:var(--ui-disabled-fg)}
+</style></head><body>
+<div class="board">
+  <div class="theme">
+    <div class="ttl">Light · 实名认证证件上传</div>
+    <div class="grid">
+      <div class="block"><div class="cap">Default</div>
+<section class="card " aria-label="实名认证证件上传">
+  <div class="head">
+    <div class="head-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/></svg><h3>居民身份证上传</h3></div>
+    <span class="badge badge-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> OCR 已核验</span>
+  </div>
+  <p class="desc">请上传清晰无反光的证件照片，系统将自动识别姓名与证件号码。</p>
+  <div class="slots">
+    <button type="button" class="slot slot-done">
+      <span class="slot-top"><span class="slot-tag">人像面</span><span class="slot-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 已识别</span></span>
+      <span class="slot-title">id_front_ok.jpg</span>
+      <span class="slot-meta">点击重新拍摄</span>
+    </button>
+    <button type="button" class="slot slot-upload">
+      <span class="slot-top"><span class="slot-tag">国徽面</span><span class="slot-prog">76%</span></span>
+      <span class="slot-mid"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>上传识别中</span></span>
+      <span class="bar" aria-hidden="true"><span class="bar-fill" style="width:76%"></span></span>
+    </button>
+  </div>
+  <div class="ocr-box">
+    <div class="ocr-row"><span class="ocr-k">识别姓名</span><span class="ocr-v">林清禾</span></div>
+    <div class="ocr-row"><span class="ocr-k">证件号码</span><span class="ocr-v mono">3101051994****2816</span></div>
+    <div class="ocr-row"><span class="ocr-k">有效期限</span><span class="ocr-v mono">2022.05.18 - 2032.05.18</span></div>
+  </div>
+  <div class="err-bar" role="status">
+    <div class="err-text"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>国徽面边角略有反光，若识别失败可重新上传</span></div>
+    <button type="button" class="retry-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg><span>重传</span></button>
+  </div>
+</section></div>
+      <div class="block"><div class="cap">Hover</div>
+<section class="card is-hover" aria-label="实名认证证件上传">
+  <div class="head">
+    <div class="head-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/></svg><h3>居民身份证上传</h3></div>
+    <span class="badge badge-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> OCR 已核验</span>
+  </div>
+  <p class="desc">请上传清晰无反光的证件照片，系统将自动识别姓名与证件号码。</p>
+  <div class="slots">
+    <button type="button" class="slot slot-done">
+      <span class="slot-top"><span class="slot-tag">人像面</span><span class="slot-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 已识别</span></span>
+      <span class="slot-title">id_front_ok.jpg</span>
+      <span class="slot-meta">点击重新拍摄</span>
+    </button>
+    <button type="button" class="slot slot-upload is-target">
+      <span class="slot-top"><span class="slot-tag">国徽面</span><span class="slot-prog">76%</span></span>
+      <span class="slot-mid"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>上传识别中</span></span>
+      <span class="bar" aria-hidden="true"><span class="bar-fill" style="width:76%"></span></span>
+    </button>
+  </div>
+  <div class="ocr-box">
+    <div class="ocr-row"><span class="ocr-k">识别姓名</span><span class="ocr-v">林清禾</span></div>
+    <div class="ocr-row"><span class="ocr-k">证件号码</span><span class="ocr-v mono">3101051994****2816</span></div>
+    <div class="ocr-row"><span class="ocr-k">有效期限</span><span class="ocr-v mono">2022.05.18 - 2032.05.18</span></div>
+  </div>
+  <div class="err-bar" role="status">
+    <div class="err-text"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>国徽面边角略有反光，若识别失败可重新上传</span></div>
+    <button type="button" class="retry-btn is-target"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg><span>重传</span></button>
+  </div>
+</section></div>
+      <div class="block"><div class="cap">Pressed</div>
+<section class="card is-press" aria-label="实名认证证件上传">
+  <div class="head">
+    <div class="head-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/></svg><h3>居民身份证上传</h3></div>
+    <span class="badge badge-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> OCR 已核验</span>
+  </div>
+  <p class="desc">请上传清晰无反光的证件照片，系统将自动识别姓名与证件号码。</p>
+  <div class="slots">
+    <button type="button" class="slot slot-done">
+      <span class="slot-top"><span class="slot-tag">人像面</span><span class="slot-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 已识别</span></span>
+      <span class="slot-title">id_front_ok.jpg</span>
+      <span class="slot-meta">点击重新拍摄</span>
+    </button>
+    <button type="button" class="slot slot-upload is-target">
+      <span class="slot-top"><span class="slot-tag">国徽面</span><span class="slot-prog">76%</span></span>
+      <span class="slot-mid"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>上传识别中</span></span>
+      <span class="bar" aria-hidden="true"><span class="bar-fill" style="width:76%"></span></span>
+    </button>
+  </div>
+  <div class="ocr-box">
+    <div class="ocr-row"><span class="ocr-k">识别姓名</span><span class="ocr-v">林清禾</span></div>
+    <div class="ocr-row"><span class="ocr-k">证件号码</span><span class="ocr-v mono">3101051994****2816</span></div>
+    <div class="ocr-row"><span class="ocr-k">有效期限</span><span class="ocr-v mono">2022.05.18 - 2032.05.18</span></div>
+  </div>
+  <div class="err-bar" role="status">
+    <div class="err-text"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>国徽面边角略有反光，若识别失败可重新上传</span></div>
+    <button type="button" class="retry-btn is-target"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg><span>重传</span></button>
+  </div>
+</section></div>
+      <div class="block"><div class="cap">Disabled</div>
+<section class="card is-disabled" aria-label="实名认证证件上传">
+  <div class="head">
+    <div class="head-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/></svg><h3>居民身份证上传</h3></div>
+    <span class="badge badge-muted">已锁定</span>
+  </div>
+  <p class="desc">请上传清晰无反光的证件照片，系统将自动识别姓名与证件号码。</p>
+  <div class="slots">
+    <button type="button" class="slot slot-done" disabled>
+      <span class="slot-top"><span class="slot-tag">人像面</span><span class="slot-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 已识别</span></span>
+      <span class="slot-title">id_front_ok.jpg</span>
+      <span class="slot-meta">点击重新拍摄</span>
+    </button>
+    <button type="button" class="slot slot-upload" disabled>
+      <span class="slot-top"><span class="slot-tag">国徽面</span><span class="slot-prog">76%</span></span>
+      <span class="slot-mid"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>上传识别中</span></span>
+      <span class="bar" aria-hidden="true"><span class="bar-fill" style="width:76%"></span></span>
+    </button>
+  </div>
+  <div class="ocr-box">
+    <div class="ocr-row"><span class="ocr-k">识别姓名</span><span class="ocr-v">林清禾</span></div>
+    <div class="ocr-row"><span class="ocr-k">证件号码</span><span class="ocr-v mono">3101051994****2816</span></div>
+    <div class="ocr-row"><span class="ocr-k">有效期限</span><span class="ocr-v mono">2022.05.18 - 2032.05.18</span></div>
+  </div>
+  <div class="err-bar" role="status">
+    <div class="err-text"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>国徽面边角略有反光，若识别失败可重新上传</span></div>
+    <button type="button" class="retry-btn" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg><span>重传</span></button>
+  </div>
+</section></div>
+    </div>
+  </div>
+  <div class="theme dark">
+    <div class="ttl">Dark · 实名认证证件上传</div>
+    <div class="grid">
+      <div class="block"><div class="cap">Default</div>
+<section class="card " aria-label="实名认证证件上传">
+  <div class="head">
+    <div class="head-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/></svg><h3>居民身份证上传</h3></div>
+    <span class="badge badge-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> OCR 已核验</span>
+  </div>
+  <p class="desc">请上传清晰无反光的证件照片，系统将自动识别姓名与证件号码。</p>
+  <div class="slots">
+    <button type="button" class="slot slot-done">
+      <span class="slot-top"><span class="slot-tag">人像面</span><span class="slot-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 已识别</span></span>
+      <span class="slot-title">id_front_ok.jpg</span>
+      <span class="slot-meta">点击重新拍摄</span>
+    </button>
+    <button type="button" class="slot slot-upload">
+      <span class="slot-top"><span class="slot-tag">国徽面</span><span class="slot-prog">76%</span></span>
+      <span class="slot-mid"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>上传识别中</span></span>
+      <span class="bar" aria-hidden="true"><span class="bar-fill" style="width:76%"></span></span>
+    </button>
+  </div>
+  <div class="ocr-box">
+    <div class="ocr-row"><span class="ocr-k">识别姓名</span><span class="ocr-v">林清禾</span></div>
+    <div class="ocr-row"><span class="ocr-k">证件号码</span><span class="ocr-v mono">3101051994****2816</span></div>
+    <div class="ocr-row"><span class="ocr-k">有效期限</span><span class="ocr-v mono">2022.05.18 - 2032.05.18</span></div>
+  </div>
+  <div class="err-bar" role="status">
+    <div class="err-text"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>国徽面边角略有反光，若识别失败可重新上传</span></div>
+    <button type="button" class="retry-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg><span>重传</span></button>
+  </div>
+</section></div>
+      <div class="block"><div class="cap">Hover</div>
+<section class="card is-hover" aria-label="实名认证证件上传">
+  <div class="head">
+    <div class="head-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/></svg><h3>居民身份证上传</h3></div>
+    <span class="badge badge-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> OCR 已核验</span>
+  </div>
+  <p class="desc">请上传清晰无反光的证件照片，系统将自动识别姓名与证件号码。</p>
+  <div class="slots">
+    <button type="button" class="slot slot-done">
+      <span class="slot-top"><span class="slot-tag">人像面</span><span class="slot-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 已识别</span></span>
+      <span class="slot-title">id_front_ok.jpg</span>
+      <span class="slot-meta">点击重新拍摄</span>
+    </button>
+    <button type="button" class="slot slot-upload is-target">
+      <span class="slot-top"><span class="slot-tag">国徽面</span><span class="slot-prog">76%</span></span>
+      <span class="slot-mid"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>上传识别中</span></span>
+      <span class="bar" aria-hidden="true"><span class="bar-fill" style="width:76%"></span></span>
+    </button>
+  </div>
+  <div class="ocr-box">
+    <div class="ocr-row"><span class="ocr-k">识别姓名</span><span class="ocr-v">林清禾</span></div>
+    <div class="ocr-row"><span class="ocr-k">证件号码</span><span class="ocr-v mono">3101051994****2816</span></div>
+    <div class="ocr-row"><span class="ocr-k">有效期限</span><span class="ocr-v mono">2022.05.18 - 2032.05.18</span></div>
+  </div>
+  <div class="err-bar" role="status">
+    <div class="err-text"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>国徽面边角略有反光，若识别失败可重新上传</span></div>
+    <button type="button" class="retry-btn is-target"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg><span>重传</span></button>
+  </div>
+</section></div>
+      <div class="block"><div class="cap">Pressed</div>
+<section class="card is-press" aria-label="实名认证证件上传">
+  <div class="head">
+    <div class="head-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/></svg><h3>居民身份证上传</h3></div>
+    <span class="badge badge-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> OCR 已核验</span>
+  </div>
+  <p class="desc">请上传清晰无反光的证件照片，系统将自动识别姓名与证件号码。</p>
+  <div class="slots">
+    <button type="button" class="slot slot-done">
+      <span class="slot-top"><span class="slot-tag">人像面</span><span class="slot-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 已识别</span></span>
+      <span class="slot-title">id_front_ok.jpg</span>
+      <span class="slot-meta">点击重新拍摄</span>
+    </button>
+    <button type="button" class="slot slot-upload is-target">
+      <span class="slot-top"><span class="slot-tag">国徽面</span><span class="slot-prog">76%</span></span>
+      <span class="slot-mid"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>上传识别中</span></span>
+      <span class="bar" aria-hidden="true"><span class="bar-fill" style="width:76%"></span></span>
+    </button>
+  </div>
+  <div class="ocr-box">
+    <div class="ocr-row"><span class="ocr-k">识别姓名</span><span class="ocr-v">林清禾</span></div>
+    <div class="ocr-row"><span class="ocr-k">证件号码</span><span class="ocr-v mono">3101051994****2816</span></div>
+    <div class="ocr-row"><span class="ocr-k">有效期限</span><span class="ocr-v mono">2022.05.18 - 2032.05.18</span></div>
+  </div>
+  <div class="err-bar" role="status">
+    <div class="err-text"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>国徽面边角略有反光，若识别失败可重新上传</span></div>
+    <button type="button" class="retry-btn is-target"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg><span>重传</span></button>
+  </div>
+</section></div>
+      <div class="block"><div class="cap">Disabled</div>
+<section class="card is-disabled" aria-label="实名认证证件上传">
+  <div class="head">
+    <div class="head-left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/></svg><h3>居民身份证上传</h3></div>
+    <span class="badge badge-muted">已锁定</span>
+  </div>
+  <p class="desc">请上传清晰无反光的证件照片，系统将自动识别姓名与证件号码。</p>
+  <div class="slots">
+    <button type="button" class="slot slot-done" disabled>
+      <span class="slot-top"><span class="slot-tag">人像面</span><span class="slot-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 已识别</span></span>
+      <span class="slot-title">id_front_ok.jpg</span>
+      <span class="slot-meta">点击重新拍摄</span>
+    </button>
+    <button type="button" class="slot slot-upload" disabled>
+      <span class="slot-top"><span class="slot-tag">国徽面</span><span class="slot-prog">76%</span></span>
+      <span class="slot-mid"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>上传识别中</span></span>
+      <span class="bar" aria-hidden="true"><span class="bar-fill" style="width:76%"></span></span>
+    </button>
+  </div>
+  <div class="ocr-box">
+    <div class="ocr-row"><span class="ocr-k">识别姓名</span><span class="ocr-v">林清禾</span></div>
+    <div class="ocr-row"><span class="ocr-k">证件号码</span><span class="ocr-v mono">3101051994****2816</span></div>
+    <div class="ocr-row"><span class="ocr-k">有效期限</span><span class="ocr-v mono">2022.05.18 - 2032.05.18</span></div>
+  </div>
+  <div class="err-bar" role="status">
+    <div class="err-text"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>国徽面边角略有反光，若识别失败可重新上传</span></div>
+    <button type="button" class="retry-btn" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg><span>重传</span></button>
+  </div>
+</section></div>
+    </div>
+  </div>
+</div>
+</body></html>

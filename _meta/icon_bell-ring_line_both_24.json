@@ -1,0 +1,46 @@
+{
+  "name": "icon_bell-ring_line_both_24",
+  "type": "icon",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "App 首页",
+    "通用",
+    "系统"
+  ],
+  "color": "currentColor",
+  "source": "Lucide",
+  "source_url": "https://github.com/lucide-icons/lucide/blob/main/icons/bell-ring.svg",
+  "license": "ISC",
+  "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+  "source_site": "https://lucide.dev",
+  "tags": [
+    "提醒",
+    "响铃",
+    "新消息",
+    "推送通知",
+    "待办提醒",
+    "App 首页",
+    "bell-ring",
+    "notification",
+    "alert",
+    "reminder"
+  ],
+  "file": "01-icons/line/icon_bell-ring_line_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "collected_at": "2026-12-31",
+  "stroke_width": 1.5,
+  "preview": "_previews/icon_bell-ring_line_both_24.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "grid_24x24": true,
+    "margin_2px": true,
+    "stroke_1_5px": true,
+    "round_cap_join": true
+  },
+  "notes": "2026-12-31 R2 collect：补缺口 App 首页 响铃提醒 图标；描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/bell-ring.svg（Lucide ISC 协议）。"
+}

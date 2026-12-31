@@ -33,3 +33,6 @@
   --ui-hover-bg: #1D293D; --ui-press-bg: #314158; --ui-primary-hover: #4F39F6; --ui-primary-press: #432DD7;
   --ui-disabled-bg: #1D293D; --ui-disabled-fg: #62748E; --ui-disabled-border: #314158; --ui-focus: #7C86FF;
 }
+
+/* 等宽字体：导出 tokens.json 中已有的 font.family-mono */
+:root { --ui-font-mono: ui-monospace, "SF Mono", Menlo, monospace; }
