@@ -1,0 +1,50 @@
+{
+  "name": "input_identity-document-complete_modern_app_360xauto",
+  "type": "input",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "App 表单流程",
+    "表单",
+    "安全认证"
+  ],
+  "color": "design-tokens (CSS variables)",
+  "source": "HyperUI",
+  "source_url": "https://github.com/markmead/hyperui/blob/bd3c26a53b55d9704669987dc20e10fadc1a9361/public/examples/application/file-uploaders/1.html",
+  "license": "MIT",
+  "license_url": "https://github.com/markmead/hyperui/blob/bd3c26a53b55d9704669987dc20e10fadc1a9361/LICENSE",
+  "source_site": "https://www.hyperui.dev",
+  "tags": [
+    "证件上传完成",
+    "身份证",
+    "护照",
+    "OCR 识别",
+    "App 表单流程",
+    "identity document",
+    "upload complete",
+    "passport"
+  ],
+  "file": "02-components/input/input_identity-document-complete_modern_app_360xauto.html",
+  "size": "360xauto",
+  "format": "html",
+  "collected_at": "2027-01-01",
+  "preview": "_previews/input_identity-document-complete_modern_app_360xauto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "2027-01-01 collect：补缺口 P1 证件上传完成态组件；基于 HyperUI File Uploader（MIT 协议，固定提交 bd3c26a）适配，提供正反面上传及识别完成、身份证与护照切换、识别信息核对和进入下一步；全部使用 00-tokens/tokens.css 变量，纯透明底无半透明阴影，含 Default/Hover/Pressed/Disabled 四态与 Light/Dark 双版。"
+}

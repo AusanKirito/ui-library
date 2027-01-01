@@ -1,0 +1,55 @@
+{
+  "name": "illustration_admin-onboarding_line_web_480x360",
+  "type": "illustration",
+  "style": "line",
+  "platform": "web",
+  "scene": [
+    "Web 后台",
+    "后台管理",
+    "引导页",
+    "团队协作",
+    "权限控制",
+    "SaaS"
+  ],
+  "color": "currentColor",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "后台初始化",
+    "工作区创建",
+    "角色权限",
+    "团队邀请",
+    "新手引导",
+    "分步向导",
+    "Web后台",
+    "admin onboarding",
+    "workspace setup",
+    "role permissions",
+    "team invitation",
+    "setup wizard",
+    "web admin"
+  ],
+  "file": "03-illustrations/onboarding/illustration_admin-onboarding_line_web_480x360.svg",
+  "size": "480x360",
+  "format": "svg",
+  "collected_at": "2027-01-01",
+  "stroke_width": 2,
+  "png": [
+    "03-illustrations/onboarding/png/illustration_admin-onboarding_line_web_480x360.png",
+    "03-illustrations/onboarding/png/illustration_admin-onboarding_line_web_480x360@2x.png",
+    "03-illustrations/onboarding/png/illustration_admin-onboarding_line_web_480x360@3x.png"
+  ],
+  "preview": "_previews/illustration_admin-onboarding_line_web_480x360.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "png_alpha_binary": true
+  },
+  "notes": "自创（2027-01-01 轮转 illustrations r3）手写 SVG；面向下期「Web 后台」展示页并补充稀疏目录 onboarding 的工作区与角色权限初始化引导插画（三步进度、工作区名称输入、角色选择、团队邀请及权限卡片）。描边 2px（icon-strong 令牌）currentColor，round 端点/拐角，圆角 8/12/16 取自 radius 令牌；无底板、无半透明、无颜色字面量，亮暗主题靠父元素 color 切换。PNG 1x/2x/3x 透明底，currentColor 烘焙为 #314158（neutral-700），抗锯齿边缘按 50% 阈值二值化，Alpha 只有 0 或 255。"
+}

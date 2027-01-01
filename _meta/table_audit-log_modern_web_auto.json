@@ -1,0 +1,51 @@
+{
+  "name": "table_audit-log_modern_web_auto",
+  "type": "table",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "后台管理",
+    "安全",
+    "审计",
+    "SaaS"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "审计日志",
+    "操作记录",
+    "安全审计",
+    "IP 地址",
+    "audit log",
+    "admin",
+    "table"
+  ],
+  "file": "02-components/table/table_audit-log_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2027-01-01",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/table_audit-log_modern_web_auto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2027-01-01 轮转 components r3）；面向下一期 Web 后台的审计日志表，展示操作时间（北京时间）、操作人、操作类型、资源、来源 IP、执行状态与详情入口，并提供筛选标签、导出及分页操作。 四态及亮暗双版完整，禁用态所有子元素统一使用禁用令牌；纯透明底无阴影，仅用 00-tokens 变量。"
+}

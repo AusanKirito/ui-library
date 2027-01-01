@@ -1,0 +1,51 @@
+{
+  "name": "timeline_product-roadmap_modern_web_auto",
+  "type": "timeline",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "落地页",
+    "营销",
+    "SaaS",
+    "工具"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "产品路线图",
+    "版本发布",
+    "里程碑",
+    "时间轴",
+    "roadmap",
+    "timeline",
+    "release"
+  ],
+  "file": "02-components/data-display/timeline_product-roadmap_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2027-01-01",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/timeline_product-roadmap_modern_web_auto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2027-01-01 轮转 components r2）；补强稀缺 timeline 类型并服务 Web 落地页，展示已发布、开发中与规划中三阶段版本里程碑及变更日志入口。四态及亮暗双版完整，纯透明底无阴影，仅用 00-tokens 变量。"
+}

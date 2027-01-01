@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>alert announcement-bar (web auto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<!-- Adapted from https://github.com/markmead/hyperui/blob/bd3c26a53b55d9704669987dc20e10fadc1a9361/public/examples/marketing/announcements/2.html (MIT) -->
+<style>*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.grid{display:grid;grid-template-columns:repeat(2,960px);gap:24px;align-items:start}
+.block{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ui-item{container-type:inline-size;width:960px;max-width:100%;display:flex;flex-direction:column;gap:var(--kit-space-4);padding:24px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);color:var(--ui-text);font:400 14px/20px var(--ui-font);overflow-wrap:anywhere}
+.ui-item [hidden]{display:none!important}
+.ui-item h2,.ui-item h3,.ui-item h4,.ui-item p,.ui-item dl,.ui-item dd,.ui-item dt,.ui-item ul,.ui-item figure,.ui-item blockquote{margin:0;padding:0}
+.ui-item ul{list-style:none}
+.ui-item h2{font:700 24px/32px var(--ui-font);color:var(--ui-text)}
+.ui-item h3{font:700 18px/26px var(--ui-font);color:var(--ui-text)}
+.ui-item h4{font:500 14px/20px var(--ui-font)}
+.ui-item svg{display:block;flex:none;background:transparent}
+.ui-item button,.ui-item input{margin:0;font-family:var(--ui-font)}
+.ui-item a{text-decoration:none}
+.ui-item :focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.ui-item .sub{font-size:13px;line-height:20px;color:var(--ui-text-3)}
+.strong{font-weight:500;color:var(--ui-text)}
+.grow{flex:1;min-width:0}
+.badge{display:inline-flex;align-items:center;flex:none;padding:3px 10px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-full);font:500 12px/18px var(--ui-font);color:var(--ui-text-2);background:var(--ui-surface);white-space:nowrap}
+.ui-item .badge.info{color:var(--kit-secondary-fg);background:var(--ui-primary-soft);border-color:var(--ui-primary-soft)}
+.head-icon,.avatar{width:44px;height:44px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:var(--ui-primary-soft);color:var(--kit-secondary-fg);border:1px solid var(--ui-primary-soft);border-radius:var(--ui-radius-sm)}
+.avatar{border-radius:var(--ui-radius-full);font:700 16px/20px var(--ui-font)}
+.tabs{display:flex;gap:4px;padding:4px;background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm)}
+.tab{flex:1;min-height:34px;padding:6px 14px;border:1px solid transparent;border-radius:var(--ui-radius-sm);background:transparent;color:var(--ui-text-2);font:500 14px/20px var(--ui-font);cursor:pointer;white-space:nowrap}
+.ui-item .tab.is-selected{background:var(--ui-primary);color:var(--ui-on-primary);border-color:var(--ui-primary)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 14px;border:1px solid transparent;border-radius:var(--ui-radius-sm);font:500 14px/20px var(--ui-font);cursor:pointer;text-align:center;background:var(--ui-bg);color:var(--ui-text);flex:none}
+.primary{background:var(--ui-primary);color:var(--ui-on-primary);border-color:var(--ui-primary)}
+.secondary,.close{border-color:var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2)}
+.close{width:40px;padding:8px}
+.full{width:100%;margin-top:auto}
+.center-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.faq-toolbar,.pricing-head,.billing-wrap,.testimonial-top,.tier-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pricing-head>div:first-child{display:flex;flex-direction:column;gap:4px}
+.search{display:flex;align-items:center;gap:8px;width:280px;min-height:44px;padding:8px 12px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text-3)}
+.search:focus-within{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.search input{width:100%;min-width:0;border:0;padding:0;background:transparent;color:var(--ui-text);font:400 14px/20px var(--ui-font)}
+.search input:focus-visible{outline:0}
+.search input::placeholder{color:var(--ui-text-3)}
+.ui-item mark{background:var(--ui-primary-soft);color:var(--kit-secondary-fg);border-radius:var(--ui-radius-sm);padding:0 2px;font-weight:700}
+.faq-list{display:flex;flex-direction:column;gap:8px}
+.faq-item{border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:var(--ui-bg);overflow:hidden}
+.question{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:14px 16px;border:1px solid transparent;border-radius:var(--ui-radius-md);background:var(--ui-bg);color:var(--ui-text);font:500 15px/22px var(--ui-font);text-align:left;cursor:pointer}
+.ui-item .question[aria-expanded="true"]{background:var(--ui-primary-soft);color:var(--kit-secondary-fg);font-weight:700}
+.question[aria-expanded="true"] svg{transform:rotate(180deg)}
+.question:focus-visible{outline-offset:-2px}
+.answer{padding:12px 16px 14px;border-top:1px solid var(--ui-border);color:var(--ui-text-2);font-size:14px;line-height:22px}
+.ui-item.alert{padding:12px 16px;gap:12px;border-radius:var(--ui-radius-md)}
+.announcement{display:flex;align-items:center;gap:12px;width:100%}
+.announcement-text{flex:1;min-width:0;font-weight:500;color:var(--ui-text)}
+.announcement-detail{padding:12px;background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm)}
+.restore-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tier{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:var(--ui-bg);min-width:0}
+.tier.featured{border:var(--ui-stroke-strong) solid var(--ui-primary);padding:19px;background:var(--ui-surface)}
+.tier-head{min-height:28px}
+.price{display:flex;align-items:baseline;gap:6px;margin-top:12px}
+.amount{font:700 36px/44px var(--ui-font);color:var(--ui-text)}
+.features{display:flex;flex-direction:column;gap:10px;margin:12px 0!important;padding-top:16px!important;border-top:1px solid var(--ui-border)}
+.features li{display:flex;align-items:flex-start;gap:8px;color:var(--ui-text-2)}
+.features svg{margin-top:2px;color:var(--ui-primary)}
+.testimonial-figure{display:flex;flex-direction:column;gap:20px}
+blockquote p{font:500 22px/34px var(--ui-font);color:var(--ui-text)}
+figcaption{display:flex;align-items:center;gap:12px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-top:20px!important;border-top:1px solid var(--ui-border)}
+.metrics>div{padding:16px;background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);display:flex;flex-direction:column;gap:6px}
+.metrics dt{font:500 14px/20px var(--ui-font);color:var(--ui-text-2)}
+.metrics dd{display:flex;flex-direction:column;gap:4px}
+.metrics strong{font:700 30px/38px var(--ui-font);color:var(--ui-primary)}
+.metrics dd span{font-size:12px;line-height:18px;color:var(--ui-text-3)}
+.ui-item:not([data-state="disabled"]) .primary:hover,.ui-item[data-state="hover"] .primary,.ui-item.is-hover:not([data-state="disabled"]) .primary,.ui-item:not([data-state="disabled"]) .tab.is-selected:hover,.ui-item[data-state="hover"] .tab.is-selected,.ui-item.is-hover:not([data-state="disabled"]) .tab.is-selected{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.ui-item:not([data-state="disabled"]) .primary:active,.ui-item[data-state="pressed"] .primary,.ui-item.is-press:not([data-state="disabled"]) .primary,.ui-item:not([data-state="disabled"]) .tab.is-selected:active,.ui-item[data-state="pressed"] .tab.is-selected,.ui-item.is-press:not([data-state="disabled"]) .tab.is-selected{background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary)}
+.ui-item:not([data-state="disabled"]) .secondary:hover,.ui-item[data-state="hover"] .secondary,.ui-item.is-hover:not([data-state="disabled"]) .secondary,.ui-item:not([data-state="disabled"]) .close:hover,.ui-item[data-state="hover"] .close,.ui-item.is-hover:not([data-state="disabled"]) .close,.ui-item:not([data-state="disabled"]) .tab:not(.is-selected):hover,.ui-item[data-state="hover"] .tab:not(.is-selected),.ui-item.is-hover:not([data-state="disabled"]) .tab:not(.is-selected),.ui-item:not([data-state="disabled"]) .question:hover,.ui-item[data-state="hover"] .question,.ui-item.is-hover:not([data-state="disabled"]) .question{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.ui-item:not([data-state="disabled"]) .secondary:active,.ui-item[data-state="pressed"] .secondary,.ui-item.is-press:not([data-state="disabled"]) .secondary,.ui-item:not([data-state="disabled"]) .close:active,.ui-item[data-state="pressed"] .close,.ui-item.is-press:not([data-state="disabled"]) .close,.ui-item:not([data-state="disabled"]) .tab:not(.is-selected):active,.ui-item[data-state="pressed"] .tab:not(.is-selected),.ui-item.is-press:not([data-state="disabled"]) .tab:not(.is-selected),.ui-item:not([data-state="disabled"]) .question:active,.ui-item[data-state="pressed"] .question,.ui-item.is-press:not([data-state="disabled"]) .question{background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text)}
+
+.ui-item[data-state="hover"]{border-color:var(--ui-primary)}
+.ui-item[data-state="pressed"]{border-color:var(--ui-primary-press)}
+.ui-item[data-state="disabled"]{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.ui-item[data-state="disabled"] *{color:var(--ui-disabled-fg);cursor:not-allowed}
+.ui-item[data-state="disabled"] :is(.btn,.tab,.question,.badge,.head-icon,.avatar,.tabs,.search,.faq-item,.tier,.metrics>div){background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border)}
+.ui-item[data-state="disabled"] svg{stroke:var(--ui-disabled-fg)}
+
+@container (max-width:720px){
+ .tiers,.metrics{grid-template-columns:minmax(0,1fr)}
+ .faq-toolbar,.pricing-head,.billing-wrap{align-items:stretch;flex-direction:column}
+ .search{width:100%}
+ .announcement{flex-wrap:wrap;gap:8px}
+ .announcement-text{flex-basis:60%}
+ figcaption{flex-wrap:wrap}
+ blockquote p{font-size:18px;line-height:28px}
+}
+@media(max-width:1000px){
+ body{padding:12px}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .ui-item{padding:16px}
+}
+
+/* QA: disabled text must override selected tabs and info badges */
+.ui-item[data-state="disabled"] .tab.is-selected,.ui-item[data-state="disabled"] .badge.info{color:var(--ui-disabled-fg);background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border)}
+</style></head><body>
+<div class="board">
+<div class="theme"><div class="ttl">Light · 顶部公告横幅</div><div class="grid">
+<div class="block"><div class="cap">Default</div>
+<section class="ui-item alert" data-state="default" data-component="alert_announcement-bar_modern_web_auto" aria-label="顶部公告横幅">
+<div class="announcement" data-announcement="">
+<span class="badge info">v3.2 新版本发布</span>
+<p class="announcement-text">全新自动化工作流现已上线，让团队交付效率更进一步。</p>
+<a class="btn primary" data-action="release" href="#announcement-bar-light-default-release">查看更新日志<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<button aria-label="关闭公告" class="btn close" data-dismiss="" type="button"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M6 18 18 6M6 6l12 12"></path></svg></button>
+</div>
+<div class="announcement-detail sub" hidden="" id="announcement-bar-light-default-release"><strong>v3.2 更新内容</strong>：新增可视化工作流、批量部署和响应式预览。</div>
+<div class="restore-row" hidden=""><span class="sub">公告已关闭</span><button class="btn secondary" data-restore="" type="button">重新显示公告</button></div>
+</section></div>
+<div class="block"><div class="cap">Hover</div>
+<section class="ui-item alert is-hover" data-state="hover" data-component="alert_announcement-bar_modern_web_auto" aria-label="顶部公告横幅">
+<div class="announcement" data-announcement="">
+<span class="badge info">v3.2 新版本发布</span>
+<p class="announcement-text">全新自动化工作流现已上线，让团队交付效率更进一步。</p>
+<a class="btn primary" data-action="release" href="#announcement-bar-light-hover-release">查看更新日志<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<button aria-label="关闭公告" class="btn close" data-dismiss="" type="button"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M6 18 18 6M6 6l12 12"></path></svg></button>
+</div>
+<div class="announcement-detail sub" hidden="" id="announcement-bar-light-hover-release"><strong>v3.2 更新内容</strong>：新增可视化工作流、批量部署和响应式预览。</div>
+<div class="restore-row" hidden=""><span class="sub">公告已关闭</span><button class="btn secondary" data-restore="" type="button">重新显示公告</button></div>
+</section></div>
+<div class="block"><div class="cap">Pressed</div>
+<section class="ui-item alert is-press" data-state="pressed" data-component="alert_announcement-bar_modern_web_auto" aria-label="顶部公告横幅">
+<div class="announcement" data-announcement="">
+<span class="badge info">v3.2 新版本发布</span>
+<p class="announcement-text">全新自动化工作流现已上线，让团队交付效率更进一步。</p>
+<a class="btn primary" data-action="release" href="#announcement-bar-light-pressed-release">查看更新日志<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<button aria-label="关闭公告" class="btn close" data-dismiss="" type="button"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M6 18 18 6M6 6l12 12"></path></svg></button>
+</div>
+<div class="announcement-detail sub" hidden="" id="announcement-bar-light-pressed-release"><strong>v3.2 更新内容</strong>：新增可视化工作流、批量部署和响应式预览。</div>
+<div class="restore-row" hidden=""><span class="sub">公告已关闭</span><button class="btn secondary" data-restore="" type="button">重新显示公告</button></div>
+</section></div>
+<div class="block"><div class="cap">Disabled</div>
+<section class="ui-item alert is-disabled" data-state="disabled" data-component="alert_announcement-bar_modern_web_auto" aria-label="顶部公告横幅" aria-disabled="true">
+<div class="announcement" data-announcement="">
+<span class="badge info">v3.2 新版本发布</span>
+<p class="announcement-text">全新自动化工作流现已上线，让团队交付效率更进一步。</p>
+<a aria-disabled="true" class="btn primary" data-action="release" role="link" tabindex="-1">查看更新日志<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<button aria-label="关闭公告" class="btn close" data-dismiss="" disabled="" type="button"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M6 18 18 6M6 6l12 12"></path></svg></button>
+</div>
+<div class="announcement-detail sub" hidden="" id="announcement-bar-light-disabled-release"><strong>v3.2 更新内容</strong>：新增可视化工作流、批量部署和响应式预览。</div>
+<div class="restore-row" hidden=""><span class="sub">公告已关闭</span><button class="btn secondary" data-restore="" disabled="" type="button">重新显示公告</button></div>
+</section></div>
+</div></div>
+<div class="theme dark"><div class="ttl">Dark · 顶部公告横幅</div><div class="grid">
+<div class="block"><div class="cap">Default</div>
+<section class="ui-item alert" data-state="default" data-component="alert_announcement-bar_modern_web_auto" aria-label="顶部公告横幅">
+<div class="announcement" data-announcement="">
+<span class="badge info">v3.2 新版本发布</span>
+<p class="announcement-text">全新自动化工作流现已上线，让团队交付效率更进一步。</p>
+<a class="btn primary" data-action="release" href="#announcement-bar-dark-default-release">查看更新日志<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<button aria-label="关闭公告" class="btn close" data-dismiss="" type="button"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M6 18 18 6M6 6l12 12"></path></svg></button>
+</div>
+<div class="announcement-detail sub" hidden="" id="announcement-bar-dark-default-release"><strong>v3.2 更新内容</strong>：新增可视化工作流、批量部署和响应式预览。</div>
+<div class="restore-row" hidden=""><span class="sub">公告已关闭</span><button class="btn secondary" data-restore="" type="button">重新显示公告</button></div>
+</section></div>
+<div class="block"><div class="cap">Hover</div>
+<section class="ui-item alert is-hover" data-state="hover" data-component="alert_announcement-bar_modern_web_auto" aria-label="顶部公告横幅">
+<div class="announcement" data-announcement="">
+<span class="badge info">v3.2 新版本发布</span>
+<p class="announcement-text">全新自动化工作流现已上线，让团队交付效率更进一步。</p>
+<a class="btn primary" data-action="release" href="#announcement-bar-dark-hover-release">查看更新日志<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<button aria-label="关闭公告" class="btn close" data-dismiss="" type="button"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M6 18 18 6M6 6l12 12"></path></svg></button>
+</div>
+<div class="announcement-detail sub" hidden="" id="announcement-bar-dark-hover-release"><strong>v3.2 更新内容</strong>：新增可视化工作流、批量部署和响应式预览。</div>
+<div class="restore-row" hidden=""><span class="sub">公告已关闭</span><button class="btn secondary" data-restore="" type="button">重新显示公告</button></div>
+</section></div>
+<div class="block"><div class="cap">Pressed</div>
+<section class="ui-item alert is-press" data-state="pressed" data-component="alert_announcement-bar_modern_web_auto" aria-label="顶部公告横幅">
+<div class="announcement" data-announcement="">
+<span class="badge info">v3.2 新版本发布</span>
+<p class="announcement-text">全新自动化工作流现已上线，让团队交付效率更进一步。</p>
+<a class="btn primary" data-action="release" href="#announcement-bar-dark-pressed-release">查看更新日志<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<button aria-label="关闭公告" class="btn close" data-dismiss="" type="button"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M6 18 18 6M6 6l12 12"></path></svg></button>
+</div>
+<div class="announcement-detail sub" hidden="" id="announcement-bar-dark-pressed-release"><strong>v3.2 更新内容</strong>：新增可视化工作流、批量部署和响应式预览。</div>
+<div class="restore-row" hidden=""><span class="sub">公告已关闭</span><button class="btn secondary" data-restore="" type="button">重新显示公告</button></div>
+</section></div>
+<div class="block"><div class="cap">Disabled</div>
+<section class="ui-item alert is-disabled" data-state="disabled" data-component="alert_announcement-bar_modern_web_auto" aria-label="顶部公告横幅" aria-disabled="true">
+<div class="announcement" data-announcement="">
+<span class="badge info">v3.2 新版本发布</span>
+<p class="announcement-text">全新自动化工作流现已上线，让团队交付效率更进一步。</p>
+<a aria-disabled="true" class="btn primary" data-action="release" role="link" tabindex="-1">查看更新日志<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<button aria-label="关闭公告" class="btn close" data-dismiss="" disabled="" type="button"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M6 18 18 6M6 6l12 12"></path></svg></button>
+</div>
+<div class="announcement-detail sub" hidden="" id="announcement-bar-dark-disabled-release"><strong>v3.2 更新内容</strong>：新增可视化工作流、批量部署和响应式预览。</div>
+<div class="restore-row" hidden=""><span class="sub">公告已关闭</span><button class="btn secondary" data-restore="" disabled="" type="button">重新显示公告</button></div>
+</section></div>
+</div></div>
+</div>
+<script>
+document.querySelectorAll('.ui-item').forEach(function(root){
+ function disabled(){return root.dataset.state==='disabled'||root.getAttribute('aria-disabled')==='true';}
+ var input=root.querySelector('.search-input');
+ function highlight(){
+  var q=input?input.value.trim():'';
+  root.querySelectorAll('.faq-list').forEach(function(panel){
+   var count=0;
+   panel.querySelectorAll('.faq-item').forEach(function(item){
+    var el=item.querySelector('.question-text');
+    if(!el.dataset.original)el.dataset.original=el.textContent;
+    var text=el.dataset.original;
+    el.textContent='';
+    var pos=0,lower=text.toLowerCase(),needle=q.toLowerCase();
+    if(needle){
+     var idx=lower.indexOf(needle);
+     while(idx!==-1){
+      el.appendChild(document.createTextNode(text.slice(pos,idx)));
+      var mark=document.createElement('mark');mark.textContent=text.slice(idx,idx+q.length);
+      el.appendChild(mark);pos=idx+q.length;idx=lower.indexOf(needle,pos);
+     }
+    }
+    el.appendChild(document.createTextNode(text.slice(pos)));
+    var match=!needle||lower.includes(needle);
+    item.hidden=!match;
+    if(match)count++;
+   });
+   panel.querySelector('.empty').hidden=count!==0;
+  });
+ }
+ function selectCategory(btn,focus){
+  root.querySelectorAll('[data-category]').forEach(function(b){
+   var on=b===btn;b.classList.toggle('is-selected',on);b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;
+  });
+  root.querySelectorAll('[data-panel]').forEach(function(p){p.hidden=p.dataset.panel!==btn.dataset.category;});
+  if(focus)btn.focus();
+ }
+ root.querySelectorAll('[data-category]').forEach(function(b){b.tabIndex=b.getAttribute('aria-selected')==='true'?0:-1;});
+ if(input)input.addEventListener('input',function(){if(!disabled())highlight();});
+ root.addEventListener('keydown',function(e){
+  var b=e.target.closest('[data-category]');
+  if(!b||disabled())return;
+  var tabs=[...root.querySelectorAll('[data-category]')],i=tabs.indexOf(b),next=null;
+  if(e.key==='ArrowRight')next=(i+1)%tabs.length;
+  if(e.key==='ArrowLeft')next=(i-1+tabs.length)%tabs.length;
+  if(e.key==='Home')next=0;
+  if(e.key==='End')next=tabs.length-1;
+  if(next!==null){e.preventDefault();selectCategory(tabs[next],true);}
+ });
+ root.addEventListener('click',function(e){
+  var control=e.target.closest('button,a,input');
+  if(!control||!root.contains(control))return;
+  if(disabled()){e.preventDefault();e.stopPropagation();return;}
+  if(control.matches('[data-category]'))selectCategory(control,false);
+  if(control.matches('.question')){
+   var open=control.getAttribute('aria-expanded')!=='true';
+   control.setAttribute('aria-expanded',String(open));
+   document.getElementById(control.getAttribute('aria-controls')).hidden=!open;
+  }
+  if(control.matches('[data-period]')){
+   var period=control.dataset.period;
+   root.querySelectorAll('[data-period]').forEach(function(b){
+    var on=b===control;b.classList.toggle('is-selected',on);b.setAttribute('aria-pressed',String(on));
+   });
+   root.querySelectorAll('[data-monthly]').forEach(function(el){el.textContent=el.dataset[period];});
+  }
+  if(control.matches('[data-dismiss]')){
+   root.querySelector('[data-announcement]').hidden=true;
+   root.querySelector('.announcement-detail').hidden=true;
+   root.querySelector('.restore-row').hidden=false;
+   root.querySelector('[data-restore]').focus();
+  }
+  if(control.matches('[data-restore]')){
+   root.querySelector('.restore-row').hidden=true;
+   root.querySelector('[data-announcement]').hidden=false;
+   root.querySelector('[data-dismiss]').focus();
+  }
+  if(control.matches('[data-action]')){
+   e.preventDefault();
+   var action=control.dataset.action;
+   if(action==='release'){var detail=root.querySelector('.announcement-detail');detail.hidden=!detail.hidden;}
+   if(action==='case'){var cs=root.querySelector('.case-detail');cs.hidden=!cs.hidden;}
+   if(action==='plan'){
+    var feedback=root.querySelector('.feedback');
+    var billing=root.querySelector('[data-period][aria-pressed="true"]').textContent;
+    feedback.textContent='已选择'+control.dataset.plan+'（'+billing+'）';
+    feedback.hidden=false;
+   }
+  }
+ });
+});
+</script>
+</body></html>

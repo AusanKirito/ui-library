@@ -1,0 +1,49 @@
+{
+  "name": "timeline_today-agenda_modern_app_360xauto",
+  "type": "timeline",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "App 首页",
+    "工具",
+    "生活",
+    "日程"
+  ],
+  "color": "design-tokens (CSS variables)",
+  "source": "Flowbite",
+  "source_url": "https://github.com/themesberg/flowbite/blob/fd5481423e04955eeb8cf7ba34ba87f720650c3f/content/components/timeline.md",
+  "license": "MIT",
+  "license_url": "https://github.com/themesberg/flowbite/blob/fd5481423e04955eeb8cf7ba34ba87f720650c3f/LICENSE.md",
+  "source_site": "https://flowbite.com",
+  "tags": [
+    "今日日程",
+    "时间轴",
+    "动态进度",
+    "App 首页",
+    "timeline",
+    "agenda"
+  ],
+  "file": "02-components/data-display/timeline_today-agenda_modern_app_360xauto.html",
+  "size": "360xauto",
+  "format": "html",
+  "collected_at": "2027-01-01",
+  "preview": "_previews/timeline_today-agenda_modern_app_360xauto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "2027-01-01 collect r4：补齐稀疏类型 timeline(2→3) 首个 App 移动端版本，服务下期 App 首页展示页；基于 Flowbite Timeline（MIT 协议，固定提交 fd54814）适配，含已完成/进行中/待开始三态节点与时间轴卡片；全部使用 00-tokens/tokens.css 变量，纯透明底无半透明阴影，含四态与亮暗双版。"
+}

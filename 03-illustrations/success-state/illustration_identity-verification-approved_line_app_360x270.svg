@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="360" height="270" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Identity verification approved</title>
+  <desc>Two stacked horizontal identity cards with verified identity details, a scalloped certification medal with ribbon tails and a check mark, and a fully completed review timeline below.</desc>
+  <path d="M66.03 49A16 16 0 0 1 82 34L268 34A16 16 0 0 1 284 50L284 124.43"/>
+  <path d="M241.75 190L62 190A16 16 0 0 1 46 174L46 70A16 16 0 0 1 62 54L248 54A16 16 0 0 1 264 70L264 126.35"/>
+  <path d="M64 82v-6a8 8 0 0 1 8-8h6"/>
+  <path d="M108 68h6a8 8 0 0 1 8 8v6"/>
+  <path d="M122 128v6a8 8 0 0 1-8 8h-6"/>
+  <path d="M78 142h-6a8 8 0 0 1-8-8v-6"/>
+  <circle cx="93" cy="94" r="11"/>
+  <path d="M75 130c0-13 7-19 18-19s18 6 18 19"/>
+  <path d="M140 73h104"/>
+  <path d="M140 87h78"/>
+  <circle cx="147" cy="105" r="7"/>
+  <path d="M143.5 105l2.5 2.5 4.5-5"/>
+  <path d="M162 105H240"/>
+  <circle cx="147" cy="128" r="7"/>
+  <path d="M143.5 128l2.5 2.5 4.5-5"/>
+  <path d="M162 128H226"/>
+  <path d="M64 150L239.56 150"/>
+  <path d="M65 173h30M107 173h30M149 173h30M191 173h28"/>
+  <path d="M248.96 202.75L245 222L258 215L267 225L270.36 213.8"/>
+  <path d="M311.04 202.75L315 222L302 215L293 225L289.64 213.8"/>
+  <path d="M280 133A11 11 0 0 1 298 137.82A11 11 0 0 1 311.18 151A11 11 0 0 1 316 169A11 11 0 0 1 311.18 187A11 11 0 0 1 298 200.18A11 11 0 0 1 280 205A11 11 0 0 1 262 200.18A11 11 0 0 1 248.82 187A11 11 0 0 1 244 169A11 11 0 0 1 248.82 151A11 11 0 0 1 262 137.82A11 11 0 0 1 280 133Z"/>
+  <circle cx="280" cy="169" r="28"/>
+  <path d="M267 169l9 9 18-19"/>
+  <circle cx="64" cy="214" r="8"/>
+  <path d="M60 214l3 3 5-6"/>
+  <path d="M80 214h46"/>
+  <circle cx="144" cy="214" r="8"/>
+  <path d="M140 214l3 3 5-6"/>
+  <path d="M160 214h46"/>
+  <circle cx="224" cy="214" r="8"/>
+  <path d="M220 214l3 3 5-6"/>
+  <path d="M43 23l2.5 5.5 5.5 2.5-5.5 2.5-2.5 5.5-2.5-5.5-5.5-2.5 5.5-2.5 2.5-5.5Z"/>
+  <path d="M313 41l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z"/>
+  <circle cx="318" cy="90" r="2.5"/>
+  <circle cx="27" cy="112" r="2.5"/>
+  <path d="M305 108v8M301 112h8"/>
+  <circle cx="151" cy="21" r="2"/>
+  <path d="M27 207v8M23 211h8"/>
+  <circle cx="330" cy="151" r="2" fill="currentColor" stroke="none"/>
+  <path d="M333 207l5 5"/>
+  <path d="M30 236H330M72 246h48M238 246h48"/>
+</svg>

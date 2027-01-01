@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="360" height="270" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Identity verification rejected</title>
+  <desc>Two stacked horizontal identity cards with a rejected detail field and a cross badge, accompanied by a supplementary document upload card with an empty attachment slot and a return arrow for resubmission.</desc>
+  <path d="M66.03 49A16 16 0 0 1 82 34L268 34A16 16 0 0 1 284 50L284 121.12"/>
+  <path d="M57 189.2A16 16 0 0 1 46 174L46 70A16 16 0 0 1 62 54L248 54A16 16 0 0 1 264 70L264 125.13M249.83 189.9A16 16 0 0 1 248 190L233 190"/>
+  <path d="M64 82v-6a8 8 0 0 1 8-8h6"/>
+  <path d="M108 68h6a8 8 0 0 1 8 8v6"/>
+  <path d="M122 128v6a8 8 0 0 1-8 8h-6"/>
+  <path d="M78 142h-6a8 8 0 0 1-8-8v-6"/>
+  <circle cx="93" cy="94" r="11"/>
+  <path d="M75 130c0-13 7-19 18-19s18 6 18 19"/>
+  <path d="M140 73h104"/>
+  <path d="M140 87h78"/>
+  <circle cx="147" cy="104" r="6"/>
+  <path d="M144 104l2 2 4-4"/>
+  <path d="M161 104h77"/>
+  <rect x="140" y="118" width="104" height="25" rx="8"/>
+  <path d="M151 130.5h52" stroke-dasharray="4 5"/>
+  <path d="M224 125.5l10 10M234 125.5l-10 10"/>
+  <rect x="62" y="157" width="166" height="65" rx="12"/>
+  <path d="M78 169H99L110 180V211H78Z"/>
+  <path d="M99 169V180H110"/>
+  <path d="M94 203v-14M88.5 194.5l5.5-5.5 5.5 5.5"/>
+  <path d="M122 173h92"/>
+  <rect x="122" y="185" width="92" height="26" rx="8" stroke-dasharray="4 4"/>
+  <path d="M136 193v10M131 198h10"/>
+  <path d="M149 198h51" stroke-dasharray="4 5"/>
+  <circle cx="282" cy="163" r="36"/>
+  <path d="M269 150l26 26M295 150l-26 26"/>
+  <path d="M318 218H251"/>
+  <path d="M259 211l-7 7 7 7"/>
+  <path d="M43 23l2.5 5.5 5.5 2.5-5.5 2.5-2.5 5.5-2.5-5.5-5.5-2.5 5.5-2.5 2.5-5.5Z"/>
+  <path d="M310 38v10M305 43h10"/>
+  <circle cx="318" cy="76" r="2.5"/>
+  <circle cx="27" cy="112" r="2.5"/>
+  <path d="M304 104v8M300 108h8"/>
+  <path d="M40 207v8M36 211h8"/>
+  <circle cx="44" cy="174" r="2" fill="currentColor" stroke="none"/>
+  <path d="M300 24c6-7 12 4 18-3"/>
+  <path d="M30 236H330M72 246h48M238 246h48"/>
+</svg>

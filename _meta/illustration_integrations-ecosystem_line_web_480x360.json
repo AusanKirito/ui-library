@@ -1,0 +1,60 @@
+{
+  "name": "illustration_integrations-ecosystem_line_web_480x360",
+  "type": "illustration",
+  "style": "line",
+  "platform": "web",
+  "scene": [
+    "Web 后台",
+    "Web 落地页",
+    "第三方集成",
+    "自动化工作流",
+    "SaaS",
+    "开发者工具"
+  ],
+  "color": "currentColor",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "第三方集成",
+    "集成生态",
+    "自动化工作流",
+    "API",
+    "Webhook",
+    "数据库",
+    "云服务",
+    "消息通知",
+    "数据流",
+    "Web后台",
+    "integrations",
+    "ecosystem",
+    "workflow automation",
+    "API",
+    "webhook",
+    "database",
+    "cloud services",
+    "messaging"
+  ],
+  "file": "03-illustrations/hero/illustration_integrations-ecosystem_line_web_480x360.svg",
+  "size": "480x360",
+  "format": "svg",
+  "collected_at": "2027-01-01",
+  "stroke_width": 2,
+  "png": [
+    "03-illustrations/hero/png/illustration_integrations-ecosystem_line_web_480x360.png",
+    "03-illustrations/hero/png/illustration_integrations-ecosystem_line_web_480x360@2x.png",
+    "03-illustrations/hero/png/illustration_integrations-ecosystem_line_web_480x360@3x.png"
+  ],
+  "preview": "_previews/illustration_integrations-ecosystem_line_web_480x360.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "png_alpha_binary": true
+  },
+  "notes": "自创（2027-01-01 轮转 illustrations r3）手写 SVG；补缺口 P2 r2 展示页遗留及 r3 集成生态与工作流自动化插画（中心工作流枢纽、API、Webhook、数据库、云服务、消息节点及有向数据流）。描边 2px（icon-strong 令牌）currentColor，round 端点/拐角，圆角 8/12/16 取自 radius 令牌；无底板、无半透明、无颜色字面量，亮暗主题靠父元素 color 切换。PNG 1x/2x/3x 透明底，currentColor 烘焙为 #314158（neutral-700），抗锯齿边缘按 50% 阈值二值化，Alpha 只有 0 或 255。"
+}

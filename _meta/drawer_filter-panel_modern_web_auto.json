@@ -1,0 +1,48 @@
+{
+  "name": "drawer_filter-panel_modern_web_auto",
+  "type": "drawer",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "后台管理",
+    "表单",
+    "数据分析"
+  ],
+  "color": "design-tokens (CSS variables)",
+  "source": "Flowbite",
+  "source_url": "https://github.com/themesberg/flowbite/blob/fd5481423e04955eeb8cf7ba34ba87f720650c3f/content/components/drawer.md",
+  "license": "MIT",
+  "license_url": "https://github.com/themesberg/flowbite/blob/fd5481423e04955eeb8cf7ba34ba87f720650c3f/LICENSE.md",
+  "source_site": "https://flowbite.com",
+  "tags": [
+    "筛选抽屉",
+    "高级筛选",
+    "侧边抽屉",
+    "后台管理",
+    "drawer",
+    "filter-panel"
+  ],
+  "file": "02-components/feedback/drawer_filter-panel_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2027-01-01",
+  "preview": "_previews/drawer_filter-panel_modern_web_auto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "2027-01-01 collect r3：补缺口 P0 Web 后台高级筛选抽屉（drawer 类此前仅 1 个）；基于 Flowbite Drawer（MIT 协议，固定提交 fd54814）适配，包含状态与环境多选标签、时间范围及重置/应用底部栏；全部使用 00-tokens/tokens.css 变量，纯透明底无半透明阴影，含 Default/Hover/Pressed/Disabled 四态与 Light/Dark 双版。"
+}

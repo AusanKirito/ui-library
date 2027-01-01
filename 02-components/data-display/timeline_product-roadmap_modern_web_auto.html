@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>timeline product-roadmap (web auto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.stack{display:grid;gap:16px}
+.block{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+svg{flex:none;display:block;background:transparent}
+button,input,a{margin:0;font-family:var(--ui-font)}
+h2,h3,h4,p,ul{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+
+.rm-wrap{width:820px;max-width:100%;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);padding:20px;display:flex;flex-direction:column;gap:16px;color:var(--ui-text)}
+.rm-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rm-title{font:700 16px/22px var(--ui-font);color:var(--ui-text)}
+.rm-sub{font:400 12px/18px var(--ui-font);color:var(--ui-text-3)}
+.rm-action{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-surface);color:var(--ui-text);font:500 13px/18px var(--ui-font);cursor:pointer}
+.rm-action:hover,.rm-wrap.is-hover .rm-action{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.rm-action:active,.rm-wrap.is-pressed .rm-action{background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.rm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rm-card{background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);padding:14px;display:flex;flex-direction:column;gap:10px}
+.rm-wrap.is-hover .rm-card.is-current{border-color:var(--ui-primary);background:var(--ui-hover-bg)}
+.rm-wrap.is-pressed .rm-card.is-current{border-color:var(--ui-primary-press);background:var(--ui-press-bg)}
+.rm-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rm-ver{font:700 13px/18px var(--ui-font-mono);color:var(--ui-text)}
+.rm-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--ui-radius-full);font:600 11px/16px var(--ui-font);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2)}
+.rm-pill.is-done{border-color:var(--ui-success);color:var(--ui-success)}
+.rm-pill.is-now{border-color:var(--ui-primary);background:var(--ui-primary-soft);color:var(--kit-secondary-fg)}
+.rm-pill.is-plan{border-color:var(--ui-warning);color:var(--ui-warning)}
+.rm-name{font:700 14px/20px var(--ui-font);color:var(--ui-text)}
+.rm-date{font:400 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.rm-list{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px;font:400 12px/18px var(--ui-font);color:var(--ui-text-2)}
+.rm-list li{display:flex;align-items:center;gap:6px}
+.rm-dot{width:6px;height:6px;border-radius:var(--ui-radius-full);background:var(--ui-primary);flex:none}
+.rm-wrap.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border)}
+.rm-wrap.is-disabled .rm-card,.rm-wrap.is-disabled .rm-action,.rm-wrap.is-disabled .rm-pill{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.rm-wrap.is-disabled .rm-title,.rm-wrap.is-disabled .rm-sub,.rm-wrap.is-disabled .rm-ver,.rm-wrap.is-disabled .rm-name,.rm-wrap.is-disabled .rm-date,.rm-wrap.is-disabled .rm-list{color:var(--ui-disabled-fg)}
+.rm-wrap.is-disabled .rm-dot{background:var(--ui-disabled-fg)}
+
+</style>
+</head>
+<body>
+<main class="board">
+
+  <section class="theme" data-theme="light">
+    <div class="ttl">Light</div>
+    <div class="stack">
+      <div class="block" data-state="default"><span class="cap">Default</span><div class="rm-wrap">
+  <div class="rm-head">
+    <div>
+      <h3 class="rm-title">产品发布路线图</h3>
+      <p class="rm-sub">透明公开季度迭代节奏与核心能力交付进度</p>
+    </div>
+    <button type="button" class="rm-action"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="M5 7h11l3 3-3 3H5V7Z"/></svg><span>查看完整变更日志</span></button>
+  </div>
+  <div class="rm-grid">
+    <article class="rm-card">
+      <div class="rm-top"><span class="rm-ver">v2.4</span><span class="rm-pill is-done"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg>已发布</span></div>
+      <div><div class="rm-name">设计令牌引擎升级</div><div class="rm-date">2026 Q4 · 已上线</div></div>
+      <ul class="rm-list">
+        <li><span class="rm-dot"></span><span>CSS 变量自动同步多端</span></li>
+        <li><span class="rm-dot"></span><span>亮暗双主题零闪烁切换</span></li>
+      </ul>
+    </article>
+    <article class="rm-card is-current">
+      <div class="rm-top"><span class="rm-ver">v2.5</span><span class="rm-pill is-now"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4"/><path d="M12 17v4"/><path d="M3 12h4"/><path d="M17 12h4"/><path d="m5.6 5.6 2.8 2.8"/><path d="m15.6 15.6 2.8 2.8"/><path d="m18.4 5.6-2.8 2.8"/><path d="m8.4 15.6-2.8 2.8"/></svg>开发中</span></div>
+      <div><div class="rm-name">开放 API 与 CLI 工具链</div><div class="rm-date">2027 Q1 · 预计 2 月</div></div>
+      <ul class="rm-list">
+        <li><span class="rm-dot"></span><span>按需拉取组件与 SVG 图标</span></li>
+        <li><span class="rm-dot"></span><span>CI 自动校验无障碍对比度</span></li>
+      </ul>
+    </article>
+    <article class="rm-card">
+      <div class="rm-top"><span class="rm-ver">v3.0</span><span class="rm-pill is-plan"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>规划中</span></div>
+      <div><div class="rm-name">多团队资产协同空间</div><div class="rm-date">2027 Q2 · 征集需求</div></div>
+      <ul class="rm-list">
+        <li><span class="rm-dot"></span><span>私有组件库版本审批流</span></li>
+        <li><span class="rm-dot"></span><span>跨仓库依赖一键升级</span></li>
+      </ul>
+    </article>
+  </div>
+</div></div>
+      <div class="block" data-state="hover"><span class="cap">Hover</span><div class="rm-wrap is-hover">
+  <div class="rm-head">
+    <div>
+      <h3 class="rm-title">产品发布路线图</h3>
+      <p class="rm-sub">透明公开季度迭代节奏与核心能力交付进度</p>
+    </div>
+    <button type="button" class="rm-action"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="M5 7h11l3 3-3 3H5V7Z"/></svg><span>查看完整变更日志</span></button>
+  </div>
+  <div class="rm-grid">
+    <article class="rm-card">
+      <div class="rm-top"><span class="rm-ver">v2.4</span><span class="rm-pill is-done"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg>已发布</span></div>
+      <div><div class="rm-name">设计令牌引擎升级</div><div class="rm-date">2026 Q4 · 已上线</div></div>
+      <ul class="rm-list">
+        <li><span class="rm-dot"></span><span>CSS 变量自动同步多端</span></li>
+        <li><span class="rm-dot"></span><span>亮暗双主题零闪烁切换</span></li>
+      </ul>
+    </article>
+    <article class="rm-card is-current">
+      <div class="rm-top"><span class="rm-ver">v2.5</span><span class="rm-pill is-now"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4"/><path d="M12 17v4"/><path d="M3 12h4"/><path d="M17 12h4"/><path d="m5.6 5.6 2.8 2.8"/><path d="m15.6 15.6 2.8 2.8"/><path d="m18.4 5.6-2.8 2.8"/><path d="m8.4 15.6-2.8 2.8"/></svg>开发中</span></div>
+      <div><div class="rm-name">开放 API 与 CLI 工具链</div><div class="rm-date">2027 Q1 · 预计 2 月</div></div>
+      <ul class="rm-list">
+        <li><span class="rm-dot"></span><span>按需拉取组件与 SVG 图标</span></li>
+        <li><span class="rm-dot"></span><span>CI 自动校验无障碍对比度</span></li>
+      </ul>
+    </article>
+    <article class="rm-card">
+      <div class="rm-top"><span class="rm-ver">v3.0</span><span class="rm-pill is-plan"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>规划中</span></div>
+      <div><div class="rm-name">多团队资产协同空间</div><div class="rm-date">2027 Q2 · 征集需求</div></div>
+      <ul class="rm-list">
+        <li><span class="rm-dot"></span><span>私有组件库版本审批流</span></li>
+        <li><span class="rm-dot"></span><span>跨仓库依赖一键升级</span></li>
+      </ul>
+    </article>
+  </div>
+</div></div>
+      <div class="block" data-state="pressed"><span class="cap">Pressed</span><div class="rm-wrap is-pressed">
+  <div class="rm-head">
+    <div>
+      <h3 class="rm-title">产品发布路线图</h3>
+      <p class="rm-sub">透明公开季度迭代节奏与核心能力交付进度</p>
+    </div>
+    <button type="button" class="rm-action"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="M5 7h11l3 3-3 3H5V7Z"/></svg><span>查看完整变更日志</span></button>
+  </div>
+  <div class="rm-grid">
+    <article class="rm-card">
+      <div class="rm-top"><span class="rm-ver">v2.4</span><span class="rm-pill is-done"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg>已发布</span></div>
+      <div><div class="rm-name">设计令牌引擎升级</div><div class="rm-date">2026 Q4 · 已上线</div></div>
+      <ul class="rm-list">
+        <li><span class="rm-dot"></span><span>CSS 变量自动同步多端</span></li>
+        <li><span class="rm-dot"></span><span>亮暗双主题零闪烁切换</span></li>
+      </ul>
+    </article>
+    <article class="rm-card is-current">
+      <div class="rm-top"><span class="rm-ver">v2.5</span><span class="rm-pill is-now"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4"/><path d="M12 17v4"/><path d="M3 12h4"/><path d="M17 12h4"/><path d="m5.6 5.6 2.8 2.8"/><path d="m15.6 15.6 2.8 2.8"/><path d="m18.4 5.6-2.8 2.8"/><path d="m8.4 15.6-2.8 2.8"/></svg>开发中</span></div>
+      <div><div class="rm-name">开放 API 与 CLI 工具链</div><div class="rm-date">2027 Q1 · 预计 2 月</div></div>
+      <ul class="rm-list">
+        <li><span class="rm-dot"></span><span>按需拉取组件与 SVG 图标</span></li>
+        <li><span class="rm-dot"></span><span>CI 自动校验无障碍对比度</span></li>
+      </ul>
+    </article>
+    <article class="rm-card">
+      <div class="rm-top"><span class="rm-ver">v3.0</span><span class="rm-pill is-plan"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>规划中</span></div>
+      <div><div class="rm-name">多团队资产协同空间</div><div class="rm-date">2027 Q2 · 征集需求</div></div>
+      <ul class="rm-list">
+        <li><span class="rm-dot"></span><span>私有组件库版本审批流</span></li>
+        <li><span class="rm-dot"></span><span>跨仓库依赖一键升级</span></li>
+      </ul>
+    </article>
+  </div>
+</div></div>
+      <div class="block" data-state="disabled"><span class="cap">Disabled</span><div class="rm-wrap is-disabled">
+  <div class="rm-head">
+    <div>
+      <h3 class="rm-title">产品发布路线图</h3>
+      <p class="rm-sub">透明公开季度迭代节奏与核心能力交付进度</p>
+    </div>
+    <button type="button" class="rm-action" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="M5 7h11l3 3-3 3H5V7Z"/></svg><span>查看完整变更日志</span></button>
+  </div>
+  <div class="rm-grid">
+    <article class="rm-card">
+      <div class="rm-top"><span class="rm-ver">v2.4</span><span class="rm-pill is-done"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg>已发布</span></div>
+      <div><div class="rm-name">设计令牌引擎升级</div><div class="rm-date">2026 Q4 · 已上线</div></div>
+      <ul class="rm-list">
+        <li><span class="rm-dot"></span><span>CSS 变量自动同步多端</span></li>
+        <li><span class="rm-dot"></span><span>亮暗双主题零闪烁切换</span></li>
+      </ul>
+    </article>
+    <article class="rm-card is-current">
+      <div class="rm-top"><span class="rm-ver">v2.5</span><span class="rm-pill is-now"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4"/><path d="M12 17v4"/><path d="M3 12h4"/><path d="M17 12h4"/><path d="m5.6 5.6 2.8 2.8"/><path d="m15.6 15.6 2.8 2.8"/><path d="m18.4 5.6-2.8 2.8"/><path d="m8.4 15.6-2.8 2.8"/></svg>开发中</span></div>
+      <div><div class="rm-name">开放 API 与 CLI 工具链</div><div class="rm-date">2027 Q1 · 预计 2 月</div></div>
+      <ul class="rm-list">
+        <li><span class="rm-dot"></span><span>按需拉取组件与 SVG 图标</span></li>
+        <li><span class="rm-dot"></span><span>CI 自动校验无障碍对比度</span></li>
+      </ul>
+    </article>
+    <article class="rm-card">
+      <div class="rm-top"><span class="rm-ver">v3.0</span><span class="rm-pill is-plan"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>规划中</span></div>
+      <div><div class="rm-name">多团队资产协同空间</div><div class="rm-date">2027 Q2 · 征集需求</div></div>
+      <ul class="rm-list">
+        <li><span class="rm-dot"></span><span>私有组件库版本审批流</span></li>
+        <li><span class="rm-dot"></span><span>跨仓库依赖一键升级</span></li>
+      </ul>
+    </article>
+  </div>
+</div></div>
+    </div>
+  </section>
+
+  <section class="theme dark" data-theme="dark">
+    <div class="ttl">Dark</div>
+    <div class="stack">
+      <div class="block" data-state="default"><span class="cap">Default</span><div class="rm-wrap">
+  <div class="rm-head">
+    <div>
+      <h3 class="rm-title">产品发布路线图</h3>
+      <p class="rm-sub">透明公开季度迭代节奏与核心能力交付进度</p>
+    </div>
+    <button type="button" class="rm-action"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="M5 7h11l3 3-3 3H5V7Z"/></svg><span>查看完整变更日志</span></button>
+  </div>
+  <div class="rm-grid">
+    <article class="rm-card">
+      <div class="rm-top"><span class="rm-ver">v2.4</span><span class="rm-pill is-done"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg>已发布</span></div>
+      <div><div class="rm-name">设计令牌引擎升级</div><div class="rm-date">2026 Q4 · 已上线</div></div>
+      <ul class="rm-list">
+        <li><span class="rm-dot"></span><span>CSS 变量自动同步多端</span></li>
+        <li><span class="rm-dot"></span><span>亮暗双主题零闪烁切换</span></li>
+      </ul>
+    </article>
+    <article class="rm-card is-current">
+      <div class="rm-top"><span class="rm-ver">v2.5</span><span class="rm-pill is-now"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4"/><path d="M12 17v4"/><path d="M3 12h4"/><path d="M17 12h4"/><path d="m5.6 5.6 2.8 2.8"/><path d="m15.6 15.6 2.8 2.8"/><path d="m18.4 5.6-2.8 2.8"/><path d="m8.4 15.6-2.8 2.8"/></svg>开发中</span></div>
+      <div><div class="rm-name">开放 API 与 CLI 工具链</div><div class="rm-date">2027 Q1 · 预计 2 月</div></div>
+      <ul class="rm-list">
+        <li><span class="rm-dot"></span><span>按需拉取组件与 SVG 图标</span></li>
+        <li><span class="rm-dot"></span><span>CI 自动校验无障碍对比度</span></li>
+      </ul>
+    </article>
+    <article class="rm-card">
+      <div class="rm-top"><span class="rm-ver">v3.0</span><span class="rm-pill is-plan"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>规划中</span></div>
+      <div><div class="rm-name">多团队资产协同空间</div><div class="rm-date">2027 Q2 · 征集需求</div></div>
+      <ul class="rm-list">
+        <li><span class="rm-dot"></span><span>私有组件库版本审批流</span></li>
+        <li><span class="rm-dot"></span><span>跨仓库依赖一键升级</span></li>
+      </ul>
+    </article>
+  </div>
+</div></div>
+      <div class="block" data-state="hover"><span class="cap">Hover</span><div class="rm-wrap is-hover">
+  <div class="rm-head">
+    <div>
+      <h3 class="rm-title">产品发布路线图</h3>
+      <p class="rm-sub">透明公开季度迭代节奏与核心能力交付进度</p>
+    </div>
+    <button type="button" class="rm-action"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="M5 7h11l3 3-3 3H5V7Z"/></svg><span>查看完整变更日志</span></button>
+  </div>
+  <div class="rm-grid">
+    <article class="rm-card">
+      <div class="rm-top"><span class="rm-ver">v2.4</span><span class="rm-pill is-done"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg>已发布</span></div>
+      <div><div class="rm-name">设计令牌引擎升级</div><div class="rm-date">2026 Q4 · 已上线</div></div>
+      <ul class="rm-list">
+        <li><span class="rm-dot"></span><span>CSS 变量自动同步多端</span></li>
+        <li><span class="rm-dot"></span><span>亮暗双主题零闪烁切换</span></li>
+      </ul>
+    </article>
+    <article class="rm-card is-current">
+      <div class="rm-top"><span class="rm-ver">v2.5</span><span class="rm-pill is-now"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4"/><path d="M12 17v4"/><path d="M3 12h4"/><path d="M17 12h4"/><path d="m5.6 5.6 2.8 2.8"/><path d="m15.6 15.6 2.8 2.8"/><path d="m18.4 5.6-2.8 2.8"/><path d="m8.4 15.6-2.8 2.8"/></svg>开发中</span></div>
+      <div><div class="rm-name">开放 API 与 CLI 工具链</div><div class="rm-date">2027 Q1 · 预计 2 月</div></div>
+      <ul class="rm-list">
+        <li><span class="rm-dot"></span><span>按需拉取组件与 SVG 图标</span></li>
+        <li><span class="rm-dot"></span><span>CI 自动校验无障碍对比度</span></li>
+      </ul>
+    </article>
+    <article class="rm-card">
+      <div class="rm-top"><span class="rm-ver">v3.0</span><span class="rm-pill is-plan"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>规划中</span></div>
+      <div><div class="rm-name">多团队资产协同空间</div><div class="rm-date">2027 Q2 · 征集需求</div></div>
+      <ul class="rm-list">
+        <li><span class="rm-dot"></span><span>私有组件库版本审批流</span></li>
+        <li><span class="rm-dot"></span><span>跨仓库依赖一键升级</span></li>
+      </ul>
+    </article>
+  </div>
+</div></div>
+      <div class="block" data-state="pressed"><span class="cap">Pressed</span><div class="rm-wrap is-pressed">
+  <div class="rm-head">
+    <div>
+      <h3 class="rm-title">产品发布路线图</h3>
+      <p class="rm-sub">透明公开季度迭代节奏与核心能力交付进度</p>
+    </div>
+    <button type="button" class="rm-action"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="M5 7h11l3 3-3 3H5V7Z"/></svg><span>查看完整变更日志</span></button>
+  </div>
+  <div class="rm-grid">
+    <article class="rm-card">
+      <div class="rm-top"><span class="rm-ver">v2.4</span><span class="rm-pill is-done"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg>已发布</span></div>
+      <div><div class="rm-name">设计令牌引擎升级</div><div class="rm-date">2026 Q4 · 已上线</div></div>
+      <ul class="rm-list">
+        <li><span class="rm-dot"></span><span>CSS 变量自动同步多端</span></li>
+        <li><span class="rm-dot"></span><span>亮暗双主题零闪烁切换</span></li>
+      </ul>
+    </article>
+    <article class="rm-card is-current">
+      <div class="rm-top"><span class="rm-ver">v2.5</span><span class="rm-pill is-now"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4"/><path d="M12 17v4"/><path d="M3 12h4"/><path d="M17 12h4"/><path d="m5.6 5.6 2.8 2.8"/><path d="m15.6 15.6 2.8 2.8"/><path d="m18.4 5.6-2.8 2.8"/><path d="m8.4 15.6-2.8 2.8"/></svg>开发中</span></div>
+      <div><div class="rm-name">开放 API 与 CLI 工具链</div><div class="rm-date">2027 Q1 · 预计 2 月</div></div>
+      <ul class="rm-list">
+        <li><span class="rm-dot"></span><span>按需拉取组件与 SVG 图标</span></li>
+        <li><span class="rm-dot"></span><span>CI 自动校验无障碍对比度</span></li>
+      </ul>
+    </article>
+    <article class="rm-card">
+      <div class="rm-top"><span class="rm-ver">v3.0</span><span class="rm-pill is-plan"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>规划中</span></div>
+      <div><div class="rm-name">多团队资产协同空间</div><div class="rm-date">2027 Q2 · 征集需求</div></div>
+      <ul class="rm-list">
+        <li><span class="rm-dot"></span><span>私有组件库版本审批流</span></li>
+        <li><span class="rm-dot"></span><span>跨仓库依赖一键升级</span></li>
+      </ul>
+    </article>
+  </div>
+</div></div>
+      <div class="block" data-state="disabled"><span class="cap">Disabled</span><div class="rm-wrap is-disabled">
+  <div class="rm-head">
+    <div>
+      <h3 class="rm-title">产品发布路线图</h3>
+      <p class="rm-sub">透明公开季度迭代节奏与核心能力交付进度</p>
+    </div>
+    <button type="button" class="rm-action" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="M5 7h11l3 3-3 3H5V7Z"/></svg><span>查看完整变更日志</span></button>
+  </div>
+  <div class="rm-grid">
+    <article class="rm-card">
+      <div class="rm-top"><span class="rm-ver">v2.4</span><span class="rm-pill is-done"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg>已发布</span></div>
+      <div><div class="rm-name">设计令牌引擎升级</div><div class="rm-date">2026 Q4 · 已上线</div></div>
+      <ul class="rm-list">
+        <li><span class="rm-dot"></span><span>CSS 变量自动同步多端</span></li>
+        <li><span class="rm-dot"></span><span>亮暗双主题零闪烁切换</span></li>
+      </ul>
+    </article>
+    <article class="rm-card is-current">
+      <div class="rm-top"><span class="rm-ver">v2.5</span><span class="rm-pill is-now"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4"/><path d="M12 17v4"/><path d="M3 12h4"/><path d="M17 12h4"/><path d="m5.6 5.6 2.8 2.8"/><path d="m15.6 15.6 2.8 2.8"/><path d="m18.4 5.6-2.8 2.8"/><path d="m8.4 15.6-2.8 2.8"/></svg>开发中</span></div>
+      <div><div class="rm-name">开放 API 与 CLI 工具链</div><div class="rm-date">2027 Q1 · 预计 2 月</div></div>
+      <ul class="rm-list">
+        <li><span class="rm-dot"></span><span>按需拉取组件与 SVG 图标</span></li>
+        <li><span class="rm-dot"></span><span>CI 自动校验无障碍对比度</span></li>
+      </ul>
+    </article>
+    <article class="rm-card">
+      <div class="rm-top"><span class="rm-ver">v3.0</span><span class="rm-pill is-plan"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>规划中</span></div>
+      <div><div class="rm-name">多团队资产协同空间</div><div class="rm-date">2027 Q2 · 征集需求</div></div>
+      <ul class="rm-list">
+        <li><span class="rm-dot"></span><span>私有组件库版本审批流</span></li>
+        <li><span class="rm-dot"></span><span>跨仓库依赖一键升级</span></li>
+      </ul>
+    </article>
+  </div>
+</div></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

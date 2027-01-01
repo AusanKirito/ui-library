@@ -1,0 +1,46 @@
+{
+  "name": "icon_cloud-off_line_both_24",
+  "type": "icon",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "App 表单流程",
+    "表单",
+    "工具",
+    "系统",
+    "通用"
+  ],
+  "color": "currentColor",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "云端离线",
+    "同步失败",
+    "无网络",
+    "cloud-off",
+    "offline",
+    "sync-error",
+    "line"
+  ],
+  "file": "01-icons/line/icon_cloud-off_line_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "collected_at": "2027-01-01",
+  "grid": "24x24",
+  "padding": "2px",
+  "stroke_width": "1.5px",
+  "stroke_cap": "round",
+  "stroke_join": "round",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparent": true,
+    "tokens_only": true
+  },
+  "notes": "自创（2027-01-01 icons）；24 网格、内边距 2px、1.5px 描边、round 端点与拐角，纯透明底；配套云端草稿同步离线/冲突场景。",
+  "preview": "_previews/icon_cloud-off_line_both_24.png"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "icon_cloud-upload_fill_both_24",
+  "type": "icon",
+  "style": "fill",
+  "platform": "both",
+  "scene": [
+    "App 表单流程",
+    "表单",
+    "工具",
+    "后台管理",
+    "通用"
+  ],
+  "color": "currentColor",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "云端上传",
+    "草稿同步",
+    "备份",
+    "cloud-upload",
+    "sync",
+    "upload",
+    "solid"
+  ],
+  "file": "01-icons/fill/icon_cloud-upload_fill_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "collected_at": "2027-01-01",
+  "grid": "24x24",
+  "padding": "2px",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparent": true,
+    "tokens_only": true
+  },
+  "notes": "自创（2027-01-01 icons）；24 网格、内边距 2px；实心造型 fill=currentColor，纯透明底；与上轮 collect 收集的 cloud-upload line 图标配对。",
+  "preview": "_previews/icon_cloud-upload_fill_both_24.png"
+}

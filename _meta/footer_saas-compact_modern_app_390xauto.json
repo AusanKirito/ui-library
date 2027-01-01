@@ -1,0 +1,52 @@
+{
+  "name": "footer_saas-compact_modern_app_390xauto",
+  "type": "footer",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "落地页",
+    "营销",
+    "SaaS",
+    "移动端"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "移动端页脚",
+    "紧凑页脚",
+    "品牌介绍",
+    "折叠链接",
+    "隐私政策",
+    "footer",
+    "mobile",
+    "landing"
+  ],
+  "file": "02-components/navigation/footer_saas-compact_modern_app_390xauto.html",
+  "size": "390xauto",
+  "format": "html",
+  "collected_at": "2027-01-01",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/footer_saas-compact_modern_app_390xauto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2027-01-01 轮转 components r3）；填补 showcase r2 P1 移动端落地页组件缺口及稀疏 footer 类型（2→3）；390px 紧凑 SaaS 页脚，含 Flowly 品牌简介、可折叠分组链接、法律信息、语言和亮暗主题指示。 四态及亮暗双版完整，禁用态所有子元素统一使用禁用令牌；纯透明底无阴影，仅用 00-tokens 变量。"
+}

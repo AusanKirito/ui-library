@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Web admin system monitoring and real-time telemetry sync</title>
+  <desc>A desktop monitoring console displaying a live pulse waveform, a latency trend chart, and resource usage gauges, connected to a server rack on the left and a synchronization refresh ring and alert notification panel on the right.</desc>
+  <!-- Ground horizon -->
+  <path d="M46 314H434M94 326h48M338 326h48"/>
+
+  <!-- Central monitoring desktop console -->
+  <rect x="126" y="54" width="228" height="196" rx="16"/>
+  <path d="M126 82h228"/>
+  <circle cx="142" cy="68" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="153" cy="68" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="164" cy="68" r="2.5"/>
+  <path d="M210 68h60"/>
+  <circle cx="329" cy="68" r="3" fill="currentColor" stroke="none"/>
+  <path d="M339 64v8"/>
+
+  <!-- Live telemetry pulse -->
+  <rect x="140" y="94" width="200" height="76" rx="12"/>
+  <path d="M152 110h36M318 110h10"/>
+  <circle cx="309" cy="110" r="2.5" fill="currentColor" stroke="none"/>
+  <path d="M152 124h176M152 156h176" stroke-dasharray="3 5"/>
+  <path d="M152 140h36l8-10 10 8 10-24 13 44 12-30 9 12h25l8-8 9 8 9-17 10 29 9-12h8"/>
+  <circle cx="328" cy="140" r="3" fill="currentColor" stroke="none"/>
+
+  <!-- Latency trend -->
+  <rect x="140" y="182" width="112" height="54" rx="8"/>
+  <path d="M152 226h88"/>
+  <path d="M152 216l16-10 14 6 16-16 16 5 22-10"/>
+  <circle cx="198" cy="196" r="3" fill="currentColor" stroke="none"/>
+
+  <!-- Resource gauge -->
+  <rect x="262" y="182" width="78" height="54" rx="8"/>
+  <path d="M278 218a23 23 0 1 1 46 0"/>
+  <path d="M301 216l12-15"/>
+  <circle cx="301" cy="216" r="3" fill="currentColor" stroke="none"/>
+  <path d="M290 227h22"/>
+
+  <!-- Monitor stand -->
+  <path d="M226 250l-4 22h36l-4-22"/>
+  <rect x="204" y="272" width="72" height="16" rx="8"/>
+
+  <!-- Left server rack -->
+  <rect x="32" y="80" width="76" height="202" rx="12"/>
+  
+  <rect x="42" y="94" width="56" height="34" rx="8"/>
+  <circle cx="53" cy="111" r="2.5" fill="currentColor" stroke="none"/>
+  <path d="M66 107h22M66 115h16"/>
+  <rect x="42" y="140" width="56" height="34" rx="8"/>
+  <circle cx="53" cy="157" r="2.5" fill="currentColor" stroke="none"/>
+  <path d="M66 153h22M66 161h16"/>
+  <rect x="42" y="186" width="56" height="34" rx="8"/>
+  <circle cx="53" cy="203" r="2.5" fill="currentColor" stroke="none"/>
+  <path d="M66 199h22M66 207h16"/>
+  <rect x="42" y="232" width="56" height="34" rx="8"/>
+  <circle cx="53" cy="249" r="2.5"/>
+  <path d="M66 245h22M66 253h16"/>
+  <path d="M46 282v8M94 282v8"/>
+
+  <!-- Telemetry links from servers -->
+  <path d="M108 111h18"/>
+  <path d="M117 106l5 5-5 5"/>
+  <path d="M108 229h18"/>
+  <path d="M117 224l5 5-5 5"/>
+  <path d="M108 171h18" stroke-dasharray="4 4"/>
+
+  <!-- Synchronization refresh ring -->
+  <path d="M379.81 97.74A30 30 0 0 1 435.19 95.32"/>
+  <path d="M425.95 89.7L435.19 95.32L436.82 84.63"/>
+  <path d="M436.19 118.26A30 30 0 0 1 380.81 120.68"/>
+  <path d="M390.05 126.3L380.81 120.68L379.18 131.37"/>
+  
+  <path d="M408 94v14l10 6"/>
+  <path d="M398 119h20"/>
+
+  <!-- Alert and event log panel -->
+  <rect x="372" y="166" width="76" height="116" rx="12"/>
+  <path d="M396 202v-10a14 14 0 0 1 28 0v10l5 7h-38Z"/>
+  <path d="M406 214a4 4 0 0 0 8 0M410 174v4"/>
+  <path d="M384 228h52"/>
+  <circle cx="387" cy="243" r="2.5" fill="currentColor" stroke="none"/>
+  <path d="M396 243h39"/>
+  <circle cx="387" cy="259" r="2.5"/>
+  <path d="M396 259h29"/>
+  <path d="M384 271h40" />
+
+  <!-- Right synchronization links -->
+  <path d="M354 108h14" stroke-dasharray="3 3"/>
+  <path d="M354 222h18"/>
+  <path d="M364 217l5 5-5 5"/>
+
+  <!-- Decorative accents -->
+  <path d="M112 34l2.4000000000000004 5.6000000000000005 5.6000000000000005 2.4000000000000004-5.6000000000000005 2.4000000000000004-2.4000000000000004 5.6000000000000005-2.4000000000000004-5.6000000000000005-5.6000000000000005-2.4000000000000004 5.6000000000000005-2.4000000000000004 2.4000000000000004-5.6000000000000005Z"/>
+  <path d="M374 32l2.4000000000000004 5.6000000000000005 5.6000000000000005 2.4000000000000004-5.6000000000000005 2.4000000000000004-2.4000000000000004 5.6000000000000005-2.4000000000000004-5.6000000000000005-5.6000000000000005-2.4000000000000004 5.6000000000000005-2.4000000000000004 2.4000000000000004-5.6000000000000005Z"/>
+  <circle cx="70" cy="54" r="3"/>
+  <circle cx="410" cy="298" r="2.5"/>
+  <circle cx="142" cy="282" r="3"/>
+  <path d="M308 278h26M316 286h10"/>
+</svg>

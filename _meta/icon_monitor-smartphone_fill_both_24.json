@@ -1,0 +1,42 @@
+{
+  "name": "icon_monitor-smartphone_fill_both_24",
+  "type": "icon",
+  "style": "fill",
+  "platform": "both",
+  "scene": [
+    "落地页",
+    "营销",
+    "SaaS"
+  ],
+  "color": "currentColor",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "多端适配",
+    "响应式",
+    "跨设备",
+    "落地页",
+    "monitor-smartphone",
+    "responsive",
+    "devices",
+    "solid"
+  ],
+  "file": "01-icons/fill/icon_monitor-smartphone_fill_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "collected_at": "2027-01-01",
+  "grid": "24x24",
+  "padding": "2px",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparent": true,
+    "tokens_only": true
+  },
+  "notes": "自创（2027-01-01 icons r2）；24 网格、内边距 2px；实心造型 fill=currentColor，纯透明底；与上轮 collect 收集的 monitor-smartphone line 图标配对。",
+  "preview": "_previews/icon_monitor-smartphone_fill_both_24.png"
+}

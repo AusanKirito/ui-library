@@ -1,0 +1,49 @@
+{
+  "name": "select_multi-filter_modern_web_auto",
+  "type": "select",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "后台管理",
+    "表单",
+    "数据分析"
+  ],
+  "color": "design-tokens (CSS variables)",
+  "source": "Flowbite",
+  "source_url": "https://github.com/themesberg/flowbite/blob/fd5481423e04955eeb8cf7ba34ba87f720650c3f/content/components/dropdowns.md",
+  "license": "MIT",
+  "license_url": "https://github.com/themesberg/flowbite/blob/fd5481423e04955eeb8cf7ba34ba87f720650c3f/LICENSE.md",
+  "source_site": "https://flowbite.com",
+  "tags": [
+    "多选下拉",
+    "筛选器",
+    "复选菜单",
+    "后台管理",
+    "select",
+    "multi-filter",
+    "dropdown"
+  ],
+  "file": "02-components/form/select_multi-filter_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2027-01-01",
+  "preview": "_previews/select_multi-filter_modern_web_auto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "2027-01-01 collect r3：补缺口 P0 Web 后台多选筛选下拉器（select 类此前仅 2 个）；基于 Flowbite Dropdowns（MIT 协议，固定提交 fd54814）适配，包含已选计数徽标、关键词搜索、复选列表计数与清空/确定操作栏；全部使用 00-tokens/tokens.css 变量，纯透明底无半透明阴影，含 Default/Hover/Pressed/Disabled 四态与 Light/Dark 双版。"
+}

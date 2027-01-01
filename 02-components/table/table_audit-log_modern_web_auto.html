@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>table audit-log (web auto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+html,body{background:transparent}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px;color:var(--ui-text);font-family:var(--ui-font)}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.stack{display:grid;gap:16px}
+.block{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+svg{flex:none;display:block;background:transparent}
+button,input,a{margin:0;font-family:var(--ui-font)}
+h2,h3,h4,p,ul{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.al{width:1000px;max-width:100%;background:var(--ui-bg);color:var(--ui-text);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);padding:20px;font:400 13px/20px var(--ui-font);display:flex;flex-direction:column;gap:16px}
+.al-head,.al-heading,.al-actions,.al-toolbar,.al-tabs,.al-bottom{display:flex;align-items:center;gap:10px}
+.al-head,.al-toolbar,.al-bottom{justify-content:space-between;gap:16px;flex-wrap:wrap}
+.al-heading{gap:12px}
+.al-titles{min-width:0;display:flex;flex-direction:column;gap:3px}
+.al-ico{width:40px;height:40px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:var(--ui-primary-soft);border:1px solid transparent;border-radius:var(--ui-radius-md);color:var(--ui-text)}
+.al-title{font:700 18px/26px var(--ui-font);color:var(--ui-text)}
+.al-sub,.al-muted{color:var(--ui-text-2);font-size:12px;line-height:18px}
+.al-btn,.al-chip{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px;min-height:32px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text);font:500 12px/18px var(--ui-font);cursor:pointer;white-space:nowrap}
+.al-small{min-height:28px;padding:3px 8px}
+.al-primary{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.al-tabs{gap:6px;flex-wrap:wrap}
+.al-chip{border-radius:var(--ui-radius-full);padding:4px 11px;min-height:28px;background:var(--ui-surface);color:var(--ui-text-2)}
+.al-active{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text);font-weight:600}
+.al-badge{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:2px 8px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-full);background:var(--ui-surface);color:var(--ui-text-2);font:500 11px/17px var(--ui-font);white-space:nowrap}
+.al-b-primary{background:var(--ui-primary-soft);border-color:var(--ui-primary-soft);color:var(--ui-text)}
+.al-b-success{border-color:var(--ui-success);color:var(--ui-text)}
+.al-b-danger{border-color:var(--ui-danger);color:var(--ui-text)}
+.al-b-warning{border-color:var(--ui-warning);color:var(--ui-text)}
+.al-dot{display:inline-block;width:6px;height:6px;flex:none;border-radius:var(--ui-radius-full);background:var(--ui-text-3)}
+.al-dot-success{background:var(--ui-success)}
+.al-dot-danger{background:var(--ui-danger)}
+.al-dot-warning{background:var(--ui-warning)}
+.al-dot-primary{background:var(--ui-primary)}
+.al-table{width:100%;border-collapse:collapse;table-layout:fixed;border:1px solid var(--ui-border);color:var(--ui-text)}
+.al-table th{text-align:left;font-weight:600}
+.al-table thead{background:var(--ui-surface)}
+.al-table th,.al-table td{padding:10px 12px;border-bottom:1px solid var(--ui-border);vertical-align:middle;font-family:var(--ui-font)}
+.al-table thead th{font-size:12px;line-height:18px;color:var(--ui-text-2);background:var(--ui-surface)}
+.al-table tbody tr:last-child>*{border-bottom:0}
+.al-mono{font-family:var(--ui-font-mono);font-size:12px}
+.al-field{display:flex;align-items:center;gap:7px;width:260px;padding:6px 10px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text-2)}
+.al-field input{width:100%;min-width:0;border:0;padding:0;background:transparent;color:var(--ui-text);font:400 12px/18px var(--ui-font);outline:none}
+.al-field input::placeholder{color:var(--ui-text-3)}
+.al-current{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:28px;border:1px solid var(--ui-primary);border-radius:var(--ui-radius-sm);background:var(--ui-primary-soft);color:var(--ui-text);font-weight:600}
+.al-bottom{padding-top:2px}
+
+.al-time{display:block;color:var(--ui-text-3);font-size:11px;line-height:17px;overflow-wrap:anywhere}
+.al-strong{display:block;color:var(--ui-text);font-weight:600}
+.al-actor{display:flex;align-items:center;gap:8px}
+.al-avatar{width:30px;height:30px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ui-border);border-radius:var(--ui-radius-full);background:var(--ui-surface);color:var(--ui-text);font-weight:600}
+.al-resource{color:var(--ui-text-2)}
+.al-table th,.al-table td{padding:9px 10px}
+
+.al.is-hover,.al:not(.is-disabled):hover{border-color:var(--ui-primary);background:var(--ui-hover-bg)}
+.al.is-hover .al-btn:not(.al-primary),.al:not(.is-disabled) .al-btn:not(.al-primary):hover,.al.is-hover .al-chip:not(.al-active),.al:not(.is-disabled) .al-chip:not(.al-active):hover,.al.is-hover .al-check:not(.al-on),.al:not(.is-disabled) .al-check:not(.al-on):hover,.al.is-hover .al-toggle,.al:not(.is-disabled) .al-toggle:hover,.al.is-hover .al-label,.al:not(.is-disabled) .al-label:hover{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text);}
+.al.is-hover .al a,.al:not(.is-disabled) .al a:hover{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text);}
+.al.is-hover .al-primary,.al:not(.is-disabled) .al-primary:hover,.al.is-hover .al-check.al-on,.al:not(.is-disabled) .al-check.al-on:hover,.al.is-hover .al-toggle.al-on,.al:not(.is-disabled) .al-toggle.al-on:hover{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary);}
+.al.is-hover .al-chip.al-active,.al:not(.is-disabled) .al-chip.al-active:hover{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text);}
+.al.is-hover .al-card,.al:not(.is-disabled) .al-card:hover,.al.is-hover .al-field,.al:not(.is-disabled) .al-field:hover{border-color:var(--ui-primary);background:var(--ui-hover-bg);}
+.al.is-hover .al-table tbody tr:not(.al-group)>*,.al:not(.is-disabled) .al-table tbody tr:not(.al-group):hover>*{background:var(--ui-hover-bg);}
+.al.is-pressed,.al:not(.is-disabled):active{border-color:var(--ui-primary-press);background:var(--ui-press-bg)}
+.al.is-pressed .al-btn:not(.al-primary),.al:not(.is-disabled) .al-btn:not(.al-primary):active,.al.is-pressed .al-chip:not(.al-active),.al:not(.is-disabled) .al-chip:not(.al-active):active,.al.is-pressed .al-check:not(.al-on),.al:not(.is-disabled) .al-check:not(.al-on):active,.al.is-pressed .al-toggle,.al:not(.is-disabled) .al-toggle:active,.al.is-pressed .al-label,.al:not(.is-disabled) .al-label:active{background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text);}
+.al.is-pressed .al a,.al:not(.is-disabled) .al a:active{background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text);}
+.al.is-pressed .al-primary,.al:not(.is-disabled) .al-primary:active,.al.is-pressed .al-check.al-on,.al:not(.is-disabled) .al-check.al-on:active,.al.is-pressed .al-toggle.al-on,.al:not(.is-disabled) .al-toggle.al-on:active{background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary);}
+.al.is-pressed .al-chip.al-active,.al:not(.is-disabled) .al-chip.al-active:active{background:var(--ui-primary-soft);border-color:var(--ui-primary-press);color:var(--ui-text);}
+.al.is-pressed .al-card,.al:not(.is-disabled) .al-card:active,.al.is-pressed .al-field,.al:not(.is-disabled) .al-field:active{border-color:var(--ui-primary-press);background:var(--ui-press-bg);}
+.al.is-pressed .al-table tbody tr:not(.al-group)>*,.al:not(.is-disabled) .al-table tbody tr:not(.al-group):active>*{background:var(--ui-press-bg);}
+.dark .al:not(.is-disabled) .al-primary:hover:not(:disabled), .dark .al.is-hover .al-primary, .dark .al:not(.is-disabled) .al-check.al-on:hover:not(:disabled), .dark .al.is-hover .al-check.al-on{color:var(--ui-bg);}
+.al.al.is-disabled,
+.al.al.is-disabled .al-actions,
+.al.al.is-disabled .al-active,
+.al.al.is-disabled .al-actor,
+.al.al.is-disabled .al-avatar,
+.al.al.is-disabled .al-b-danger,
+.al.al.is-disabled .al-b-neutral,
+.al.al.is-disabled .al-b-primary,
+.al.al.is-disabled .al-b-success,
+.al.al.is-disabled .al-b-warning,
+.al.al.is-disabled .al-badge,
+.al.al.is-disabled .al-bottom,
+.al.al.is-disabled .al-btn,
+.al.al.is-disabled .al-chip,
+.al.al.is-disabled .al-current,
+.al.al.is-disabled .al-dot,
+.al.al.is-disabled .al-dot-danger,
+.al.al.is-disabled .al-dot-success,
+.al.al.is-disabled .al-dot-warning,
+.al.al.is-disabled .al-field,
+.al.al.is-disabled .al-head,
+.al.al.is-disabled .al-heading,
+.al.al.is-disabled .al-ico,
+.al.al.is-disabled .al-mono,
+.al.al.is-disabled .al-muted,
+.al.al.is-disabled .al-resource,
+.al.al.is-disabled .al-small,
+.al.al.is-disabled .al-strong,
+.al.al.is-disabled .al-sub,
+.al.al.is-disabled .al-table,
+.al.al.is-disabled .al-tabs,
+.al.al.is-disabled .al-time,
+.al.al.is-disabled .al-title,
+.al.al.is-disabled .al-titles,
+.al.al.is-disabled .al-toolbar,
+.al.al.is-disabled button,
+.al.al.is-disabled circle,
+.al.al.is-disabled col,
+.al.al.is-disabled colgroup,
+.al.al.is-disabled div,
+.al.al.is-disabled footer,
+.al.al.is-disabled h2,
+.al.al.is-disabled header,
+.al.al.is-disabled i,
+.al.al.is-disabled input,
+.al.al.is-disabled p,
+.al.al.is-disabled path,
+.al.al.is-disabled span,
+.al.al.is-disabled svg,
+.al.al.is-disabled table,
+.al.al.is-disabled tbody,
+.al.al.is-disabled td,
+.al.al.is-disabled th,
+.al.al.is-disabled thead,
+.al.al.is-disabled tr,
+.al.al.is-disabled *,
+.al.al.is-disabled *::before,
+.al.al.is-disabled *::after,
+.al.al.is-disabled input::placeholder,
+.al button:disabled,
+.al input:disabled{
+ color:var(--ui-disabled-fg)!important;
+ -webkit-text-fill-color:var(--ui-disabled-fg)!important;
+ background:var(--ui-disabled-bg)!important;
+ background-color:var(--ui-disabled-bg)!important;
+ border-color:var(--ui-disabled-border)!important;
+ cursor:not-allowed;
+}
+.al.al.is-disabled svg,.al.al.is-disabled svg *{fill:none;stroke:currentColor;}
+</style>
+</head>
+<body>
+<main class="board">
+
+  <section class="theme" data-theme="light">
+    <div class="ttl">Light</div>
+    <div class="stack">
+      <div class="block" data-state="default"><span class="cap">Default</span><div class="al">
+<header class="al-head"><div class="al-heading"><span class="al-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><div class="al-titles"><h2 class="al-title">审计日志</h2><p class="al-sub">记录工作空间内的登录、配置变更与敏感数据操作；时间为北京时间（UTC+8）。</p></div></div><div class="al-actions"><span class="al-badge al-b-neutral"><span>保留 180 天</span></span><button type="button" class="al-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg><span>导出日志</span></button></div></header>
+<div class="al-toolbar"><div class="al-tabs" role="group" aria-label="日志筛选"><button type="button" class="al-chip al-active" aria-pressed="true">全部 128</button><button type="button" class="al-chip" aria-pressed="false">成员操作</button><button type="button" class="al-chip" aria-pressed="false">系统任务</button><button type="button" class="al-chip" aria-pressed="false">异常事件 3</button></div>
+<div class="al-field"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" aria-label="搜索审计日志" placeholder="搜索操作人、资源或 IP"></div></div>
+<table class="al-table"><colgroup><col style="width:13%"><col style="width:22%"><col style="width:12%"><col style="width:22%"><col style="width:14%"><col style="width:10%"><col style="width:7%"></colgroup>
+<thead><tr><th scope="col">操作时间</th><th scope="col">操作人</th><th scope="col">操作类型</th><th scope="col">资源</th><th scope="col">来源 IP</th><th scope="col">状态</th><th scope="col">操作</th></tr></thead><tbody><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:42:16</span></td>
+<td><div class="al-actor"><span class="al-avatar">林</span><div><span class="al-strong">林悦</span><span class="al-time">linyue@example.com</span></div></div></td>
+<td><span class="al-badge al-b-primary"><span>修改配置</span></span></td>
+<td class="al-resource">成员角色 · 内容编辑</td><td class="al-mono">192.0.2.18</td><td><span class="al-badge al-b-success"><i class="al-dot al-dot-success"></i><span>成功</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看林悦修改配置详情">详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:36:08</span></td>
+<td><div class="al-actor"><span class="al-avatar">周</span><div><span class="al-strong">周明</span><span class="al-time">zhouming@example.com</span></div></div></td>
+<td><span class="al-badge al-b-neutral"><span>导出数据</span></span></td>
+<td class="al-resource">财务报表 · 2026 年 12 月</td><td class="al-mono">198.51.100.24</td><td><span class="al-badge al-b-success"><i class="al-dot al-dot-success"></i><span>成功</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看周明导出数据详情">详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:28:43</span></td>
+<td><div class="al-actor"><span class="al-avatar">陈</span><div><span class="al-strong">陈安</span><span class="al-time">chenan@example.com</span></div></div></td>
+<td><span class="al-badge al-b-danger"><span>删除资源</span></span></td>
+<td class="al-resource">API 密钥 · 测试环境</td><td class="al-mono">203.0.113.67</td><td><span class="al-badge al-b-danger"><i class="al-dot al-dot-danger"></i><span>已拦截</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看陈安删除资源详情">详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:15:30</span></td>
+<td><div class="al-actor"><span class="al-avatar">系</span><div><span class="al-strong">同步服务</span><span class="al-time">系统任务</span></div></div></td>
+<td><span class="al-badge al-b-primary"><span>同步数据</span></span></td>
+<td class="al-resource">客户目录 · 企业微信</td><td class="al-mono">192.0.2.30</td><td><span class="al-badge al-b-success"><i class="al-dot al-dot-success"></i><span>成功</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看同步服务同步数据详情">详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:03:52</span></td>
+<td><div class="al-actor"><span class="al-avatar">许</span><div><span class="al-strong">许宁</span><span class="al-time">xuning@example.com</span></div></div></td>
+<td><span class="al-badge al-b-neutral"><span>登录账户</span></span></td>
+<td class="al-resource">管理控制台 · 网页端</td><td class="al-mono">198.51.100.91</td><td><span class="al-badge al-b-warning"><i class="al-dot al-dot-warning"></i><span>失败</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看许宁登录账户详情">详情</button></td></tr></tbody></table>
+<footer class="al-bottom"><span class="al-muted">显示第 1–5 条，共 128 条记录</span><div class="al-actions"><button type="button" class="al-btn al-small">上一页</button><span class="al-current">1</span><button type="button" class="al-btn al-small">2</button><button type="button" class="al-btn al-small">3</button><button type="button" class="al-btn al-small">下一页</button></div></footer>
+</div></div>
+      <div class="block" data-state="hover"><span class="cap">Hover</span><div class="al is-hover">
+<header class="al-head"><div class="al-heading"><span class="al-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><div class="al-titles"><h2 class="al-title">审计日志</h2><p class="al-sub">记录工作空间内的登录、配置变更与敏感数据操作；时间为北京时间（UTC+8）。</p></div></div><div class="al-actions"><span class="al-badge al-b-neutral"><span>保留 180 天</span></span><button type="button" class="al-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg><span>导出日志</span></button></div></header>
+<div class="al-toolbar"><div class="al-tabs" role="group" aria-label="日志筛选"><button type="button" class="al-chip al-active" aria-pressed="true">全部 128</button><button type="button" class="al-chip" aria-pressed="false">成员操作</button><button type="button" class="al-chip" aria-pressed="false">系统任务</button><button type="button" class="al-chip" aria-pressed="false">异常事件 3</button></div>
+<div class="al-field"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" aria-label="搜索审计日志" placeholder="搜索操作人、资源或 IP"></div></div>
+<table class="al-table"><colgroup><col style="width:13%"><col style="width:22%"><col style="width:12%"><col style="width:22%"><col style="width:14%"><col style="width:10%"><col style="width:7%"></colgroup>
+<thead><tr><th scope="col">操作时间</th><th scope="col">操作人</th><th scope="col">操作类型</th><th scope="col">资源</th><th scope="col">来源 IP</th><th scope="col">状态</th><th scope="col">操作</th></tr></thead><tbody><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:42:16</span></td>
+<td><div class="al-actor"><span class="al-avatar">林</span><div><span class="al-strong">林悦</span><span class="al-time">linyue@example.com</span></div></div></td>
+<td><span class="al-badge al-b-primary"><span>修改配置</span></span></td>
+<td class="al-resource">成员角色 · 内容编辑</td><td class="al-mono">192.0.2.18</td><td><span class="al-badge al-b-success"><i class="al-dot al-dot-success"></i><span>成功</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看林悦修改配置详情">详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:36:08</span></td>
+<td><div class="al-actor"><span class="al-avatar">周</span><div><span class="al-strong">周明</span><span class="al-time">zhouming@example.com</span></div></div></td>
+<td><span class="al-badge al-b-neutral"><span>导出数据</span></span></td>
+<td class="al-resource">财务报表 · 2026 年 12 月</td><td class="al-mono">198.51.100.24</td><td><span class="al-badge al-b-success"><i class="al-dot al-dot-success"></i><span>成功</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看周明导出数据详情">详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:28:43</span></td>
+<td><div class="al-actor"><span class="al-avatar">陈</span><div><span class="al-strong">陈安</span><span class="al-time">chenan@example.com</span></div></div></td>
+<td><span class="al-badge al-b-danger"><span>删除资源</span></span></td>
+<td class="al-resource">API 密钥 · 测试环境</td><td class="al-mono">203.0.113.67</td><td><span class="al-badge al-b-danger"><i class="al-dot al-dot-danger"></i><span>已拦截</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看陈安删除资源详情">详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:15:30</span></td>
+<td><div class="al-actor"><span class="al-avatar">系</span><div><span class="al-strong">同步服务</span><span class="al-time">系统任务</span></div></div></td>
+<td><span class="al-badge al-b-primary"><span>同步数据</span></span></td>
+<td class="al-resource">客户目录 · 企业微信</td><td class="al-mono">192.0.2.30</td><td><span class="al-badge al-b-success"><i class="al-dot al-dot-success"></i><span>成功</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看同步服务同步数据详情">详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:03:52</span></td>
+<td><div class="al-actor"><span class="al-avatar">许</span><div><span class="al-strong">许宁</span><span class="al-time">xuning@example.com</span></div></div></td>
+<td><span class="al-badge al-b-neutral"><span>登录账户</span></span></td>
+<td class="al-resource">管理控制台 · 网页端</td><td class="al-mono">198.51.100.91</td><td><span class="al-badge al-b-warning"><i class="al-dot al-dot-warning"></i><span>失败</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看许宁登录账户详情">详情</button></td></tr></tbody></table>
+<footer class="al-bottom"><span class="al-muted">显示第 1–5 条，共 128 条记录</span><div class="al-actions"><button type="button" class="al-btn al-small">上一页</button><span class="al-current">1</span><button type="button" class="al-btn al-small">2</button><button type="button" class="al-btn al-small">3</button><button type="button" class="al-btn al-small">下一页</button></div></footer>
+</div></div>
+      <div class="block" data-state="pressed"><span class="cap">Pressed</span><div class="al is-pressed">
+<header class="al-head"><div class="al-heading"><span class="al-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><div class="al-titles"><h2 class="al-title">审计日志</h2><p class="al-sub">记录工作空间内的登录、配置变更与敏感数据操作；时间为北京时间（UTC+8）。</p></div></div><div class="al-actions"><span class="al-badge al-b-neutral"><span>保留 180 天</span></span><button type="button" class="al-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg><span>导出日志</span></button></div></header>
+<div class="al-toolbar"><div class="al-tabs" role="group" aria-label="日志筛选"><button type="button" class="al-chip al-active" aria-pressed="true">全部 128</button><button type="button" class="al-chip" aria-pressed="false">成员操作</button><button type="button" class="al-chip" aria-pressed="false">系统任务</button><button type="button" class="al-chip" aria-pressed="false">异常事件 3</button></div>
+<div class="al-field"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" aria-label="搜索审计日志" placeholder="搜索操作人、资源或 IP"></div></div>
+<table class="al-table"><colgroup><col style="width:13%"><col style="width:22%"><col style="width:12%"><col style="width:22%"><col style="width:14%"><col style="width:10%"><col style="width:7%"></colgroup>
+<thead><tr><th scope="col">操作时间</th><th scope="col">操作人</th><th scope="col">操作类型</th><th scope="col">资源</th><th scope="col">来源 IP</th><th scope="col">状态</th><th scope="col">操作</th></tr></thead><tbody><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:42:16</span></td>
+<td><div class="al-actor"><span class="al-avatar">林</span><div><span class="al-strong">林悦</span><span class="al-time">linyue@example.com</span></div></div></td>
+<td><span class="al-badge al-b-primary"><span>修改配置</span></span></td>
+<td class="al-resource">成员角色 · 内容编辑</td><td class="al-mono">192.0.2.18</td><td><span class="al-badge al-b-success"><i class="al-dot al-dot-success"></i><span>成功</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看林悦修改配置详情">详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:36:08</span></td>
+<td><div class="al-actor"><span class="al-avatar">周</span><div><span class="al-strong">周明</span><span class="al-time">zhouming@example.com</span></div></div></td>
+<td><span class="al-badge al-b-neutral"><span>导出数据</span></span></td>
+<td class="al-resource">财务报表 · 2026 年 12 月</td><td class="al-mono">198.51.100.24</td><td><span class="al-badge al-b-success"><i class="al-dot al-dot-success"></i><span>成功</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看周明导出数据详情">详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:28:43</span></td>
+<td><div class="al-actor"><span class="al-avatar">陈</span><div><span class="al-strong">陈安</span><span class="al-time">chenan@example.com</span></div></div></td>
+<td><span class="al-badge al-b-danger"><span>删除资源</span></span></td>
+<td class="al-resource">API 密钥 · 测试环境</td><td class="al-mono">203.0.113.67</td><td><span class="al-badge al-b-danger"><i class="al-dot al-dot-danger"></i><span>已拦截</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看陈安删除资源详情">详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:15:30</span></td>
+<td><div class="al-actor"><span class="al-avatar">系</span><div><span class="al-strong">同步服务</span><span class="al-time">系统任务</span></div></div></td>
+<td><span class="al-badge al-b-primary"><span>同步数据</span></span></td>
+<td class="al-resource">客户目录 · 企业微信</td><td class="al-mono">192.0.2.30</td><td><span class="al-badge al-b-success"><i class="al-dot al-dot-success"></i><span>成功</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看同步服务同步数据详情">详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:03:52</span></td>
+<td><div class="al-actor"><span class="al-avatar">许</span><div><span class="al-strong">许宁</span><span class="al-time">xuning@example.com</span></div></div></td>
+<td><span class="al-badge al-b-neutral"><span>登录账户</span></span></td>
+<td class="al-resource">管理控制台 · 网页端</td><td class="al-mono">198.51.100.91</td><td><span class="al-badge al-b-warning"><i class="al-dot al-dot-warning"></i><span>失败</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看许宁登录账户详情">详情</button></td></tr></tbody></table>
+<footer class="al-bottom"><span class="al-muted">显示第 1–5 条，共 128 条记录</span><div class="al-actions"><button type="button" class="al-btn al-small">上一页</button><span class="al-current">1</span><button type="button" class="al-btn al-small">2</button><button type="button" class="al-btn al-small">3</button><button type="button" class="al-btn al-small">下一页</button></div></footer>
+</div></div>
+      <div class="block" data-state="disabled"><span class="cap">Disabled</span><div class="al is-disabled" aria-disabled="true">
+<header class="al-head"><div class="al-heading"><span class="al-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><div class="al-titles"><h2 class="al-title">审计日志</h2><p class="al-sub">记录工作空间内的登录、配置变更与敏感数据操作；时间为北京时间（UTC+8）。</p></div></div><div class="al-actions"><span class="al-badge al-b-neutral"><span>保留 180 天</span></span><button type="button" class="al-btn" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg><span>导出日志</span></button></div></header>
+<div class="al-toolbar"><div class="al-tabs" role="group" aria-label="日志筛选"><button type="button" class="al-chip al-active" aria-pressed="true" disabled>全部 128</button><button type="button" class="al-chip" aria-pressed="false" disabled>成员操作</button><button type="button" class="al-chip" aria-pressed="false" disabled>系统任务</button><button type="button" class="al-chip" aria-pressed="false" disabled>异常事件 3</button></div>
+<div class="al-field"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" aria-label="搜索审计日志" placeholder="搜索操作人、资源或 IP" disabled></div></div>
+<table class="al-table"><colgroup><col style="width:13%"><col style="width:22%"><col style="width:12%"><col style="width:22%"><col style="width:14%"><col style="width:10%"><col style="width:7%"></colgroup>
+<thead><tr><th scope="col">操作时间</th><th scope="col">操作人</th><th scope="col">操作类型</th><th scope="col">资源</th><th scope="col">来源 IP</th><th scope="col">状态</th><th scope="col">操作</th></tr></thead><tbody><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:42:16</span></td>
+<td><div class="al-actor"><span class="al-avatar">林</span><div><span class="al-strong">林悦</span><span class="al-time">linyue@example.com</span></div></div></td>
+<td><span class="al-badge al-b-primary"><span>修改配置</span></span></td>
+<td class="al-resource">成员角色 · 内容编辑</td><td class="al-mono">192.0.2.18</td><td><span class="al-badge al-b-success"><i class="al-dot al-dot-success"></i><span>成功</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看林悦修改配置详情" disabled>详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:36:08</span></td>
+<td><div class="al-actor"><span class="al-avatar">周</span><div><span class="al-strong">周明</span><span class="al-time">zhouming@example.com</span></div></div></td>
+<td><span class="al-badge al-b-neutral"><span>导出数据</span></span></td>
+<td class="al-resource">财务报表 · 2026 年 12 月</td><td class="al-mono">198.51.100.24</td><td><span class="al-badge al-b-success"><i class="al-dot al-dot-success"></i><span>成功</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看周明导出数据详情" disabled>详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:28:43</span></td>
+<td><div class="al-actor"><span class="al-avatar">陈</span><div><span class="al-strong">陈安</span><span class="al-time">chenan@example.com</span></div></div></td>
+<td><span class="al-badge al-b-danger"><span>删除资源</span></span></td>
+<td class="al-resource">API 密钥 · 测试环境</td><td class="al-mono">203.0.113.67</td><td><span class="al-badge al-b-danger"><i class="al-dot al-dot-danger"></i><span>已拦截</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看陈安删除资源详情" disabled>详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:15:30</span></td>
+<td><div class="al-actor"><span class="al-avatar">系</span><div><span class="al-strong">同步服务</span><span class="al-time">系统任务</span></div></div></td>
+<td><span class="al-badge al-b-primary"><span>同步数据</span></span></td>
+<td class="al-resource">客户目录 · 企业微信</td><td class="al-mono">192.0.2.30</td><td><span class="al-badge al-b-success"><i class="al-dot al-dot-success"></i><span>成功</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看同步服务同步数据详情" disabled>详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:03:52</span></td>
+<td><div class="al-actor"><span class="al-avatar">许</span><div><span class="al-strong">许宁</span><span class="al-time">xuning@example.com</span></div></div></td>
+<td><span class="al-badge al-b-neutral"><span>登录账户</span></span></td>
+<td class="al-resource">管理控制台 · 网页端</td><td class="al-mono">198.51.100.91</td><td><span class="al-badge al-b-warning"><i class="al-dot al-dot-warning"></i><span>失败</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看许宁登录账户详情" disabled>详情</button></td></tr></tbody></table>
+<footer class="al-bottom"><span class="al-muted">显示第 1–5 条，共 128 条记录</span><div class="al-actions"><button type="button" class="al-btn al-small" disabled>上一页</button><span class="al-current">1</span><button type="button" class="al-btn al-small" disabled>2</button><button type="button" class="al-btn al-small" disabled>3</button><button type="button" class="al-btn al-small" disabled>下一页</button></div></footer>
+</div></div>
+    </div>
+  </section>
+  <section class="theme dark" data-theme="dark">
+    <div class="ttl">Dark</div>
+    <div class="stack">
+      <div class="block" data-state="default"><span class="cap">Default</span><div class="al">
+<header class="al-head"><div class="al-heading"><span class="al-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><div class="al-titles"><h2 class="al-title">审计日志</h2><p class="al-sub">记录工作空间内的登录、配置变更与敏感数据操作；时间为北京时间（UTC+8）。</p></div></div><div class="al-actions"><span class="al-badge al-b-neutral"><span>保留 180 天</span></span><button type="button" class="al-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg><span>导出日志</span></button></div></header>
+<div class="al-toolbar"><div class="al-tabs" role="group" aria-label="日志筛选"><button type="button" class="al-chip al-active" aria-pressed="true">全部 128</button><button type="button" class="al-chip" aria-pressed="false">成员操作</button><button type="button" class="al-chip" aria-pressed="false">系统任务</button><button type="button" class="al-chip" aria-pressed="false">异常事件 3</button></div>
+<div class="al-field"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" aria-label="搜索审计日志" placeholder="搜索操作人、资源或 IP"></div></div>
+<table class="al-table"><colgroup><col style="width:13%"><col style="width:22%"><col style="width:12%"><col style="width:22%"><col style="width:14%"><col style="width:10%"><col style="width:7%"></colgroup>
+<thead><tr><th scope="col">操作时间</th><th scope="col">操作人</th><th scope="col">操作类型</th><th scope="col">资源</th><th scope="col">来源 IP</th><th scope="col">状态</th><th scope="col">操作</th></tr></thead><tbody><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:42:16</span></td>
+<td><div class="al-actor"><span class="al-avatar">林</span><div><span class="al-strong">林悦</span><span class="al-time">linyue@example.com</span></div></div></td>
+<td><span class="al-badge al-b-primary"><span>修改配置</span></span></td>
+<td class="al-resource">成员角色 · 内容编辑</td><td class="al-mono">192.0.2.18</td><td><span class="al-badge al-b-success"><i class="al-dot al-dot-success"></i><span>成功</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看林悦修改配置详情">详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:36:08</span></td>
+<td><div class="al-actor"><span class="al-avatar">周</span><div><span class="al-strong">周明</span><span class="al-time">zhouming@example.com</span></div></div></td>
+<td><span class="al-badge al-b-neutral"><span>导出数据</span></span></td>
+<td class="al-resource">财务报表 · 2026 年 12 月</td><td class="al-mono">198.51.100.24</td><td><span class="al-badge al-b-success"><i class="al-dot al-dot-success"></i><span>成功</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看周明导出数据详情">详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:28:43</span></td>
+<td><div class="al-actor"><span class="al-avatar">陈</span><div><span class="al-strong">陈安</span><span class="al-time">chenan@example.com</span></div></div></td>
+<td><span class="al-badge al-b-danger"><span>删除资源</span></span></td>
+<td class="al-resource">API 密钥 · 测试环境</td><td class="al-mono">203.0.113.67</td><td><span class="al-badge al-b-danger"><i class="al-dot al-dot-danger"></i><span>已拦截</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看陈安删除资源详情">详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:15:30</span></td>
+<td><div class="al-actor"><span class="al-avatar">系</span><div><span class="al-strong">同步服务</span><span class="al-time">系统任务</span></div></div></td>
+<td><span class="al-badge al-b-primary"><span>同步数据</span></span></td>
+<td class="al-resource">客户目录 · 企业微信</td><td class="al-mono">192.0.2.30</td><td><span class="al-badge al-b-success"><i class="al-dot al-dot-success"></i><span>成功</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看同步服务同步数据详情">详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:03:52</span></td>
+<td><div class="al-actor"><span class="al-avatar">许</span><div><span class="al-strong">许宁</span><span class="al-time">xuning@example.com</span></div></div></td>
+<td><span class="al-badge al-b-neutral"><span>登录账户</span></span></td>
+<td class="al-resource">管理控制台 · 网页端</td><td class="al-mono">198.51.100.91</td><td><span class="al-badge al-b-warning"><i class="al-dot al-dot-warning"></i><span>失败</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看许宁登录账户详情">详情</button></td></tr></tbody></table>
+<footer class="al-bottom"><span class="al-muted">显示第 1–5 条，共 128 条记录</span><div class="al-actions"><button type="button" class="al-btn al-small">上一页</button><span class="al-current">1</span><button type="button" class="al-btn al-small">2</button><button type="button" class="al-btn al-small">3</button><button type="button" class="al-btn al-small">下一页</button></div></footer>
+</div></div>
+      <div class="block" data-state="hover"><span class="cap">Hover</span><div class="al is-hover">
+<header class="al-head"><div class="al-heading"><span class="al-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><div class="al-titles"><h2 class="al-title">审计日志</h2><p class="al-sub">记录工作空间内的登录、配置变更与敏感数据操作；时间为北京时间（UTC+8）。</p></div></div><div class="al-actions"><span class="al-badge al-b-neutral"><span>保留 180 天</span></span><button type="button" class="al-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg><span>导出日志</span></button></div></header>
+<div class="al-toolbar"><div class="al-tabs" role="group" aria-label="日志筛选"><button type="button" class="al-chip al-active" aria-pressed="true">全部 128</button><button type="button" class="al-chip" aria-pressed="false">成员操作</button><button type="button" class="al-chip" aria-pressed="false">系统任务</button><button type="button" class="al-chip" aria-pressed="false">异常事件 3</button></div>
+<div class="al-field"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" aria-label="搜索审计日志" placeholder="搜索操作人、资源或 IP"></div></div>
+<table class="al-table"><colgroup><col style="width:13%"><col style="width:22%"><col style="width:12%"><col style="width:22%"><col style="width:14%"><col style="width:10%"><col style="width:7%"></colgroup>
+<thead><tr><th scope="col">操作时间</th><th scope="col">操作人</th><th scope="col">操作类型</th><th scope="col">资源</th><th scope="col">来源 IP</th><th scope="col">状态</th><th scope="col">操作</th></tr></thead><tbody><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:42:16</span></td>
+<td><div class="al-actor"><span class="al-avatar">林</span><div><span class="al-strong">林悦</span><span class="al-time">linyue@example.com</span></div></div></td>
+<td><span class="al-badge al-b-primary"><span>修改配置</span></span></td>
+<td class="al-resource">成员角色 · 内容编辑</td><td class="al-mono">192.0.2.18</td><td><span class="al-badge al-b-success"><i class="al-dot al-dot-success"></i><span>成功</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看林悦修改配置详情">详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:36:08</span></td>
+<td><div class="al-actor"><span class="al-avatar">周</span><div><span class="al-strong">周明</span><span class="al-time">zhouming@example.com</span></div></div></td>
+<td><span class="al-badge al-b-neutral"><span>导出数据</span></span></td>
+<td class="al-resource">财务报表 · 2026 年 12 月</td><td class="al-mono">198.51.100.24</td><td><span class="al-badge al-b-success"><i class="al-dot al-dot-success"></i><span>成功</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看周明导出数据详情">详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:28:43</span></td>
+<td><div class="al-actor"><span class="al-avatar">陈</span><div><span class="al-strong">陈安</span><span class="al-time">chenan@example.com</span></div></div></td>
+<td><span class="al-badge al-b-danger"><span>删除资源</span></span></td>
+<td class="al-resource">API 密钥 · 测试环境</td><td class="al-mono">203.0.113.67</td><td><span class="al-badge al-b-danger"><i class="al-dot al-dot-danger"></i><span>已拦截</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看陈安删除资源详情">详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:15:30</span></td>
+<td><div class="al-actor"><span class="al-avatar">系</span><div><span class="al-strong">同步服务</span><span class="al-time">系统任务</span></div></div></td>
+<td><span class="al-badge al-b-primary"><span>同步数据</span></span></td>
+<td class="al-resource">客户目录 · 企业微信</td><td class="al-mono">192.0.2.30</td><td><span class="al-badge al-b-success"><i class="al-dot al-dot-success"></i><span>成功</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看同步服务同步数据详情">详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:03:52</span></td>
+<td><div class="al-actor"><span class="al-avatar">许</span><div><span class="al-strong">许宁</span><span class="al-time">xuning@example.com</span></div></div></td>
+<td><span class="al-badge al-b-neutral"><span>登录账户</span></span></td>
+<td class="al-resource">管理控制台 · 网页端</td><td class="al-mono">198.51.100.91</td><td><span class="al-badge al-b-warning"><i class="al-dot al-dot-warning"></i><span>失败</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看许宁登录账户详情">详情</button></td></tr></tbody></table>
+<footer class="al-bottom"><span class="al-muted">显示第 1–5 条，共 128 条记录</span><div class="al-actions"><button type="button" class="al-btn al-small">上一页</button><span class="al-current">1</span><button type="button" class="al-btn al-small">2</button><button type="button" class="al-btn al-small">3</button><button type="button" class="al-btn al-small">下一页</button></div></footer>
+</div></div>
+      <div class="block" data-state="pressed"><span class="cap">Pressed</span><div class="al is-pressed">
+<header class="al-head"><div class="al-heading"><span class="al-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><div class="al-titles"><h2 class="al-title">审计日志</h2><p class="al-sub">记录工作空间内的登录、配置变更与敏感数据操作；时间为北京时间（UTC+8）。</p></div></div><div class="al-actions"><span class="al-badge al-b-neutral"><span>保留 180 天</span></span><button type="button" class="al-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg><span>导出日志</span></button></div></header>
+<div class="al-toolbar"><div class="al-tabs" role="group" aria-label="日志筛选"><button type="button" class="al-chip al-active" aria-pressed="true">全部 128</button><button type="button" class="al-chip" aria-pressed="false">成员操作</button><button type="button" class="al-chip" aria-pressed="false">系统任务</button><button type="button" class="al-chip" aria-pressed="false">异常事件 3</button></div>
+<div class="al-field"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" aria-label="搜索审计日志" placeholder="搜索操作人、资源或 IP"></div></div>
+<table class="al-table"><colgroup><col style="width:13%"><col style="width:22%"><col style="width:12%"><col style="width:22%"><col style="width:14%"><col style="width:10%"><col style="width:7%"></colgroup>
+<thead><tr><th scope="col">操作时间</th><th scope="col">操作人</th><th scope="col">操作类型</th><th scope="col">资源</th><th scope="col">来源 IP</th><th scope="col">状态</th><th scope="col">操作</th></tr></thead><tbody><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:42:16</span></td>
+<td><div class="al-actor"><span class="al-avatar">林</span><div><span class="al-strong">林悦</span><span class="al-time">linyue@example.com</span></div></div></td>
+<td><span class="al-badge al-b-primary"><span>修改配置</span></span></td>
+<td class="al-resource">成员角色 · 内容编辑</td><td class="al-mono">192.0.2.18</td><td><span class="al-badge al-b-success"><i class="al-dot al-dot-success"></i><span>成功</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看林悦修改配置详情">详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:36:08</span></td>
+<td><div class="al-actor"><span class="al-avatar">周</span><div><span class="al-strong">周明</span><span class="al-time">zhouming@example.com</span></div></div></td>
+<td><span class="al-badge al-b-neutral"><span>导出数据</span></span></td>
+<td class="al-resource">财务报表 · 2026 年 12 月</td><td class="al-mono">198.51.100.24</td><td><span class="al-badge al-b-success"><i class="al-dot al-dot-success"></i><span>成功</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看周明导出数据详情">详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:28:43</span></td>
+<td><div class="al-actor"><span class="al-avatar">陈</span><div><span class="al-strong">陈安</span><span class="al-time">chenan@example.com</span></div></div></td>
+<td><span class="al-badge al-b-danger"><span>删除资源</span></span></td>
+<td class="al-resource">API 密钥 · 测试环境</td><td class="al-mono">203.0.113.67</td><td><span class="al-badge al-b-danger"><i class="al-dot al-dot-danger"></i><span>已拦截</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看陈安删除资源详情">详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:15:30</span></td>
+<td><div class="al-actor"><span class="al-avatar">系</span><div><span class="al-strong">同步服务</span><span class="al-time">系统任务</span></div></div></td>
+<td><span class="al-badge al-b-primary"><span>同步数据</span></span></td>
+<td class="al-resource">客户目录 · 企业微信</td><td class="al-mono">192.0.2.30</td><td><span class="al-badge al-b-success"><i class="al-dot al-dot-success"></i><span>成功</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看同步服务同步数据详情">详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:03:52</span></td>
+<td><div class="al-actor"><span class="al-avatar">许</span><div><span class="al-strong">许宁</span><span class="al-time">xuning@example.com</span></div></div></td>
+<td><span class="al-badge al-b-neutral"><span>登录账户</span></span></td>
+<td class="al-resource">管理控制台 · 网页端</td><td class="al-mono">198.51.100.91</td><td><span class="al-badge al-b-warning"><i class="al-dot al-dot-warning"></i><span>失败</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看许宁登录账户详情">详情</button></td></tr></tbody></table>
+<footer class="al-bottom"><span class="al-muted">显示第 1–5 条，共 128 条记录</span><div class="al-actions"><button type="button" class="al-btn al-small">上一页</button><span class="al-current">1</span><button type="button" class="al-btn al-small">2</button><button type="button" class="al-btn al-small">3</button><button type="button" class="al-btn al-small">下一页</button></div></footer>
+</div></div>
+      <div class="block" data-state="disabled"><span class="cap">Disabled</span><div class="al is-disabled" aria-disabled="true">
+<header class="al-head"><div class="al-heading"><span class="al-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><div class="al-titles"><h2 class="al-title">审计日志</h2><p class="al-sub">记录工作空间内的登录、配置变更与敏感数据操作；时间为北京时间（UTC+8）。</p></div></div><div class="al-actions"><span class="al-badge al-b-neutral"><span>保留 180 天</span></span><button type="button" class="al-btn" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg><span>导出日志</span></button></div></header>
+<div class="al-toolbar"><div class="al-tabs" role="group" aria-label="日志筛选"><button type="button" class="al-chip al-active" aria-pressed="true" disabled>全部 128</button><button type="button" class="al-chip" aria-pressed="false" disabled>成员操作</button><button type="button" class="al-chip" aria-pressed="false" disabled>系统任务</button><button type="button" class="al-chip" aria-pressed="false" disabled>异常事件 3</button></div>
+<div class="al-field"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" aria-label="搜索审计日志" placeholder="搜索操作人、资源或 IP" disabled></div></div>
+<table class="al-table"><colgroup><col style="width:13%"><col style="width:22%"><col style="width:12%"><col style="width:22%"><col style="width:14%"><col style="width:10%"><col style="width:7%"></colgroup>
+<thead><tr><th scope="col">操作时间</th><th scope="col">操作人</th><th scope="col">操作类型</th><th scope="col">资源</th><th scope="col">来源 IP</th><th scope="col">状态</th><th scope="col">操作</th></tr></thead><tbody><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:42:16</span></td>
+<td><div class="al-actor"><span class="al-avatar">林</span><div><span class="al-strong">林悦</span><span class="al-time">linyue@example.com</span></div></div></td>
+<td><span class="al-badge al-b-primary"><span>修改配置</span></span></td>
+<td class="al-resource">成员角色 · 内容编辑</td><td class="al-mono">192.0.2.18</td><td><span class="al-badge al-b-success"><i class="al-dot al-dot-success"></i><span>成功</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看林悦修改配置详情" disabled>详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:36:08</span></td>
+<td><div class="al-actor"><span class="al-avatar">周</span><div><span class="al-strong">周明</span><span class="al-time">zhouming@example.com</span></div></div></td>
+<td><span class="al-badge al-b-neutral"><span>导出数据</span></span></td>
+<td class="al-resource">财务报表 · 2026 年 12 月</td><td class="al-mono">198.51.100.24</td><td><span class="al-badge al-b-success"><i class="al-dot al-dot-success"></i><span>成功</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看周明导出数据详情" disabled>详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:28:43</span></td>
+<td><div class="al-actor"><span class="al-avatar">陈</span><div><span class="al-strong">陈安</span><span class="al-time">chenan@example.com</span></div></div></td>
+<td><span class="al-badge al-b-danger"><span>删除资源</span></span></td>
+<td class="al-resource">API 密钥 · 测试环境</td><td class="al-mono">203.0.113.67</td><td><span class="al-badge al-b-danger"><i class="al-dot al-dot-danger"></i><span>已拦截</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看陈安删除资源详情" disabled>详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:15:30</span></td>
+<td><div class="al-actor"><span class="al-avatar">系</span><div><span class="al-strong">同步服务</span><span class="al-time">系统任务</span></div></div></td>
+<td><span class="al-badge al-b-primary"><span>同步数据</span></span></td>
+<td class="al-resource">客户目录 · 企业微信</td><td class="al-mono">192.0.2.30</td><td><span class="al-badge al-b-success"><i class="al-dot al-dot-success"></i><span>成功</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看同步服务同步数据详情" disabled>详情</button></td></tr><tr><td><span class="al-time al-mono">2027-01-01</span><span class="al-strong al-mono">18:03:52</span></td>
+<td><div class="al-actor"><span class="al-avatar">许</span><div><span class="al-strong">许宁</span><span class="al-time">xuning@example.com</span></div></div></td>
+<td><span class="al-badge al-b-neutral"><span>登录账户</span></span></td>
+<td class="al-resource">管理控制台 · 网页端</td><td class="al-mono">198.51.100.91</td><td><span class="al-badge al-b-warning"><i class="al-dot al-dot-warning"></i><span>失败</span></span></td><td><button type="button" class="al-btn al-small" aria-label="查看许宁登录账户详情" disabled>详情</button></td></tr></tbody></table>
+<footer class="al-bottom"><span class="al-muted">显示第 1–5 条，共 128 条记录</span><div class="al-actions"><button type="button" class="al-btn al-small" disabled>上一页</button><span class="al-current">1</span><button type="button" class="al-btn al-small" disabled>2</button><button type="button" class="al-btn al-small" disabled>3</button><button type="button" class="al-btn al-small" disabled>下一页</button></div></footer>
+</div></div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

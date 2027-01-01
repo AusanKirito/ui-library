@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>card feature-highlights (web auto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.stack{display:grid;gap:16px}
+.block{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+svg{flex:none;display:block;background:transparent}
+button,input,a{margin:0;font-family:var(--ui-font)}
+h2,h3,h4,p,ul{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+
+.fh-grid{width:920px;max-width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fh-card{background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);padding:18px;display:flex;flex-direction:column;gap:12px;color:var(--ui-text)}
+.fh-grid.is-hover .fh-card{border-color:var(--ui-primary);background:var(--ui-hover-bg)}
+.fh-grid.is-pressed .fh-card{border-color:var(--ui-primary-press);background:var(--ui-press-bg)}
+.fh-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fh-ico{width:36px;height:36px;border-radius:var(--ui-radius-md);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);display:inline-flex;align-items:center;justify-content:center}
+.fh-stat{padding:3px 9px;border-radius:var(--ui-radius-full);border:1px solid var(--ui-border);background:var(--ui-surface);color:var(--ui-text-2);font:600 11px/16px var(--ui-font-mono)}
+.fh-title{font:700 15px/20px var(--ui-font);color:var(--ui-text)}
+.fh-desc{font:400 13px/20px var(--ui-font);color:var(--ui-text-2)}
+.fh-pts{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px;font:400 12px/18px var(--ui-font);color:var(--ui-text-3)}
+.fh-pts li{display:flex;align-items:center;gap:6px}
+.fh-pts svg{color:var(--ui-success)}
+.fh-link{margin-top:auto;display:inline-flex;align-items:center;gap:5px;padding:6px 0 0;border:0;background:transparent;color:var(--ui-primary);font:600 13px/18px var(--ui-font);cursor:pointer;align-self:flex-start}
+.fh-link:hover,.fh-grid.is-hover .fh-link{color:var(--ui-primary-hover)}
+.fh-link:active,.fh-grid.is-pressed .fh-link{color:var(--ui-primary-press)}
+.fh-grid.is-disabled .fh-card{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border)}
+.fh-grid.is-disabled .fh-ico,.fh-grid.is-disabled .fh-stat{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.fh-grid.is-disabled .fh-title,.fh-grid.is-disabled .fh-desc,.fh-grid.is-disabled .fh-pts,.fh-grid.is-disabled .fh-pts svg,.fh-grid.is-disabled .fh-link{color:var(--ui-disabled-fg);cursor:not-allowed}
+
+</style>
+</head>
+<body>
+<main class="board">
+
+  <section class="theme" data-theme="light">
+    <div class="ttl">Light</div>
+    <div class="stack">
+      <div class="block" data-state="default"><span class="cap">Default</span><div class="fh-grid">
+  <article class="fh-card">
+    <div class="fh-top"><span class="fh-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><span class="fh-stat">P99 < 40ms</span></div>
+    <h3 class="fh-title">零运行时性能加速</h3>
+    <p class="fh-desc">纯 CSS 变量与静态 SVG 输出，无额外框架包体积负担。</p>
+    <ul class="fh-pts">
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>首屏渲染零阻塞</span></li>
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>按需 Tree-shaking</span></li>
+    </ul>
+    <button type="button" class="fh-link"><span>了解技术细节</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+  </article>
+  <article class="fh-card">
+    <div class="fh-top"><span class="fh-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><path d="M7 10V6a1 1 0 0 1 1-1h2"/></svg></span><span class="fh-stat">640+ 资产</span></div>
+    <h3 class="fh-title">模块化 API 与令牌集成</h3>
+    <p class="fh-desc">统一设计令牌与 JSON 元数据索引，直接接入前端工程。</p>
+    <ul class="fh-pts">
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>标准 MIT 商用授权</span></li>
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>一键导出多端变量</span></li>
+    </ul>
+    <button type="button" class="fh-link"><span>了解技术细节</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+  </article>
+  <article class="fh-card">
+    <div class="fh-top"><span class="fh-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="13" height="10" rx="1.5"/><path d="M7 18h5"/><path d="M9.5 14v4"/><rect x="15" y="9" width="6" height="11" rx="1.5"/></svg></span><span class="fh-stat">Web + App</span></div>
+    <h3 class="fh-title">多端一致与亮暗适配</h3>
+    <p class="fh-desc">同一套视觉规范覆盖桌面落地页、管理后台与移动应用。</p>
+    <ul class="fh-pts">
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>四态交互规范齐全</span></li>
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>WCAG 对比度校验</span></li>
+    </ul>
+    <button type="button" class="fh-link"><span>了解技术细节</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+  </article>
+</div></div>
+      <div class="block" data-state="hover"><span class="cap">Hover</span><div class="fh-grid is-hover">
+  <article class="fh-card">
+    <div class="fh-top"><span class="fh-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><span class="fh-stat">P99 < 40ms</span></div>
+    <h3 class="fh-title">零运行时性能加速</h3>
+    <p class="fh-desc">纯 CSS 变量与静态 SVG 输出，无额外框架包体积负担。</p>
+    <ul class="fh-pts">
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>首屏渲染零阻塞</span></li>
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>按需 Tree-shaking</span></li>
+    </ul>
+    <button type="button" class="fh-link"><span>了解技术细节</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+  </article>
+  <article class="fh-card">
+    <div class="fh-top"><span class="fh-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><path d="M7 10V6a1 1 0 0 1 1-1h2"/></svg></span><span class="fh-stat">640+ 资产</span></div>
+    <h3 class="fh-title">模块化 API 与令牌集成</h3>
+    <p class="fh-desc">统一设计令牌与 JSON 元数据索引，直接接入前端工程。</p>
+    <ul class="fh-pts">
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>标准 MIT 商用授权</span></li>
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>一键导出多端变量</span></li>
+    </ul>
+    <button type="button" class="fh-link"><span>了解技术细节</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+  </article>
+  <article class="fh-card">
+    <div class="fh-top"><span class="fh-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="13" height="10" rx="1.5"/><path d="M7 18h5"/><path d="M9.5 14v4"/><rect x="15" y="9" width="6" height="11" rx="1.5"/></svg></span><span class="fh-stat">Web + App</span></div>
+    <h3 class="fh-title">多端一致与亮暗适配</h3>
+    <p class="fh-desc">同一套视觉规范覆盖桌面落地页、管理后台与移动应用。</p>
+    <ul class="fh-pts">
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>四态交互规范齐全</span></li>
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>WCAG 对比度校验</span></li>
+    </ul>
+    <button type="button" class="fh-link"><span>了解技术细节</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+  </article>
+</div></div>
+      <div class="block" data-state="pressed"><span class="cap">Pressed</span><div class="fh-grid is-pressed">
+  <article class="fh-card">
+    <div class="fh-top"><span class="fh-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><span class="fh-stat">P99 < 40ms</span></div>
+    <h3 class="fh-title">零运行时性能加速</h3>
+    <p class="fh-desc">纯 CSS 变量与静态 SVG 输出，无额外框架包体积负担。</p>
+    <ul class="fh-pts">
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>首屏渲染零阻塞</span></li>
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>按需 Tree-shaking</span></li>
+    </ul>
+    <button type="button" class="fh-link"><span>了解技术细节</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+  </article>
+  <article class="fh-card">
+    <div class="fh-top"><span class="fh-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><path d="M7 10V6a1 1 0 0 1 1-1h2"/></svg></span><span class="fh-stat">640+ 资产</span></div>
+    <h3 class="fh-title">模块化 API 与令牌集成</h3>
+    <p class="fh-desc">统一设计令牌与 JSON 元数据索引，直接接入前端工程。</p>
+    <ul class="fh-pts">
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>标准 MIT 商用授权</span></li>
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>一键导出多端变量</span></li>
+    </ul>
+    <button type="button" class="fh-link"><span>了解技术细节</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+  </article>
+  <article class="fh-card">
+    <div class="fh-top"><span class="fh-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="13" height="10" rx="1.5"/><path d="M7 18h5"/><path d="M9.5 14v4"/><rect x="15" y="9" width="6" height="11" rx="1.5"/></svg></span><span class="fh-stat">Web + App</span></div>
+    <h3 class="fh-title">多端一致与亮暗适配</h3>
+    <p class="fh-desc">同一套视觉规范覆盖桌面落地页、管理后台与移动应用。</p>
+    <ul class="fh-pts">
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>四态交互规范齐全</span></li>
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>WCAG 对比度校验</span></li>
+    </ul>
+    <button type="button" class="fh-link"><span>了解技术细节</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+  </article>
+</div></div>
+      <div class="block" data-state="disabled"><span class="cap">Disabled</span><div class="fh-grid is-disabled">
+  <article class="fh-card">
+    <div class="fh-top"><span class="fh-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><span class="fh-stat">P99 < 40ms</span></div>
+    <h3 class="fh-title">零运行时性能加速</h3>
+    <p class="fh-desc">纯 CSS 变量与静态 SVG 输出，无额外框架包体积负担。</p>
+    <ul class="fh-pts">
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>首屏渲染零阻塞</span></li>
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>按需 Tree-shaking</span></li>
+    </ul>
+    <button type="button" class="fh-link" disabled><span>了解技术细节</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+  </article>
+  <article class="fh-card">
+    <div class="fh-top"><span class="fh-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><path d="M7 10V6a1 1 0 0 1 1-1h2"/></svg></span><span class="fh-stat">640+ 资产</span></div>
+    <h3 class="fh-title">模块化 API 与令牌集成</h3>
+    <p class="fh-desc">统一设计令牌与 JSON 元数据索引，直接接入前端工程。</p>
+    <ul class="fh-pts">
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>标准 MIT 商用授权</span></li>
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>一键导出多端变量</span></li>
+    </ul>
+    <button type="button" class="fh-link" disabled><span>了解技术细节</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+  </article>
+  <article class="fh-card">
+    <div class="fh-top"><span class="fh-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="13" height="10" rx="1.5"/><path d="M7 18h5"/><path d="M9.5 14v4"/><rect x="15" y="9" width="6" height="11" rx="1.5"/></svg></span><span class="fh-stat">Web + App</span></div>
+    <h3 class="fh-title">多端一致与亮暗适配</h3>
+    <p class="fh-desc">同一套视觉规范覆盖桌面落地页、管理后台与移动应用。</p>
+    <ul class="fh-pts">
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>四态交互规范齐全</span></li>
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>WCAG 对比度校验</span></li>
+    </ul>
+    <button type="button" class="fh-link" disabled><span>了解技术细节</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+  </article>
+</div></div>
+    </div>
+  </section>
+
+  <section class="theme dark" data-theme="dark">
+    <div class="ttl">Dark</div>
+    <div class="stack">
+      <div class="block" data-state="default"><span class="cap">Default</span><div class="fh-grid">
+  <article class="fh-card">
+    <div class="fh-top"><span class="fh-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><span class="fh-stat">P99 < 40ms</span></div>
+    <h3 class="fh-title">零运行时性能加速</h3>
+    <p class="fh-desc">纯 CSS 变量与静态 SVG 输出，无额外框架包体积负担。</p>
+    <ul class="fh-pts">
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>首屏渲染零阻塞</span></li>
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>按需 Tree-shaking</span></li>
+    </ul>
+    <button type="button" class="fh-link"><span>了解技术细节</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+  </article>
+  <article class="fh-card">
+    <div class="fh-top"><span class="fh-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><path d="M7 10V6a1 1 0 0 1 1-1h2"/></svg></span><span class="fh-stat">640+ 资产</span></div>
+    <h3 class="fh-title">模块化 API 与令牌集成</h3>
+    <p class="fh-desc">统一设计令牌与 JSON 元数据索引，直接接入前端工程。</p>
+    <ul class="fh-pts">
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>标准 MIT 商用授权</span></li>
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>一键导出多端变量</span></li>
+    </ul>
+    <button type="button" class="fh-link"><span>了解技术细节</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+  </article>
+  <article class="fh-card">
+    <div class="fh-top"><span class="fh-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="13" height="10" rx="1.5"/><path d="M7 18h5"/><path d="M9.5 14v4"/><rect x="15" y="9" width="6" height="11" rx="1.5"/></svg></span><span class="fh-stat">Web + App</span></div>
+    <h3 class="fh-title">多端一致与亮暗适配</h3>
+    <p class="fh-desc">同一套视觉规范覆盖桌面落地页、管理后台与移动应用。</p>
+    <ul class="fh-pts">
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>四态交互规范齐全</span></li>
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>WCAG 对比度校验</span></li>
+    </ul>
+    <button type="button" class="fh-link"><span>了解技术细节</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+  </article>
+</div></div>
+      <div class="block" data-state="hover"><span class="cap">Hover</span><div class="fh-grid is-hover">
+  <article class="fh-card">
+    <div class="fh-top"><span class="fh-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><span class="fh-stat">P99 < 40ms</span></div>
+    <h3 class="fh-title">零运行时性能加速</h3>
+    <p class="fh-desc">纯 CSS 变量与静态 SVG 输出，无额外框架包体积负担。</p>
+    <ul class="fh-pts">
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>首屏渲染零阻塞</span></li>
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>按需 Tree-shaking</span></li>
+    </ul>
+    <button type="button" class="fh-link"><span>了解技术细节</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+  </article>
+  <article class="fh-card">
+    <div class="fh-top"><span class="fh-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><path d="M7 10V6a1 1 0 0 1 1-1h2"/></svg></span><span class="fh-stat">640+ 资产</span></div>
+    <h3 class="fh-title">模块化 API 与令牌集成</h3>
+    <p class="fh-desc">统一设计令牌与 JSON 元数据索引，直接接入前端工程。</p>
+    <ul class="fh-pts">
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>标准 MIT 商用授权</span></li>
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>一键导出多端变量</span></li>
+    </ul>
+    <button type="button" class="fh-link"><span>了解技术细节</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+  </article>
+  <article class="fh-card">
+    <div class="fh-top"><span class="fh-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="13" height="10" rx="1.5"/><path d="M7 18h5"/><path d="M9.5 14v4"/><rect x="15" y="9" width="6" height="11" rx="1.5"/></svg></span><span class="fh-stat">Web + App</span></div>
+    <h3 class="fh-title">多端一致与亮暗适配</h3>
+    <p class="fh-desc">同一套视觉规范覆盖桌面落地页、管理后台与移动应用。</p>
+    <ul class="fh-pts">
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>四态交互规范齐全</span></li>
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>WCAG 对比度校验</span></li>
+    </ul>
+    <button type="button" class="fh-link"><span>了解技术细节</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+  </article>
+</div></div>
+      <div class="block" data-state="pressed"><span class="cap">Pressed</span><div class="fh-grid is-pressed">
+  <article class="fh-card">
+    <div class="fh-top"><span class="fh-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><span class="fh-stat">P99 < 40ms</span></div>
+    <h3 class="fh-title">零运行时性能加速</h3>
+    <p class="fh-desc">纯 CSS 变量与静态 SVG 输出，无额外框架包体积负担。</p>
+    <ul class="fh-pts">
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>首屏渲染零阻塞</span></li>
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>按需 Tree-shaking</span></li>
+    </ul>
+    <button type="button" class="fh-link"><span>了解技术细节</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+  </article>
+  <article class="fh-card">
+    <div class="fh-top"><span class="fh-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><path d="M7 10V6a1 1 0 0 1 1-1h2"/></svg></span><span class="fh-stat">640+ 资产</span></div>
+    <h3 class="fh-title">模块化 API 与令牌集成</h3>
+    <p class="fh-desc">统一设计令牌与 JSON 元数据索引，直接接入前端工程。</p>
+    <ul class="fh-pts">
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>标准 MIT 商用授权</span></li>
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>一键导出多端变量</span></li>
+    </ul>
+    <button type="button" class="fh-link"><span>了解技术细节</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+  </article>
+  <article class="fh-card">
+    <div class="fh-top"><span class="fh-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="13" height="10" rx="1.5"/><path d="M7 18h5"/><path d="M9.5 14v4"/><rect x="15" y="9" width="6" height="11" rx="1.5"/></svg></span><span class="fh-stat">Web + App</span></div>
+    <h3 class="fh-title">多端一致与亮暗适配</h3>
+    <p class="fh-desc">同一套视觉规范覆盖桌面落地页、管理后台与移动应用。</p>
+    <ul class="fh-pts">
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>四态交互规范齐全</span></li>
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>WCAG 对比度校验</span></li>
+    </ul>
+    <button type="button" class="fh-link"><span>了解技术细节</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+  </article>
+</div></div>
+      <div class="block" data-state="disabled"><span class="cap">Disabled</span><div class="fh-grid is-disabled">
+  <article class="fh-card">
+    <div class="fh-top"><span class="fh-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span><span class="fh-stat">P99 < 40ms</span></div>
+    <h3 class="fh-title">零运行时性能加速</h3>
+    <p class="fh-desc">纯 CSS 变量与静态 SVG 输出，无额外框架包体积负担。</p>
+    <ul class="fh-pts">
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>首屏渲染零阻塞</span></li>
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>按需 Tree-shaking</span></li>
+    </ul>
+    <button type="button" class="fh-link" disabled><span>了解技术细节</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+  </article>
+  <article class="fh-card">
+    <div class="fh-top"><span class="fh-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><path d="M7 10V6a1 1 0 0 1 1-1h2"/></svg></span><span class="fh-stat">640+ 资产</span></div>
+    <h3 class="fh-title">模块化 API 与令牌集成</h3>
+    <p class="fh-desc">统一设计令牌与 JSON 元数据索引，直接接入前端工程。</p>
+    <ul class="fh-pts">
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>标准 MIT 商用授权</span></li>
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>一键导出多端变量</span></li>
+    </ul>
+    <button type="button" class="fh-link" disabled><span>了解技术细节</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+  </article>
+  <article class="fh-card">
+    <div class="fh-top"><span class="fh-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="13" height="10" rx="1.5"/><path d="M7 18h5"/><path d="M9.5 14v4"/><rect x="15" y="9" width="6" height="11" rx="1.5"/></svg></span><span class="fh-stat">Web + App</span></div>
+    <h3 class="fh-title">多端一致与亮暗适配</h3>
+    <p class="fh-desc">同一套视觉规范覆盖桌面落地页、管理后台与移动应用。</p>
+    <ul class="fh-pts">
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>四态交互规范齐全</span></li>
+      <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>WCAG 对比度校验</span></li>
+    </ul>
+    <button type="button" class="fh-link" disabled><span>了解技术细节</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+  </article>
+</div></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

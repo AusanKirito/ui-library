@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>card integrations-grid (web auto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+html,body{background:transparent}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px;color:var(--ui-text);font-family:var(--ui-font)}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.stack{display:grid;gap:16px}
+.block{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+svg{flex:none;display:block;background:transparent}
+button,input,a{margin:0;font-family:var(--ui-font)}
+h2,h3,h4,p,ul{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.ig{width:1000px;max-width:100%;background:var(--ui-bg);color:var(--ui-text);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);padding:20px;font:400 13px/20px var(--ui-font);display:flex;flex-direction:column;gap:16px}
+.ig-head,.ig-heading,.ig-actions,.ig-toolbar,.ig-tabs,.ig-bottom{display:flex;align-items:center;gap:10px}
+.ig-head,.ig-toolbar,.ig-bottom{justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ig-heading{gap:12px}
+.ig-titles{min-width:0;display:flex;flex-direction:column;gap:3px}
+.ig-ico{width:40px;height:40px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:var(--ui-primary-soft);border:1px solid transparent;border-radius:var(--ui-radius-md);color:var(--ui-text)}
+.ig-title{font:700 18px/26px var(--ui-font);color:var(--ui-text)}
+.ig-sub,.ig-muted{color:var(--ui-text-2);font-size:12px;line-height:18px}
+.ig-btn,.ig-chip{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px;min-height:32px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text);font:500 12px/18px var(--ui-font);cursor:pointer;white-space:nowrap}
+.ig-small{min-height:28px;padding:3px 8px}
+.ig-primary{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.ig-tabs{gap:6px;flex-wrap:wrap}
+.ig-chip{border-radius:var(--ui-radius-full);padding:4px 11px;min-height:28px;background:var(--ui-surface);color:var(--ui-text-2)}
+.ig-active{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text);font-weight:600}
+.ig-badge{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:2px 8px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-full);background:var(--ui-surface);color:var(--ui-text-2);font:500 11px/17px var(--ui-font);white-space:nowrap}
+.ig-b-primary{background:var(--ui-primary-soft);border-color:var(--ui-primary-soft);color:var(--ui-text)}
+.ig-b-success{border-color:var(--ui-success);color:var(--ui-text)}
+.ig-b-danger{border-color:var(--ui-danger);color:var(--ui-text)}
+.ig-b-warning{border-color:var(--ui-warning);color:var(--ui-text)}
+.ig-dot{display:inline-block;width:6px;height:6px;flex:none;border-radius:var(--ui-radius-full);background:var(--ui-text-3)}
+.ig-dot-success{background:var(--ui-success)}
+.ig-dot-danger{background:var(--ui-danger)}
+.ig-dot-warning{background:var(--ui-warning)}
+.ig-dot-primary{background:var(--ui-primary)}
+.ig-table{width:100%;border-collapse:collapse;table-layout:fixed;border:1px solid var(--ui-border);color:var(--ui-text)}
+.ig-table th{text-align:left;font-weight:600}
+.ig-table thead{background:var(--ui-surface)}
+.ig-table th,.ig-table td{padding:10px 12px;border-bottom:1px solid var(--ui-border);vertical-align:middle;font-family:var(--ui-font)}
+.ig-table thead th{font-size:12px;line-height:18px;color:var(--ui-text-2);background:var(--ui-surface)}
+.ig-table tbody tr:last-child>*{border-bottom:0}
+.ig-mono{font-family:var(--ui-font-mono);font-size:12px}
+.ig-field{display:flex;align-items:center;gap:7px;width:260px;padding:6px 10px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text-2)}
+.ig-field input{width:100%;min-width:0;border:0;padding:0;background:transparent;color:var(--ui-text);font:400 12px/18px var(--ui-font);outline:none}
+.ig-field input::placeholder{color:var(--ui-text-3)}
+.ig-current{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:28px;border:1px solid var(--ui-primary);border-radius:var(--ui-radius-sm);background:var(--ui-primary-soft);color:var(--ui-text);font-weight:600}
+.ig-bottom{padding-top:2px}
+
+.ig-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ig-card{min-width:0;display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:var(--ui-bg)}
+.ig-top,.ig-cardtitle,.ig-cardfoot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ig-logo{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;background:var(--ui-primary-soft);border:1px solid transparent;border-radius:var(--ui-radius-md);color:var(--ui-text)}
+.ig-cardtitle{justify-content:flex-start;flex-wrap:wrap}
+.ig-name{font:700 15px/22px var(--ui-font);color:var(--ui-text)}
+.ig-category{padding:1px 7px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-surface);color:var(--ui-text-2);font-size:11px;line-height:17px}
+.ig-desc{color:var(--ui-text-2);font:400 12px/19px var(--ui-font);min-height:38px;text-wrap:balance}
+.ig-cardfoot{margin-top:auto;padding-top:10px;border-top:1px solid var(--ui-border)}
+
+.ig.is-hover,.ig:not(.is-disabled):hover{border-color:var(--ui-primary);background:var(--ui-hover-bg)}
+.ig.is-hover .ig-btn:not(.ig-primary),.ig:not(.is-disabled) .ig-btn:not(.ig-primary):hover,.ig.is-hover .ig-chip:not(.ig-active),.ig:not(.is-disabled) .ig-chip:not(.ig-active):hover,.ig.is-hover .ig-check:not(.ig-on),.ig:not(.is-disabled) .ig-check:not(.ig-on):hover,.ig.is-hover .ig-toggle,.ig:not(.is-disabled) .ig-toggle:hover,.ig.is-hover .ig-label,.ig:not(.is-disabled) .ig-label:hover{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text);}
+.ig.is-hover .ig a,.ig:not(.is-disabled) .ig a:hover{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text);}
+.ig.is-hover .ig-primary,.ig:not(.is-disabled) .ig-primary:hover,.ig.is-hover .ig-check.ig-on,.ig:not(.is-disabled) .ig-check.ig-on:hover,.ig.is-hover .ig-toggle.ig-on,.ig:not(.is-disabled) .ig-toggle.ig-on:hover{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary);}
+.ig.is-hover .ig-chip.ig-active,.ig:not(.is-disabled) .ig-chip.ig-active:hover{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text);}
+.ig.is-hover .ig-card,.ig:not(.is-disabled) .ig-card:hover,.ig.is-hover .ig-field,.ig:not(.is-disabled) .ig-field:hover{border-color:var(--ui-primary);background:var(--ui-hover-bg);}
+.ig.is-pressed,.ig:not(.is-disabled):active{border-color:var(--ui-primary-press);background:var(--ui-press-bg)}
+.ig.is-pressed .ig-btn:not(.ig-primary),.ig:not(.is-disabled) .ig-btn:not(.ig-primary):active,.ig.is-pressed .ig-chip:not(.ig-active),.ig:not(.is-disabled) .ig-chip:not(.ig-active):active,.ig.is-pressed .ig-check:not(.ig-on),.ig:not(.is-disabled) .ig-check:not(.ig-on):active,.ig.is-pressed .ig-toggle,.ig:not(.is-disabled) .ig-toggle:active,.ig.is-pressed .ig-label,.ig:not(.is-disabled) .ig-label:active{background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text);}
+.ig.is-pressed .ig a,.ig:not(.is-disabled) .ig a:active{background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text);}
+.ig.is-pressed .ig-primary,.ig:not(.is-disabled) .ig-primary:active,.ig.is-pressed .ig-check.ig-on,.ig:not(.is-disabled) .ig-check.ig-on:active,.ig.is-pressed .ig-toggle.ig-on,.ig:not(.is-disabled) .ig-toggle.ig-on:active{background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary);}
+.ig.is-pressed .ig-chip.ig-active,.ig:not(.is-disabled) .ig-chip.ig-active:active{background:var(--ui-primary-soft);border-color:var(--ui-primary-press);color:var(--ui-text);}
+.ig.is-pressed .ig-card,.ig:not(.is-disabled) .ig-card:active,.ig.is-pressed .ig-field,.ig:not(.is-disabled) .ig-field:active{border-color:var(--ui-primary-press);background:var(--ui-press-bg);}
+.dark .ig:not(.is-disabled) .ig-primary:hover:not(:disabled), .dark .ig.is-hover .ig-primary, .dark .ig:not(.is-disabled) .ig-check.ig-on:hover:not(:disabled), .dark .ig.is-hover .ig-check.ig-on{color:var(--ui-bg);}
+.ig.ig.is-disabled,
+.ig.ig.is-disabled .ig-actions,
+.ig.ig.is-disabled .ig-active,
+.ig.ig.is-disabled .ig-b-neutral,
+.ig.ig.is-disabled .ig-b-success,
+.ig.ig.is-disabled .ig-b-warning,
+.ig.ig.is-disabled .ig-badge,
+.ig.ig.is-disabled .ig-btn,
+.ig.ig.is-disabled .ig-card,
+.ig.ig.is-disabled .ig-cardfoot,
+.ig.ig.is-disabled .ig-cardtitle,
+.ig.ig.is-disabled .ig-category,
+.ig.ig.is-disabled .ig-chip,
+.ig.ig.is-disabled .ig-desc,
+.ig.ig.is-disabled .ig-dot,
+.ig.ig.is-disabled .ig-dot-neutral,
+.ig.ig.is-disabled .ig-dot-success,
+.ig.ig.is-disabled .ig-dot-warning,
+.ig.ig.is-disabled .ig-grid,
+.ig.ig.is-disabled .ig-head,
+.ig.ig.is-disabled .ig-heading,
+.ig.ig.is-disabled .ig-ico,
+.ig.ig.is-disabled .ig-logo,
+.ig.ig.is-disabled .ig-muted,
+.ig.ig.is-disabled .ig-name,
+.ig.ig.is-disabled .ig-primary,
+.ig.ig.is-disabled .ig-small,
+.ig.ig.is-disabled .ig-sub,
+.ig.ig.is-disabled .ig-tabs,
+.ig.ig.is-disabled .ig-title,
+.ig.ig.is-disabled .ig-titles,
+.ig.ig.is-disabled .ig-toolbar,
+.ig.ig.is-disabled .ig-top,
+.ig.ig.is-disabled article,
+.ig.ig.is-disabled button,
+.ig.ig.is-disabled div,
+.ig.ig.is-disabled h2,
+.ig.ig.is-disabled h3,
+.ig.ig.is-disabled header,
+.ig.ig.is-disabled i,
+.ig.ig.is-disabled p,
+.ig.ig.is-disabled path,
+.ig.ig.is-disabled rect,
+.ig.ig.is-disabled span,
+.ig.ig.is-disabled svg,
+.ig.ig.is-disabled *,
+.ig.ig.is-disabled *::before,
+.ig.ig.is-disabled *::after,
+.ig.ig.is-disabled input::placeholder,
+.ig button:disabled,
+.ig input:disabled{
+ color:var(--ui-disabled-fg)!important;
+ -webkit-text-fill-color:var(--ui-disabled-fg)!important;
+ background:var(--ui-disabled-bg)!important;
+ background-color:var(--ui-disabled-bg)!important;
+ border-color:var(--ui-disabled-border)!important;
+ cursor:not-allowed;
+}
+.ig.ig.is-disabled svg,.ig.ig.is-disabled svg *{fill:none;stroke:currentColor;}
+</style>
+</head>
+<body>
+<main class="board">
+
+  <section class="theme" data-theme="light">
+    <div class="ttl">Light</div>
+    <div class="stack">
+      <div class="block" data-state="default"><span class="cap">Default</span><div class="ig">
+<header class="ig-head"><div class="ig-heading"><span class="ig-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><div class="ig-titles"><h2 class="ig-title">集成中心</h2><p class="ig-sub">连接团队正在使用的协作工具、代码仓库与数据服务。</p></div></div><div class="ig-actions"><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接 3 / 6</span></span><button type="button" class="ig-btn"><span>添加集成</span></button></div></header>
+<div class="ig-toolbar"><div class="ig-tabs" role="group" aria-label="集成分类"><button type="button" class="ig-chip ig-active" aria-pressed="true">全部集成 6</button><button type="button" class="ig-chip" aria-pressed="false">已连接 3</button><button type="button" class="ig-chip" aria-pressed="false">可连接 2</button><button type="button" class="ig-chip" aria-pressed="false">连接异常 1</button></div></div>
+<div class="ig-grid"><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.5 3.9 8.4 8.4 0 0 1 12.3 3H13a8.5 8.5 0 0 1 8 8z"/></svg></span><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">企业微信</h3><span class="ig-category">协同办公</span></div>
+<p class="ig-desc">同步组织架构和成员信息，将审批与告警消息发送至工作群。</p><div class="ig-cardfoot"><span class="ig-muted">5 分钟前同步</span><button type="button" class="ig-btn ig-small" aria-label="配置企业微信">配置</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></svg></span><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">GitHub</h3><span class="ig-category">开发工具</span></div>
+<p class="ig-desc">关联代码仓库并跟踪合并请求，及时通知成员版本发布动态。</p><div class="ig-cardfoot"><span class="ig-muted">已关联 8 个仓库</span><button type="button" class="ig-btn ig-small" aria-label="配置GitHub">配置</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span><span class="ig-badge ig-b-neutral"><i class="ig-dot ig-dot-neutral"></i><span>未连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">阿里云对象存储</h3><span class="ig-category">数据存储</span></div>
+<p class="ig-desc">存储业务附件与备份文件，统一管理对象存储访问权限。</p><div class="ig-cardfoot"><span class="ig-muted">支持华东与华南地域</span><button type="button" class="ig-btn ig-primary ig-small" aria-label="连接阿里云对象存储">连接</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="ig-badge ig-b-warning"><i class="ig-dot ig-dot-warning"></i><span>连接异常</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">邮件服务</h3><span class="ig-category">消息通知</span></div>
+<p class="ig-desc">发送账户邀请、密码重置与系统通知，支持自定义发件域名。</p><div class="ig-cardfoot"><span class="ig-muted">上次发送认证失败</span><button type="button" class="ig-btn ig-primary ig-small" aria-label="检查配置邮件服务">检查配置</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg></span><span class="ig-badge ig-b-neutral"><i class="ig-dot ig-dot-neutral"></i><span>未连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">数据分析平台</h3><span class="ig-category">数据分析</span></div>
+<p class="ig-desc">定时导入业务事件与转化数据，生成团队可视化分析报表。</p><div class="ig-cardfoot"><span class="ig-muted">每小时增量同步</span><button type="button" class="ig-btn ig-primary ig-small" aria-label="连接数据分析平台">连接</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">自定义 Webhook</h3><span class="ig-category">开发工具</span></div>
+<p class="ig-desc">在业务事件发生时向指定地址推送消息，支持签名校验与重试。</p><div class="ig-cardfoot"><span class="ig-muted">已订阅 6 类事件</span><button type="button" class="ig-btn ig-small" aria-label="配置自定义 Webhook">配置</button></div></article></div>
+</div></div>
+      <div class="block" data-state="hover"><span class="cap">Hover</span><div class="ig is-hover">
+<header class="ig-head"><div class="ig-heading"><span class="ig-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><div class="ig-titles"><h2 class="ig-title">集成中心</h2><p class="ig-sub">连接团队正在使用的协作工具、代码仓库与数据服务。</p></div></div><div class="ig-actions"><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接 3 / 6</span></span><button type="button" class="ig-btn"><span>添加集成</span></button></div></header>
+<div class="ig-toolbar"><div class="ig-tabs" role="group" aria-label="集成分类"><button type="button" class="ig-chip ig-active" aria-pressed="true">全部集成 6</button><button type="button" class="ig-chip" aria-pressed="false">已连接 3</button><button type="button" class="ig-chip" aria-pressed="false">可连接 2</button><button type="button" class="ig-chip" aria-pressed="false">连接异常 1</button></div></div>
+<div class="ig-grid"><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.5 3.9 8.4 8.4 0 0 1 12.3 3H13a8.5 8.5 0 0 1 8 8z"/></svg></span><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">企业微信</h3><span class="ig-category">协同办公</span></div>
+<p class="ig-desc">同步组织架构和成员信息，将审批与告警消息发送至工作群。</p><div class="ig-cardfoot"><span class="ig-muted">5 分钟前同步</span><button type="button" class="ig-btn ig-small" aria-label="配置企业微信">配置</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></svg></span><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">GitHub</h3><span class="ig-category">开发工具</span></div>
+<p class="ig-desc">关联代码仓库并跟踪合并请求，及时通知成员版本发布动态。</p><div class="ig-cardfoot"><span class="ig-muted">已关联 8 个仓库</span><button type="button" class="ig-btn ig-small" aria-label="配置GitHub">配置</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span><span class="ig-badge ig-b-neutral"><i class="ig-dot ig-dot-neutral"></i><span>未连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">阿里云对象存储</h3><span class="ig-category">数据存储</span></div>
+<p class="ig-desc">存储业务附件与备份文件，统一管理对象存储访问权限。</p><div class="ig-cardfoot"><span class="ig-muted">支持华东与华南地域</span><button type="button" class="ig-btn ig-primary ig-small" aria-label="连接阿里云对象存储">连接</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="ig-badge ig-b-warning"><i class="ig-dot ig-dot-warning"></i><span>连接异常</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">邮件服务</h3><span class="ig-category">消息通知</span></div>
+<p class="ig-desc">发送账户邀请、密码重置与系统通知，支持自定义发件域名。</p><div class="ig-cardfoot"><span class="ig-muted">上次发送认证失败</span><button type="button" class="ig-btn ig-primary ig-small" aria-label="检查配置邮件服务">检查配置</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg></span><span class="ig-badge ig-b-neutral"><i class="ig-dot ig-dot-neutral"></i><span>未连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">数据分析平台</h3><span class="ig-category">数据分析</span></div>
+<p class="ig-desc">定时导入业务事件与转化数据，生成团队可视化分析报表。</p><div class="ig-cardfoot"><span class="ig-muted">每小时增量同步</span><button type="button" class="ig-btn ig-primary ig-small" aria-label="连接数据分析平台">连接</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">自定义 Webhook</h3><span class="ig-category">开发工具</span></div>
+<p class="ig-desc">在业务事件发生时向指定地址推送消息，支持签名校验与重试。</p><div class="ig-cardfoot"><span class="ig-muted">已订阅 6 类事件</span><button type="button" class="ig-btn ig-small" aria-label="配置自定义 Webhook">配置</button></div></article></div>
+</div></div>
+      <div class="block" data-state="pressed"><span class="cap">Pressed</span><div class="ig is-pressed">
+<header class="ig-head"><div class="ig-heading"><span class="ig-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><div class="ig-titles"><h2 class="ig-title">集成中心</h2><p class="ig-sub">连接团队正在使用的协作工具、代码仓库与数据服务。</p></div></div><div class="ig-actions"><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接 3 / 6</span></span><button type="button" class="ig-btn"><span>添加集成</span></button></div></header>
+<div class="ig-toolbar"><div class="ig-tabs" role="group" aria-label="集成分类"><button type="button" class="ig-chip ig-active" aria-pressed="true">全部集成 6</button><button type="button" class="ig-chip" aria-pressed="false">已连接 3</button><button type="button" class="ig-chip" aria-pressed="false">可连接 2</button><button type="button" class="ig-chip" aria-pressed="false">连接异常 1</button></div></div>
+<div class="ig-grid"><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.5 3.9 8.4 8.4 0 0 1 12.3 3H13a8.5 8.5 0 0 1 8 8z"/></svg></span><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">企业微信</h3><span class="ig-category">协同办公</span></div>
+<p class="ig-desc">同步组织架构和成员信息，将审批与告警消息发送至工作群。</p><div class="ig-cardfoot"><span class="ig-muted">5 分钟前同步</span><button type="button" class="ig-btn ig-small" aria-label="配置企业微信">配置</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></svg></span><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">GitHub</h3><span class="ig-category">开发工具</span></div>
+<p class="ig-desc">关联代码仓库并跟踪合并请求，及时通知成员版本发布动态。</p><div class="ig-cardfoot"><span class="ig-muted">已关联 8 个仓库</span><button type="button" class="ig-btn ig-small" aria-label="配置GitHub">配置</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span><span class="ig-badge ig-b-neutral"><i class="ig-dot ig-dot-neutral"></i><span>未连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">阿里云对象存储</h3><span class="ig-category">数据存储</span></div>
+<p class="ig-desc">存储业务附件与备份文件，统一管理对象存储访问权限。</p><div class="ig-cardfoot"><span class="ig-muted">支持华东与华南地域</span><button type="button" class="ig-btn ig-primary ig-small" aria-label="连接阿里云对象存储">连接</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="ig-badge ig-b-warning"><i class="ig-dot ig-dot-warning"></i><span>连接异常</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">邮件服务</h3><span class="ig-category">消息通知</span></div>
+<p class="ig-desc">发送账户邀请、密码重置与系统通知，支持自定义发件域名。</p><div class="ig-cardfoot"><span class="ig-muted">上次发送认证失败</span><button type="button" class="ig-btn ig-primary ig-small" aria-label="检查配置邮件服务">检查配置</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg></span><span class="ig-badge ig-b-neutral"><i class="ig-dot ig-dot-neutral"></i><span>未连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">数据分析平台</h3><span class="ig-category">数据分析</span></div>
+<p class="ig-desc">定时导入业务事件与转化数据，生成团队可视化分析报表。</p><div class="ig-cardfoot"><span class="ig-muted">每小时增量同步</span><button type="button" class="ig-btn ig-primary ig-small" aria-label="连接数据分析平台">连接</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">自定义 Webhook</h3><span class="ig-category">开发工具</span></div>
+<p class="ig-desc">在业务事件发生时向指定地址推送消息，支持签名校验与重试。</p><div class="ig-cardfoot"><span class="ig-muted">已订阅 6 类事件</span><button type="button" class="ig-btn ig-small" aria-label="配置自定义 Webhook">配置</button></div></article></div>
+</div></div>
+      <div class="block" data-state="disabled"><span class="cap">Disabled</span><div class="ig is-disabled" aria-disabled="true">
+<header class="ig-head"><div class="ig-heading"><span class="ig-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><div class="ig-titles"><h2 class="ig-title">集成中心</h2><p class="ig-sub">连接团队正在使用的协作工具、代码仓库与数据服务。</p></div></div><div class="ig-actions"><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接 3 / 6</span></span><button type="button" class="ig-btn" disabled><span>添加集成</span></button></div></header>
+<div class="ig-toolbar"><div class="ig-tabs" role="group" aria-label="集成分类"><button type="button" class="ig-chip ig-active" aria-pressed="true" disabled>全部集成 6</button><button type="button" class="ig-chip" aria-pressed="false" disabled>已连接 3</button><button type="button" class="ig-chip" aria-pressed="false" disabled>可连接 2</button><button type="button" class="ig-chip" aria-pressed="false" disabled>连接异常 1</button></div></div>
+<div class="ig-grid"><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.5 3.9 8.4 8.4 0 0 1 12.3 3H13a8.5 8.5 0 0 1 8 8z"/></svg></span><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">企业微信</h3><span class="ig-category">协同办公</span></div>
+<p class="ig-desc">同步组织架构和成员信息，将审批与告警消息发送至工作群。</p><div class="ig-cardfoot"><span class="ig-muted">5 分钟前同步</span><button type="button" class="ig-btn ig-small" aria-label="配置企业微信" disabled>配置</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></svg></span><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">GitHub</h3><span class="ig-category">开发工具</span></div>
+<p class="ig-desc">关联代码仓库并跟踪合并请求，及时通知成员版本发布动态。</p><div class="ig-cardfoot"><span class="ig-muted">已关联 8 个仓库</span><button type="button" class="ig-btn ig-small" aria-label="配置GitHub" disabled>配置</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span><span class="ig-badge ig-b-neutral"><i class="ig-dot ig-dot-neutral"></i><span>未连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">阿里云对象存储</h3><span class="ig-category">数据存储</span></div>
+<p class="ig-desc">存储业务附件与备份文件，统一管理对象存储访问权限。</p><div class="ig-cardfoot"><span class="ig-muted">支持华东与华南地域</span><button type="button" class="ig-btn ig-primary ig-small" aria-label="连接阿里云对象存储" disabled>连接</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="ig-badge ig-b-warning"><i class="ig-dot ig-dot-warning"></i><span>连接异常</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">邮件服务</h3><span class="ig-category">消息通知</span></div>
+<p class="ig-desc">发送账户邀请、密码重置与系统通知，支持自定义发件域名。</p><div class="ig-cardfoot"><span class="ig-muted">上次发送认证失败</span><button type="button" class="ig-btn ig-primary ig-small" aria-label="检查配置邮件服务" disabled>检查配置</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg></span><span class="ig-badge ig-b-neutral"><i class="ig-dot ig-dot-neutral"></i><span>未连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">数据分析平台</h3><span class="ig-category">数据分析</span></div>
+<p class="ig-desc">定时导入业务事件与转化数据，生成团队可视化分析报表。</p><div class="ig-cardfoot"><span class="ig-muted">每小时增量同步</span><button type="button" class="ig-btn ig-primary ig-small" aria-label="连接数据分析平台" disabled>连接</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">自定义 Webhook</h3><span class="ig-category">开发工具</span></div>
+<p class="ig-desc">在业务事件发生时向指定地址推送消息，支持签名校验与重试。</p><div class="ig-cardfoot"><span class="ig-muted">已订阅 6 类事件</span><button type="button" class="ig-btn ig-small" aria-label="配置自定义 Webhook" disabled>配置</button></div></article></div>
+</div></div>
+    </div>
+  </section>
+  <section class="theme dark" data-theme="dark">
+    <div class="ttl">Dark</div>
+    <div class="stack">
+      <div class="block" data-state="default"><span class="cap">Default</span><div class="ig">
+<header class="ig-head"><div class="ig-heading"><span class="ig-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><div class="ig-titles"><h2 class="ig-title">集成中心</h2><p class="ig-sub">连接团队正在使用的协作工具、代码仓库与数据服务。</p></div></div><div class="ig-actions"><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接 3 / 6</span></span><button type="button" class="ig-btn"><span>添加集成</span></button></div></header>
+<div class="ig-toolbar"><div class="ig-tabs" role="group" aria-label="集成分类"><button type="button" class="ig-chip ig-active" aria-pressed="true">全部集成 6</button><button type="button" class="ig-chip" aria-pressed="false">已连接 3</button><button type="button" class="ig-chip" aria-pressed="false">可连接 2</button><button type="button" class="ig-chip" aria-pressed="false">连接异常 1</button></div></div>
+<div class="ig-grid"><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.5 3.9 8.4 8.4 0 0 1 12.3 3H13a8.5 8.5 0 0 1 8 8z"/></svg></span><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">企业微信</h3><span class="ig-category">协同办公</span></div>
+<p class="ig-desc">同步组织架构和成员信息，将审批与告警消息发送至工作群。</p><div class="ig-cardfoot"><span class="ig-muted">5 分钟前同步</span><button type="button" class="ig-btn ig-small" aria-label="配置企业微信">配置</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></svg></span><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">GitHub</h3><span class="ig-category">开发工具</span></div>
+<p class="ig-desc">关联代码仓库并跟踪合并请求，及时通知成员版本发布动态。</p><div class="ig-cardfoot"><span class="ig-muted">已关联 8 个仓库</span><button type="button" class="ig-btn ig-small" aria-label="配置GitHub">配置</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span><span class="ig-badge ig-b-neutral"><i class="ig-dot ig-dot-neutral"></i><span>未连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">阿里云对象存储</h3><span class="ig-category">数据存储</span></div>
+<p class="ig-desc">存储业务附件与备份文件，统一管理对象存储访问权限。</p><div class="ig-cardfoot"><span class="ig-muted">支持华东与华南地域</span><button type="button" class="ig-btn ig-primary ig-small" aria-label="连接阿里云对象存储">连接</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="ig-badge ig-b-warning"><i class="ig-dot ig-dot-warning"></i><span>连接异常</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">邮件服务</h3><span class="ig-category">消息通知</span></div>
+<p class="ig-desc">发送账户邀请、密码重置与系统通知，支持自定义发件域名。</p><div class="ig-cardfoot"><span class="ig-muted">上次发送认证失败</span><button type="button" class="ig-btn ig-primary ig-small" aria-label="检查配置邮件服务">检查配置</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg></span><span class="ig-badge ig-b-neutral"><i class="ig-dot ig-dot-neutral"></i><span>未连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">数据分析平台</h3><span class="ig-category">数据分析</span></div>
+<p class="ig-desc">定时导入业务事件与转化数据，生成团队可视化分析报表。</p><div class="ig-cardfoot"><span class="ig-muted">每小时增量同步</span><button type="button" class="ig-btn ig-primary ig-small" aria-label="连接数据分析平台">连接</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">自定义 Webhook</h3><span class="ig-category">开发工具</span></div>
+<p class="ig-desc">在业务事件发生时向指定地址推送消息，支持签名校验与重试。</p><div class="ig-cardfoot"><span class="ig-muted">已订阅 6 类事件</span><button type="button" class="ig-btn ig-small" aria-label="配置自定义 Webhook">配置</button></div></article></div>
+</div></div>
+      <div class="block" data-state="hover"><span class="cap">Hover</span><div class="ig is-hover">
+<header class="ig-head"><div class="ig-heading"><span class="ig-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><div class="ig-titles"><h2 class="ig-title">集成中心</h2><p class="ig-sub">连接团队正在使用的协作工具、代码仓库与数据服务。</p></div></div><div class="ig-actions"><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接 3 / 6</span></span><button type="button" class="ig-btn"><span>添加集成</span></button></div></header>
+<div class="ig-toolbar"><div class="ig-tabs" role="group" aria-label="集成分类"><button type="button" class="ig-chip ig-active" aria-pressed="true">全部集成 6</button><button type="button" class="ig-chip" aria-pressed="false">已连接 3</button><button type="button" class="ig-chip" aria-pressed="false">可连接 2</button><button type="button" class="ig-chip" aria-pressed="false">连接异常 1</button></div></div>
+<div class="ig-grid"><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.5 3.9 8.4 8.4 0 0 1 12.3 3H13a8.5 8.5 0 0 1 8 8z"/></svg></span><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">企业微信</h3><span class="ig-category">协同办公</span></div>
+<p class="ig-desc">同步组织架构和成员信息，将审批与告警消息发送至工作群。</p><div class="ig-cardfoot"><span class="ig-muted">5 分钟前同步</span><button type="button" class="ig-btn ig-small" aria-label="配置企业微信">配置</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></svg></span><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">GitHub</h3><span class="ig-category">开发工具</span></div>
+<p class="ig-desc">关联代码仓库并跟踪合并请求，及时通知成员版本发布动态。</p><div class="ig-cardfoot"><span class="ig-muted">已关联 8 个仓库</span><button type="button" class="ig-btn ig-small" aria-label="配置GitHub">配置</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span><span class="ig-badge ig-b-neutral"><i class="ig-dot ig-dot-neutral"></i><span>未连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">阿里云对象存储</h3><span class="ig-category">数据存储</span></div>
+<p class="ig-desc">存储业务附件与备份文件，统一管理对象存储访问权限。</p><div class="ig-cardfoot"><span class="ig-muted">支持华东与华南地域</span><button type="button" class="ig-btn ig-primary ig-small" aria-label="连接阿里云对象存储">连接</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="ig-badge ig-b-warning"><i class="ig-dot ig-dot-warning"></i><span>连接异常</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">邮件服务</h3><span class="ig-category">消息通知</span></div>
+<p class="ig-desc">发送账户邀请、密码重置与系统通知，支持自定义发件域名。</p><div class="ig-cardfoot"><span class="ig-muted">上次发送认证失败</span><button type="button" class="ig-btn ig-primary ig-small" aria-label="检查配置邮件服务">检查配置</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg></span><span class="ig-badge ig-b-neutral"><i class="ig-dot ig-dot-neutral"></i><span>未连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">数据分析平台</h3><span class="ig-category">数据分析</span></div>
+<p class="ig-desc">定时导入业务事件与转化数据，生成团队可视化分析报表。</p><div class="ig-cardfoot"><span class="ig-muted">每小时增量同步</span><button type="button" class="ig-btn ig-primary ig-small" aria-label="连接数据分析平台">连接</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">自定义 Webhook</h3><span class="ig-category">开发工具</span></div>
+<p class="ig-desc">在业务事件发生时向指定地址推送消息，支持签名校验与重试。</p><div class="ig-cardfoot"><span class="ig-muted">已订阅 6 类事件</span><button type="button" class="ig-btn ig-small" aria-label="配置自定义 Webhook">配置</button></div></article></div>
+</div></div>
+      <div class="block" data-state="pressed"><span class="cap">Pressed</span><div class="ig is-pressed">
+<header class="ig-head"><div class="ig-heading"><span class="ig-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><div class="ig-titles"><h2 class="ig-title">集成中心</h2><p class="ig-sub">连接团队正在使用的协作工具、代码仓库与数据服务。</p></div></div><div class="ig-actions"><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接 3 / 6</span></span><button type="button" class="ig-btn"><span>添加集成</span></button></div></header>
+<div class="ig-toolbar"><div class="ig-tabs" role="group" aria-label="集成分类"><button type="button" class="ig-chip ig-active" aria-pressed="true">全部集成 6</button><button type="button" class="ig-chip" aria-pressed="false">已连接 3</button><button type="button" class="ig-chip" aria-pressed="false">可连接 2</button><button type="button" class="ig-chip" aria-pressed="false">连接异常 1</button></div></div>
+<div class="ig-grid"><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.5 3.9 8.4 8.4 0 0 1 12.3 3H13a8.5 8.5 0 0 1 8 8z"/></svg></span><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">企业微信</h3><span class="ig-category">协同办公</span></div>
+<p class="ig-desc">同步组织架构和成员信息，将审批与告警消息发送至工作群。</p><div class="ig-cardfoot"><span class="ig-muted">5 分钟前同步</span><button type="button" class="ig-btn ig-small" aria-label="配置企业微信">配置</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></svg></span><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">GitHub</h3><span class="ig-category">开发工具</span></div>
+<p class="ig-desc">关联代码仓库并跟踪合并请求，及时通知成员版本发布动态。</p><div class="ig-cardfoot"><span class="ig-muted">已关联 8 个仓库</span><button type="button" class="ig-btn ig-small" aria-label="配置GitHub">配置</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span><span class="ig-badge ig-b-neutral"><i class="ig-dot ig-dot-neutral"></i><span>未连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">阿里云对象存储</h3><span class="ig-category">数据存储</span></div>
+<p class="ig-desc">存储业务附件与备份文件，统一管理对象存储访问权限。</p><div class="ig-cardfoot"><span class="ig-muted">支持华东与华南地域</span><button type="button" class="ig-btn ig-primary ig-small" aria-label="连接阿里云对象存储">连接</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="ig-badge ig-b-warning"><i class="ig-dot ig-dot-warning"></i><span>连接异常</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">邮件服务</h3><span class="ig-category">消息通知</span></div>
+<p class="ig-desc">发送账户邀请、密码重置与系统通知，支持自定义发件域名。</p><div class="ig-cardfoot"><span class="ig-muted">上次发送认证失败</span><button type="button" class="ig-btn ig-primary ig-small" aria-label="检查配置邮件服务">检查配置</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg></span><span class="ig-badge ig-b-neutral"><i class="ig-dot ig-dot-neutral"></i><span>未连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">数据分析平台</h3><span class="ig-category">数据分析</span></div>
+<p class="ig-desc">定时导入业务事件与转化数据，生成团队可视化分析报表。</p><div class="ig-cardfoot"><span class="ig-muted">每小时增量同步</span><button type="button" class="ig-btn ig-primary ig-small" aria-label="连接数据分析平台">连接</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">自定义 Webhook</h3><span class="ig-category">开发工具</span></div>
+<p class="ig-desc">在业务事件发生时向指定地址推送消息，支持签名校验与重试。</p><div class="ig-cardfoot"><span class="ig-muted">已订阅 6 类事件</span><button type="button" class="ig-btn ig-small" aria-label="配置自定义 Webhook">配置</button></div></article></div>
+</div></div>
+      <div class="block" data-state="disabled"><span class="cap">Disabled</span><div class="ig is-disabled" aria-disabled="true">
+<header class="ig-head"><div class="ig-heading"><span class="ig-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><div class="ig-titles"><h2 class="ig-title">集成中心</h2><p class="ig-sub">连接团队正在使用的协作工具、代码仓库与数据服务。</p></div></div><div class="ig-actions"><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接 3 / 6</span></span><button type="button" class="ig-btn" disabled><span>添加集成</span></button></div></header>
+<div class="ig-toolbar"><div class="ig-tabs" role="group" aria-label="集成分类"><button type="button" class="ig-chip ig-active" aria-pressed="true" disabled>全部集成 6</button><button type="button" class="ig-chip" aria-pressed="false" disabled>已连接 3</button><button type="button" class="ig-chip" aria-pressed="false" disabled>可连接 2</button><button type="button" class="ig-chip" aria-pressed="false" disabled>连接异常 1</button></div></div>
+<div class="ig-grid"><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.5 3.9 8.4 8.4 0 0 1 12.3 3H13a8.5 8.5 0 0 1 8 8z"/></svg></span><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">企业微信</h3><span class="ig-category">协同办公</span></div>
+<p class="ig-desc">同步组织架构和成员信息，将审批与告警消息发送至工作群。</p><div class="ig-cardfoot"><span class="ig-muted">5 分钟前同步</span><button type="button" class="ig-btn ig-small" aria-label="配置企业微信" disabled>配置</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></svg></span><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">GitHub</h3><span class="ig-category">开发工具</span></div>
+<p class="ig-desc">关联代码仓库并跟踪合并请求，及时通知成员版本发布动态。</p><div class="ig-cardfoot"><span class="ig-muted">已关联 8 个仓库</span><button type="button" class="ig-btn ig-small" aria-label="配置GitHub" disabled>配置</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span><span class="ig-badge ig-b-neutral"><i class="ig-dot ig-dot-neutral"></i><span>未连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">阿里云对象存储</h3><span class="ig-category">数据存储</span></div>
+<p class="ig-desc">存储业务附件与备份文件，统一管理对象存储访问权限。</p><div class="ig-cardfoot"><span class="ig-muted">支持华东与华南地域</span><button type="button" class="ig-btn ig-primary ig-small" aria-label="连接阿里云对象存储" disabled>连接</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="ig-badge ig-b-warning"><i class="ig-dot ig-dot-warning"></i><span>连接异常</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">邮件服务</h3><span class="ig-category">消息通知</span></div>
+<p class="ig-desc">发送账户邀请、密码重置与系统通知，支持自定义发件域名。</p><div class="ig-cardfoot"><span class="ig-muted">上次发送认证失败</span><button type="button" class="ig-btn ig-primary ig-small" aria-label="检查配置邮件服务" disabled>检查配置</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg></span><span class="ig-badge ig-b-neutral"><i class="ig-dot ig-dot-neutral"></i><span>未连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">数据分析平台</h3><span class="ig-category">数据分析</span></div>
+<p class="ig-desc">定时导入业务事件与转化数据，生成团队可视化分析报表。</p><div class="ig-cardfoot"><span class="ig-muted">每小时增量同步</span><button type="button" class="ig-btn ig-primary ig-small" aria-label="连接数据分析平台" disabled>连接</button></div></article><article class="ig-card"><div class="ig-top"><span class="ig-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span class="ig-badge ig-b-success"><i class="ig-dot ig-dot-success"></i><span>已连接</span></span></div>
+<div class="ig-cardtitle"><h3 class="ig-name">自定义 Webhook</h3><span class="ig-category">开发工具</span></div>
+<p class="ig-desc">在业务事件发生时向指定地址推送消息，支持签名校验与重试。</p><div class="ig-cardfoot"><span class="ig-muted">已订阅 6 类事件</span><button type="button" class="ig-btn ig-small" aria-label="配置自定义 Webhook" disabled>配置</button></div></article></div>
+</div></div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

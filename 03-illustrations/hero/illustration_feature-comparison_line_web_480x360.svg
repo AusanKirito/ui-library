@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Feature highlights comparison</title>
+  <desc>A horizontal Web landing page illustration comparing two product plan cards side by side: a standard plan card on the left with partial checklist items and an elevated highlighted pro plan card on the right with a featured star pill integrated into the top border, full checkmarks, a rising performance bar chart, and a central bidirectional comparison badge.</desc>
+  <!-- Ground horizon -->
+  <path d="M44 314H436M88 326h48M344 326h48"/>
+
+  <!-- Left card: Standard / Baseline -->
+  <rect x="48" y="106" width="154" height="188" rx="16"/>
+  <rect x="66" y="124" width="62" height="16" rx="8"/>
+  <path d="M76 132h32"/>
+  <path d="M66 154h118"/>
+
+  <!-- Left checklist items -->
+  <circle cx="76" cy="178" r="8"/>
+  <path d="M72 178l3 3 5-6"/>
+  <path d="M94 178h78"/>
+
+  <circle cx="76" cy="208" r="8"/>
+  <path d="M72 208l3 3 5-6"/>
+  <path d="M94 208h66"/>
+
+  <circle cx="76" cy="238" r="8" stroke-dasharray="3 3"/>
+  <path d="M72 238h8"/>
+  <path d="M94 238h58" stroke-dasharray="4 4"/>
+
+  <!-- Left bottom button outline -->
+  <rect x="66" y="260" width="118" height="20" rx="8" stroke-dasharray="4 4"/>
+  <path d="M104 270h42"/>
+
+  <!-- Right card: Highlighted Pro / Recommended (top border cleanly broken around featured pill) -->
+  <path d="M304 72H278A16 16 0 0 0 262 88V278A16 16 0 0 0 278 294H416A16 16 0 0 0 432 278V88A16 16 0 0 0 416 72H390"/>
+  <!-- Top featured pill badge -->
+  <rect x="304" y="60" width="86" height="24" rx="12"/>
+  <path d="M322 66l2 4 4 2-4 2-2 4-2-4-4-2 4-2 2-4Z"/>
+  <path d="M336 72h38"/>
+
+  <rect x="282" y="98" width="76" height="16" rx="8"/>
+  <path d="M292 106h46"/>
+  <path d="M282 126h130"/>
+
+  <!-- Right checklist items (all checked) -->
+  <circle cx="292" cy="148" r="8"/>
+  <path d="M288 148l3 3 5-6"/>
+  <path d="M310 148h92"/>
+
+  <circle cx="292" cy="176" r="8"/>
+  <path d="M288 176l3 3 5-6"/>
+  <path d="M310 176h82"/>
+
+  <circle cx="292" cy="204" r="8"/>
+  <path d="M288 204l3 3 5-6"/>
+  <path d="M310 204h94"/>
+
+  <!-- Mini boost chart inside Pro card -->
+  <rect x="282" y="224" width="130" height="28" rx="8"/>
+  <path d="M294 244v-6M308 244v-10M322 244v-14M336 244v-16"/>
+  <path d="M352 242l14-10 12 4 18-10"/>
+  <path d="M390 226h6v6"/>
+
+  <!-- Right CTA button -->
+  <rect x="282" y="262" width="130" height="20" rx="8"/>
+  <path d="M320 272h54"/>
+
+  <!-- Center comparison badge & connectors -->
+  <path d="M202 198h10M252 198h10" stroke-dasharray="3 3"/>
+  <circle cx="232" cy="198" r="20"/>
+  <path d="M222 193h20M237 188l5 5-5 5"/>
+  <path d="M242 203h-20M227 198l-5 5 5 5"/>
+
+  <!-- Sparkles & floating accents -->
+  <path d="M126 52l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z"/>
+  <path d="M224 94v10M219 99h10"/>
+  <path d="M448 112v10M443 117h10"/>
+  <circle cx="64" cy="76" r="3"/>
+  <circle cx="424" cy="48" r="3"/>
+  <circle cx="232" cy="252" r="2.5"/>
+</svg>

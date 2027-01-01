@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>timeline today-agenda (app 360xauto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<!-- Adapted from https://github.com/themesberg/flowbite/blob/fd5481423e04955eeb8cf7ba34ba87f720650c3f/content/components/timeline.md (MIT) -->
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,360px));gap:24px;align-items:start}
+.block{display:flex;flex-direction:column;gap:8px;width:360px;max-width:100%}
+.ui-item{width:360px;max-width:100%;display:flex;flex-direction:column;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);color:var(--ui-text);font:400 14px/20px var(--ui-font)}
+.ui-item h3,.ui-item h4,.ui-item p,.ui-item ul{margin:0;padding:0}
+.ui-item ul{list-style:none}
+.ui-item svg{display:block;flex:none}
+.ui-item button{margin:0;font-family:var(--ui-font);cursor:pointer}
+.ui-item :focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.is-disabled button{cursor:not-allowed}
+
+.ui-item{padding:16px;gap:14px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hd-title{font:700 15px/20px var(--ui-font);color:var(--ui-text)}
+.hd-pill{padding:2px 8px;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);font:500 11px/16px var(--ui-font)}
+.tl{display:flex;flex-direction:column;gap:0}
+.tl-row{display:grid;grid-template-columns:46px 16px minmax(0,1fr);gap:10px;align-items:stretch}
+.tl-time{font:500 12px/18px var(--ui-font-mono);color:var(--ui-text-3);padding-top:2px;text-align:right}
+.tl-rail{display:flex;flex-direction:column;align-items:center}
+.tl-dot{width:10px;height:10px;border-radius:var(--ui-radius-full);background:var(--ui-surface);border:2px solid var(--ui-border);margin-top:5px;flex:none}
+.tl-dot.done{background:var(--ui-success);border-color:var(--ui-success)}
+.tl-dot.now{background:var(--ui-primary);border-color:var(--ui-primary)}
+.tl-line{width:2px;flex:1;background:var(--ui-border);margin:4px 0}
+.tl-card{padding:10px 12px;border-radius:var(--ui-radius-md);border:1px solid var(--ui-border);background:var(--ui-surface);margin-bottom:10px;display:flex;flex-direction:column;gap:4px}
+.tl-row:last-child .tl-card{margin-bottom:0}
+.tl-card.active{background:var(--ui-bg);border-color:var(--ui-primary)}
+.tl-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tl-name{font:700 13px/18px var(--ui-font);color:var(--ui-text)}
+.tl-tag{font:500 11px/16px var(--ui-font);color:var(--ui-primary)}
+.tl-tag.ok{color:var(--ui-success)}
+.tl-desc{font:400 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.is-hover .tl-card.active{background:var(--ui-hover-bg);border-color:var(--ui-primary-hover)}
+.is-pressed .tl-card.active{background:var(--ui-press-bg);border-color:var(--ui-primary-press)}
+.is-disabled .hd-title,.is-disabled .tl-name,.is-disabled .tl-desc,.is-disabled .tl-time,.is-disabled .tl-tag,.is-disabled .tl-tag.ok{color:var(--ui-disabled-fg)}
+.is-disabled .hd-pill{background:var(--ui-disabled-bg);color:var(--ui-disabled-fg);border:1px solid var(--ui-disabled-border)}
+.is-disabled .tl-card,.is-disabled .tl-card.active{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border)}
+.is-disabled .tl-dot,.is-disabled .tl-dot.done,.is-disabled .tl-dot.now{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border)}
+.is-disabled .tl-line{background:var(--ui-disabled-border)}
+
+</style></head>
+<body>
+<main class="board">
+  <section class="theme">
+    <div class="ttl">Light</div>
+    <div class="grid">
+    <div class="block"><div class="cap">Default</div><div class="ui-item " data-state="default">
+    <div class="hd"><span class="hd-title">今日日程</span><span class="hd-pill">3 项安排</span></div>
+    <div class="tl">
+      <div class="tl-row">
+        <div class="tl-time">09:30</div>
+        <div class="tl-rail"><span class="tl-dot done"></span><span class="tl-line"></span></div>
+        <div class="tl-card"><div class="tl-top"><span class="tl-name">晨间设计同步</span><span class="tl-tag ok">已完成</span></div><div class="tl-desc">确认移动端首页卡片间距与字号</div></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">14:00</div>
+        <div class="tl-rail"><span class="tl-dot now"></span><span class="tl-line"></span></div>
+        <div class="tl-card active"><div class="tl-top"><span class="tl-name">组件规范走查</span><span class="tl-tag">进行中</span></div><div class="tl-desc">会议室 B2 · 核对亮暗双主题对比度</div></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">17:30</div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-card"><div class="tl-top"><span class="tl-name">版本发版复盘</span><span class="tl-tag">待开始</span></div><div class="tl-desc">整理本周新增素材与交付清单</div></div>
+      </div>
+    </div>
+  </div></div>
+    <div class="block"><div class="cap">Hover</div><div class="ui-item is-hover" data-state="is-hover">
+    <div class="hd"><span class="hd-title">今日日程</span><span class="hd-pill">3 项安排</span></div>
+    <div class="tl">
+      <div class="tl-row">
+        <div class="tl-time">09:30</div>
+        <div class="tl-rail"><span class="tl-dot done"></span><span class="tl-line"></span></div>
+        <div class="tl-card"><div class="tl-top"><span class="tl-name">晨间设计同步</span><span class="tl-tag ok">已完成</span></div><div class="tl-desc">确认移动端首页卡片间距与字号</div></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">14:00</div>
+        <div class="tl-rail"><span class="tl-dot now"></span><span class="tl-line"></span></div>
+        <div class="tl-card active"><div class="tl-top"><span class="tl-name">组件规范走查</span><span class="tl-tag">进行中</span></div><div class="tl-desc">会议室 B2 · 核对亮暗双主题对比度</div></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">17:30</div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-card"><div class="tl-top"><span class="tl-name">版本发版复盘</span><span class="tl-tag">待开始</span></div><div class="tl-desc">整理本周新增素材与交付清单</div></div>
+      </div>
+    </div>
+  </div></div>
+    <div class="block"><div class="cap">Pressed</div><div class="ui-item is-pressed" data-state="is-pressed">
+    <div class="hd"><span class="hd-title">今日日程</span><span class="hd-pill">3 项安排</span></div>
+    <div class="tl">
+      <div class="tl-row">
+        <div class="tl-time">09:30</div>
+        <div class="tl-rail"><span class="tl-dot done"></span><span class="tl-line"></span></div>
+        <div class="tl-card"><div class="tl-top"><span class="tl-name">晨间设计同步</span><span class="tl-tag ok">已完成</span></div><div class="tl-desc">确认移动端首页卡片间距与字号</div></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">14:00</div>
+        <div class="tl-rail"><span class="tl-dot now"></span><span class="tl-line"></span></div>
+        <div class="tl-card active"><div class="tl-top"><span class="tl-name">组件规范走查</span><span class="tl-tag">进行中</span></div><div class="tl-desc">会议室 B2 · 核对亮暗双主题对比度</div></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">17:30</div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-card"><div class="tl-top"><span class="tl-name">版本发版复盘</span><span class="tl-tag">待开始</span></div><div class="tl-desc">整理本周新增素材与交付清单</div></div>
+      </div>
+    </div>
+  </div></div>
+    <div class="block"><div class="cap">Disabled</div><div class="ui-item is-disabled" data-state="is-disabled">
+    <div class="hd"><span class="hd-title">今日日程</span><span class="hd-pill">3 项安排</span></div>
+    <div class="tl">
+      <div class="tl-row">
+        <div class="tl-time">09:30</div>
+        <div class="tl-rail"><span class="tl-dot done"></span><span class="tl-line"></span></div>
+        <div class="tl-card"><div class="tl-top"><span class="tl-name">晨间设计同步</span><span class="tl-tag ok">已完成</span></div><div class="tl-desc">确认移动端首页卡片间距与字号</div></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">14:00</div>
+        <div class="tl-rail"><span class="tl-dot now"></span><span class="tl-line"></span></div>
+        <div class="tl-card active"><div class="tl-top"><span class="tl-name">组件规范走查</span><span class="tl-tag">进行中</span></div><div class="tl-desc">会议室 B2 · 核对亮暗双主题对比度</div></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">17:30</div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-card"><div class="tl-top"><span class="tl-name">版本发版复盘</span><span class="tl-tag">待开始</span></div><div class="tl-desc">整理本周新增素材与交付清单</div></div>
+      </div>
+    </div>
+  </div></div>
+    </div>
+  </section>
+  <section class="theme dark">
+    <div class="ttl">Dark</div>
+    <div class="grid">
+    <div class="block"><div class="cap">Default</div><div class="ui-item " data-state="default">
+    <div class="hd"><span class="hd-title">今日日程</span><span class="hd-pill">3 项安排</span></div>
+    <div class="tl">
+      <div class="tl-row">
+        <div class="tl-time">09:30</div>
+        <div class="tl-rail"><span class="tl-dot done"></span><span class="tl-line"></span></div>
+        <div class="tl-card"><div class="tl-top"><span class="tl-name">晨间设计同步</span><span class="tl-tag ok">已完成</span></div><div class="tl-desc">确认移动端首页卡片间距与字号</div></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">14:00</div>
+        <div class="tl-rail"><span class="tl-dot now"></span><span class="tl-line"></span></div>
+        <div class="tl-card active"><div class="tl-top"><span class="tl-name">组件规范走查</span><span class="tl-tag">进行中</span></div><div class="tl-desc">会议室 B2 · 核对亮暗双主题对比度</div></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">17:30</div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-card"><div class="tl-top"><span class="tl-name">版本发版复盘</span><span class="tl-tag">待开始</span></div><div class="tl-desc">整理本周新增素材与交付清单</div></div>
+      </div>
+    </div>
+  </div></div>
+    <div class="block"><div class="cap">Hover</div><div class="ui-item is-hover" data-state="is-hover">
+    <div class="hd"><span class="hd-title">今日日程</span><span class="hd-pill">3 项安排</span></div>
+    <div class="tl">
+      <div class="tl-row">
+        <div class="tl-time">09:30</div>
+        <div class="tl-rail"><span class="tl-dot done"></span><span class="tl-line"></span></div>
+        <div class="tl-card"><div class="tl-top"><span class="tl-name">晨间设计同步</span><span class="tl-tag ok">已完成</span></div><div class="tl-desc">确认移动端首页卡片间距与字号</div></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">14:00</div>
+        <div class="tl-rail"><span class="tl-dot now"></span><span class="tl-line"></span></div>
+        <div class="tl-card active"><div class="tl-top"><span class="tl-name">组件规范走查</span><span class="tl-tag">进行中</span></div><div class="tl-desc">会议室 B2 · 核对亮暗双主题对比度</div></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">17:30</div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-card"><div class="tl-top"><span class="tl-name">版本发版复盘</span><span class="tl-tag">待开始</span></div><div class="tl-desc">整理本周新增素材与交付清单</div></div>
+      </div>
+    </div>
+  </div></div>
+    <div class="block"><div class="cap">Pressed</div><div class="ui-item is-pressed" data-state="is-pressed">
+    <div class="hd"><span class="hd-title">今日日程</span><span class="hd-pill">3 项安排</span></div>
+    <div class="tl">
+      <div class="tl-row">
+        <div class="tl-time">09:30</div>
+        <div class="tl-rail"><span class="tl-dot done"></span><span class="tl-line"></span></div>
+        <div class="tl-card"><div class="tl-top"><span class="tl-name">晨间设计同步</span><span class="tl-tag ok">已完成</span></div><div class="tl-desc">确认移动端首页卡片间距与字号</div></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">14:00</div>
+        <div class="tl-rail"><span class="tl-dot now"></span><span class="tl-line"></span></div>
+        <div class="tl-card active"><div class="tl-top"><span class="tl-name">组件规范走查</span><span class="tl-tag">进行中</span></div><div class="tl-desc">会议室 B2 · 核对亮暗双主题对比度</div></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">17:30</div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-card"><div class="tl-top"><span class="tl-name">版本发版复盘</span><span class="tl-tag">待开始</span></div><div class="tl-desc">整理本周新增素材与交付清单</div></div>
+      </div>
+    </div>
+  </div></div>
+    <div class="block"><div class="cap">Disabled</div><div class="ui-item is-disabled" data-state="is-disabled">
+    <div class="hd"><span class="hd-title">今日日程</span><span class="hd-pill">3 项安排</span></div>
+    <div class="tl">
+      <div class="tl-row">
+        <div class="tl-time">09:30</div>
+        <div class="tl-rail"><span class="tl-dot done"></span><span class="tl-line"></span></div>
+        <div class="tl-card"><div class="tl-top"><span class="tl-name">晨间设计同步</span><span class="tl-tag ok">已完成</span></div><div class="tl-desc">确认移动端首页卡片间距与字号</div></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">14:00</div>
+        <div class="tl-rail"><span class="tl-dot now"></span><span class="tl-line"></span></div>
+        <div class="tl-card active"><div class="tl-top"><span class="tl-name">组件规范走查</span><span class="tl-tag">进行中</span></div><div class="tl-desc">会议室 B2 · 核对亮暗双主题对比度</div></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">17:30</div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-card"><div class="tl-top"><span class="tl-name">版本发版复盘</span><span class="tl-tag">待开始</span></div><div class="tl-desc">整理本周新增素材与交付清单</div></div>
+      </div>
+    </div>
+  </div></div>
+    </div>
+  </section>
+</main>
+</body></html>

@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>card form-review-complete (app 360xauto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.stack{display:grid;gap:16px}
+.block{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+svg{flex:none;display:block;background:transparent}
+button,input{margin:0;font-family:var(--ui-font)}
+h3,h4,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+
+.fr-card{width:360px;max-width:100%;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);color:var(--ui-text);overflow:hidden}
+.fr-card *{overflow-wrap:break-word}
+.fr-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:var(--ui-surface);border-bottom:1px solid var(--ui-border)}
+.fr-heading{display:flex;align-items:center;gap:8px;min-width:0}
+.fr-icon{width:32px;height:32px;flex:none;border-radius:var(--ui-radius-sm);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);display:inline-flex;align-items:center;justify-content:center}
+.fr-title{font:700 14px/18px var(--ui-font);color:var(--ui-text)}
+.fr-sub{font:400 11px/16px var(--ui-font);color:var(--ui-text-3)}
+.fr-badge{flex:none;display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:var(--ui-radius-full);border:1px solid var(--ui-success);background:var(--ui-bg);color:var(--ui-success);font:600 11px/14px var(--ui-font)}
+.fr-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px}
+.fr-list{display:flex;flex-direction:column;gap:8px}
+.fr-item{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:var(--ui-surface)}
+.fr-item-left{display:flex;align-items:flex-start;gap:8px;min-width:0;flex:1}
+.fr-item-ico{width:24px;height:24px;flex:none;border-radius:var(--ui-radius-sm);background:var(--ui-bg);border:1px solid var(--ui-border);color:var(--ui-primary);display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.fr-item-info{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.fr-k{font:500 11px/14px var(--ui-font);color:var(--ui-text-3)}
+.fr-v{font:600 13px/18px var(--ui-font);color:var(--ui-text)}
+.fr-v-sub{font:400 11px/16px var(--ui-font);color:var(--ui-text-2)}
+.fr-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.fr-chip{display:inline-flex;align-items:center;padding:2px 7px;border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);font:500 11px/14px var(--ui-font)}
+.fr-status-ok{display:inline-flex;align-items:center;gap:4px;font:600 12px/16px var(--ui-font);color:var(--ui-success)}
+.fr-edit{flex:none;min-height:28px;padding:0 8px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2);display:inline-flex;align-items:center;gap:3px;font:500 11px/14px var(--ui-font);cursor:pointer}
+.fr-actions{display:grid;grid-template-columns:112px 1fr;gap:8px;padding-top:4px}
+.fr-sec,.fr-pri{min-height:40px;padding:0 12px;border-radius:var(--ui-radius-sm);display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 13px/18px var(--ui-font);cursor:pointer}
+.fr-sec{background:var(--ui-bg);border:1px solid var(--ui-border);color:var(--ui-text)}
+.fr-pri{background:var(--ui-primary);border:1px solid var(--ui-primary);color:var(--ui-on-primary)}
+.fr-card.is-hover{border-color:var(--ui-primary)}
+.fr-card.is-hover .fr-item{border-color:var(--ui-primary)}
+.fr-card.is-hover .fr-edit,.fr-card:not(.is-disabled) .fr-edit:hover:not(:disabled),.fr-card.is-hover .fr-sec,.fr-card:not(.is-disabled) .fr-sec:hover:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.fr-card.is-hover .fr-pri,.fr-card:not(.is-disabled) .fr-pri:hover:not(:disabled){background:var(--ui-primary-hover);border-color:var(--ui-primary-hover)}
+.fr-card.is-pressed{border-color:var(--ui-primary-press)}
+.fr-card.is-pressed .fr-item{background:var(--ui-press-bg);border-color:var(--ui-primary-press)}
+.fr-card.is-pressed .fr-edit,.fr-card:not(.is-disabled) .fr-edit:active:not(:disabled),.fr-card.is-pressed .fr-sec,.fr-card:not(.is-disabled) .fr-sec:active:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--kit-secondary-fg)}
+.fr-card.is-pressed .fr-pri,.fr-card:not(.is-disabled) .fr-pri:active:not(:disabled){background:var(--ui-primary-press);border-color:var(--ui-primary-press)}
+.fr-card.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.fr-card.is-disabled .fr-head,.fr-card.is-disabled .fr-item,.fr-card.is-disabled .fr-item-ico,.fr-card.is-disabled .fr-badge,.fr-card.is-disabled .fr-chip,.fr-card.is-disabled .fr-edit,.fr-card.is-disabled .fr-sec,.fr-card.is-disabled .fr-pri{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.fr-card.is-disabled .fr-icon{background:var(--ui-disabled-bg);border:1px solid var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.fr-card.is-disabled .fr-title,.fr-card.is-disabled .fr-sub,.fr-card.is-disabled .fr-k,.fr-card.is-disabled .fr-v,.fr-card.is-disabled .fr-v-sub,.fr-card.is-disabled .fr-status-ok{color:var(--ui-disabled-fg)}
+.fr-card.is-disabled .fr-edit,.fr-card.is-disabled .fr-sec,.fr-card.is-disabled .fr-pri{cursor:not-allowed}
+</style>
+</head>
+<body>
+<main class="board">
+  <section class="theme">
+    <div class="ttl">亮色 Light</div>
+    <div class="stack">
+      <div class="block"><div class="cap">默认 Default</div><div class="fr-card">
+  <div class="fr-head">
+    <div class="fr-heading">
+      <span class="fr-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.75H14.5A1.25 1.25 0 0 1 15.75 4V5.5A1.25 1.25 0 0 1 14.5 6.75H9.5A1.25 1.25 0 0 1 8.25 5.5V4A1.25 1.25 0 0 1 9.5 2.75Z"/>
+  <path d="M8.25 4.75H6.5A2.5 2.5 0 0 0 4 7.25V18.75A2.5 2.5 0 0 0 6.5 21.25H17.5A2.5 2.5 0 0 0 20 18.75V7.25A2.5 2.5 0 0 0 17.5 4.75H15.75"/>
+  <path d="M8.25 13.5L10.85 16L15.75 10.75"/></svg></span>
+      <div><h3 class="fr-title">提交前完整核对</h3><p class="fr-sub">请确认日期、联系人、标签及签名</p></div>
+    </div>
+    <span class="fr-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>4/4 就绪</span></span>
+  </div>
+  <div class="fr-body">
+    <div class="fr-list">
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.25 4.5H18.75A2.25 2.25 0 0 1 21 6.75V18.75A2.25 2.25 0 0 1 18.75 21H5.25A2.25 2.25 0 0 1 3 18.75V6.75A2.25 2.25 0 0 1 5.25 4.5Z"/>
+  <path d="M7.75 2.75V6.25 M16.25 2.75V6.25 M3 9.75H21"/>
+  <circle cx="7.75" cy="15.25" r="1.15"/>
+  <circle cx="16.25" cy="15.25" r="1.15"/>
+  <path d="M8.9 15.25H15.1"/></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">预约日期范围</span>
+            <span class="fr-v">2027-01-12 至 2027-01-18</span>
+            <span class="fr-v-sub">共 7 天 · 已锁定档期</span>
+          </div>
+        </div>
+        <button type="button" class="fr-edit"><span>修改</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/>
+  <path d="M2.5 20a6.5 6.5 0 0 1 13 0"/>
+  <path d="M16 5.2a3.2 3.2 0 0 1 0 5.6"/>
+  <path d="M17.5 14.3a5.2 5.2 0 0 1 4 5.7"/></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">紧急联系人（2 位）</span>
+            <span class="fr-v">林晓 · 138 0000 1234</span>
+            <span class="fr-v-sub">周宁 · 139 0000 5678</span>
+          </div>
+        </div>
+        <button type="button" class="fr-edit"><span>修改</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 3.3A2 2 0 0 0 10.2 2.7H5a2 2 0 0 0-2 2v5.2a2 2 0 0 0 .6 1.4l8.3 8.3a2 2 0 0 0 2.8 0l5.2-5.2a2 2 0 0 0 0-2.8l-8.3-8.3Z"/>
+  <circle cx="7.5" cy="7.5" r="1.2"/></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">兴趣标签（4 项）</span>
+            <div class="fr-chips"><span class="fr-chip">阅读</span><span class="fr-chip">摄影</span><span class="fr-chip">户外徒步</span><span class="fr-chip">手作</span></div>
+          </div>
+        </div>
+        <button type="button" class="fr-edit"><span>修改</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+  <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">手写签名状态</span>
+            <span class="fr-status-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/>
+  <path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg><span>已确认并锁定</span></span>
+            <span class="fr-v-sub">签署时间 2027-01-01 03:45</span>
+          </div>
+        </div>
+        <button type="button" class="fr-edit"><span>查看</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+    </div>
+    <div class="fr-actions">
+      <button type="button" class="fr-sec"><span>返回修改</span></button>
+      <button type="button" class="fr-pri"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>确认并提交</span></button>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">悬停 Hover</div><div class="fr-card is-hover">
+  <div class="fr-head">
+    <div class="fr-heading">
+      <span class="fr-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.75H14.5A1.25 1.25 0 0 1 15.75 4V5.5A1.25 1.25 0 0 1 14.5 6.75H9.5A1.25 1.25 0 0 1 8.25 5.5V4A1.25 1.25 0 0 1 9.5 2.75Z"/>
+  <path d="M8.25 4.75H6.5A2.5 2.5 0 0 0 4 7.25V18.75A2.5 2.5 0 0 0 6.5 21.25H17.5A2.5 2.5 0 0 0 20 18.75V7.25A2.5 2.5 0 0 0 17.5 4.75H15.75"/>
+  <path d="M8.25 13.5L10.85 16L15.75 10.75"/></svg></span>
+      <div><h3 class="fr-title">提交前完整核对</h3><p class="fr-sub">请确认日期、联系人、标签及签名</p></div>
+    </div>
+    <span class="fr-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>4/4 就绪</span></span>
+  </div>
+  <div class="fr-body">
+    <div class="fr-list">
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.25 4.5H18.75A2.25 2.25 0 0 1 21 6.75V18.75A2.25 2.25 0 0 1 18.75 21H5.25A2.25 2.25 0 0 1 3 18.75V6.75A2.25 2.25 0 0 1 5.25 4.5Z"/>
+  <path d="M7.75 2.75V6.25 M16.25 2.75V6.25 M3 9.75H21"/>
+  <circle cx="7.75" cy="15.25" r="1.15"/>
+  <circle cx="16.25" cy="15.25" r="1.15"/>
+  <path d="M8.9 15.25H15.1"/></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">预约日期范围</span>
+            <span class="fr-v">2027-01-12 至 2027-01-18</span>
+            <span class="fr-v-sub">共 7 天 · 已锁定档期</span>
+          </div>
+        </div>
+        <button type="button" class="fr-edit"><span>修改</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/>
+  <path d="M2.5 20a6.5 6.5 0 0 1 13 0"/>
+  <path d="M16 5.2a3.2 3.2 0 0 1 0 5.6"/>
+  <path d="M17.5 14.3a5.2 5.2 0 0 1 4 5.7"/></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">紧急联系人（2 位）</span>
+            <span class="fr-v">林晓 · 138 0000 1234</span>
+            <span class="fr-v-sub">周宁 · 139 0000 5678</span>
+          </div>
+        </div>
+        <button type="button" class="fr-edit"><span>修改</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 3.3A2 2 0 0 0 10.2 2.7H5a2 2 0 0 0-2 2v5.2a2 2 0 0 0 .6 1.4l8.3 8.3a2 2 0 0 0 2.8 0l5.2-5.2a2 2 0 0 0 0-2.8l-8.3-8.3Z"/>
+  <circle cx="7.5" cy="7.5" r="1.2"/></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">兴趣标签（4 项）</span>
+            <div class="fr-chips"><span class="fr-chip">阅读</span><span class="fr-chip">摄影</span><span class="fr-chip">户外徒步</span><span class="fr-chip">手作</span></div>
+          </div>
+        </div>
+        <button type="button" class="fr-edit"><span>修改</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+  <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">手写签名状态</span>
+            <span class="fr-status-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/>
+  <path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg><span>已确认并锁定</span></span>
+            <span class="fr-v-sub">签署时间 2027-01-01 03:45</span>
+          </div>
+        </div>
+        <button type="button" class="fr-edit"><span>查看</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+    </div>
+    <div class="fr-actions">
+      <button type="button" class="fr-sec"><span>返回修改</span></button>
+      <button type="button" class="fr-pri"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>确认并提交</span></button>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">按下 Pressed</div><div class="fr-card is-pressed">
+  <div class="fr-head">
+    <div class="fr-heading">
+      <span class="fr-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.75H14.5A1.25 1.25 0 0 1 15.75 4V5.5A1.25 1.25 0 0 1 14.5 6.75H9.5A1.25 1.25 0 0 1 8.25 5.5V4A1.25 1.25 0 0 1 9.5 2.75Z"/>
+  <path d="M8.25 4.75H6.5A2.5 2.5 0 0 0 4 7.25V18.75A2.5 2.5 0 0 0 6.5 21.25H17.5A2.5 2.5 0 0 0 20 18.75V7.25A2.5 2.5 0 0 0 17.5 4.75H15.75"/>
+  <path d="M8.25 13.5L10.85 16L15.75 10.75"/></svg></span>
+      <div><h3 class="fr-title">提交前完整核对</h3><p class="fr-sub">请确认日期、联系人、标签及签名</p></div>
+    </div>
+    <span class="fr-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>4/4 就绪</span></span>
+  </div>
+  <div class="fr-body">
+    <div class="fr-list">
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.25 4.5H18.75A2.25 2.25 0 0 1 21 6.75V18.75A2.25 2.25 0 0 1 18.75 21H5.25A2.25 2.25 0 0 1 3 18.75V6.75A2.25 2.25 0 0 1 5.25 4.5Z"/>
+  <path d="M7.75 2.75V6.25 M16.25 2.75V6.25 M3 9.75H21"/>
+  <circle cx="7.75" cy="15.25" r="1.15"/>
+  <circle cx="16.25" cy="15.25" r="1.15"/>
+  <path d="M8.9 15.25H15.1"/></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">预约日期范围</span>
+            <span class="fr-v">2027-01-12 至 2027-01-18</span>
+            <span class="fr-v-sub">共 7 天 · 已锁定档期</span>
+          </div>
+        </div>
+        <button type="button" class="fr-edit"><span>修改</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/>
+  <path d="M2.5 20a6.5 6.5 0 0 1 13 0"/>
+  <path d="M16 5.2a3.2 3.2 0 0 1 0 5.6"/>
+  <path d="M17.5 14.3a5.2 5.2 0 0 1 4 5.7"/></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">紧急联系人（2 位）</span>
+            <span class="fr-v">林晓 · 138 0000 1234</span>
+            <span class="fr-v-sub">周宁 · 139 0000 5678</span>
+          </div>
+        </div>
+        <button type="button" class="fr-edit"><span>修改</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 3.3A2 2 0 0 0 10.2 2.7H5a2 2 0 0 0-2 2v5.2a2 2 0 0 0 .6 1.4l8.3 8.3a2 2 0 0 0 2.8 0l5.2-5.2a2 2 0 0 0 0-2.8l-8.3-8.3Z"/>
+  <circle cx="7.5" cy="7.5" r="1.2"/></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">兴趣标签（4 项）</span>
+            <div class="fr-chips"><span class="fr-chip">阅读</span><span class="fr-chip">摄影</span><span class="fr-chip">户外徒步</span><span class="fr-chip">手作</span></div>
+          </div>
+        </div>
+        <button type="button" class="fr-edit"><span>修改</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+  <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">手写签名状态</span>
+            <span class="fr-status-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/>
+  <path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg><span>已确认并锁定</span></span>
+            <span class="fr-v-sub">签署时间 2027-01-01 03:45</span>
+          </div>
+        </div>
+        <button type="button" class="fr-edit"><span>查看</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+    </div>
+    <div class="fr-actions">
+      <button type="button" class="fr-sec"><span>返回修改</span></button>
+      <button type="button" class="fr-pri"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>确认并提交</span></button>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">禁用 Disabled</div><div class="fr-card is-disabled">
+  <div class="fr-head">
+    <div class="fr-heading">
+      <span class="fr-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.75H14.5A1.25 1.25 0 0 1 15.75 4V5.5A1.25 1.25 0 0 1 14.5 6.75H9.5A1.25 1.25 0 0 1 8.25 5.5V4A1.25 1.25 0 0 1 9.5 2.75Z"/>
+  <path d="M8.25 4.75H6.5A2.5 2.5 0 0 0 4 7.25V18.75A2.5 2.5 0 0 0 6.5 21.25H17.5A2.5 2.5 0 0 0 20 18.75V7.25A2.5 2.5 0 0 0 17.5 4.75H15.75"/>
+  <path d="M8.25 13.5L10.85 16L15.75 10.75"/></svg></span>
+      <div><h3 class="fr-title">提交前完整核对</h3><p class="fr-sub">请确认日期、联系人、标签及签名</p></div>
+    </div>
+    <span class="fr-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>4/4 就绪</span></span>
+  </div>
+  <div class="fr-body">
+    <div class="fr-list">
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.25 4.5H18.75A2.25 2.25 0 0 1 21 6.75V18.75A2.25 2.25 0 0 1 18.75 21H5.25A2.25 2.25 0 0 1 3 18.75V6.75A2.25 2.25 0 0 1 5.25 4.5Z"/>
+  <path d="M7.75 2.75V6.25 M16.25 2.75V6.25 M3 9.75H21"/>
+  <circle cx="7.75" cy="15.25" r="1.15"/>
+  <circle cx="16.25" cy="15.25" r="1.15"/>
+  <path d="M8.9 15.25H15.1"/></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">预约日期范围</span>
+            <span class="fr-v">2027-01-12 至 2027-01-18</span>
+            <span class="fr-v-sub">共 7 天 · 已锁定档期</span>
+          </div>
+        </div>
+        <button type="button" class="fr-edit" disabled><span>修改</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/>
+  <path d="M2.5 20a6.5 6.5 0 0 1 13 0"/>
+  <path d="M16 5.2a3.2 3.2 0 0 1 0 5.6"/>
+  <path d="M17.5 14.3a5.2 5.2 0 0 1 4 5.7"/></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">紧急联系人（2 位）</span>
+            <span class="fr-v">林晓 · 138 0000 1234</span>
+            <span class="fr-v-sub">周宁 · 139 0000 5678</span>
+          </div>
+        </div>
+        <button type="button" class="fr-edit" disabled><span>修改</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 3.3A2 2 0 0 0 10.2 2.7H5a2 2 0 0 0-2 2v5.2a2 2 0 0 0 .6 1.4l8.3 8.3a2 2 0 0 0 2.8 0l5.2-5.2a2 2 0 0 0 0-2.8l-8.3-8.3Z"/>
+  <circle cx="7.5" cy="7.5" r="1.2"/></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">兴趣标签（4 项）</span>
+            <div class="fr-chips"><span class="fr-chip">阅读</span><span class="fr-chip">摄影</span><span class="fr-chip">户外徒步</span><span class="fr-chip">手作</span></div>
+          </div>
+        </div>
+        <button type="button" class="fr-edit" disabled><span>修改</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+  <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">手写签名状态</span>
+            <span class="fr-status-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/>
+  <path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg><span>已确认并锁定</span></span>
+            <span class="fr-v-sub">签署时间 2027-01-01 03:45</span>
+          </div>
+        </div>
+        <button type="button" class="fr-edit" disabled><span>查看</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+    </div>
+    <div class="fr-actions">
+      <button type="button" class="fr-sec" disabled><span>返回修改</span></button>
+      <button type="button" class="fr-pri" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>确认并提交</span></button>
+    </div>
+  </div>
+</div></div>
+    </div>
+  </section>
+  <section class="theme dark">
+    <div class="ttl">暗色 Dark</div>
+    <div class="stack">
+      <div class="block"><div class="cap">默认 Default</div><div class="fr-card">
+  <div class="fr-head">
+    <div class="fr-heading">
+      <span class="fr-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.75H14.5A1.25 1.25 0 0 1 15.75 4V5.5A1.25 1.25 0 0 1 14.5 6.75H9.5A1.25 1.25 0 0 1 8.25 5.5V4A1.25 1.25 0 0 1 9.5 2.75Z"/>
+  <path d="M8.25 4.75H6.5A2.5 2.5 0 0 0 4 7.25V18.75A2.5 2.5 0 0 0 6.5 21.25H17.5A2.5 2.5 0 0 0 20 18.75V7.25A2.5 2.5 0 0 0 17.5 4.75H15.75"/>
+  <path d="M8.25 13.5L10.85 16L15.75 10.75"/></svg></span>
+      <div><h3 class="fr-title">提交前完整核对</h3><p class="fr-sub">请确认日期、联系人、标签及签名</p></div>
+    </div>
+    <span class="fr-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>4/4 就绪</span></span>
+  </div>
+  <div class="fr-body">
+    <div class="fr-list">
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.25 4.5H18.75A2.25 2.25 0 0 1 21 6.75V18.75A2.25 2.25 0 0 1 18.75 21H5.25A2.25 2.25 0 0 1 3 18.75V6.75A2.25 2.25 0 0 1 5.25 4.5Z"/>
+  <path d="M7.75 2.75V6.25 M16.25 2.75V6.25 M3 9.75H21"/>
+  <circle cx="7.75" cy="15.25" r="1.15"/>
+  <circle cx="16.25" cy="15.25" r="1.15"/>
+  <path d="M8.9 15.25H15.1"/></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">预约日期范围</span>
+            <span class="fr-v">2027-01-12 至 2027-01-18</span>
+            <span class="fr-v-sub">共 7 天 · 已锁定档期</span>
+          </div>
+        </div>
+        <button type="button" class="fr-edit"><span>修改</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/>
+  <path d="M2.5 20a6.5 6.5 0 0 1 13 0"/>
+  <path d="M16 5.2a3.2 3.2 0 0 1 0 5.6"/>
+  <path d="M17.5 14.3a5.2 5.2 0 0 1 4 5.7"/></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">紧急联系人（2 位）</span>
+            <span class="fr-v">林晓 · 138 0000 1234</span>
+            <span class="fr-v-sub">周宁 · 139 0000 5678</span>
+          </div>
+        </div>
+        <button type="button" class="fr-edit"><span>修改</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 3.3A2 2 0 0 0 10.2 2.7H5a2 2 0 0 0-2 2v5.2a2 2 0 0 0 .6 1.4l8.3 8.3a2 2 0 0 0 2.8 0l5.2-5.2a2 2 0 0 0 0-2.8l-8.3-8.3Z"/>
+  <circle cx="7.5" cy="7.5" r="1.2"/></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">兴趣标签（4 项）</span>
+            <div class="fr-chips"><span class="fr-chip">阅读</span><span class="fr-chip">摄影</span><span class="fr-chip">户外徒步</span><span class="fr-chip">手作</span></div>
+          </div>
+        </div>
+        <button type="button" class="fr-edit"><span>修改</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+  <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">手写签名状态</span>
+            <span class="fr-status-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/>
+  <path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg><span>已确认并锁定</span></span>
+            <span class="fr-v-sub">签署时间 2027-01-01 03:45</span>
+          </div>
+        </div>
+        <button type="button" class="fr-edit"><span>查看</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+    </div>
+    <div class="fr-actions">
+      <button type="button" class="fr-sec"><span>返回修改</span></button>
+      <button type="button" class="fr-pri"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>确认并提交</span></button>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">悬停 Hover</div><div class="fr-card is-hover">
+  <div class="fr-head">
+    <div class="fr-heading">
+      <span class="fr-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.75H14.5A1.25 1.25 0 0 1 15.75 4V5.5A1.25 1.25 0 0 1 14.5 6.75H9.5A1.25 1.25 0 0 1 8.25 5.5V4A1.25 1.25 0 0 1 9.5 2.75Z"/>
+  <path d="M8.25 4.75H6.5A2.5 2.5 0 0 0 4 7.25V18.75A2.5 2.5 0 0 0 6.5 21.25H17.5A2.5 2.5 0 0 0 20 18.75V7.25A2.5 2.5 0 0 0 17.5 4.75H15.75"/>
+  <path d="M8.25 13.5L10.85 16L15.75 10.75"/></svg></span>
+      <div><h3 class="fr-title">提交前完整核对</h3><p class="fr-sub">请确认日期、联系人、标签及签名</p></div>
+    </div>
+    <span class="fr-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>4/4 就绪</span></span>
+  </div>
+  <div class="fr-body">
+    <div class="fr-list">
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.25 4.5H18.75A2.25 2.25 0 0 1 21 6.75V18.75A2.25 2.25 0 0 1 18.75 21H5.25A2.25 2.25 0 0 1 3 18.75V6.75A2.25 2.25 0 0 1 5.25 4.5Z"/>
+  <path d="M7.75 2.75V6.25 M16.25 2.75V6.25 M3 9.75H21"/>
+  <circle cx="7.75" cy="15.25" r="1.15"/>
+  <circle cx="16.25" cy="15.25" r="1.15"/>
+  <path d="M8.9 15.25H15.1"/></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">预约日期范围</span>
+            <span class="fr-v">2027-01-12 至 2027-01-18</span>
+            <span class="fr-v-sub">共 7 天 · 已锁定档期</span>
+          </div>
+        </div>
+        <button type="button" class="fr-edit"><span>修改</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/>
+  <path d="M2.5 20a6.5 6.5 0 0 1 13 0"/>
+  <path d="M16 5.2a3.2 3.2 0 0 1 0 5.6"/>
+  <path d="M17.5 14.3a5.2 5.2 0 0 1 4 5.7"/></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">紧急联系人（2 位）</span>
+            <span class="fr-v">林晓 · 138 0000 1234</span>
+            <span class="fr-v-sub">周宁 · 139 0000 5678</span>
+          </div>
+        </div>
+        <button type="button" class="fr-edit"><span>修改</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 3.3A2 2 0 0 0 10.2 2.7H5a2 2 0 0 0-2 2v5.2a2 2 0 0 0 .6 1.4l8.3 8.3a2 2 0 0 0 2.8 0l5.2-5.2a2 2 0 0 0 0-2.8l-8.3-8.3Z"/>
+  <circle cx="7.5" cy="7.5" r="1.2"/></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">兴趣标签（4 项）</span>
+            <div class="fr-chips"><span class="fr-chip">阅读</span><span class="fr-chip">摄影</span><span class="fr-chip">户外徒步</span><span class="fr-chip">手作</span></div>
+          </div>
+        </div>
+        <button type="button" class="fr-edit"><span>修改</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+  <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">手写签名状态</span>
+            <span class="fr-status-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/>
+  <path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg><span>已确认并锁定</span></span>
+            <span class="fr-v-sub">签署时间 2027-01-01 03:45</span>
+          </div>
+        </div>
+        <button type="button" class="fr-edit"><span>查看</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+    </div>
+    <div class="fr-actions">
+      <button type="button" class="fr-sec"><span>返回修改</span></button>
+      <button type="button" class="fr-pri"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>确认并提交</span></button>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">按下 Pressed</div><div class="fr-card is-pressed">
+  <div class="fr-head">
+    <div class="fr-heading">
+      <span class="fr-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.75H14.5A1.25 1.25 0 0 1 15.75 4V5.5A1.25 1.25 0 0 1 14.5 6.75H9.5A1.25 1.25 0 0 1 8.25 5.5V4A1.25 1.25 0 0 1 9.5 2.75Z"/>
+  <path d="M8.25 4.75H6.5A2.5 2.5 0 0 0 4 7.25V18.75A2.5 2.5 0 0 0 6.5 21.25H17.5A2.5 2.5 0 0 0 20 18.75V7.25A2.5 2.5 0 0 0 17.5 4.75H15.75"/>
+  <path d="M8.25 13.5L10.85 16L15.75 10.75"/></svg></span>
+      <div><h3 class="fr-title">提交前完整核对</h3><p class="fr-sub">请确认日期、联系人、标签及签名</p></div>
+    </div>
+    <span class="fr-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>4/4 就绪</span></span>
+  </div>
+  <div class="fr-body">
+    <div class="fr-list">
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.25 4.5H18.75A2.25 2.25 0 0 1 21 6.75V18.75A2.25 2.25 0 0 1 18.75 21H5.25A2.25 2.25 0 0 1 3 18.75V6.75A2.25 2.25 0 0 1 5.25 4.5Z"/>
+  <path d="M7.75 2.75V6.25 M16.25 2.75V6.25 M3 9.75H21"/>
+  <circle cx="7.75" cy="15.25" r="1.15"/>
+  <circle cx="16.25" cy="15.25" r="1.15"/>
+  <path d="M8.9 15.25H15.1"/></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">预约日期范围</span>
+            <span class="fr-v">2027-01-12 至 2027-01-18</span>
+            <span class="fr-v-sub">共 7 天 · 已锁定档期</span>
+          </div>
+        </div>
+        <button type="button" class="fr-edit"><span>修改</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/>
+  <path d="M2.5 20a6.5 6.5 0 0 1 13 0"/>
+  <path d="M16 5.2a3.2 3.2 0 0 1 0 5.6"/>
+  <path d="M17.5 14.3a5.2 5.2 0 0 1 4 5.7"/></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">紧急联系人（2 位）</span>
+            <span class="fr-v">林晓 · 138 0000 1234</span>
+            <span class="fr-v-sub">周宁 · 139 0000 5678</span>
+          </div>
+        </div>
+        <button type="button" class="fr-edit"><span>修改</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 3.3A2 2 0 0 0 10.2 2.7H5a2 2 0 0 0-2 2v5.2a2 2 0 0 0 .6 1.4l8.3 8.3a2 2 0 0 0 2.8 0l5.2-5.2a2 2 0 0 0 0-2.8l-8.3-8.3Z"/>
+  <circle cx="7.5" cy="7.5" r="1.2"/></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">兴趣标签（4 项）</span>
+            <div class="fr-chips"><span class="fr-chip">阅读</span><span class="fr-chip">摄影</span><span class="fr-chip">户外徒步</span><span class="fr-chip">手作</span></div>
+          </div>
+        </div>
+        <button type="button" class="fr-edit"><span>修改</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+  <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">手写签名状态</span>
+            <span class="fr-status-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/>
+  <path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg><span>已确认并锁定</span></span>
+            <span class="fr-v-sub">签署时间 2027-01-01 03:45</span>
+          </div>
+        </div>
+        <button type="button" class="fr-edit"><span>查看</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+    </div>
+    <div class="fr-actions">
+      <button type="button" class="fr-sec"><span>返回修改</span></button>
+      <button type="button" class="fr-pri"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>确认并提交</span></button>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">禁用 Disabled</div><div class="fr-card is-disabled">
+  <div class="fr-head">
+    <div class="fr-heading">
+      <span class="fr-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.75H14.5A1.25 1.25 0 0 1 15.75 4V5.5A1.25 1.25 0 0 1 14.5 6.75H9.5A1.25 1.25 0 0 1 8.25 5.5V4A1.25 1.25 0 0 1 9.5 2.75Z"/>
+  <path d="M8.25 4.75H6.5A2.5 2.5 0 0 0 4 7.25V18.75A2.5 2.5 0 0 0 6.5 21.25H17.5A2.5 2.5 0 0 0 20 18.75V7.25A2.5 2.5 0 0 0 17.5 4.75H15.75"/>
+  <path d="M8.25 13.5L10.85 16L15.75 10.75"/></svg></span>
+      <div><h3 class="fr-title">提交前完整核对</h3><p class="fr-sub">请确认日期、联系人、标签及签名</p></div>
+    </div>
+    <span class="fr-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>4/4 就绪</span></span>
+  </div>
+  <div class="fr-body">
+    <div class="fr-list">
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.25 4.5H18.75A2.25 2.25 0 0 1 21 6.75V18.75A2.25 2.25 0 0 1 18.75 21H5.25A2.25 2.25 0 0 1 3 18.75V6.75A2.25 2.25 0 0 1 5.25 4.5Z"/>
+  <path d="M7.75 2.75V6.25 M16.25 2.75V6.25 M3 9.75H21"/>
+  <circle cx="7.75" cy="15.25" r="1.15"/>
+  <circle cx="16.25" cy="15.25" r="1.15"/>
+  <path d="M8.9 15.25H15.1"/></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">预约日期范围</span>
+            <span class="fr-v">2027-01-12 至 2027-01-18</span>
+            <span class="fr-v-sub">共 7 天 · 已锁定档期</span>
+          </div>
+        </div>
+        <button type="button" class="fr-edit" disabled><span>修改</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/>
+  <path d="M2.5 20a6.5 6.5 0 0 1 13 0"/>
+  <path d="M16 5.2a3.2 3.2 0 0 1 0 5.6"/>
+  <path d="M17.5 14.3a5.2 5.2 0 0 1 4 5.7"/></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">紧急联系人（2 位）</span>
+            <span class="fr-v">林晓 · 138 0000 1234</span>
+            <span class="fr-v-sub">周宁 · 139 0000 5678</span>
+          </div>
+        </div>
+        <button type="button" class="fr-edit" disabled><span>修改</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 3.3A2 2 0 0 0 10.2 2.7H5a2 2 0 0 0-2 2v5.2a2 2 0 0 0 .6 1.4l8.3 8.3a2 2 0 0 0 2.8 0l5.2-5.2a2 2 0 0 0 0-2.8l-8.3-8.3Z"/>
+  <circle cx="7.5" cy="7.5" r="1.2"/></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">兴趣标签（4 项）</span>
+            <div class="fr-chips"><span class="fr-chip">阅读</span><span class="fr-chip">摄影</span><span class="fr-chip">户外徒步</span><span class="fr-chip">手作</span></div>
+          </div>
+        </div>
+        <button type="button" class="fr-edit" disabled><span>修改</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+      <div class="fr-item">
+        <div class="fr-item-left">
+          <span class="fr-item-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+  <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></span>
+          <div class="fr-item-info">
+            <span class="fr-k">手写签名状态</span>
+            <span class="fr-status-ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/>
+  <path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg><span>已确认并锁定</span></span>
+            <span class="fr-v-sub">签署时间 2027-01-01 03:45</span>
+          </div>
+        </div>
+        <button type="button" class="fr-edit" disabled><span>查看</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+      </div>
+    </div>
+    <div class="fr-actions">
+      <button type="button" class="fr-sec" disabled><span>返回修改</span></button>
+      <button type="button" class="fr-pri" disabled><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>确认并提交</span></button>
+    </div>
+  </div>
+</div></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

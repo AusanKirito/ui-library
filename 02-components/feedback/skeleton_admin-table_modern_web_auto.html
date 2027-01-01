@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>skeleton admin-table (web auto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+html,body{background:transparent}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px;color:var(--ui-text);font-family:var(--ui-font)}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.stack{display:grid;gap:16px}
+.block{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+svg{flex:none;display:block;background:transparent}
+button,input,a{margin:0;font-family:var(--ui-font)}
+h2,h3,h4,p,ul{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.sk{width:1000px;max-width:100%;background:var(--ui-bg);color:var(--ui-text);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);padding:20px;font:400 13px/20px var(--ui-font);display:flex;flex-direction:column;gap:16px}
+.sk-head,.sk-heading,.sk-actions,.sk-toolbar,.sk-tabs,.sk-bottom{display:flex;align-items:center;gap:10px}
+.sk-head,.sk-toolbar,.sk-bottom{justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sk-heading{gap:12px}
+.sk-titles{min-width:0;display:flex;flex-direction:column;gap:3px}
+.sk-ico{width:40px;height:40px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:var(--ui-primary-soft);border:1px solid transparent;border-radius:var(--ui-radius-md);color:var(--ui-text)}
+.sk-title{font:700 18px/26px var(--ui-font);color:var(--ui-text)}
+.sk-sub,.sk-muted{color:var(--ui-text-2);font-size:12px;line-height:18px}
+.sk-btn,.sk-chip{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px;min-height:32px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text);font:500 12px/18px var(--ui-font);cursor:pointer;white-space:nowrap}
+.sk-small{min-height:28px;padding:3px 8px}
+.sk-primary{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.sk-tabs{gap:6px;flex-wrap:wrap}
+.sk-chip{border-radius:var(--ui-radius-full);padding:4px 11px;min-height:28px;background:var(--ui-surface);color:var(--ui-text-2)}
+.sk-active{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text);font-weight:600}
+.sk-badge{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:2px 8px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-full);background:var(--ui-surface);color:var(--ui-text-2);font:500 11px/17px var(--ui-font);white-space:nowrap}
+.sk-b-primary{background:var(--ui-primary-soft);border-color:var(--ui-primary-soft);color:var(--ui-text)}
+.sk-b-success{border-color:var(--ui-success);color:var(--ui-text)}
+.sk-b-danger{border-color:var(--ui-danger);color:var(--ui-text)}
+.sk-b-warning{border-color:var(--ui-warning);color:var(--ui-text)}
+.sk-dot{display:inline-block;width:6px;height:6px;flex:none;border-radius:var(--ui-radius-full);background:var(--ui-text-3)}
+.sk-dot-success{background:var(--ui-success)}
+.sk-dot-danger{background:var(--ui-danger)}
+.sk-dot-warning{background:var(--ui-warning)}
+.sk-dot-primary{background:var(--ui-primary)}
+.sk-table{width:100%;border-collapse:collapse;table-layout:fixed;border:1px solid var(--ui-border);color:var(--ui-text)}
+.sk-table th{text-align:left;font-weight:600}
+.sk-table thead{background:var(--ui-surface)}
+.sk-table th,.sk-table td{padding:10px 12px;border-bottom:1px solid var(--ui-border);vertical-align:middle;font-family:var(--ui-font)}
+.sk-table thead th{font-size:12px;line-height:18px;color:var(--ui-text-2);background:var(--ui-surface)}
+.sk-table tbody tr:last-child>*{border-bottom:0}
+.sk-mono{font-family:var(--ui-font-mono);font-size:12px}
+.sk-field{display:flex;align-items:center;gap:7px;width:260px;padding:6px 10px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text-2)}
+.sk-field input{width:100%;min-width:0;border:0;padding:0;background:transparent;color:var(--ui-text);font:400 12px/18px var(--ui-font);outline:none}
+.sk-field input::placeholder{color:var(--ui-text-3)}
+.sk-current{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:28px;border:1px solid var(--ui-primary);border-radius:var(--ui-radius-sm);background:var(--ui-primary-soft);color:var(--ui-text);font-weight:600}
+.sk-bottom{padding-top:2px}
+
+.sk-ph{display:block;flex:none;max-width:100%;background:var(--ui-press-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm)}
+.sk-round,.sk-pill{border-radius:var(--ui-radius-full)}
+.sk-selected{background:var(--ui-primary-soft);border-color:var(--ui-primary)}
+.sk-member{display:flex;align-items:center;gap:10px}
+.sk-lines{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.sk-table thead td{background:var(--ui-surface)}
+
+.sk.is-hover,.sk:not(.is-disabled):hover{border-color:var(--ui-primary);background:var(--ui-hover-bg)}
+.sk.is-hover .sk-btn:not(.sk-primary),.sk:not(.is-disabled) .sk-btn:not(.sk-primary):hover,.sk.is-hover .sk-chip:not(.sk-active),.sk:not(.is-disabled) .sk-chip:not(.sk-active):hover,.sk.is-hover .sk-check:not(.sk-on),.sk:not(.is-disabled) .sk-check:not(.sk-on):hover,.sk.is-hover .sk-toggle,.sk:not(.is-disabled) .sk-toggle:hover,.sk.is-hover .sk-label,.sk:not(.is-disabled) .sk-label:hover{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text);}
+.sk.is-hover .sk a,.sk:not(.is-disabled) .sk a:hover{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text);}
+.sk.is-hover .sk-primary,.sk:not(.is-disabled) .sk-primary:hover,.sk.is-hover .sk-check.sk-on,.sk:not(.is-disabled) .sk-check.sk-on:hover,.sk.is-hover .sk-toggle.sk-on,.sk:not(.is-disabled) .sk-toggle.sk-on:hover{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary);}
+.sk.is-hover .sk-chip.sk-active,.sk:not(.is-disabled) .sk-chip.sk-active:hover{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--ui-text);}
+.sk.is-hover .sk-table tbody tr:not(.sk-group)>*,.sk:not(.is-disabled) .sk-table tbody tr:not(.sk-group):hover>*{background:var(--ui-hover-bg);}
+.sk.is-hover .sk-ph,.sk:not(.is-disabled) .sk-ph:hover{background:var(--ui-primary-soft);border-color:var(--ui-primary);}
+.sk.is-pressed,.sk:not(.is-disabled):active{border-color:var(--ui-primary-press);background:var(--ui-press-bg)}
+.sk.is-pressed .sk-btn:not(.sk-primary),.sk:not(.is-disabled) .sk-btn:not(.sk-primary):active,.sk.is-pressed .sk-chip:not(.sk-active),.sk:not(.is-disabled) .sk-chip:not(.sk-active):active,.sk.is-pressed .sk-check:not(.sk-on),.sk:not(.is-disabled) .sk-check:not(.sk-on):active,.sk.is-pressed .sk-toggle,.sk:not(.is-disabled) .sk-toggle:active,.sk.is-pressed .sk-label,.sk:not(.is-disabled) .sk-label:active{background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text);}
+.sk.is-pressed .sk a,.sk:not(.is-disabled) .sk a:active{background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text);}
+.sk.is-pressed .sk-primary,.sk:not(.is-disabled) .sk-primary:active,.sk.is-pressed .sk-check.sk-on,.sk:not(.is-disabled) .sk-check.sk-on:active,.sk.is-pressed .sk-toggle.sk-on,.sk:not(.is-disabled) .sk-toggle.sk-on:active{background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary);}
+.sk.is-pressed .sk-chip.sk-active,.sk:not(.is-disabled) .sk-chip.sk-active:active{background:var(--ui-primary-soft);border-color:var(--ui-primary-press);color:var(--ui-text);}
+.sk.is-pressed .sk-table tbody tr:not(.sk-group)>*,.sk:not(.is-disabled) .sk-table tbody tr:not(.sk-group):active>*{background:var(--ui-press-bg);}
+.sk.is-pressed .sk-ph,.sk:not(.is-disabled) .sk-ph:active{background:var(--ui-surface);border-color:var(--ui-primary-press);}
+.dark .sk:not(.is-disabled) .sk-primary:hover:not(:disabled), .dark .sk.is-hover .sk-primary, .dark .sk:not(.is-disabled) .sk-check.sk-on:hover:not(:disabled), .dark .sk.is-hover .sk-check.sk-on{color:var(--ui-bg);}
+.sk.sk.is-disabled,
+.sk.sk.is-disabled .sk-actions,
+.sk.sk.is-disabled .sk-b-primary,
+.sk.sk.is-disabled .sk-badge,
+.sk.sk.is-disabled .sk-bottom,
+.sk.sk.is-disabled .sk-btn,
+.sk.sk.is-disabled .sk-dot,
+.sk.sk.is-disabled .sk-dot-primary,
+.sk.sk.is-disabled .sk-head,
+.sk.sk.is-disabled .sk-heading,
+.sk.sk.is-disabled .sk-ico,
+.sk.sk.is-disabled .sk-lines,
+.sk.sk.is-disabled .sk-loading,
+.sk.sk.is-disabled .sk-member,
+.sk.sk.is-disabled .sk-ph,
+.sk.sk.is-disabled .sk-pill,
+.sk.sk.is-disabled .sk-round,
+.sk.sk.is-disabled .sk-selected,
+.sk.sk.is-disabled .sk-sub,
+.sk.sk.is-disabled .sk-table,
+.sk.sk.is-disabled .sk-tabs,
+.sk.sk.is-disabled .sk-title,
+.sk.sk.is-disabled .sk-titles,
+.sk.sk.is-disabled .sk-toolbar,
+.sk.sk.is-disabled button,
+.sk.sk.is-disabled col,
+.sk.sk.is-disabled colgroup,
+.sk.sk.is-disabled div,
+.sk.sk.is-disabled footer,
+.sk.sk.is-disabled h2,
+.sk.sk.is-disabled header,
+.sk.sk.is-disabled i,
+.sk.sk.is-disabled p,
+.sk.sk.is-disabled path,
+.sk.sk.is-disabled rect,
+.sk.sk.is-disabled span,
+.sk.sk.is-disabled svg,
+.sk.sk.is-disabled table,
+.sk.sk.is-disabled tbody,
+.sk.sk.is-disabled td,
+.sk.sk.is-disabled thead,
+.sk.sk.is-disabled tr,
+.sk.sk.is-disabled *,
+.sk.sk.is-disabled *::before,
+.sk.sk.is-disabled *::after,
+.sk.sk.is-disabled input::placeholder,
+.sk button:disabled,
+.sk input:disabled{
+ color:var(--ui-disabled-fg)!important;
+ -webkit-text-fill-color:var(--ui-disabled-fg)!important;
+ background:var(--ui-disabled-bg)!important;
+ background-color:var(--ui-disabled-bg)!important;
+ border-color:var(--ui-disabled-border)!important;
+ cursor:not-allowed;
+}
+.sk.sk.is-disabled svg,.sk.sk.is-disabled svg *{fill:none;stroke:currentColor;}
+</style>
+</head>
+<body>
+<main class="board">
+
+  <section class="theme" data-theme="light">
+    <div class="ttl">Light</div>
+    <div class="stack">
+      <div class="block" data-state="default"><span class="cap">Default</span><div class="sk" aria-busy="true" role="status" aria-label="正在加载成员列表">
+<header class="sk-head"><div class="sk-heading"><span class="sk-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 10v10"/></svg></span><div class="sk-titles"><h2 class="sk-title">成员管理</h2><p class="sk-sub">正在加载工作空间成员与邀请记录…</p></div></div><div class="sk-actions"><span class="sk-badge sk-b-primary"><i class="sk-dot sk-dot-primary"></i><span>加载中</span></span><button type="button" class="sk-btn"><span>取消加载</span></button></div></header>
+<div class="sk-loading" aria-hidden="true">
+<div class="sk-toolbar"><div class="sk-tabs"><span class="sk-ph sk-pill sk-selected" style="width:76px;height:30px"></span><span class="sk-ph sk-pill" style="width:88px;height:30px"></span><span class="sk-ph sk-pill" style="width:88px;height:30px"></span></div><div class="sk-actions"><span class="sk-ph " style="width:220px;height:34px"></span><span class="sk-ph " style="width:120px;height:34px"></span><span class="sk-ph " style="width:100px;height:34px"></span></div></div>
+<table class="sk-table"><colgroup><col style="width:29%"><col style="width:17%"><col style="width:14%"><col style="width:13%"><col style="width:16%"><col style="width:11%"></colgroup>
+<thead><tr><td><span class="sk-ph " style="width:38%;height:11px"></span></td><td><span class="sk-ph " style="width:60%;height:11px"></span></td><td><span class="sk-ph " style="width:55%;height:11px"></span></td><td><span class="sk-ph " style="width:68%;height:11px"></span></td><td><span class="sk-ph " style="width:52%;height:11px"></span></td><td><span class="sk-ph " style="width:60%;height:11px"></span></td></tr></thead><tbody><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:76%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:70%;height:12px"></span></td><td><span class="sk-ph " style="width:62%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:64%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:55%;height:12px"></span></td><td><span class="sk-ph " style="width:72%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:82%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:64%;height:12px"></span></td><td><span class="sk-ph " style="width:50%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:70%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:78%;height:12px"></span></td><td><span class="sk-ph " style="width:66%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:60%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:60%;height:12px"></span></td><td><span class="sk-ph " style="width:58%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr></tbody></table>
+<footer class="sk-bottom"><span class="sk-ph " style="width:180px;height:12px"></span><div class="sk-actions"><span class="sk-ph " style="width:60px;height:28px"></span><span class="sk-ph " style="width:28px;height:28px"></span><span class="sk-ph " style="width:28px;height:28px"></span><span class="sk-ph " style="width:60px;height:28px"></span></div></footer>
+</div>
+</div></div>
+      <div class="block" data-state="hover"><span class="cap">Hover</span><div class="sk is-hover" aria-busy="true" role="status" aria-label="正在加载成员列表">
+<header class="sk-head"><div class="sk-heading"><span class="sk-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 10v10"/></svg></span><div class="sk-titles"><h2 class="sk-title">成员管理</h2><p class="sk-sub">正在加载工作空间成员与邀请记录…</p></div></div><div class="sk-actions"><span class="sk-badge sk-b-primary"><i class="sk-dot sk-dot-primary"></i><span>加载中</span></span><button type="button" class="sk-btn"><span>取消加载</span></button></div></header>
+<div class="sk-loading" aria-hidden="true">
+<div class="sk-toolbar"><div class="sk-tabs"><span class="sk-ph sk-pill sk-selected" style="width:76px;height:30px"></span><span class="sk-ph sk-pill" style="width:88px;height:30px"></span><span class="sk-ph sk-pill" style="width:88px;height:30px"></span></div><div class="sk-actions"><span class="sk-ph " style="width:220px;height:34px"></span><span class="sk-ph " style="width:120px;height:34px"></span><span class="sk-ph " style="width:100px;height:34px"></span></div></div>
+<table class="sk-table"><colgroup><col style="width:29%"><col style="width:17%"><col style="width:14%"><col style="width:13%"><col style="width:16%"><col style="width:11%"></colgroup>
+<thead><tr><td><span class="sk-ph " style="width:38%;height:11px"></span></td><td><span class="sk-ph " style="width:60%;height:11px"></span></td><td><span class="sk-ph " style="width:55%;height:11px"></span></td><td><span class="sk-ph " style="width:68%;height:11px"></span></td><td><span class="sk-ph " style="width:52%;height:11px"></span></td><td><span class="sk-ph " style="width:60%;height:11px"></span></td></tr></thead><tbody><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:76%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:70%;height:12px"></span></td><td><span class="sk-ph " style="width:62%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:64%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:55%;height:12px"></span></td><td><span class="sk-ph " style="width:72%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:82%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:64%;height:12px"></span></td><td><span class="sk-ph " style="width:50%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:70%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:78%;height:12px"></span></td><td><span class="sk-ph " style="width:66%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:60%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:60%;height:12px"></span></td><td><span class="sk-ph " style="width:58%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr></tbody></table>
+<footer class="sk-bottom"><span class="sk-ph " style="width:180px;height:12px"></span><div class="sk-actions"><span class="sk-ph " style="width:60px;height:28px"></span><span class="sk-ph " style="width:28px;height:28px"></span><span class="sk-ph " style="width:28px;height:28px"></span><span class="sk-ph " style="width:60px;height:28px"></span></div></footer>
+</div>
+</div></div>
+      <div class="block" data-state="pressed"><span class="cap">Pressed</span><div class="sk is-pressed" aria-busy="true" role="status" aria-label="正在加载成员列表">
+<header class="sk-head"><div class="sk-heading"><span class="sk-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 10v10"/></svg></span><div class="sk-titles"><h2 class="sk-title">成员管理</h2><p class="sk-sub">正在加载工作空间成员与邀请记录…</p></div></div><div class="sk-actions"><span class="sk-badge sk-b-primary"><i class="sk-dot sk-dot-primary"></i><span>加载中</span></span><button type="button" class="sk-btn"><span>取消加载</span></button></div></header>
+<div class="sk-loading" aria-hidden="true">
+<div class="sk-toolbar"><div class="sk-tabs"><span class="sk-ph sk-pill sk-selected" style="width:76px;height:30px"></span><span class="sk-ph sk-pill" style="width:88px;height:30px"></span><span class="sk-ph sk-pill" style="width:88px;height:30px"></span></div><div class="sk-actions"><span class="sk-ph " style="width:220px;height:34px"></span><span class="sk-ph " style="width:120px;height:34px"></span><span class="sk-ph " style="width:100px;height:34px"></span></div></div>
+<table class="sk-table"><colgroup><col style="width:29%"><col style="width:17%"><col style="width:14%"><col style="width:13%"><col style="width:16%"><col style="width:11%"></colgroup>
+<thead><tr><td><span class="sk-ph " style="width:38%;height:11px"></span></td><td><span class="sk-ph " style="width:60%;height:11px"></span></td><td><span class="sk-ph " style="width:55%;height:11px"></span></td><td><span class="sk-ph " style="width:68%;height:11px"></span></td><td><span class="sk-ph " style="width:52%;height:11px"></span></td><td><span class="sk-ph " style="width:60%;height:11px"></span></td></tr></thead><tbody><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:76%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:70%;height:12px"></span></td><td><span class="sk-ph " style="width:62%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:64%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:55%;height:12px"></span></td><td><span class="sk-ph " style="width:72%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:82%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:64%;height:12px"></span></td><td><span class="sk-ph " style="width:50%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:70%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:78%;height:12px"></span></td><td><span class="sk-ph " style="width:66%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:60%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:60%;height:12px"></span></td><td><span class="sk-ph " style="width:58%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr></tbody></table>
+<footer class="sk-bottom"><span class="sk-ph " style="width:180px;height:12px"></span><div class="sk-actions"><span class="sk-ph " style="width:60px;height:28px"></span><span class="sk-ph " style="width:28px;height:28px"></span><span class="sk-ph " style="width:28px;height:28px"></span><span class="sk-ph " style="width:60px;height:28px"></span></div></footer>
+</div>
+</div></div>
+      <div class="block" data-state="disabled"><span class="cap">Disabled</span><div class="sk is-disabled" aria-disabled="true" aria-busy="false" role="status" aria-label="正在加载成员列表">
+<header class="sk-head"><div class="sk-heading"><span class="sk-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 10v10"/></svg></span><div class="sk-titles"><h2 class="sk-title">成员管理</h2><p class="sk-sub">正在加载工作空间成员与邀请记录…</p></div></div><div class="sk-actions"><span class="sk-badge sk-b-primary"><i class="sk-dot sk-dot-primary"></i><span>加载中</span></span><button type="button" class="sk-btn" disabled><span>取消加载</span></button></div></header>
+<div class="sk-loading" aria-hidden="true">
+<div class="sk-toolbar"><div class="sk-tabs"><span class="sk-ph sk-pill sk-selected" style="width:76px;height:30px"></span><span class="sk-ph sk-pill" style="width:88px;height:30px"></span><span class="sk-ph sk-pill" style="width:88px;height:30px"></span></div><div class="sk-actions"><span class="sk-ph " style="width:220px;height:34px"></span><span class="sk-ph " style="width:120px;height:34px"></span><span class="sk-ph " style="width:100px;height:34px"></span></div></div>
+<table class="sk-table"><colgroup><col style="width:29%"><col style="width:17%"><col style="width:14%"><col style="width:13%"><col style="width:16%"><col style="width:11%"></colgroup>
+<thead><tr><td><span class="sk-ph " style="width:38%;height:11px"></span></td><td><span class="sk-ph " style="width:60%;height:11px"></span></td><td><span class="sk-ph " style="width:55%;height:11px"></span></td><td><span class="sk-ph " style="width:68%;height:11px"></span></td><td><span class="sk-ph " style="width:52%;height:11px"></span></td><td><span class="sk-ph " style="width:60%;height:11px"></span></td></tr></thead><tbody><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:76%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:70%;height:12px"></span></td><td><span class="sk-ph " style="width:62%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:64%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:55%;height:12px"></span></td><td><span class="sk-ph " style="width:72%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:82%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:64%;height:12px"></span></td><td><span class="sk-ph " style="width:50%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:70%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:78%;height:12px"></span></td><td><span class="sk-ph " style="width:66%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:60%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:60%;height:12px"></span></td><td><span class="sk-ph " style="width:58%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr></tbody></table>
+<footer class="sk-bottom"><span class="sk-ph " style="width:180px;height:12px"></span><div class="sk-actions"><span class="sk-ph " style="width:60px;height:28px"></span><span class="sk-ph " style="width:28px;height:28px"></span><span class="sk-ph " style="width:28px;height:28px"></span><span class="sk-ph " style="width:60px;height:28px"></span></div></footer>
+</div>
+</div></div>
+    </div>
+  </section>
+  <section class="theme dark" data-theme="dark">
+    <div class="ttl">Dark</div>
+    <div class="stack">
+      <div class="block" data-state="default"><span class="cap">Default</span><div class="sk" aria-busy="true" role="status" aria-label="正在加载成员列表">
+<header class="sk-head"><div class="sk-heading"><span class="sk-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 10v10"/></svg></span><div class="sk-titles"><h2 class="sk-title">成员管理</h2><p class="sk-sub">正在加载工作空间成员与邀请记录…</p></div></div><div class="sk-actions"><span class="sk-badge sk-b-primary"><i class="sk-dot sk-dot-primary"></i><span>加载中</span></span><button type="button" class="sk-btn"><span>取消加载</span></button></div></header>
+<div class="sk-loading" aria-hidden="true">
+<div class="sk-toolbar"><div class="sk-tabs"><span class="sk-ph sk-pill sk-selected" style="width:76px;height:30px"></span><span class="sk-ph sk-pill" style="width:88px;height:30px"></span><span class="sk-ph sk-pill" style="width:88px;height:30px"></span></div><div class="sk-actions"><span class="sk-ph " style="width:220px;height:34px"></span><span class="sk-ph " style="width:120px;height:34px"></span><span class="sk-ph " style="width:100px;height:34px"></span></div></div>
+<table class="sk-table"><colgroup><col style="width:29%"><col style="width:17%"><col style="width:14%"><col style="width:13%"><col style="width:16%"><col style="width:11%"></colgroup>
+<thead><tr><td><span class="sk-ph " style="width:38%;height:11px"></span></td><td><span class="sk-ph " style="width:60%;height:11px"></span></td><td><span class="sk-ph " style="width:55%;height:11px"></span></td><td><span class="sk-ph " style="width:68%;height:11px"></span></td><td><span class="sk-ph " style="width:52%;height:11px"></span></td><td><span class="sk-ph " style="width:60%;height:11px"></span></td></tr></thead><tbody><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:76%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:70%;height:12px"></span></td><td><span class="sk-ph " style="width:62%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:64%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:55%;height:12px"></span></td><td><span class="sk-ph " style="width:72%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:82%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:64%;height:12px"></span></td><td><span class="sk-ph " style="width:50%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:70%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:78%;height:12px"></span></td><td><span class="sk-ph " style="width:66%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:60%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:60%;height:12px"></span></td><td><span class="sk-ph " style="width:58%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr></tbody></table>
+<footer class="sk-bottom"><span class="sk-ph " style="width:180px;height:12px"></span><div class="sk-actions"><span class="sk-ph " style="width:60px;height:28px"></span><span class="sk-ph " style="width:28px;height:28px"></span><span class="sk-ph " style="width:28px;height:28px"></span><span class="sk-ph " style="width:60px;height:28px"></span></div></footer>
+</div>
+</div></div>
+      <div class="block" data-state="hover"><span class="cap">Hover</span><div class="sk is-hover" aria-busy="true" role="status" aria-label="正在加载成员列表">
+<header class="sk-head"><div class="sk-heading"><span class="sk-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 10v10"/></svg></span><div class="sk-titles"><h2 class="sk-title">成员管理</h2><p class="sk-sub">正在加载工作空间成员与邀请记录…</p></div></div><div class="sk-actions"><span class="sk-badge sk-b-primary"><i class="sk-dot sk-dot-primary"></i><span>加载中</span></span><button type="button" class="sk-btn"><span>取消加载</span></button></div></header>
+<div class="sk-loading" aria-hidden="true">
+<div class="sk-toolbar"><div class="sk-tabs"><span class="sk-ph sk-pill sk-selected" style="width:76px;height:30px"></span><span class="sk-ph sk-pill" style="width:88px;height:30px"></span><span class="sk-ph sk-pill" style="width:88px;height:30px"></span></div><div class="sk-actions"><span class="sk-ph " style="width:220px;height:34px"></span><span class="sk-ph " style="width:120px;height:34px"></span><span class="sk-ph " style="width:100px;height:34px"></span></div></div>
+<table class="sk-table"><colgroup><col style="width:29%"><col style="width:17%"><col style="width:14%"><col style="width:13%"><col style="width:16%"><col style="width:11%"></colgroup>
+<thead><tr><td><span class="sk-ph " style="width:38%;height:11px"></span></td><td><span class="sk-ph " style="width:60%;height:11px"></span></td><td><span class="sk-ph " style="width:55%;height:11px"></span></td><td><span class="sk-ph " style="width:68%;height:11px"></span></td><td><span class="sk-ph " style="width:52%;height:11px"></span></td><td><span class="sk-ph " style="width:60%;height:11px"></span></td></tr></thead><tbody><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:76%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:70%;height:12px"></span></td><td><span class="sk-ph " style="width:62%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:64%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:55%;height:12px"></span></td><td><span class="sk-ph " style="width:72%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:82%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:64%;height:12px"></span></td><td><span class="sk-ph " style="width:50%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:70%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:78%;height:12px"></span></td><td><span class="sk-ph " style="width:66%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:60%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:60%;height:12px"></span></td><td><span class="sk-ph " style="width:58%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr></tbody></table>
+<footer class="sk-bottom"><span class="sk-ph " style="width:180px;height:12px"></span><div class="sk-actions"><span class="sk-ph " style="width:60px;height:28px"></span><span class="sk-ph " style="width:28px;height:28px"></span><span class="sk-ph " style="width:28px;height:28px"></span><span class="sk-ph " style="width:60px;height:28px"></span></div></footer>
+</div>
+</div></div>
+      <div class="block" data-state="pressed"><span class="cap">Pressed</span><div class="sk is-pressed" aria-busy="true" role="status" aria-label="正在加载成员列表">
+<header class="sk-head"><div class="sk-heading"><span class="sk-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 10v10"/></svg></span><div class="sk-titles"><h2 class="sk-title">成员管理</h2><p class="sk-sub">正在加载工作空间成员与邀请记录…</p></div></div><div class="sk-actions"><span class="sk-badge sk-b-primary"><i class="sk-dot sk-dot-primary"></i><span>加载中</span></span><button type="button" class="sk-btn"><span>取消加载</span></button></div></header>
+<div class="sk-loading" aria-hidden="true">
+<div class="sk-toolbar"><div class="sk-tabs"><span class="sk-ph sk-pill sk-selected" style="width:76px;height:30px"></span><span class="sk-ph sk-pill" style="width:88px;height:30px"></span><span class="sk-ph sk-pill" style="width:88px;height:30px"></span></div><div class="sk-actions"><span class="sk-ph " style="width:220px;height:34px"></span><span class="sk-ph " style="width:120px;height:34px"></span><span class="sk-ph " style="width:100px;height:34px"></span></div></div>
+<table class="sk-table"><colgroup><col style="width:29%"><col style="width:17%"><col style="width:14%"><col style="width:13%"><col style="width:16%"><col style="width:11%"></colgroup>
+<thead><tr><td><span class="sk-ph " style="width:38%;height:11px"></span></td><td><span class="sk-ph " style="width:60%;height:11px"></span></td><td><span class="sk-ph " style="width:55%;height:11px"></span></td><td><span class="sk-ph " style="width:68%;height:11px"></span></td><td><span class="sk-ph " style="width:52%;height:11px"></span></td><td><span class="sk-ph " style="width:60%;height:11px"></span></td></tr></thead><tbody><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:76%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:70%;height:12px"></span></td><td><span class="sk-ph " style="width:62%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:64%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:55%;height:12px"></span></td><td><span class="sk-ph " style="width:72%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:82%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:64%;height:12px"></span></td><td><span class="sk-ph " style="width:50%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:70%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:78%;height:12px"></span></td><td><span class="sk-ph " style="width:66%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:60%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:60%;height:12px"></span></td><td><span class="sk-ph " style="width:58%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr></tbody></table>
+<footer class="sk-bottom"><span class="sk-ph " style="width:180px;height:12px"></span><div class="sk-actions"><span class="sk-ph " style="width:60px;height:28px"></span><span class="sk-ph " style="width:28px;height:28px"></span><span class="sk-ph " style="width:28px;height:28px"></span><span class="sk-ph " style="width:60px;height:28px"></span></div></footer>
+</div>
+</div></div>
+      <div class="block" data-state="disabled"><span class="cap">Disabled</span><div class="sk is-disabled" aria-disabled="true" aria-busy="false" role="status" aria-label="正在加载成员列表">
+<header class="sk-head"><div class="sk-heading"><span class="sk-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 10v10"/></svg></span><div class="sk-titles"><h2 class="sk-title">成员管理</h2><p class="sk-sub">正在加载工作空间成员与邀请记录…</p></div></div><div class="sk-actions"><span class="sk-badge sk-b-primary"><i class="sk-dot sk-dot-primary"></i><span>加载中</span></span><button type="button" class="sk-btn" disabled><span>取消加载</span></button></div></header>
+<div class="sk-loading" aria-hidden="true">
+<div class="sk-toolbar"><div class="sk-tabs"><span class="sk-ph sk-pill sk-selected" style="width:76px;height:30px"></span><span class="sk-ph sk-pill" style="width:88px;height:30px"></span><span class="sk-ph sk-pill" style="width:88px;height:30px"></span></div><div class="sk-actions"><span class="sk-ph " style="width:220px;height:34px"></span><span class="sk-ph " style="width:120px;height:34px"></span><span class="sk-ph " style="width:100px;height:34px"></span></div></div>
+<table class="sk-table"><colgroup><col style="width:29%"><col style="width:17%"><col style="width:14%"><col style="width:13%"><col style="width:16%"><col style="width:11%"></colgroup>
+<thead><tr><td><span class="sk-ph " style="width:38%;height:11px"></span></td><td><span class="sk-ph " style="width:60%;height:11px"></span></td><td><span class="sk-ph " style="width:55%;height:11px"></span></td><td><span class="sk-ph " style="width:68%;height:11px"></span></td><td><span class="sk-ph " style="width:52%;height:11px"></span></td><td><span class="sk-ph " style="width:60%;height:11px"></span></td></tr></thead><tbody><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:76%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:70%;height:12px"></span></td><td><span class="sk-ph " style="width:62%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:64%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:55%;height:12px"></span></td><td><span class="sk-ph " style="width:72%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:82%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:64%;height:12px"></span></td><td><span class="sk-ph " style="width:50%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:70%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:78%;height:12px"></span></td><td><span class="sk-ph " style="width:66%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr><tr><td><div class="sk-member"><span class="sk-ph sk-round" style="width:32px;height:32px"></span><div class="sk-lines"><span class="sk-ph " style="width:60%;height:12px"></span><span class="sk-ph " style="width:90%;height:9px"></span></div></div></td>
+ <td><span class="sk-ph " style="width:60%;height:12px"></span></td><td><span class="sk-ph " style="width:58%;height:12px"></span></td>
+ <td><span class="sk-ph sk-pill" style="width:68px;height:22px"></span></td><td><span class="sk-ph " style="width:76%;height:12px"></span></td><td><span class="sk-ph " style="width:52px;height:26px"></span></td></tr></tbody></table>
+<footer class="sk-bottom"><span class="sk-ph " style="width:180px;height:12px"></span><div class="sk-actions"><span class="sk-ph " style="width:60px;height:28px"></span><span class="sk-ph " style="width:28px;height:28px"></span><span class="sk-ph " style="width:28px;height:28px"></span><span class="sk-ph " style="width:60px;height:28px"></span></div></footer>
+</div>
+</div></div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

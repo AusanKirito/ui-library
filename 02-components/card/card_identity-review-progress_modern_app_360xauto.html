@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>card identity-review-progress (app 360xauto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<!-- Adapted from https://github.com/markmead/hyperui/blob/bd3c26a53b55d9704669987dc20e10fadc1a9361/public/examples/application/timelines/1.html (MIT) -->
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.grid{display:grid;grid-template-columns:repeat(2,360px);gap:24px;align-items:start}
+.block{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ui-item{width:360px;max-width:100%;display:flex;flex-direction:column;gap:var(--kit-space-3);padding:var(--kit-space-4);background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);color:var(--ui-text);font:400 14px/20px var(--ui-font);overflow-wrap:anywhere}
+.ui-item [hidden]{display:none!important}
+.ui-item *{box-sizing:border-box}
+.ui-item h3,.ui-item h4,.ui-item p,.ui-item dl,.ui-item dd,.ui-item ol,.ui-item ul{margin:0}
+.ui-item ol,.ui-item ul{padding:0;list-style:none}
+.ui-item svg{display:block;flex:none;background:transparent}
+.ui-item button,.ui-item input{margin:0;font-family:var(--ui-font)}
+.ui-item :focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.head{display:flex;align-items:center;gap:var(--kit-space-2)}
+.head-icon{width:36px;height:36px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-sm);background:var(--ui-primary-soft);color:var(--kit-secondary-fg)}
+.titles{flex:1;min-width:0}
+.titles h3{font:700 16px/22px var(--ui-font);color:var(--ui-text)}
+.ui-item .sub{font-size:12px;line-height:18px;color:var(--ui-text-3)}
+.ui-item .mono{font-family:var(--ui-font-mono)}
+.strong{font-weight:500;color:var(--ui-text)}
+.grow{flex:1;min-width:0}
+.between{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.block-text{display:block}
+.badge{flex:none;padding:2px 8px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-full);font:500 12px/18px var(--ui-font);color:var(--ui-text-2);background:var(--ui-surface)}
+.ui-item .badge.ok{color:var(--ui-text);border-color:var(--ui-success)}
+.ui-item .badge.info{color:var(--kit-secondary-fg);background:var(--ui-primary-soft);border-color:var(--ui-primary-soft)}
+.ui-item .badge.warn{color:var(--ui-text);border-color:var(--ui-warning)}
+.tabs{display:flex;gap:4px;padding:4px;background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm)}
+.tab{flex:1;min-height:32px;padding:4px 6px;border:1px solid transparent;border-radius:var(--ui-radius-sm);background:transparent;color:var(--ui-text-2);font:500 12px/18px var(--ui-font);cursor:pointer}
+.tab.is-selected{background:var(--ui-primary);color:var(--ui-on-primary);border-color:var(--ui-primary)}
+.panel,.files,.draft-list{display:flex;flex-direction:column;gap:var(--kit-space-3)}
+.files{gap:var(--kit-space-2)}
+.file,.draft{background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);padding:var(--kit-space-2) var(--kit-space-3)}
+.file{display:flex;align-items:center;gap:var(--kit-space-2)}
+.file-icon{width:32px;height:32px;display:flex;align-items:center;justify-content:center;flex:none}
+.ok-text{color:var(--ui-success)}
+.accent{color:var(--ui-primary)}
+.danger-text{color:var(--ui-danger)}
+.btn,.mini{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid transparent;border-radius:var(--ui-radius-sm);font:500 14px/20px var(--ui-font);cursor:pointer;text-align:center;background:var(--ui-bg);color:var(--ui-text)}
+.btn{min-height:40px;padding:8px 12px}
+.mini{flex:none;min-height:28px;padding:3px 8px;font-size:12px;line-height:18px;border-color:var(--ui-border)}
+.primary{background:var(--ui-primary);color:var(--ui-on-primary);border-color:var(--ui-primary)}
+.secondary{border-color:var(--ui-border)}
+.danger{color:var(--ui-danger);border-color:var(--ui-danger)}
+.accent-btn{color:var(--ui-text);background:var(--ui-primary-soft);border-color:var(--ui-primary-soft)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:var(--kit-space-2)}
+.full{width:100%}
+.details{display:grid;gap:8px;padding:var(--kit-space-3) 0;border-top:1px solid var(--ui-border);border-bottom:1px solid var(--ui-border)}
+.details>div{display:flex;justify-content:space-between;gap:8px}
+.details dt{color:var(--ui-text-3);flex:none}
+.details dd{color:var(--ui-text);text-align:right}
+.note{display:flex;align-items:flex-start;gap:6px;color:var(--ui-text-3);font-size:12px;line-height:18px}
+.note svg{margin-top:1px}
+.ui-item .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.file:has(.sr-only:focus-visible) .mini{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.draft{display:flex;flex-direction:column;gap:8px;padding:var(--kit-space-3)}
+.draft-list{gap:var(--kit-space-2)}
+.draft-top{display:flex;align-items:center;gap:4px}
+.draft h4{font:500 14px/20px var(--ui-font);color:var(--ui-text)}
+.progress-row{display:flex;align-items:center;gap:8px}
+.bar{height:4px;flex:1;background:var(--ui-border);border-radius:var(--ui-radius-full);overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--ui-primary)}
+.draft-actions{display:flex;justify-content:flex-end;gap:8px}
+.login{display:flex;flex-direction:column;gap:8px}
+.section-label{padding:0;font:700 14px/20px var(--ui-font);color:var(--ui-text)}
+.account{display:flex;justify-content:space-between;color:var(--ui-text-2)}
+.code-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.field{width:100%;min-width:0;min-height:40px;padding:8px 10px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text);font:400 14px/20px var(--ui-font)}
+.field::placeholder{color:var(--ui-text-3)}
+.choices{display:flex;flex-direction:column;gap:8px;border:0;margin:0;padding:0;min-width:0}
+.choices legend{margin-bottom:8px}
+.choice{position:relative;display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:var(--ui-bg);cursor:pointer}
+.choice input{position:absolute;width:16px;height:16px;margin:2px 0 0;inset-inline-start:12px;accent-color:var(--ui-primary)}
+.radio{width:16px;height:16px;flex:none;margin-top:2px}
+.choice:has(input:checked){background:var(--ui-primary-soft);border-color:var(--ui-primary)}
+.ui-item .choice:has(input:checked) .sub{color:var(--ui-text-2)}
+.timeline{display:flex;flex-direction:column}
+.timeline li{position:relative;display:flex;gap:12px;padding-bottom:14px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li:not(:last-child)::before{content:"";position:absolute;left:5px;top:16px;bottom:0;width:1px;background:var(--ui-border)}
+.dot{position:relative;flex:none;width:11px;height:11px;margin-top:5px;border:2px solid var(--ui-border);border-radius:var(--ui-radius-full);background:var(--ui-bg)}
+.done .dot{background:var(--ui-primary);border-color:var(--ui-primary)}
+.current .dot{border-color:var(--ui-primary)}
+.fail .dot{background:var(--ui-danger);border-color:var(--ui-danger)}
+.notice{display:flex;flex-direction:column;gap:4px;padding:var(--kit-space-3);background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md)}
+.notice .strong{display:flex;align-items:center;gap:6px}
+.notice.reject{border-color:var(--ui-danger)}
+.notice p{color:var(--ui-text-2)}
+.notice .sub{font-size:12px}
+.ui-item:not([data-state="disabled"]) .primary:hover,.ui-item[data-state="hover"] .primary{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover)}
+.ui-item:not([data-state="disabled"]) .primary:active,.ui-item[data-state="pressed"] .primary{background:var(--ui-primary-press);border-color:var(--ui-primary-press)}
+.ui-item:not([data-state="disabled"]) .tab.is-selected:hover,.ui-item[data-state="hover"] .tab.is-selected{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover)}
+.ui-item:not([data-state="disabled"]) .tab.is-selected:active,.ui-item[data-state="pressed"] .tab.is-selected{background:var(--ui-primary-press);border-color:var(--ui-primary-press)}
+.ui-item:not([data-state="disabled"]) .secondary:hover,.ui-item[data-state="hover"] .secondary,.ui-item:not([data-state="disabled"]) .mini:hover,.ui-item[data-state="hover"] .mini,.ui-item:not([data-state="disabled"]) .tab:not(.is-selected):hover,.ui-item[data-state="hover"] .tab:not(.is-selected){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.ui-item:not([data-state="disabled"]) .secondary:active,.ui-item[data-state="pressed"] .secondary,.ui-item:not([data-state="disabled"]) .mini:active,.ui-item[data-state="pressed"] .mini,.ui-item:not([data-state="disabled"]) .tab:not(.is-selected):active,.ui-item[data-state="pressed"] .tab:not(.is-selected){background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text)}
+.ui-item:not([data-state="disabled"]) .danger:hover,.ui-item[data-state="hover"] .danger{background:var(--ui-hover-bg);border-color:var(--ui-danger);color:var(--ui-danger)}
+.ui-item:not([data-state="disabled"]) .danger:active,.ui-item[data-state="pressed"] .danger{background:var(--ui-press-bg);border-color:var(--ui-danger);color:var(--ui-danger)}
+.ui-item:not([data-state="disabled"]) .field:hover,.ui-item[data-state="hover"] .field,.ui-item:not([data-state="disabled"]) .choice:hover,.ui-item[data-state="hover"] .choice{border-color:var(--ui-primary);background:var(--ui-hover-bg)}
+.ui-item:not([data-state="disabled"]) .field:active,.ui-item[data-state="pressed"] .field,.ui-item:not([data-state="disabled"]) .choice:active,.ui-item[data-state="pressed"] .choice{border-color:var(--ui-primary-press);background:var(--ui-press-bg)}
+.ui-item[data-state="hover"]{border-color:var(--ui-primary)}
+.ui-item[data-state="pressed"]{border-color:var(--ui-primary-press)}
+.dark .ui-item:not([data-state="disabled"]) .danger,.dark .ui-item:not([data-state="disabled"]) .danger-text{color:var(--ui-text)}
+.ui-item:has(:disabled){background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.ui-item[data-state="disabled"] *{color:var(--ui-disabled-fg);cursor:not-allowed}
+.ui-item[data-state="disabled"] .btn,.ui-item[data-state="disabled"] .mini,.ui-item[data-state="disabled"] .tab,.ui-item[data-state="disabled"] .tab.is-selected,.ui-item[data-state="disabled"] .field,.ui-item[data-state="disabled"] .choice,.ui-item[data-state="disabled"] .choice:has(input:checked),.ui-item[data-state="disabled"] .file,.ui-item[data-state="disabled"] .draft,.ui-item[data-state="disabled"] .notice,.ui-item[data-state="disabled"] .head-icon,.ui-item[data-state="disabled"] .badge{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.ui-item[data-state="disabled"] .bar>span{background:var(--ui-disabled-fg)}
+.ui-item[data-state="disabled"] .dot{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-fg)}
+.ui-item[data-state="disabled"] .field::placeholder{color:var(--ui-disabled-fg)}
+</style></head><body>
+<div class="board">
+<div class="theme"><div class="ttl">Light · 实名审核进度与驳回补件</div><div class="grid">
+<div class="block"><div class="cap">Default</div>
+<section class="ui-item card" data-state="default" data-component="card_identity-review-progress_modern_app_360xauto" aria-label="实名审核进度与驳回补件">
+<div class="head"><div class="head-icon"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M14.5 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v4.512"></path><path d="M7 15.5v1.7l1 .625"></path><circle cx="7" cy="17" r="5"></circle></g></svg></div><div class="titles"><h3>实名认证审核进度</h3><p class="sub">提交编号 <span class="mono">KYC202612310086</span></p></div></div>
+<div aria-label="审核结果" class="tabs" role="tablist">
+<button aria-selected="false" class="tab" data-switch="review" data-target="pending" role="tab" type="button">待审核</button>
+<button aria-selected="true" class="tab" data-switch="review" data-target="rejected" role="tab" type="button">已驳回</button>
+<button aria-selected="false" class="tab" data-switch="review" data-target="approved" role="tab" type="button">已通过</button>
+</div>
+<div class="panel" data-group="review" data-view="pending" hidden="">
+<ol class="timeline"><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">已提交认证资料</span><time class="mono sub">12-31 21:10</time></div><p class="sub">身份证双面照片及联系方式已上传。</p></div></li><li class="current"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">资料审核</span><time class="mono sub">12-31 21:25</time></div><p class="sub">审核人员正在核验证件信息。</p></div></li><li class="wait"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">审核结果</span><time class="mono sub">--</time></div><p class="sub">预计在 1 个工作日内完成审核。</p></div></li></ol>
+<div class="notice"><div class="strong"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M14.5 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v4.512"></path><path d="M7 15.5v1.7l1 .625"></path><circle cx="7" cy="17" r="5"></circle></g></svg> 请耐心等待审核</div><p class="sub">审核完成后会通过站内消息通知你。</p></div>
+<div class="row"><button class="btn secondary" type="button">查看提交资料</button><button class="btn primary" type="button">刷新审核状态</button></div>
+</div>
+<div class="panel" data-group="review" data-view="rejected">
+<ol class="timeline"><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">已提交认证资料</span><time class="mono sub">12-31 21:10</time></div><p class="sub">身份证双面照片及联系方式已上传。</p></div></li><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">资料审核完成</span><time class="mono sub">01-01 09:10</time></div><p class="sub">已完成证件信息核验。</p></div></li><li class="fail"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">审核未通过</span><time class="mono sub">01-01 09:12</time></div><p class="sub">需要补交或更换部分材料。</p></div></li></ol>
+<div class="notice reject"><div class="strong danger-text"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="17" x2="22" y1="8" y2="13"></line><line x1="22" x2="17" y1="8" y2="13"></line></g></svg> 身份证国徽面模糊</div><p>照片边缘被遮挡，无法识别有效期限。请在光线充足处重新拍摄完整证件。</p></div>
+<div class="row"><button class="btn secondary" type="button">联系客服</button><button class="btn primary" type="button"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"></path></g></svg>重新补交材料</button></div>
+</div>
+<div class="panel" data-group="review" data-view="approved" hidden="">
+<ol class="timeline"><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">已提交认证资料</span><time class="mono sub">12-31 21:10</time></div><p class="sub">身份证双面照片及联系方式已上传。</p></div></li><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">资料审核完成</span><time class="mono sub">01-01 09:10</time></div><p class="sub">已完成证件信息核验。</p></div></li><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">审核通过</span><time class="mono sub">01-01 09:12</time></div><p class="sub">实名认证已生效。</p></div></li></ol>
+<div class="notice"><div class="strong"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.5 4.5 5.5v6c0 5.05 3.2 8.72 7.5 10 4.3-1.28 7.5-4.95 7.5-10v-6L12 2.5Z"></path><path d="m9 12 2 2 4-4"></path></svg> 实名认证已通过</div><p class="sub">你可以继续办理预约及其他需要实名认证的业务。</p></div>
+<div class="row"><button class="btn secondary" type="button">查看提交资料</button><button class="btn primary" type="button">继续办理</button></div>
+</div>
+</section></div>
+<div class="block"><div class="cap">Hover</div>
+<section class="ui-item card is-hover" data-state="hover" data-component="card_identity-review-progress_modern_app_360xauto" aria-label="实名审核进度与驳回补件">
+<div class="head"><div class="head-icon"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M14.5 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v4.512"></path><path d="M7 15.5v1.7l1 .625"></path><circle cx="7" cy="17" r="5"></circle></g></svg></div><div class="titles"><h3>实名认证审核进度</h3><p class="sub">提交编号 <span class="mono">KYC202612310086</span></p></div></div>
+<div aria-label="审核结果" class="tabs" role="tablist">
+<button aria-selected="false" class="tab" data-switch="review" data-target="pending" role="tab" type="button">待审核</button>
+<button aria-selected="true" class="tab" data-switch="review" data-target="rejected" role="tab" type="button">已驳回</button>
+<button aria-selected="false" class="tab" data-switch="review" data-target="approved" role="tab" type="button">已通过</button>
+</div>
+<div class="panel" data-group="review" data-view="pending" hidden="">
+<ol class="timeline"><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">已提交认证资料</span><time class="mono sub">12-31 21:10</time></div><p class="sub">身份证双面照片及联系方式已上传。</p></div></li><li class="current"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">资料审核</span><time class="mono sub">12-31 21:25</time></div><p class="sub">审核人员正在核验证件信息。</p></div></li><li class="wait"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">审核结果</span><time class="mono sub">--</time></div><p class="sub">预计在 1 个工作日内完成审核。</p></div></li></ol>
+<div class="notice"><div class="strong"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M14.5 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v4.512"></path><path d="M7 15.5v1.7l1 .625"></path><circle cx="7" cy="17" r="5"></circle></g></svg> 请耐心等待审核</div><p class="sub">审核完成后会通过站内消息通知你。</p></div>
+<div class="row"><button class="btn secondary" type="button">查看提交资料</button><button class="btn primary" type="button">刷新审核状态</button></div>
+</div>
+<div class="panel" data-group="review" data-view="rejected">
+<ol class="timeline"><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">已提交认证资料</span><time class="mono sub">12-31 21:10</time></div><p class="sub">身份证双面照片及联系方式已上传。</p></div></li><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">资料审核完成</span><time class="mono sub">01-01 09:10</time></div><p class="sub">已完成证件信息核验。</p></div></li><li class="fail"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">审核未通过</span><time class="mono sub">01-01 09:12</time></div><p class="sub">需要补交或更换部分材料。</p></div></li></ol>
+<div class="notice reject"><div class="strong danger-text"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="17" x2="22" y1="8" y2="13"></line><line x1="22" x2="17" y1="8" y2="13"></line></g></svg> 身份证国徽面模糊</div><p>照片边缘被遮挡，无法识别有效期限。请在光线充足处重新拍摄完整证件。</p></div>
+<div class="row"><button class="btn secondary" type="button">联系客服</button><button class="btn primary" type="button"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"></path></g></svg>重新补交材料</button></div>
+</div>
+<div class="panel" data-group="review" data-view="approved" hidden="">
+<ol class="timeline"><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">已提交认证资料</span><time class="mono sub">12-31 21:10</time></div><p class="sub">身份证双面照片及联系方式已上传。</p></div></li><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">资料审核完成</span><time class="mono sub">01-01 09:10</time></div><p class="sub">已完成证件信息核验。</p></div></li><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">审核通过</span><time class="mono sub">01-01 09:12</time></div><p class="sub">实名认证已生效。</p></div></li></ol>
+<div class="notice"><div class="strong"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.5 4.5 5.5v6c0 5.05 3.2 8.72 7.5 10 4.3-1.28 7.5-4.95 7.5-10v-6L12 2.5Z"></path><path d="m9 12 2 2 4-4"></path></svg> 实名认证已通过</div><p class="sub">你可以继续办理预约及其他需要实名认证的业务。</p></div>
+<div class="row"><button class="btn secondary" type="button">查看提交资料</button><button class="btn primary" type="button">继续办理</button></div>
+</div>
+</section></div>
+<div class="block"><div class="cap">Pressed</div>
+<section class="ui-item card is-press" data-state="pressed" data-component="card_identity-review-progress_modern_app_360xauto" aria-label="实名审核进度与驳回补件">
+<div class="head"><div class="head-icon"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M14.5 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v4.512"></path><path d="M7 15.5v1.7l1 .625"></path><circle cx="7" cy="17" r="5"></circle></g></svg></div><div class="titles"><h3>实名认证审核进度</h3><p class="sub">提交编号 <span class="mono">KYC202612310086</span></p></div></div>
+<div aria-label="审核结果" class="tabs" role="tablist">
+<button aria-selected="false" class="tab" data-switch="review" data-target="pending" role="tab" type="button">待审核</button>
+<button aria-selected="true" class="tab" data-switch="review" data-target="rejected" role="tab" type="button">已驳回</button>
+<button aria-selected="false" class="tab" data-switch="review" data-target="approved" role="tab" type="button">已通过</button>
+</div>
+<div class="panel" data-group="review" data-view="pending" hidden="">
+<ol class="timeline"><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">已提交认证资料</span><time class="mono sub">12-31 21:10</time></div><p class="sub">身份证双面照片及联系方式已上传。</p></div></li><li class="current"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">资料审核</span><time class="mono sub">12-31 21:25</time></div><p class="sub">审核人员正在核验证件信息。</p></div></li><li class="wait"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">审核结果</span><time class="mono sub">--</time></div><p class="sub">预计在 1 个工作日内完成审核。</p></div></li></ol>
+<div class="notice"><div class="strong"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M14.5 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v4.512"></path><path d="M7 15.5v1.7l1 .625"></path><circle cx="7" cy="17" r="5"></circle></g></svg> 请耐心等待审核</div><p class="sub">审核完成后会通过站内消息通知你。</p></div>
+<div class="row"><button class="btn secondary" type="button">查看提交资料</button><button class="btn primary" type="button">刷新审核状态</button></div>
+</div>
+<div class="panel" data-group="review" data-view="rejected">
+<ol class="timeline"><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">已提交认证资料</span><time class="mono sub">12-31 21:10</time></div><p class="sub">身份证双面照片及联系方式已上传。</p></div></li><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">资料审核完成</span><time class="mono sub">01-01 09:10</time></div><p class="sub">已完成证件信息核验。</p></div></li><li class="fail"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">审核未通过</span><time class="mono sub">01-01 09:12</time></div><p class="sub">需要补交或更换部分材料。</p></div></li></ol>
+<div class="notice reject"><div class="strong danger-text"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="17" x2="22" y1="8" y2="13"></line><line x1="22" x2="17" y1="8" y2="13"></line></g></svg> 身份证国徽面模糊</div><p>照片边缘被遮挡，无法识别有效期限。请在光线充足处重新拍摄完整证件。</p></div>
+<div class="row"><button class="btn secondary" type="button">联系客服</button><button class="btn primary" type="button"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"></path></g></svg>重新补交材料</button></div>
+</div>
+<div class="panel" data-group="review" data-view="approved" hidden="">
+<ol class="timeline"><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">已提交认证资料</span><time class="mono sub">12-31 21:10</time></div><p class="sub">身份证双面照片及联系方式已上传。</p></div></li><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">资料审核完成</span><time class="mono sub">01-01 09:10</time></div><p class="sub">已完成证件信息核验。</p></div></li><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">审核通过</span><time class="mono sub">01-01 09:12</time></div><p class="sub">实名认证已生效。</p></div></li></ol>
+<div class="notice"><div class="strong"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.5 4.5 5.5v6c0 5.05 3.2 8.72 7.5 10 4.3-1.28 7.5-4.95 7.5-10v-6L12 2.5Z"></path><path d="m9 12 2 2 4-4"></path></svg> 实名认证已通过</div><p class="sub">你可以继续办理预约及其他需要实名认证的业务。</p></div>
+<div class="row"><button class="btn secondary" type="button">查看提交资料</button><button class="btn primary" type="button">继续办理</button></div>
+</div>
+</section></div>
+<div class="block"><div class="cap">Disabled</div>
+<section class="ui-item card is-disabled" data-state="disabled" data-component="card_identity-review-progress_modern_app_360xauto" aria-label="实名审核进度与驳回补件" aria-disabled="true">
+<div class="head"><div class="head-icon"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M14.5 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v4.512"></path><path d="M7 15.5v1.7l1 .625"></path><circle cx="7" cy="17" r="5"></circle></g></svg></div><div class="titles"><h3>实名认证审核进度</h3><p class="sub">提交编号 <span class="mono">KYC202612310086</span></p></div></div>
+<div aria-label="审核结果" class="tabs" role="tablist">
+<button aria-selected="false" class="tab" data-switch="review" data-target="pending" disabled="" role="tab" type="button">待审核</button>
+<button aria-selected="true" class="tab" data-switch="review" data-target="rejected" disabled="" role="tab" type="button">已驳回</button>
+<button aria-selected="false" class="tab" data-switch="review" data-target="approved" disabled="" role="tab" type="button">已通过</button>
+</div>
+<div class="panel" data-group="review" data-view="pending" hidden="">
+<ol class="timeline"><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">已提交认证资料</span><time class="mono sub">12-31 21:10</time></div><p class="sub">身份证双面照片及联系方式已上传。</p></div></li><li class="current"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">资料审核</span><time class="mono sub">12-31 21:25</time></div><p class="sub">审核人员正在核验证件信息。</p></div></li><li class="wait"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">审核结果</span><time class="mono sub">--</time></div><p class="sub">预计在 1 个工作日内完成审核。</p></div></li></ol>
+<div class="notice"><div class="strong"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M14.5 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v4.512"></path><path d="M7 15.5v1.7l1 .625"></path><circle cx="7" cy="17" r="5"></circle></g></svg> 请耐心等待审核</div><p class="sub">审核完成后会通过站内消息通知你。</p></div>
+<div class="row"><button class="btn secondary" disabled="" type="button">查看提交资料</button><button class="btn primary" disabled="" type="button">刷新审核状态</button></div>
+</div>
+<div class="panel" data-group="review" data-view="rejected">
+<ol class="timeline"><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">已提交认证资料</span><time class="mono sub">12-31 21:10</time></div><p class="sub">身份证双面照片及联系方式已上传。</p></div></li><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">资料审核完成</span><time class="mono sub">01-01 09:10</time></div><p class="sub">已完成证件信息核验。</p></div></li><li class="fail"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">审核未通过</span><time class="mono sub">01-01 09:12</time></div><p class="sub">需要补交或更换部分材料。</p></div></li></ol>
+<div class="notice reject"><div class="strong danger-text"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="17" x2="22" y1="8" y2="13"></line><line x1="22" x2="17" y1="8" y2="13"></line></g></svg> 身份证国徽面模糊</div><p>照片边缘被遮挡，无法识别有效期限。请在光线充足处重新拍摄完整证件。</p></div>
+<div class="row"><button class="btn secondary" disabled="" type="button">联系客服</button><button class="btn primary" disabled="" type="button"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"></path></g></svg>重新补交材料</button></div>
+</div>
+<div class="panel" data-group="review" data-view="approved" hidden="">
+<ol class="timeline"><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">已提交认证资料</span><time class="mono sub">12-31 21:10</time></div><p class="sub">身份证双面照片及联系方式已上传。</p></div></li><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">资料审核完成</span><time class="mono sub">01-01 09:10</time></div><p class="sub">已完成证件信息核验。</p></div></li><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">审核通过</span><time class="mono sub">01-01 09:12</time></div><p class="sub">实名认证已生效。</p></div></li></ol>
+<div class="notice"><div class="strong"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.5 4.5 5.5v6c0 5.05 3.2 8.72 7.5 10 4.3-1.28 7.5-4.95 7.5-10v-6L12 2.5Z"></path><path d="m9 12 2 2 4-4"></path></svg> 实名认证已通过</div><p class="sub">你可以继续办理预约及其他需要实名认证的业务。</p></div>
+<div class="row"><button class="btn secondary" disabled="" type="button">查看提交资料</button><button class="btn primary" disabled="" type="button">继续办理</button></div>
+</div>
+</section></div>
+</div></div>
+<div class="theme dark"><div class="ttl">Dark · 实名审核进度与驳回补件</div><div class="grid">
+<div class="block"><div class="cap">Default</div>
+<section class="ui-item card" data-state="default" data-component="card_identity-review-progress_modern_app_360xauto" aria-label="实名审核进度与驳回补件">
+<div class="head"><div class="head-icon"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M14.5 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v4.512"></path><path d="M7 15.5v1.7l1 .625"></path><circle cx="7" cy="17" r="5"></circle></g></svg></div><div class="titles"><h3>实名认证审核进度</h3><p class="sub">提交编号 <span class="mono">KYC202612310086</span></p></div></div>
+<div aria-label="审核结果" class="tabs" role="tablist">
+<button aria-selected="false" class="tab" data-switch="review" data-target="pending" role="tab" type="button">待审核</button>
+<button aria-selected="true" class="tab" data-switch="review" data-target="rejected" role="tab" type="button">已驳回</button>
+<button aria-selected="false" class="tab" data-switch="review" data-target="approved" role="tab" type="button">已通过</button>
+</div>
+<div class="panel" data-group="review" data-view="pending" hidden="">
+<ol class="timeline"><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">已提交认证资料</span><time class="mono sub">12-31 21:10</time></div><p class="sub">身份证双面照片及联系方式已上传。</p></div></li><li class="current"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">资料审核</span><time class="mono sub">12-31 21:25</time></div><p class="sub">审核人员正在核验证件信息。</p></div></li><li class="wait"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">审核结果</span><time class="mono sub">--</time></div><p class="sub">预计在 1 个工作日内完成审核。</p></div></li></ol>
+<div class="notice"><div class="strong"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M14.5 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v4.512"></path><path d="M7 15.5v1.7l1 .625"></path><circle cx="7" cy="17" r="5"></circle></g></svg> 请耐心等待审核</div><p class="sub">审核完成后会通过站内消息通知你。</p></div>
+<div class="row"><button class="btn secondary" type="button">查看提交资料</button><button class="btn primary" type="button">刷新审核状态</button></div>
+</div>
+<div class="panel" data-group="review" data-view="rejected">
+<ol class="timeline"><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">已提交认证资料</span><time class="mono sub">12-31 21:10</time></div><p class="sub">身份证双面照片及联系方式已上传。</p></div></li><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">资料审核完成</span><time class="mono sub">01-01 09:10</time></div><p class="sub">已完成证件信息核验。</p></div></li><li class="fail"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">审核未通过</span><time class="mono sub">01-01 09:12</time></div><p class="sub">需要补交或更换部分材料。</p></div></li></ol>
+<div class="notice reject"><div class="strong danger-text"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="17" x2="22" y1="8" y2="13"></line><line x1="22" x2="17" y1="8" y2="13"></line></g></svg> 身份证国徽面模糊</div><p>照片边缘被遮挡，无法识别有效期限。请在光线充足处重新拍摄完整证件。</p></div>
+<div class="row"><button class="btn secondary" type="button">联系客服</button><button class="btn primary" type="button"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"></path></g></svg>重新补交材料</button></div>
+</div>
+<div class="panel" data-group="review" data-view="approved" hidden="">
+<ol class="timeline"><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">已提交认证资料</span><time class="mono sub">12-31 21:10</time></div><p class="sub">身份证双面照片及联系方式已上传。</p></div></li><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">资料审核完成</span><time class="mono sub">01-01 09:10</time></div><p class="sub">已完成证件信息核验。</p></div></li><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">审核通过</span><time class="mono sub">01-01 09:12</time></div><p class="sub">实名认证已生效。</p></div></li></ol>
+<div class="notice"><div class="strong"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.5 4.5 5.5v6c0 5.05 3.2 8.72 7.5 10 4.3-1.28 7.5-4.95 7.5-10v-6L12 2.5Z"></path><path d="m9 12 2 2 4-4"></path></svg> 实名认证已通过</div><p class="sub">你可以继续办理预约及其他需要实名认证的业务。</p></div>
+<div class="row"><button class="btn secondary" type="button">查看提交资料</button><button class="btn primary" type="button">继续办理</button></div>
+</div>
+</section></div>
+<div class="block"><div class="cap">Hover</div>
+<section class="ui-item card is-hover" data-state="hover" data-component="card_identity-review-progress_modern_app_360xauto" aria-label="实名审核进度与驳回补件">
+<div class="head"><div class="head-icon"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M14.5 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v4.512"></path><path d="M7 15.5v1.7l1 .625"></path><circle cx="7" cy="17" r="5"></circle></g></svg></div><div class="titles"><h3>实名认证审核进度</h3><p class="sub">提交编号 <span class="mono">KYC202612310086</span></p></div></div>
+<div aria-label="审核结果" class="tabs" role="tablist">
+<button aria-selected="false" class="tab" data-switch="review" data-target="pending" role="tab" type="button">待审核</button>
+<button aria-selected="true" class="tab" data-switch="review" data-target="rejected" role="tab" type="button">已驳回</button>
+<button aria-selected="false" class="tab" data-switch="review" data-target="approved" role="tab" type="button">已通过</button>
+</div>
+<div class="panel" data-group="review" data-view="pending" hidden="">
+<ol class="timeline"><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">已提交认证资料</span><time class="mono sub">12-31 21:10</time></div><p class="sub">身份证双面照片及联系方式已上传。</p></div></li><li class="current"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">资料审核</span><time class="mono sub">12-31 21:25</time></div><p class="sub">审核人员正在核验证件信息。</p></div></li><li class="wait"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">审核结果</span><time class="mono sub">--</time></div><p class="sub">预计在 1 个工作日内完成审核。</p></div></li></ol>
+<div class="notice"><div class="strong"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M14.5 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v4.512"></path><path d="M7 15.5v1.7l1 .625"></path><circle cx="7" cy="17" r="5"></circle></g></svg> 请耐心等待审核</div><p class="sub">审核完成后会通过站内消息通知你。</p></div>
+<div class="row"><button class="btn secondary" type="button">查看提交资料</button><button class="btn primary" type="button">刷新审核状态</button></div>
+</div>
+<div class="panel" data-group="review" data-view="rejected">
+<ol class="timeline"><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">已提交认证资料</span><time class="mono sub">12-31 21:10</time></div><p class="sub">身份证双面照片及联系方式已上传。</p></div></li><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">资料审核完成</span><time class="mono sub">01-01 09:10</time></div><p class="sub">已完成证件信息核验。</p></div></li><li class="fail"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">审核未通过</span><time class="mono sub">01-01 09:12</time></div><p class="sub">需要补交或更换部分材料。</p></div></li></ol>
+<div class="notice reject"><div class="strong danger-text"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="17" x2="22" y1="8" y2="13"></line><line x1="22" x2="17" y1="8" y2="13"></line></g></svg> 身份证国徽面模糊</div><p>照片边缘被遮挡，无法识别有效期限。请在光线充足处重新拍摄完整证件。</p></div>
+<div class="row"><button class="btn secondary" type="button">联系客服</button><button class="btn primary" type="button"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"></path></g></svg>重新补交材料</button></div>
+</div>
+<div class="panel" data-group="review" data-view="approved" hidden="">
+<ol class="timeline"><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">已提交认证资料</span><time class="mono sub">12-31 21:10</time></div><p class="sub">身份证双面照片及联系方式已上传。</p></div></li><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">资料审核完成</span><time class="mono sub">01-01 09:10</time></div><p class="sub">已完成证件信息核验。</p></div></li><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">审核通过</span><time class="mono sub">01-01 09:12</time></div><p class="sub">实名认证已生效。</p></div></li></ol>
+<div class="notice"><div class="strong"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.5 4.5 5.5v6c0 5.05 3.2 8.72 7.5 10 4.3-1.28 7.5-4.95 7.5-10v-6L12 2.5Z"></path><path d="m9 12 2 2 4-4"></path></svg> 实名认证已通过</div><p class="sub">你可以继续办理预约及其他需要实名认证的业务。</p></div>
+<div class="row"><button class="btn secondary" type="button">查看提交资料</button><button class="btn primary" type="button">继续办理</button></div>
+</div>
+</section></div>
+<div class="block"><div class="cap">Pressed</div>
+<section class="ui-item card is-press" data-state="pressed" data-component="card_identity-review-progress_modern_app_360xauto" aria-label="实名审核进度与驳回补件">
+<div class="head"><div class="head-icon"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M14.5 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v4.512"></path><path d="M7 15.5v1.7l1 .625"></path><circle cx="7" cy="17" r="5"></circle></g></svg></div><div class="titles"><h3>实名认证审核进度</h3><p class="sub">提交编号 <span class="mono">KYC202612310086</span></p></div></div>
+<div aria-label="审核结果" class="tabs" role="tablist">
+<button aria-selected="false" class="tab" data-switch="review" data-target="pending" role="tab" type="button">待审核</button>
+<button aria-selected="true" class="tab" data-switch="review" data-target="rejected" role="tab" type="button">已驳回</button>
+<button aria-selected="false" class="tab" data-switch="review" data-target="approved" role="tab" type="button">已通过</button>
+</div>
+<div class="panel" data-group="review" data-view="pending" hidden="">
+<ol class="timeline"><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">已提交认证资料</span><time class="mono sub">12-31 21:10</time></div><p class="sub">身份证双面照片及联系方式已上传。</p></div></li><li class="current"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">资料审核</span><time class="mono sub">12-31 21:25</time></div><p class="sub">审核人员正在核验证件信息。</p></div></li><li class="wait"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">审核结果</span><time class="mono sub">--</time></div><p class="sub">预计在 1 个工作日内完成审核。</p></div></li></ol>
+<div class="notice"><div class="strong"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M14.5 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v4.512"></path><path d="M7 15.5v1.7l1 .625"></path><circle cx="7" cy="17" r="5"></circle></g></svg> 请耐心等待审核</div><p class="sub">审核完成后会通过站内消息通知你。</p></div>
+<div class="row"><button class="btn secondary" type="button">查看提交资料</button><button class="btn primary" type="button">刷新审核状态</button></div>
+</div>
+<div class="panel" data-group="review" data-view="rejected">
+<ol class="timeline"><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">已提交认证资料</span><time class="mono sub">12-31 21:10</time></div><p class="sub">身份证双面照片及联系方式已上传。</p></div></li><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">资料审核完成</span><time class="mono sub">01-01 09:10</time></div><p class="sub">已完成证件信息核验。</p></div></li><li class="fail"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">审核未通过</span><time class="mono sub">01-01 09:12</time></div><p class="sub">需要补交或更换部分材料。</p></div></li></ol>
+<div class="notice reject"><div class="strong danger-text"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="17" x2="22" y1="8" y2="13"></line><line x1="22" x2="17" y1="8" y2="13"></line></g></svg> 身份证国徽面模糊</div><p>照片边缘被遮挡，无法识别有效期限。请在光线充足处重新拍摄完整证件。</p></div>
+<div class="row"><button class="btn secondary" type="button">联系客服</button><button class="btn primary" type="button"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"></path></g></svg>重新补交材料</button></div>
+</div>
+<div class="panel" data-group="review" data-view="approved" hidden="">
+<ol class="timeline"><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">已提交认证资料</span><time class="mono sub">12-31 21:10</time></div><p class="sub">身份证双面照片及联系方式已上传。</p></div></li><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">资料审核完成</span><time class="mono sub">01-01 09:10</time></div><p class="sub">已完成证件信息核验。</p></div></li><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">审核通过</span><time class="mono sub">01-01 09:12</time></div><p class="sub">实名认证已生效。</p></div></li></ol>
+<div class="notice"><div class="strong"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.5 4.5 5.5v6c0 5.05 3.2 8.72 7.5 10 4.3-1.28 7.5-4.95 7.5-10v-6L12 2.5Z"></path><path d="m9 12 2 2 4-4"></path></svg> 实名认证已通过</div><p class="sub">你可以继续办理预约及其他需要实名认证的业务。</p></div>
+<div class="row"><button class="btn secondary" type="button">查看提交资料</button><button class="btn primary" type="button">继续办理</button></div>
+</div>
+</section></div>
+<div class="block"><div class="cap">Disabled</div>
+<section class="ui-item card is-disabled" data-state="disabled" data-component="card_identity-review-progress_modern_app_360xauto" aria-label="实名审核进度与驳回补件" aria-disabled="true">
+<div class="head"><div class="head-icon"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M14.5 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v4.512"></path><path d="M7 15.5v1.7l1 .625"></path><circle cx="7" cy="17" r="5"></circle></g></svg></div><div class="titles"><h3>实名认证审核进度</h3><p class="sub">提交编号 <span class="mono">KYC202612310086</span></p></div></div>
+<div aria-label="审核结果" class="tabs" role="tablist">
+<button aria-selected="false" class="tab" data-switch="review" data-target="pending" disabled="" role="tab" type="button">待审核</button>
+<button aria-selected="true" class="tab" data-switch="review" data-target="rejected" disabled="" role="tab" type="button">已驳回</button>
+<button aria-selected="false" class="tab" data-switch="review" data-target="approved" disabled="" role="tab" type="button">已通过</button>
+</div>
+<div class="panel" data-group="review" data-view="pending" hidden="">
+<ol class="timeline"><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">已提交认证资料</span><time class="mono sub">12-31 21:10</time></div><p class="sub">身份证双面照片及联系方式已上传。</p></div></li><li class="current"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">资料审核</span><time class="mono sub">12-31 21:25</time></div><p class="sub">审核人员正在核验证件信息。</p></div></li><li class="wait"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">审核结果</span><time class="mono sub">--</time></div><p class="sub">预计在 1 个工作日内完成审核。</p></div></li></ol>
+<div class="notice"><div class="strong"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M14.5 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v4.512"></path><path d="M7 15.5v1.7l1 .625"></path><circle cx="7" cy="17" r="5"></circle></g></svg> 请耐心等待审核</div><p class="sub">审核完成后会通过站内消息通知你。</p></div>
+<div class="row"><button class="btn secondary" disabled="" type="button">查看提交资料</button><button class="btn primary" disabled="" type="button">刷新审核状态</button></div>
+</div>
+<div class="panel" data-group="review" data-view="rejected">
+<ol class="timeline"><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">已提交认证资料</span><time class="mono sub">12-31 21:10</time></div><p class="sub">身份证双面照片及联系方式已上传。</p></div></li><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">资料审核完成</span><time class="mono sub">01-01 09:10</time></div><p class="sub">已完成证件信息核验。</p></div></li><li class="fail"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">审核未通过</span><time class="mono sub">01-01 09:12</time></div><p class="sub">需要补交或更换部分材料。</p></div></li></ol>
+<div class="notice reject"><div class="strong danger-text"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="17" x2="22" y1="8" y2="13"></line><line x1="22" x2="17" y1="8" y2="13"></line></g></svg> 身份证国徽面模糊</div><p>照片边缘被遮挡，无法识别有效期限。请在光线充足处重新拍摄完整证件。</p></div>
+<div class="row"><button class="btn secondary" disabled="" type="button">联系客服</button><button class="btn primary" disabled="" type="button"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"></path></g></svg>重新补交材料</button></div>
+</div>
+<div class="panel" data-group="review" data-view="approved" hidden="">
+<ol class="timeline"><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">已提交认证资料</span><time class="mono sub">12-31 21:10</time></div><p class="sub">身份证双面照片及联系方式已上传。</p></div></li><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">资料审核完成</span><time class="mono sub">01-01 09:10</time></div><p class="sub">已完成证件信息核验。</p></div></li><li class="done"><span aria-hidden="true" class="dot"></span><div class="grow"><div class="between"><span class="strong">审核通过</span><time class="mono sub">01-01 09:12</time></div><p class="sub">实名认证已生效。</p></div></li></ol>
+<div class="notice"><div class="strong"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.5 4.5 5.5v6c0 5.05 3.2 8.72 7.5 10 4.3-1.28 7.5-4.95 7.5-10v-6L12 2.5Z"></path><path d="m9 12 2 2 4-4"></path></svg> 实名认证已通过</div><p class="sub">你可以继续办理预约及其他需要实名认证的业务。</p></div>
+<div class="row"><button class="btn secondary" disabled="" type="button">查看提交资料</button><button class="btn primary" disabled="" type="button">继续办理</button></div>
+</div>
+</section></div>
+</div></div>
+</div>
+<script>
+document.querySelectorAll('.ui-item').forEach(function(root){
+ root.querySelectorAll('[data-switch]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+   var group=btn.dataset.switch;
+   root.querySelectorAll('[data-switch]').forEach(function(b){
+    if(b.dataset.switch===group){var on=b===btn;b.classList.toggle('is-selected',on);b.setAttribute('aria-selected',String(on));}
+   });
+   root.querySelectorAll('[data-group]').forEach(function(p){
+    if(p.dataset.group===group)p.hidden=p.dataset.view!==btn.dataset.target;
+   });
+  });
+ });
+ root.querySelectorAll('[data-delete]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+   btn.closest('.draft').remove();
+   var n=root.querySelectorAll('.draft').length;
+   root.querySelector('.badge').textContent=n+' 份草稿';
+   if(n===0){var p=document.createElement('p');p.className='sub';p.textContent='暂无已保存草稿';root.querySelector('.draft-list').appendChild(p);}
+  });
+ });
+ root.querySelectorAll('input[type="file"]').forEach(function(input){
+  input.addEventListener('change',function(){
+   if(!input.files.length)return;
+   var f=input.files[0],row=input.closest('.file');
+   row.querySelector('.mono').textContent=f.name+' · '+(f.size/1048576).toFixed(1)+' MB';
+  });
+ });
+});
+</script>
+</body></html>

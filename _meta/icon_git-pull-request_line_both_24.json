@@ -1,0 +1,43 @@
+{
+  "name": "icon_git-pull-request_line_both_24",
+  "type": "icon",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "落地页",
+    "开发者工具",
+    "社区"
+  ],
+  "color": "currentColor",
+  "source": "Lucide",
+  "source_url": "https://github.com/lucide-icons/lucide/blob/3a60c05e8923a2a8467d197a3d1d8ab0adc75ae1/icons/git-pull-request.svg",
+  "license": "ISC",
+  "license_url": "https://github.com/lucide-icons/lucide/blob/3a60c05e8923a2a8467d197a3d1d8ab0adc75ae1/LICENSE",
+  "source_site": "https://lucide.dev",
+  "tags": [
+    "开源社区",
+    "版本协作",
+    "合并请求",
+    "git pull request",
+    "open source",
+    "落地页",
+    "git-pull-request"
+  ],
+  "file": "01-icons/line/icon_git-pull-request_line_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "collected_at": "2027-01-01",
+  "stroke_width": 1.5,
+  "preview": "_previews/icon_git-pull-request_line_both_24.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "grid_24x24": true,
+    "margin_2px": true,
+    "stroke_1_5px": true,
+    "round_cap_join": true
+  },
+  "notes": "2027-01-01 collect r2：补缺口 P1 Web 落地页 开源社区 / 版本协作 图标；描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/git-pull-request.svg（Lucide ISC 协议，固定提交 3a60c05）。为满足 24 网格四周 2px 留白，使用居中 0.9 缩放并补偿描边为 1.5px。"
+}

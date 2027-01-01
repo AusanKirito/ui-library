@@ -1,0 +1,51 @@
+{
+  "name": "input_tag-entry-compact_modern_app_300xauto",
+  "type": "input",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "App 表单流程",
+    "资料填写",
+    "移动端",
+    "通用"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "标签输入",
+    "窄列紧凑",
+    "300px",
+    "表单流程",
+    "tag entry",
+    "compact",
+    "form"
+  ],
+  "file": "02-components/form/input_tag-entry-compact_modern_app_300xauto.html",
+  "size": "300xauto",
+  "format": "html",
+  "collected_at": "2027-01-01",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/input_tag-entry-compact_modern_app_300xauto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2027-01-01 轮转 components）；补缺口 P2 适配 300px 窄列的标签输入紧凑变体，与 360px 标准版 input_tag-entry 形成对照；收紧内边距与芯片字号，确保窄列下已选标签、输入行与推荐标签均不溢出。四态及亮暗双版完整，纯透明底无阴影，仅用 00-tokens 变量。"
+}

@@ -1,0 +1,53 @@
+{
+  "name": "nav_status-bar_modern_app_390x32",
+  "type": "nav",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "App 首页",
+    "App 表单流程",
+    "移动端",
+    "状态栏",
+    "通用"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "状态栏",
+    "手机顶栏",
+    "信号",
+    "Wi-Fi",
+    "电池",
+    "status bar",
+    "mobile",
+    "nav"
+  ],
+  "file": "02-components/navigation/nav_status-bar_modern_app_390x32.html",
+  "size": "390x32",
+  "format": "html",
+  "collected_at": "2027-01-01",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/nav_status-bar_modern_app_390x32.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2027-01-01 轮转 components）；补缺口 P2 遗留手机状态栏（390×32），内联库内信号/Wi-Fi/电池线框图标，含时间、可交互状态胶囊（草稿已同步）与电量百分比。四态及亮暗双版完整，纯透明底无阴影，仅用 00-tokens 变量。"
+}

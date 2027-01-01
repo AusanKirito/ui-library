@@ -1,0 +1,41 @@
+{
+  "name": "icon_trending-up_line_both_24",
+  "type": "icon",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "App 首页",
+    "数据分析",
+    "后台管理",
+    "金融",
+    "营销"
+  ],
+  "color": "currentColor",
+  "source": "Lucide",
+  "source_url": "https://github.com/lucide-icons/lucide/blob/3a60c05e8923a2a8467d197a3d1d8ab0adc75ae1/icons/trending-up.svg",
+  "license": "ISC",
+  "license_url": "https://github.com/lucide-icons/lucide/blob/3a60c05e8923a2a8467d197a3d1d8ab0adc75ae1/LICENSE",
+  "source_site": "https://lucide.dev",
+  "tags": [
+    "趋势",
+    "上升",
+    "增长",
+    "热门",
+    "trending-up",
+    "growth"
+  ],
+  "file": "01-icons/line/icon_trending-up_line_both_24.svg",
+  "size": "24x24",
+  "format": "svg",
+  "collected_at": "2027-01-01",
+  "preview": "_previews/icon_trending-up_line_both_24.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "stroke_width": 1.5,
+    "grid": "24x24"
+  },
+  "notes": "2027-01-01 collect r4：补齐 App 首页与数据卡片高频趋势上升图标；源自 Lucide icons/trending-up.svg（ISC 协议，固定提交 3a60c05），统一 24×24 网格、2px 留白、1.5px 描边、currentColor 与纯透明底。"
+}

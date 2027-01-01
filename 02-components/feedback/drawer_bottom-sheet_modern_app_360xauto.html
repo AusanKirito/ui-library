@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>drawer bottom-sheet (app 360xauto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<!-- Adapted from https://github.com/themesberg/flowbite/blob/fd5481423e04955eeb8cf7ba34ba87f720650c3f/content/components/drawer.md (MIT) -->
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,360px));gap:24px;align-items:start}
+.block{display:flex;flex-direction:column;gap:8px;width:360px;max-width:100%}
+.ui-item{width:360px;max-width:100%;display:flex;flex-direction:column;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);color:var(--ui-text);font:400 14px/20px var(--ui-font)}
+.ui-item h3,.ui-item h4,.ui-item p,.ui-item ul{margin:0;padding:0}
+.ui-item ul{list-style:none}
+.ui-item svg{display:block;flex:none}
+.ui-item button{margin:0;font-family:var(--ui-font);cursor:pointer}
+.ui-item :focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.is-disabled button{cursor:not-allowed}
+
+.ui-item{padding:10px 16px 16px;gap:14px;border-radius:var(--ui-radius-lg)}
+.handle{width:36px;height:4px;border-radius:var(--ui-radius-full);background:var(--ui-border);margin:0 auto}
+.sh-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sh-title{font:700 15px/20px var(--ui-font);color:var(--ui-text)}
+.sh-close{width:28px;height:28px;border-radius:var(--ui-radius-full);border:1px solid var(--ui-border);background:var(--ui-surface);color:var(--ui-text-2);display:flex;align-items:center;justify-content:center}
+.sh-list{display:flex;flex-direction:column;gap:8px}
+.sh-opt{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:var(--ui-radius-md);border:1px solid var(--ui-border);background:var(--ui-surface);color:var(--ui-text);text-align:left}
+.sh-opt.pri{border-color:var(--ui-primary);background:var(--ui-primary-soft)}
+.sh-left{display:flex;align-items:center;gap:10px}
+.sh-ic{width:32px;height:32px;border-radius:var(--ui-radius-sm);background:var(--ui-bg);border:1px solid var(--ui-border);color:var(--ui-primary);display:flex;align-items:center;justify-content:center;flex:none}
+.sh-opt-t{display:block;font:700 13px/18px var(--ui-font);color:var(--ui-text)}
+.sh-opt-s{display:block;font:400 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.sh-foot{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sh-btn{min-height:38px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text);font:500 13px/18px var(--ui-font)}
+.sh-btn.confirm{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.is-hover .sh-opt.pri{background:var(--ui-hover-bg);border-color:var(--ui-primary-hover)}
+.is-hover .sh-btn.confirm{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover)}
+.is-pressed .sh-opt.pri{background:var(--ui-press-bg);border-color:var(--ui-primary-press)}
+.is-pressed .sh-btn.confirm{background:var(--ui-primary-press);border-color:var(--ui-primary-press)}
+.is-disabled .handle{background:var(--ui-disabled-border)}
+.is-disabled .sh-title,.is-disabled .sh-opt-t,.is-disabled .sh-opt-s,.is-disabled .sh-ic,.is-disabled .sh-close{color:var(--ui-disabled-fg)}
+.is-disabled .sh-close,.is-disabled .sh-opt,.is-disabled .sh-opt.pri,.is-disabled .sh-ic,.is-disabled .sh-btn,.is-disabled .sh-btn.confirm{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+
+</style></head>
+<body>
+<main class="board">
+  <section class="theme">
+    <div class="ttl">Light</div>
+    <div class="grid">
+    <div class="block"><div class="cap">Default</div><div class="ui-item " data-state="default">
+      <div class="handle"></div>
+      <div class="sh-hd">
+        <span class="sh-title">快捷新建</span>
+        <button type="button" class="sh-close" aria-label="关闭"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="sh-list">
+        <button type="button" class="sh-opt pri"><span class="sh-left"><span class="sh-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span><span class="sh-opt-t">新建今日目标</span><span class="sh-opt-s">设定打卡频率与提醒时间</span></span></span></button>
+        <button type="button" class="sh-opt"><span class="sh-left"><span class="sh-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M16 16h5v5h-5z"/></svg></span><span><span class="sh-opt-t">扫码核销与添加</span><span class="sh-opt-s">识别二维码快速加入行程</span></span></span></button>
+      </div>
+      <div class="sh-foot">
+        <button type="button" class="sh-btn">取消</button>
+        <button type="button" class="sh-btn confirm">继续</button>
+      </div>
+    </div></div>
+    <div class="block"><div class="cap">Hover</div><div class="ui-item is-hover" data-state="is-hover">
+      <div class="handle"></div>
+      <div class="sh-hd">
+        <span class="sh-title">快捷新建</span>
+        <button type="button" class="sh-close" aria-label="关闭"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="sh-list">
+        <button type="button" class="sh-opt pri"><span class="sh-left"><span class="sh-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span><span class="sh-opt-t">新建今日目标</span><span class="sh-opt-s">设定打卡频率与提醒时间</span></span></span></button>
+        <button type="button" class="sh-opt"><span class="sh-left"><span class="sh-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M16 16h5v5h-5z"/></svg></span><span><span class="sh-opt-t">扫码核销与添加</span><span class="sh-opt-s">识别二维码快速加入行程</span></span></span></button>
+      </div>
+      <div class="sh-foot">
+        <button type="button" class="sh-btn">取消</button>
+        <button type="button" class="sh-btn confirm">继续</button>
+      </div>
+    </div></div>
+    <div class="block"><div class="cap">Pressed</div><div class="ui-item is-pressed" data-state="is-pressed">
+      <div class="handle"></div>
+      <div class="sh-hd">
+        <span class="sh-title">快捷新建</span>
+        <button type="button" class="sh-close" aria-label="关闭"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="sh-list">
+        <button type="button" class="sh-opt pri"><span class="sh-left"><span class="sh-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span><span class="sh-opt-t">新建今日目标</span><span class="sh-opt-s">设定打卡频率与提醒时间</span></span></span></button>
+        <button type="button" class="sh-opt"><span class="sh-left"><span class="sh-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M16 16h5v5h-5z"/></svg></span><span><span class="sh-opt-t">扫码核销与添加</span><span class="sh-opt-s">识别二维码快速加入行程</span></span></span></button>
+      </div>
+      <div class="sh-foot">
+        <button type="button" class="sh-btn">取消</button>
+        <button type="button" class="sh-btn confirm">继续</button>
+      </div>
+    </div></div>
+    <div class="block"><div class="cap">Disabled</div><div class="ui-item is-disabled" data-state="is-disabled">
+      <div class="handle"></div>
+      <div class="sh-hd">
+        <span class="sh-title">快捷新建</span>
+        <button type="button" class="sh-close" aria-label="关闭" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="sh-list">
+        <button type="button" class="sh-opt pri" disabled><span class="sh-left"><span class="sh-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span><span class="sh-opt-t">新建今日目标</span><span class="sh-opt-s">设定打卡频率与提醒时间</span></span></span></button>
+        <button type="button" class="sh-opt" disabled><span class="sh-left"><span class="sh-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M16 16h5v5h-5z"/></svg></span><span><span class="sh-opt-t">扫码核销与添加</span><span class="sh-opt-s">识别二维码快速加入行程</span></span></span></button>
+      </div>
+      <div class="sh-foot">
+        <button type="button" class="sh-btn" disabled>取消</button>
+        <button type="button" class="sh-btn confirm" disabled>继续</button>
+      </div>
+    </div></div>
+    </div>
+  </section>
+  <section class="theme dark">
+    <div class="ttl">Dark</div>
+    <div class="grid">
+    <div class="block"><div class="cap">Default</div><div class="ui-item " data-state="default">
+      <div class="handle"></div>
+      <div class="sh-hd">
+        <span class="sh-title">快捷新建</span>
+        <button type="button" class="sh-close" aria-label="关闭"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="sh-list">
+        <button type="button" class="sh-opt pri"><span class="sh-left"><span class="sh-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span><span class="sh-opt-t">新建今日目标</span><span class="sh-opt-s">设定打卡频率与提醒时间</span></span></span></button>
+        <button type="button" class="sh-opt"><span class="sh-left"><span class="sh-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M16 16h5v5h-5z"/></svg></span><span><span class="sh-opt-t">扫码核销与添加</span><span class="sh-opt-s">识别二维码快速加入行程</span></span></span></button>
+      </div>
+      <div class="sh-foot">
+        <button type="button" class="sh-btn">取消</button>
+        <button type="button" class="sh-btn confirm">继续</button>
+      </div>
+    </div></div>
+    <div class="block"><div class="cap">Hover</div><div class="ui-item is-hover" data-state="is-hover">
+      <div class="handle"></div>
+      <div class="sh-hd">
+        <span class="sh-title">快捷新建</span>
+        <button type="button" class="sh-close" aria-label="关闭"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="sh-list">
+        <button type="button" class="sh-opt pri"><span class="sh-left"><span class="sh-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span><span class="sh-opt-t">新建今日目标</span><span class="sh-opt-s">设定打卡频率与提醒时间</span></span></span></button>
+        <button type="button" class="sh-opt"><span class="sh-left"><span class="sh-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M16 16h5v5h-5z"/></svg></span><span><span class="sh-opt-t">扫码核销与添加</span><span class="sh-opt-s">识别二维码快速加入行程</span></span></span></button>
+      </div>
+      <div class="sh-foot">
+        <button type="button" class="sh-btn">取消</button>
+        <button type="button" class="sh-btn confirm">继续</button>
+      </div>
+    </div></div>
+    <div class="block"><div class="cap">Pressed</div><div class="ui-item is-pressed" data-state="is-pressed">
+      <div class="handle"></div>
+      <div class="sh-hd">
+        <span class="sh-title">快捷新建</span>
+        <button type="button" class="sh-close" aria-label="关闭"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="sh-list">
+        <button type="button" class="sh-opt pri"><span class="sh-left"><span class="sh-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span><span class="sh-opt-t">新建今日目标</span><span class="sh-opt-s">设定打卡频率与提醒时间</span></span></span></button>
+        <button type="button" class="sh-opt"><span class="sh-left"><span class="sh-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M16 16h5v5h-5z"/></svg></span><span><span class="sh-opt-t">扫码核销与添加</span><span class="sh-opt-s">识别二维码快速加入行程</span></span></span></button>
+      </div>
+      <div class="sh-foot">
+        <button type="button" class="sh-btn">取消</button>
+        <button type="button" class="sh-btn confirm">继续</button>
+      </div>
+    </div></div>
+    <div class="block"><div class="cap">Disabled</div><div class="ui-item is-disabled" data-state="is-disabled">
+      <div class="handle"></div>
+      <div class="sh-hd">
+        <span class="sh-title">快捷新建</span>
+        <button type="button" class="sh-close" aria-label="关闭" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="sh-list">
+        <button type="button" class="sh-opt pri" disabled><span class="sh-left"><span class="sh-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span><span class="sh-opt-t">新建今日目标</span><span class="sh-opt-s">设定打卡频率与提醒时间</span></span></span></button>
+        <button type="button" class="sh-opt" disabled><span class="sh-left"><span class="sh-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M16 16h5v5h-5z"/></svg></span><span><span class="sh-opt-t">扫码核销与添加</span><span class="sh-opt-s">识别二维码快速加入行程</span></span></span></button>
+      </div>
+      <div class="sh-foot">
+        <button type="button" class="sh-btn" disabled>取消</button>
+        <button type="button" class="sh-btn confirm" disabled>继续</button>
+      </div>
+    </div></div>
+    </div>
+  </section>
+</main>
+</body></html>

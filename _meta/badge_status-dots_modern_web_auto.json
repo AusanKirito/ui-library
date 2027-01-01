@@ -1,0 +1,49 @@
+{
+  "name": "badge_status-dots_modern_web_auto",
+  "type": "badge",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "后台管理",
+    "系统",
+    "通用"
+  ],
+  "color": "design-tokens (CSS variables)",
+  "source": "Flowbite",
+  "source_url": "https://github.com/themesberg/flowbite/blob/fd5481423e04955eeb8cf7ba34ba87f720650c3f/content/components/indicators.md",
+  "license": "MIT",
+  "license_url": "https://github.com/themesberg/flowbite/blob/fd5481423e04955eeb8cf7ba34ba87f720650c3f/LICENSE.md",
+  "source_site": "https://flowbite.com",
+  "tags": [
+    "状态徽标",
+    "状态圆点",
+    "服务状态",
+    "后台管理",
+    "badge",
+    "status",
+    "indicator"
+  ],
+  "file": "02-components/feedback/badge_status-dots_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2027-01-01",
+  "preview": "_previews/badge_status-dots_modern_web_auto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "2027-01-01 collect r3：补缺口 P1 Web 后台语义状态徽标组（badge 类 Web 端此前仅 1 个）；基于 Flowbite Indicators（MIT 协议，固定提交 fd54814）适配，提供运行正常、延迟偏高、服务异常、灰度发布与已归档五类带计数圆点徽标；全部使用 00-tokens/tokens.css 变量，纯透明底无半透明阴影，含 Default/Hover/Pressed/Disabled 四态与 Light/Dark 双版。"
+}

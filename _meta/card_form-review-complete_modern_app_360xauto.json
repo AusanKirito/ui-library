@@ -1,0 +1,51 @@
+{
+  "name": "card_form-review-complete_modern_app_360xauto",
+  "type": "card",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "App 表单流程",
+    "确认汇总",
+    "资料填写",
+    "预约服务"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "表单核对",
+    "提交前确认",
+    "汇总卡片",
+    "表单流程",
+    "form review",
+    "summary",
+    "card"
+  ],
+  "file": "02-components/card/card_form-review-complete_modern_app_360xauto.html",
+  "size": "360xauto",
+  "format": "html",
+  "collected_at": "2027-01-01",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/card_form-review-complete_modern_app_360xauto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2027-01-01 轮转 components）；补缺口 P2 完整表单核对变体，一站式汇总预约日期范围、紧急联系人、兴趣标签及已锁定手写签名状态，并支持分项修改跳转与最终提交。四态及亮暗双版完整，纯透明底无阴影，仅用 00-tokens 变量。"
+}

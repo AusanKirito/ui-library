@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Enterprise security compliance and team trust</title>
+  <desc>A horizontal illustration representing enterprise security compliance and team collaboration trust: a central verified shield with lock and checkmark inside a dashed security ring, connected to a compliance audit certificate card on the left, a team role access control card on the right, and a cloud vault node above.</desc>
+  <!-- Ground horizon -->
+  <path d="M46 314H434M94 326h48M338 326h48"/>
+
+  <!-- Dashed security orbit cleanly framing the shield -->
+  <circle cx="240" cy="192" r="90" stroke-dasharray="5 6"/>
+
+  <!-- Central Shield -->
+  <path d="M240 116l58 20v48c0 39-24 68-58 84-34-16-58-45-58-84v-48l58-20Z"/>
+  <path d="M240 131l45 16v37c0 31-19 53-45 66-26-13-45-35-45-66v-37l45-16Z"/>
+  <!-- Inner verified lock / check emblem -->
+  <rect x="220" y="180" width="40" height="32" rx="8"/>
+  <path d="M228 180v-10a12 12 0 0 1 24 0v10"/>
+  <path d="M233 196l5 5 10-10"/>
+
+  <!-- Top Cloud Vault node -->
+  <rect x="196" y="38" width="88" height="44" rx="12"/>
+  <path d="M224 68h32a8 8 0 0 0 1.5-15.8A11 11 0 0 0 236 49a9 9 0 0 0-12 19Z"/>
+  <path d="M240 82v20" stroke-dasharray="4 4"/>
+
+  <!-- Left floating card: Compliance Audit Certificate -->
+  <rect x="34" y="124" width="102" height="126" rx="12"/>
+  <path d="M50 146h54M50 160h70M50 174h62M50 188h42"/>
+  <!-- Compliance seal -->
+  <circle cx="106" cy="216" r="14"/>
+  <path d="M100 216l4 4 8-8"/>
+  <path d="M99 229l-3 14 10-5 10 5-3-14"/>
+  <path d="M50 214h32M50 226h24"/>
+  <path d="M136 188h14" stroke-dasharray="4 4"/>
+
+  <!-- Right floating card: Team Role & Access Control -->
+  <rect x="344" y="124" width="102" height="126" rx="12"/>
+  <!-- User 1 -->
+  <circle cx="368" cy="150" r="8"/>
+  <path d="M356 170a12 12 0 0 1 24 0"/>
+  <rect x="390" y="146" width="40" height="14" rx="8"/>
+  <circle cx="422" cy="153" r="3" fill="currentColor" stroke="none"/>
+  <path d="M390 168h36"/>
+  <!-- User 2 -->
+  <circle cx="368" cy="198" r="8"/>
+  <path d="M356 218a12 12 0 0 1 24 0"/>
+  <rect x="390" y="194" width="40" height="14" rx="8"/>
+  <circle cx="398" cy="201" r="3" fill="currentColor" stroke="none"/>
+  <path d="M390 216h30"/>
+  <!-- Bottom status bar -->
+  <path d="M358 236h74"/>
+  <path d="M330 188h14" stroke-dasharray="4 4"/>
+
+  <!-- Decorative geometric sparkles & accents -->
+  <path d="M124 64l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z"/>
+  <path d="M356 64l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z"/>
+  <path d="M84 274v10M79 279h10"/>
+  <path d="M396 274v10M391 279h10"/>
+  <circle cx="162" cy="82" r="2.5"/>
+  <circle cx="318" cy="82" r="2.5"/>
+  <circle cx="142" cy="292" r="3"/>
+  <circle cx="338" cy="292" r="3"/>
+</svg>

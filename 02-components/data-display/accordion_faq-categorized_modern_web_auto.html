@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>accordion faq-categorized (web auto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<!-- Adapted from https://github.com/themesberg/flowbite/blob/fd5481423e04955eeb8cf7ba34ba87f720650c3f/content/components/accordion.md (MIT) -->
+<style>*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.grid{display:grid;grid-template-columns:repeat(2,960px);gap:24px;align-items:start}
+.block{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ui-item{container-type:inline-size;width:960px;max-width:100%;display:flex;flex-direction:column;gap:var(--kit-space-4);padding:24px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);color:var(--ui-text);font:400 14px/20px var(--ui-font);overflow-wrap:anywhere}
+.ui-item [hidden]{display:none!important}
+.ui-item h2,.ui-item h3,.ui-item h4,.ui-item p,.ui-item dl,.ui-item dd,.ui-item dt,.ui-item ul,.ui-item figure,.ui-item blockquote{margin:0;padding:0}
+.ui-item ul{list-style:none}
+.ui-item h2{font:700 24px/32px var(--ui-font);color:var(--ui-text)}
+.ui-item h3{font:700 18px/26px var(--ui-font);color:var(--ui-text)}
+.ui-item h4{font:500 14px/20px var(--ui-font)}
+.ui-item svg{display:block;flex:none;background:transparent}
+.ui-item button,.ui-item input{margin:0;font-family:var(--ui-font)}
+.ui-item a{text-decoration:none}
+.ui-item :focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.ui-item .sub{font-size:13px;line-height:20px;color:var(--ui-text-3)}
+.strong{font-weight:500;color:var(--ui-text)}
+.grow{flex:1;min-width:0}
+.badge{display:inline-flex;align-items:center;flex:none;padding:3px 10px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-full);font:500 12px/18px var(--ui-font);color:var(--ui-text-2);background:var(--ui-surface);white-space:nowrap}
+.ui-item .badge.info{color:var(--kit-secondary-fg);background:var(--ui-primary-soft);border-color:var(--ui-primary-soft)}
+.head-icon,.avatar{width:44px;height:44px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:var(--ui-primary-soft);color:var(--kit-secondary-fg);border:1px solid var(--ui-primary-soft);border-radius:var(--ui-radius-sm)}
+.avatar{border-radius:var(--ui-radius-full);font:700 16px/20px var(--ui-font)}
+.tabs{display:flex;gap:4px;padding:4px;background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm)}
+.tab{flex:1;min-height:34px;padding:6px 14px;border:1px solid transparent;border-radius:var(--ui-radius-sm);background:transparent;color:var(--ui-text-2);font:500 14px/20px var(--ui-font);cursor:pointer;white-space:nowrap}
+.ui-item .tab.is-selected{background:var(--ui-primary);color:var(--ui-on-primary);border-color:var(--ui-primary)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 14px;border:1px solid transparent;border-radius:var(--ui-radius-sm);font:500 14px/20px var(--ui-font);cursor:pointer;text-align:center;background:var(--ui-bg);color:var(--ui-text);flex:none}
+.primary{background:var(--ui-primary);color:var(--ui-on-primary);border-color:var(--ui-primary)}
+.secondary,.close{border-color:var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2)}
+.close{width:40px;padding:8px}
+.full{width:100%;margin-top:auto}
+.center-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.faq-toolbar,.pricing-head,.billing-wrap,.testimonial-top,.tier-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pricing-head>div:first-child{display:flex;flex-direction:column;gap:4px}
+.search{display:flex;align-items:center;gap:8px;width:280px;min-height:44px;padding:8px 12px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text-3)}
+.search:focus-within{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.search input{width:100%;min-width:0;border:0;padding:0;background:transparent;color:var(--ui-text);font:400 14px/20px var(--ui-font)}
+.search input:focus-visible{outline:0}
+.search input::placeholder{color:var(--ui-text-3)}
+.ui-item mark{background:var(--ui-primary-soft);color:var(--kit-secondary-fg);border-radius:var(--ui-radius-sm);padding:0 2px;font-weight:700}
+.faq-list{display:flex;flex-direction:column;gap:8px}
+.faq-item{border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:var(--ui-bg);overflow:hidden}
+.question{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:14px 16px;border:1px solid transparent;border-radius:var(--ui-radius-md);background:var(--ui-bg);color:var(--ui-text);font:500 15px/22px var(--ui-font);text-align:left;cursor:pointer}
+.ui-item .question[aria-expanded="true"]{background:var(--ui-primary-soft);color:var(--kit-secondary-fg);font-weight:700}
+.question[aria-expanded="true"] svg{transform:rotate(180deg)}
+.question:focus-visible{outline-offset:-2px}
+.answer{padding:12px 16px 14px;border-top:1px solid var(--ui-border);color:var(--ui-text-2);font-size:14px;line-height:22px}
+.ui-item.alert{padding:12px 16px;gap:12px;border-radius:var(--ui-radius-md)}
+.announcement{display:flex;align-items:center;gap:12px;width:100%}
+.announcement-text{flex:1;min-width:0;font-weight:500;color:var(--ui-text)}
+.announcement-detail{padding:12px;background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm)}
+.restore-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tier{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:var(--ui-bg);min-width:0}
+.tier.featured{border:var(--ui-stroke-strong) solid var(--ui-primary);padding:19px;background:var(--ui-surface)}
+.tier-head{min-height:28px}
+.price{display:flex;align-items:baseline;gap:6px;margin-top:12px}
+.amount{font:700 36px/44px var(--ui-font);color:var(--ui-text)}
+.features{display:flex;flex-direction:column;gap:10px;margin:12px 0!important;padding-top:16px!important;border-top:1px solid var(--ui-border)}
+.features li{display:flex;align-items:flex-start;gap:8px;color:var(--ui-text-2)}
+.features svg{margin-top:2px;color:var(--ui-primary)}
+.testimonial-figure{display:flex;flex-direction:column;gap:20px}
+blockquote p{font:500 22px/34px var(--ui-font);color:var(--ui-text)}
+figcaption{display:flex;align-items:center;gap:12px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-top:20px!important;border-top:1px solid var(--ui-border)}
+.metrics>div{padding:16px;background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);display:flex;flex-direction:column;gap:6px}
+.metrics dt{font:500 14px/20px var(--ui-font);color:var(--ui-text-2)}
+.metrics dd{display:flex;flex-direction:column;gap:4px}
+.metrics strong{font:700 30px/38px var(--ui-font);color:var(--ui-primary)}
+.metrics dd span{font-size:12px;line-height:18px;color:var(--ui-text-3)}
+.ui-item:not([data-state="disabled"]) .primary:hover,.ui-item[data-state="hover"] .primary,.ui-item.is-hover:not([data-state="disabled"]) .primary,.ui-item:not([data-state="disabled"]) .tab.is-selected:hover,.ui-item[data-state="hover"] .tab.is-selected,.ui-item.is-hover:not([data-state="disabled"]) .tab.is-selected{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover);color:var(--ui-on-primary)}
+.ui-item:not([data-state="disabled"]) .primary:active,.ui-item[data-state="pressed"] .primary,.ui-item.is-press:not([data-state="disabled"]) .primary,.ui-item:not([data-state="disabled"]) .tab.is-selected:active,.ui-item[data-state="pressed"] .tab.is-selected,.ui-item.is-press:not([data-state="disabled"]) .tab.is-selected{background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary)}
+.ui-item:not([data-state="disabled"]) .secondary:hover,.ui-item[data-state="hover"] .secondary,.ui-item.is-hover:not([data-state="disabled"]) .secondary,.ui-item:not([data-state="disabled"]) .close:hover,.ui-item[data-state="hover"] .close,.ui-item.is-hover:not([data-state="disabled"]) .close,.ui-item:not([data-state="disabled"]) .tab:not(.is-selected):hover,.ui-item[data-state="hover"] .tab:not(.is-selected),.ui-item.is-hover:not([data-state="disabled"]) .tab:not(.is-selected),.ui-item:not([data-state="disabled"]) .question:hover,.ui-item[data-state="hover"] .question,.ui-item.is-hover:not([data-state="disabled"]) .question{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.ui-item:not([data-state="disabled"]) .secondary:active,.ui-item[data-state="pressed"] .secondary,.ui-item.is-press:not([data-state="disabled"]) .secondary,.ui-item:not([data-state="disabled"]) .close:active,.ui-item[data-state="pressed"] .close,.ui-item.is-press:not([data-state="disabled"]) .close,.ui-item:not([data-state="disabled"]) .tab:not(.is-selected):active,.ui-item[data-state="pressed"] .tab:not(.is-selected),.ui-item.is-press:not([data-state="disabled"]) .tab:not(.is-selected),.ui-item:not([data-state="disabled"]) .question:active,.ui-item[data-state="pressed"] .question,.ui-item.is-press:not([data-state="disabled"]) .question{background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text)}
+
+.ui-item[data-state="hover"]{border-color:var(--ui-primary)}
+.ui-item[data-state="pressed"]{border-color:var(--ui-primary-press)}
+.ui-item[data-state="disabled"]{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.ui-item[data-state="disabled"] *{color:var(--ui-disabled-fg);cursor:not-allowed}
+.ui-item[data-state="disabled"] :is(.btn,.tab,.question,.badge,.head-icon,.avatar,.tabs,.search,.faq-item,.tier,.metrics>div){background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border)}
+.ui-item[data-state="disabled"] svg{stroke:var(--ui-disabled-fg)}
+
+@container (max-width:720px){
+ .tiers,.metrics{grid-template-columns:minmax(0,1fr)}
+ .faq-toolbar,.pricing-head,.billing-wrap{align-items:stretch;flex-direction:column}
+ .search{width:100%}
+ .announcement{flex-wrap:wrap;gap:8px}
+ .announcement-text{flex-basis:60%}
+ figcaption{flex-wrap:wrap}
+ blockquote p{font-size:18px;line-height:28px}
+}
+@media(max-width:1000px){
+ body{padding:12px}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .ui-item{padding:16px}
+}
+
+/* QA: disabled text must override selected tabs and info badges */
+.ui-item[data-state="disabled"] .tab.is-selected,.ui-item[data-state="disabled"] .badge.info{color:var(--ui-disabled-fg);background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border)}
+</style></head><body>
+<div class="board">
+<div class="theme"><div class="ttl">Light · 分类常见问题</div><div class="grid">
+<div class="block"><div class="cap">Default</div>
+<section class="ui-item accordion" data-state="default" data-component="accordion_faq-categorized_modern_web_auto" aria-label="分类常见问题">
+<div class="center-head"><span class="badge info">常见问题</span><h2>关于产品，你可能想了解</h2><p class="sub">从接入、计费到安全合规，快速找到你关心的答案。</p></div>
+<div class="faq-toolbar"><div aria-label="问题分类" class="tabs" role="tablist"><button aria-controls="faq-categorized-light-default-panel-onboarding" aria-selected="true" class="tab is-selected" data-category="onboarding" id="faq-categorized-light-default-tab-onboarding" role="tab" type="button">产品接入</button><button aria-controls="faq-categorized-light-default-panel-billing" aria-selected="false" class="tab" data-category="billing" id="faq-categorized-light-default-tab-billing" role="tab" type="button">计费与授权</button><button aria-controls="faq-categorized-light-default-panel-security" aria-selected="false" class="tab" data-category="security" id="faq-categorized-light-default-tab-security" role="tab" type="button">安全合规</button></div>
+<label class="search"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input aria-label="搜索并高亮问题" class="search-input" placeholder="搜索问题关键词" type="search"/></label></div>
+<div aria-labelledby="faq-categorized-light-default-tab-onboarding" class="faq-list" data-panel="onboarding" id="faq-categorized-light-default-panel-onboarding" role="tabpanel"><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-default-onboarding-a0" aria-expanded="true" class="question" id="faq-categorized-light-default-onboarding-q0" type="button"><span class="question-text">如何接入现有的产品系统？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-default-onboarding-q0" class="answer" id="faq-categorized-light-default-onboarding-a0" role="region"><p>注册后创建项目，使用 REST API 或官方 SDK 即可完成接入。平台提供分步指南和示例项目，通常几分钟内即可完成首次部署。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-default-onboarding-a1" aria-expanded="false" class="question" id="faq-categorized-light-default-onboarding-q1" type="button"><span class="question-text">是否支持多端使用和团队协作？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-default-onboarding-q1" class="answer" hidden="" id="faq-categorized-light-default-onboarding-a1" role="region"><p>支持 Web、桌面端和移动端。你可以邀请团队成员，按角色分配查看、编辑和管理权限。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-default-onboarding-a2" aria-expanded="false" class="question" id="faq-categorized-light-default-onboarding-q2" type="button"><span class="question-text">能否先试用再决定购买方案？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-default-onboarding-q2" class="answer" hidden="" id="faq-categorized-light-default-onboarding-a2" role="region"><p>免费体验专业版功能 14 天，试用期无需绑定付款方式，结束后可继续使用基础版。</p></div>
+</div><p class="empty sub" hidden="">当前分类下没有匹配的问题，请尝试其他关键词。</p></div><div aria-labelledby="faq-categorized-light-default-tab-billing" class="faq-list" data-panel="billing" hidden="" id="faq-categorized-light-default-panel-billing" role="tabpanel"><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-default-billing-a0" aria-expanded="true" class="question" id="faq-categorized-light-default-billing-q0" type="button"><span class="question-text">月付与年付有什么区别？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-default-billing-q0" class="answer" id="faq-categorized-light-default-billing-a0" role="region"><p>月付按月结算，年付一次支付全年费用，价格比连续支付十二个月更优惠。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-default-billing-a1" aria-expanded="false" class="question" id="faq-categorized-light-default-billing-q1" type="button"><span class="question-text">可以随时升级或取消订阅吗？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-default-billing-q1" class="answer" hidden="" id="faq-categorized-light-default-billing-a1" role="region"><p>可以在账户设置中升级、降级或取消订阅。取消后，当前计费周期结束前仍可使用已购买的功能。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-default-billing-a2" aria-expanded="false" class="question" id="faq-categorized-light-default-billing-q2" type="button"><span class="question-text">一个授权可以供多少成员使用？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-default-billing-q2" class="answer" hidden="" id="faq-categorized-light-default-billing-a2" role="region"><p>基础版适合个人使用，专业版包含 10 个团队成员，企业版可按组织规模定制授权数量。</p></div>
+</div><p class="empty sub" hidden="">当前分类下没有匹配的问题，请尝试其他关键词。</p></div><div aria-labelledby="faq-categorized-light-default-tab-security" class="faq-list" data-panel="security" hidden="" id="faq-categorized-light-default-panel-security" role="tabpanel"><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-default-security-a0" aria-expanded="true" class="question" id="faq-categorized-light-default-security-q0" type="button"><span class="question-text">我的业务数据如何得到保护？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-default-security-q0" class="answer" id="faq-categorized-light-default-security-a0" role="region"><p>数据在传输和静态存储时均会加密，系统定期备份，并记录关键操作审计日志。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-default-security-a1" aria-expanded="false" class="question" id="faq-categorized-light-default-security-q1" type="button"><span class="question-text">是否支持单点登录和权限管理？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-default-security-q1" class="answer" hidden="" id="faq-categorized-light-default-security-a1" role="region"><p>企业版支持 SAML 单点登录、细粒度角色权限和自定义审计策略。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-default-security-a2" aria-expanded="false" class="question" id="faq-categorized-light-default-security-q2" type="button"><span class="question-text">取消服务后可以导出数据吗？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-default-security-q2" class="answer" hidden="" id="faq-categorized-light-default-security-a2" role="region"><p>可以。管理员可随时导出账户中的项目数据和业务记录，并申请删除不再需要的数据。</p></div>
+</div><p class="empty sub" hidden="">当前分类下没有匹配的问题，请尝试其他关键词。</p></div>
+</section></div>
+<div class="block"><div class="cap">Hover</div>
+<section class="ui-item accordion is-hover" data-state="hover" data-component="accordion_faq-categorized_modern_web_auto" aria-label="分类常见问题">
+<div class="center-head"><span class="badge info">常见问题</span><h2>关于产品，你可能想了解</h2><p class="sub">从接入、计费到安全合规，快速找到你关心的答案。</p></div>
+<div class="faq-toolbar"><div aria-label="问题分类" class="tabs" role="tablist"><button aria-controls="faq-categorized-light-hover-panel-onboarding" aria-selected="true" class="tab is-selected" data-category="onboarding" id="faq-categorized-light-hover-tab-onboarding" role="tab" type="button">产品接入</button><button aria-controls="faq-categorized-light-hover-panel-billing" aria-selected="false" class="tab" data-category="billing" id="faq-categorized-light-hover-tab-billing" role="tab" type="button">计费与授权</button><button aria-controls="faq-categorized-light-hover-panel-security" aria-selected="false" class="tab" data-category="security" id="faq-categorized-light-hover-tab-security" role="tab" type="button">安全合规</button></div>
+<label class="search"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input aria-label="搜索并高亮问题" class="search-input" placeholder="搜索问题关键词" type="search"/></label></div>
+<div aria-labelledby="faq-categorized-light-hover-tab-onboarding" class="faq-list" data-panel="onboarding" id="faq-categorized-light-hover-panel-onboarding" role="tabpanel"><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-hover-onboarding-a0" aria-expanded="true" class="question" id="faq-categorized-light-hover-onboarding-q0" type="button"><span class="question-text">如何接入现有的产品系统？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-hover-onboarding-q0" class="answer" id="faq-categorized-light-hover-onboarding-a0" role="region"><p>注册后创建项目，使用 REST API 或官方 SDK 即可完成接入。平台提供分步指南和示例项目，通常几分钟内即可完成首次部署。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-hover-onboarding-a1" aria-expanded="false" class="question" id="faq-categorized-light-hover-onboarding-q1" type="button"><span class="question-text">是否支持多端使用和团队协作？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-hover-onboarding-q1" class="answer" hidden="" id="faq-categorized-light-hover-onboarding-a1" role="region"><p>支持 Web、桌面端和移动端。你可以邀请团队成员，按角色分配查看、编辑和管理权限。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-hover-onboarding-a2" aria-expanded="false" class="question" id="faq-categorized-light-hover-onboarding-q2" type="button"><span class="question-text">能否先试用再决定购买方案？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-hover-onboarding-q2" class="answer" hidden="" id="faq-categorized-light-hover-onboarding-a2" role="region"><p>免费体验专业版功能 14 天，试用期无需绑定付款方式，结束后可继续使用基础版。</p></div>
+</div><p class="empty sub" hidden="">当前分类下没有匹配的问题，请尝试其他关键词。</p></div><div aria-labelledby="faq-categorized-light-hover-tab-billing" class="faq-list" data-panel="billing" hidden="" id="faq-categorized-light-hover-panel-billing" role="tabpanel"><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-hover-billing-a0" aria-expanded="true" class="question" id="faq-categorized-light-hover-billing-q0" type="button"><span class="question-text">月付与年付有什么区别？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-hover-billing-q0" class="answer" id="faq-categorized-light-hover-billing-a0" role="region"><p>月付按月结算，年付一次支付全年费用，价格比连续支付十二个月更优惠。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-hover-billing-a1" aria-expanded="false" class="question" id="faq-categorized-light-hover-billing-q1" type="button"><span class="question-text">可以随时升级或取消订阅吗？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-hover-billing-q1" class="answer" hidden="" id="faq-categorized-light-hover-billing-a1" role="region"><p>可以在账户设置中升级、降级或取消订阅。取消后，当前计费周期结束前仍可使用已购买的功能。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-hover-billing-a2" aria-expanded="false" class="question" id="faq-categorized-light-hover-billing-q2" type="button"><span class="question-text">一个授权可以供多少成员使用？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-hover-billing-q2" class="answer" hidden="" id="faq-categorized-light-hover-billing-a2" role="region"><p>基础版适合个人使用，专业版包含 10 个团队成员，企业版可按组织规模定制授权数量。</p></div>
+</div><p class="empty sub" hidden="">当前分类下没有匹配的问题，请尝试其他关键词。</p></div><div aria-labelledby="faq-categorized-light-hover-tab-security" class="faq-list" data-panel="security" hidden="" id="faq-categorized-light-hover-panel-security" role="tabpanel"><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-hover-security-a0" aria-expanded="true" class="question" id="faq-categorized-light-hover-security-q0" type="button"><span class="question-text">我的业务数据如何得到保护？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-hover-security-q0" class="answer" id="faq-categorized-light-hover-security-a0" role="region"><p>数据在传输和静态存储时均会加密，系统定期备份，并记录关键操作审计日志。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-hover-security-a1" aria-expanded="false" class="question" id="faq-categorized-light-hover-security-q1" type="button"><span class="question-text">是否支持单点登录和权限管理？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-hover-security-q1" class="answer" hidden="" id="faq-categorized-light-hover-security-a1" role="region"><p>企业版支持 SAML 单点登录、细粒度角色权限和自定义审计策略。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-hover-security-a2" aria-expanded="false" class="question" id="faq-categorized-light-hover-security-q2" type="button"><span class="question-text">取消服务后可以导出数据吗？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-hover-security-q2" class="answer" hidden="" id="faq-categorized-light-hover-security-a2" role="region"><p>可以。管理员可随时导出账户中的项目数据和业务记录，并申请删除不再需要的数据。</p></div>
+</div><p class="empty sub" hidden="">当前分类下没有匹配的问题，请尝试其他关键词。</p></div>
+</section></div>
+<div class="block"><div class="cap">Pressed</div>
+<section class="ui-item accordion is-press" data-state="pressed" data-component="accordion_faq-categorized_modern_web_auto" aria-label="分类常见问题">
+<div class="center-head"><span class="badge info">常见问题</span><h2>关于产品，你可能想了解</h2><p class="sub">从接入、计费到安全合规，快速找到你关心的答案。</p></div>
+<div class="faq-toolbar"><div aria-label="问题分类" class="tabs" role="tablist"><button aria-controls="faq-categorized-light-pressed-panel-onboarding" aria-selected="true" class="tab is-selected" data-category="onboarding" id="faq-categorized-light-pressed-tab-onboarding" role="tab" type="button">产品接入</button><button aria-controls="faq-categorized-light-pressed-panel-billing" aria-selected="false" class="tab" data-category="billing" id="faq-categorized-light-pressed-tab-billing" role="tab" type="button">计费与授权</button><button aria-controls="faq-categorized-light-pressed-panel-security" aria-selected="false" class="tab" data-category="security" id="faq-categorized-light-pressed-tab-security" role="tab" type="button">安全合规</button></div>
+<label class="search"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input aria-label="搜索并高亮问题" class="search-input" placeholder="搜索问题关键词" type="search"/></label></div>
+<div aria-labelledby="faq-categorized-light-pressed-tab-onboarding" class="faq-list" data-panel="onboarding" id="faq-categorized-light-pressed-panel-onboarding" role="tabpanel"><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-pressed-onboarding-a0" aria-expanded="true" class="question" id="faq-categorized-light-pressed-onboarding-q0" type="button"><span class="question-text">如何接入现有的产品系统？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-pressed-onboarding-q0" class="answer" id="faq-categorized-light-pressed-onboarding-a0" role="region"><p>注册后创建项目，使用 REST API 或官方 SDK 即可完成接入。平台提供分步指南和示例项目，通常几分钟内即可完成首次部署。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-pressed-onboarding-a1" aria-expanded="false" class="question" id="faq-categorized-light-pressed-onboarding-q1" type="button"><span class="question-text">是否支持多端使用和团队协作？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-pressed-onboarding-q1" class="answer" hidden="" id="faq-categorized-light-pressed-onboarding-a1" role="region"><p>支持 Web、桌面端和移动端。你可以邀请团队成员，按角色分配查看、编辑和管理权限。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-pressed-onboarding-a2" aria-expanded="false" class="question" id="faq-categorized-light-pressed-onboarding-q2" type="button"><span class="question-text">能否先试用再决定购买方案？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-pressed-onboarding-q2" class="answer" hidden="" id="faq-categorized-light-pressed-onboarding-a2" role="region"><p>免费体验专业版功能 14 天，试用期无需绑定付款方式，结束后可继续使用基础版。</p></div>
+</div><p class="empty sub" hidden="">当前分类下没有匹配的问题，请尝试其他关键词。</p></div><div aria-labelledby="faq-categorized-light-pressed-tab-billing" class="faq-list" data-panel="billing" hidden="" id="faq-categorized-light-pressed-panel-billing" role="tabpanel"><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-pressed-billing-a0" aria-expanded="true" class="question" id="faq-categorized-light-pressed-billing-q0" type="button"><span class="question-text">月付与年付有什么区别？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-pressed-billing-q0" class="answer" id="faq-categorized-light-pressed-billing-a0" role="region"><p>月付按月结算，年付一次支付全年费用，价格比连续支付十二个月更优惠。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-pressed-billing-a1" aria-expanded="false" class="question" id="faq-categorized-light-pressed-billing-q1" type="button"><span class="question-text">可以随时升级或取消订阅吗？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-pressed-billing-q1" class="answer" hidden="" id="faq-categorized-light-pressed-billing-a1" role="region"><p>可以在账户设置中升级、降级或取消订阅。取消后，当前计费周期结束前仍可使用已购买的功能。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-pressed-billing-a2" aria-expanded="false" class="question" id="faq-categorized-light-pressed-billing-q2" type="button"><span class="question-text">一个授权可以供多少成员使用？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-pressed-billing-q2" class="answer" hidden="" id="faq-categorized-light-pressed-billing-a2" role="region"><p>基础版适合个人使用，专业版包含 10 个团队成员，企业版可按组织规模定制授权数量。</p></div>
+</div><p class="empty sub" hidden="">当前分类下没有匹配的问题，请尝试其他关键词。</p></div><div aria-labelledby="faq-categorized-light-pressed-tab-security" class="faq-list" data-panel="security" hidden="" id="faq-categorized-light-pressed-panel-security" role="tabpanel"><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-pressed-security-a0" aria-expanded="true" class="question" id="faq-categorized-light-pressed-security-q0" type="button"><span class="question-text">我的业务数据如何得到保护？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-pressed-security-q0" class="answer" id="faq-categorized-light-pressed-security-a0" role="region"><p>数据在传输和静态存储时均会加密，系统定期备份，并记录关键操作审计日志。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-pressed-security-a1" aria-expanded="false" class="question" id="faq-categorized-light-pressed-security-q1" type="button"><span class="question-text">是否支持单点登录和权限管理？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-pressed-security-q1" class="answer" hidden="" id="faq-categorized-light-pressed-security-a1" role="region"><p>企业版支持 SAML 单点登录、细粒度角色权限和自定义审计策略。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-pressed-security-a2" aria-expanded="false" class="question" id="faq-categorized-light-pressed-security-q2" type="button"><span class="question-text">取消服务后可以导出数据吗？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-pressed-security-q2" class="answer" hidden="" id="faq-categorized-light-pressed-security-a2" role="region"><p>可以。管理员可随时导出账户中的项目数据和业务记录，并申请删除不再需要的数据。</p></div>
+</div><p class="empty sub" hidden="">当前分类下没有匹配的问题，请尝试其他关键词。</p></div>
+</section></div>
+<div class="block"><div class="cap">Disabled</div>
+<section class="ui-item accordion is-disabled" data-state="disabled" data-component="accordion_faq-categorized_modern_web_auto" aria-label="分类常见问题" aria-disabled="true">
+<div class="center-head"><span class="badge info">常见问题</span><h2>关于产品，你可能想了解</h2><p class="sub">从接入、计费到安全合规，快速找到你关心的答案。</p></div>
+<div class="faq-toolbar"><div aria-label="问题分类" class="tabs" role="tablist"><button aria-controls="faq-categorized-light-disabled-panel-onboarding" aria-selected="true" class="tab is-selected" data-category="onboarding" disabled="" id="faq-categorized-light-disabled-tab-onboarding" role="tab" type="button">产品接入</button><button aria-controls="faq-categorized-light-disabled-panel-billing" aria-selected="false" class="tab" data-category="billing" disabled="" id="faq-categorized-light-disabled-tab-billing" role="tab" type="button">计费与授权</button><button aria-controls="faq-categorized-light-disabled-panel-security" aria-selected="false" class="tab" data-category="security" disabled="" id="faq-categorized-light-disabled-tab-security" role="tab" type="button">安全合规</button></div>
+<label class="search"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input aria-label="搜索并高亮问题" class="search-input" disabled="" placeholder="搜索问题关键词" type="search"/></label></div>
+<div aria-labelledby="faq-categorized-light-disabled-tab-onboarding" class="faq-list" data-panel="onboarding" id="faq-categorized-light-disabled-panel-onboarding" role="tabpanel"><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-disabled-onboarding-a0" aria-expanded="true" class="question" disabled="" id="faq-categorized-light-disabled-onboarding-q0" type="button"><span class="question-text">如何接入现有的产品系统？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-disabled-onboarding-q0" class="answer" id="faq-categorized-light-disabled-onboarding-a0" role="region"><p>注册后创建项目，使用 REST API 或官方 SDK 即可完成接入。平台提供分步指南和示例项目，通常几分钟内即可完成首次部署。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-disabled-onboarding-a1" aria-expanded="false" class="question" disabled="" id="faq-categorized-light-disabled-onboarding-q1" type="button"><span class="question-text">是否支持多端使用和团队协作？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-disabled-onboarding-q1" class="answer" hidden="" id="faq-categorized-light-disabled-onboarding-a1" role="region"><p>支持 Web、桌面端和移动端。你可以邀请团队成员，按角色分配查看、编辑和管理权限。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-disabled-onboarding-a2" aria-expanded="false" class="question" disabled="" id="faq-categorized-light-disabled-onboarding-q2" type="button"><span class="question-text">能否先试用再决定购买方案？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-disabled-onboarding-q2" class="answer" hidden="" id="faq-categorized-light-disabled-onboarding-a2" role="region"><p>免费体验专业版功能 14 天，试用期无需绑定付款方式，结束后可继续使用基础版。</p></div>
+</div><p class="empty sub" hidden="">当前分类下没有匹配的问题，请尝试其他关键词。</p></div><div aria-labelledby="faq-categorized-light-disabled-tab-billing" class="faq-list" data-panel="billing" hidden="" id="faq-categorized-light-disabled-panel-billing" role="tabpanel"><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-disabled-billing-a0" aria-expanded="true" class="question" disabled="" id="faq-categorized-light-disabled-billing-q0" type="button"><span class="question-text">月付与年付有什么区别？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-disabled-billing-q0" class="answer" id="faq-categorized-light-disabled-billing-a0" role="region"><p>月付按月结算，年付一次支付全年费用，价格比连续支付十二个月更优惠。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-disabled-billing-a1" aria-expanded="false" class="question" disabled="" id="faq-categorized-light-disabled-billing-q1" type="button"><span class="question-text">可以随时升级或取消订阅吗？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-disabled-billing-q1" class="answer" hidden="" id="faq-categorized-light-disabled-billing-a1" role="region"><p>可以在账户设置中升级、降级或取消订阅。取消后，当前计费周期结束前仍可使用已购买的功能。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-disabled-billing-a2" aria-expanded="false" class="question" disabled="" id="faq-categorized-light-disabled-billing-q2" type="button"><span class="question-text">一个授权可以供多少成员使用？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-disabled-billing-q2" class="answer" hidden="" id="faq-categorized-light-disabled-billing-a2" role="region"><p>基础版适合个人使用，专业版包含 10 个团队成员，企业版可按组织规模定制授权数量。</p></div>
+</div><p class="empty sub" hidden="">当前分类下没有匹配的问题，请尝试其他关键词。</p></div><div aria-labelledby="faq-categorized-light-disabled-tab-security" class="faq-list" data-panel="security" hidden="" id="faq-categorized-light-disabled-panel-security" role="tabpanel"><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-disabled-security-a0" aria-expanded="true" class="question" disabled="" id="faq-categorized-light-disabled-security-q0" type="button"><span class="question-text">我的业务数据如何得到保护？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-disabled-security-q0" class="answer" id="faq-categorized-light-disabled-security-a0" role="region"><p>数据在传输和静态存储时均会加密，系统定期备份，并记录关键操作审计日志。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-disabled-security-a1" aria-expanded="false" class="question" disabled="" id="faq-categorized-light-disabled-security-q1" type="button"><span class="question-text">是否支持单点登录和权限管理？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-disabled-security-q1" class="answer" hidden="" id="faq-categorized-light-disabled-security-a1" role="region"><p>企业版支持 SAML 单点登录、细粒度角色权限和自定义审计策略。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-light-disabled-security-a2" aria-expanded="false" class="question" disabled="" id="faq-categorized-light-disabled-security-q2" type="button"><span class="question-text">取消服务后可以导出数据吗？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-light-disabled-security-q2" class="answer" hidden="" id="faq-categorized-light-disabled-security-a2" role="region"><p>可以。管理员可随时导出账户中的项目数据和业务记录，并申请删除不再需要的数据。</p></div>
+</div><p class="empty sub" hidden="">当前分类下没有匹配的问题，请尝试其他关键词。</p></div>
+</section></div>
+</div></div>
+<div class="theme dark"><div class="ttl">Dark · 分类常见问题</div><div class="grid">
+<div class="block"><div class="cap">Default</div>
+<section class="ui-item accordion" data-state="default" data-component="accordion_faq-categorized_modern_web_auto" aria-label="分类常见问题">
+<div class="center-head"><span class="badge info">常见问题</span><h2>关于产品，你可能想了解</h2><p class="sub">从接入、计费到安全合规，快速找到你关心的答案。</p></div>
+<div class="faq-toolbar"><div aria-label="问题分类" class="tabs" role="tablist"><button aria-controls="faq-categorized-dark-default-panel-onboarding" aria-selected="true" class="tab is-selected" data-category="onboarding" id="faq-categorized-dark-default-tab-onboarding" role="tab" type="button">产品接入</button><button aria-controls="faq-categorized-dark-default-panel-billing" aria-selected="false" class="tab" data-category="billing" id="faq-categorized-dark-default-tab-billing" role="tab" type="button">计费与授权</button><button aria-controls="faq-categorized-dark-default-panel-security" aria-selected="false" class="tab" data-category="security" id="faq-categorized-dark-default-tab-security" role="tab" type="button">安全合规</button></div>
+<label class="search"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input aria-label="搜索并高亮问题" class="search-input" placeholder="搜索问题关键词" type="search"/></label></div>
+<div aria-labelledby="faq-categorized-dark-default-tab-onboarding" class="faq-list" data-panel="onboarding" id="faq-categorized-dark-default-panel-onboarding" role="tabpanel"><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-default-onboarding-a0" aria-expanded="true" class="question" id="faq-categorized-dark-default-onboarding-q0" type="button"><span class="question-text">如何接入现有的产品系统？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-default-onboarding-q0" class="answer" id="faq-categorized-dark-default-onboarding-a0" role="region"><p>注册后创建项目，使用 REST API 或官方 SDK 即可完成接入。平台提供分步指南和示例项目，通常几分钟内即可完成首次部署。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-default-onboarding-a1" aria-expanded="false" class="question" id="faq-categorized-dark-default-onboarding-q1" type="button"><span class="question-text">是否支持多端使用和团队协作？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-default-onboarding-q1" class="answer" hidden="" id="faq-categorized-dark-default-onboarding-a1" role="region"><p>支持 Web、桌面端和移动端。你可以邀请团队成员，按角色分配查看、编辑和管理权限。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-default-onboarding-a2" aria-expanded="false" class="question" id="faq-categorized-dark-default-onboarding-q2" type="button"><span class="question-text">能否先试用再决定购买方案？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-default-onboarding-q2" class="answer" hidden="" id="faq-categorized-dark-default-onboarding-a2" role="region"><p>免费体验专业版功能 14 天，试用期无需绑定付款方式，结束后可继续使用基础版。</p></div>
+</div><p class="empty sub" hidden="">当前分类下没有匹配的问题，请尝试其他关键词。</p></div><div aria-labelledby="faq-categorized-dark-default-tab-billing" class="faq-list" data-panel="billing" hidden="" id="faq-categorized-dark-default-panel-billing" role="tabpanel"><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-default-billing-a0" aria-expanded="true" class="question" id="faq-categorized-dark-default-billing-q0" type="button"><span class="question-text">月付与年付有什么区别？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-default-billing-q0" class="answer" id="faq-categorized-dark-default-billing-a0" role="region"><p>月付按月结算，年付一次支付全年费用，价格比连续支付十二个月更优惠。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-default-billing-a1" aria-expanded="false" class="question" id="faq-categorized-dark-default-billing-q1" type="button"><span class="question-text">可以随时升级或取消订阅吗？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-default-billing-q1" class="answer" hidden="" id="faq-categorized-dark-default-billing-a1" role="region"><p>可以在账户设置中升级、降级或取消订阅。取消后，当前计费周期结束前仍可使用已购买的功能。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-default-billing-a2" aria-expanded="false" class="question" id="faq-categorized-dark-default-billing-q2" type="button"><span class="question-text">一个授权可以供多少成员使用？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-default-billing-q2" class="answer" hidden="" id="faq-categorized-dark-default-billing-a2" role="region"><p>基础版适合个人使用，专业版包含 10 个团队成员，企业版可按组织规模定制授权数量。</p></div>
+</div><p class="empty sub" hidden="">当前分类下没有匹配的问题，请尝试其他关键词。</p></div><div aria-labelledby="faq-categorized-dark-default-tab-security" class="faq-list" data-panel="security" hidden="" id="faq-categorized-dark-default-panel-security" role="tabpanel"><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-default-security-a0" aria-expanded="true" class="question" id="faq-categorized-dark-default-security-q0" type="button"><span class="question-text">我的业务数据如何得到保护？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-default-security-q0" class="answer" id="faq-categorized-dark-default-security-a0" role="region"><p>数据在传输和静态存储时均会加密，系统定期备份，并记录关键操作审计日志。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-default-security-a1" aria-expanded="false" class="question" id="faq-categorized-dark-default-security-q1" type="button"><span class="question-text">是否支持单点登录和权限管理？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-default-security-q1" class="answer" hidden="" id="faq-categorized-dark-default-security-a1" role="region"><p>企业版支持 SAML 单点登录、细粒度角色权限和自定义审计策略。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-default-security-a2" aria-expanded="false" class="question" id="faq-categorized-dark-default-security-q2" type="button"><span class="question-text">取消服务后可以导出数据吗？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-default-security-q2" class="answer" hidden="" id="faq-categorized-dark-default-security-a2" role="region"><p>可以。管理员可随时导出账户中的项目数据和业务记录，并申请删除不再需要的数据。</p></div>
+</div><p class="empty sub" hidden="">当前分类下没有匹配的问题，请尝试其他关键词。</p></div>
+</section></div>
+<div class="block"><div class="cap">Hover</div>
+<section class="ui-item accordion is-hover" data-state="hover" data-component="accordion_faq-categorized_modern_web_auto" aria-label="分类常见问题">
+<div class="center-head"><span class="badge info">常见问题</span><h2>关于产品，你可能想了解</h2><p class="sub">从接入、计费到安全合规，快速找到你关心的答案。</p></div>
+<div class="faq-toolbar"><div aria-label="问题分类" class="tabs" role="tablist"><button aria-controls="faq-categorized-dark-hover-panel-onboarding" aria-selected="true" class="tab is-selected" data-category="onboarding" id="faq-categorized-dark-hover-tab-onboarding" role="tab" type="button">产品接入</button><button aria-controls="faq-categorized-dark-hover-panel-billing" aria-selected="false" class="tab" data-category="billing" id="faq-categorized-dark-hover-tab-billing" role="tab" type="button">计费与授权</button><button aria-controls="faq-categorized-dark-hover-panel-security" aria-selected="false" class="tab" data-category="security" id="faq-categorized-dark-hover-tab-security" role="tab" type="button">安全合规</button></div>
+<label class="search"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input aria-label="搜索并高亮问题" class="search-input" placeholder="搜索问题关键词" type="search"/></label></div>
+<div aria-labelledby="faq-categorized-dark-hover-tab-onboarding" class="faq-list" data-panel="onboarding" id="faq-categorized-dark-hover-panel-onboarding" role="tabpanel"><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-hover-onboarding-a0" aria-expanded="true" class="question" id="faq-categorized-dark-hover-onboarding-q0" type="button"><span class="question-text">如何接入现有的产品系统？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-hover-onboarding-q0" class="answer" id="faq-categorized-dark-hover-onboarding-a0" role="region"><p>注册后创建项目，使用 REST API 或官方 SDK 即可完成接入。平台提供分步指南和示例项目，通常几分钟内即可完成首次部署。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-hover-onboarding-a1" aria-expanded="false" class="question" id="faq-categorized-dark-hover-onboarding-q1" type="button"><span class="question-text">是否支持多端使用和团队协作？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-hover-onboarding-q1" class="answer" hidden="" id="faq-categorized-dark-hover-onboarding-a1" role="region"><p>支持 Web、桌面端和移动端。你可以邀请团队成员，按角色分配查看、编辑和管理权限。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-hover-onboarding-a2" aria-expanded="false" class="question" id="faq-categorized-dark-hover-onboarding-q2" type="button"><span class="question-text">能否先试用再决定购买方案？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-hover-onboarding-q2" class="answer" hidden="" id="faq-categorized-dark-hover-onboarding-a2" role="region"><p>免费体验专业版功能 14 天，试用期无需绑定付款方式，结束后可继续使用基础版。</p></div>
+</div><p class="empty sub" hidden="">当前分类下没有匹配的问题，请尝试其他关键词。</p></div><div aria-labelledby="faq-categorized-dark-hover-tab-billing" class="faq-list" data-panel="billing" hidden="" id="faq-categorized-dark-hover-panel-billing" role="tabpanel"><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-hover-billing-a0" aria-expanded="true" class="question" id="faq-categorized-dark-hover-billing-q0" type="button"><span class="question-text">月付与年付有什么区别？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-hover-billing-q0" class="answer" id="faq-categorized-dark-hover-billing-a0" role="region"><p>月付按月结算，年付一次支付全年费用，价格比连续支付十二个月更优惠。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-hover-billing-a1" aria-expanded="false" class="question" id="faq-categorized-dark-hover-billing-q1" type="button"><span class="question-text">可以随时升级或取消订阅吗？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-hover-billing-q1" class="answer" hidden="" id="faq-categorized-dark-hover-billing-a1" role="region"><p>可以在账户设置中升级、降级或取消订阅。取消后，当前计费周期结束前仍可使用已购买的功能。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-hover-billing-a2" aria-expanded="false" class="question" id="faq-categorized-dark-hover-billing-q2" type="button"><span class="question-text">一个授权可以供多少成员使用？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-hover-billing-q2" class="answer" hidden="" id="faq-categorized-dark-hover-billing-a2" role="region"><p>基础版适合个人使用，专业版包含 10 个团队成员，企业版可按组织规模定制授权数量。</p></div>
+</div><p class="empty sub" hidden="">当前分类下没有匹配的问题，请尝试其他关键词。</p></div><div aria-labelledby="faq-categorized-dark-hover-tab-security" class="faq-list" data-panel="security" hidden="" id="faq-categorized-dark-hover-panel-security" role="tabpanel"><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-hover-security-a0" aria-expanded="true" class="question" id="faq-categorized-dark-hover-security-q0" type="button"><span class="question-text">我的业务数据如何得到保护？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-hover-security-q0" class="answer" id="faq-categorized-dark-hover-security-a0" role="region"><p>数据在传输和静态存储时均会加密，系统定期备份，并记录关键操作审计日志。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-hover-security-a1" aria-expanded="false" class="question" id="faq-categorized-dark-hover-security-q1" type="button"><span class="question-text">是否支持单点登录和权限管理？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-hover-security-q1" class="answer" hidden="" id="faq-categorized-dark-hover-security-a1" role="region"><p>企业版支持 SAML 单点登录、细粒度角色权限和自定义审计策略。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-hover-security-a2" aria-expanded="false" class="question" id="faq-categorized-dark-hover-security-q2" type="button"><span class="question-text">取消服务后可以导出数据吗？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-hover-security-q2" class="answer" hidden="" id="faq-categorized-dark-hover-security-a2" role="region"><p>可以。管理员可随时导出账户中的项目数据和业务记录，并申请删除不再需要的数据。</p></div>
+</div><p class="empty sub" hidden="">当前分类下没有匹配的问题，请尝试其他关键词。</p></div>
+</section></div>
+<div class="block"><div class="cap">Pressed</div>
+<section class="ui-item accordion is-press" data-state="pressed" data-component="accordion_faq-categorized_modern_web_auto" aria-label="分类常见问题">
+<div class="center-head"><span class="badge info">常见问题</span><h2>关于产品，你可能想了解</h2><p class="sub">从接入、计费到安全合规，快速找到你关心的答案。</p></div>
+<div class="faq-toolbar"><div aria-label="问题分类" class="tabs" role="tablist"><button aria-controls="faq-categorized-dark-pressed-panel-onboarding" aria-selected="true" class="tab is-selected" data-category="onboarding" id="faq-categorized-dark-pressed-tab-onboarding" role="tab" type="button">产品接入</button><button aria-controls="faq-categorized-dark-pressed-panel-billing" aria-selected="false" class="tab" data-category="billing" id="faq-categorized-dark-pressed-tab-billing" role="tab" type="button">计费与授权</button><button aria-controls="faq-categorized-dark-pressed-panel-security" aria-selected="false" class="tab" data-category="security" id="faq-categorized-dark-pressed-tab-security" role="tab" type="button">安全合规</button></div>
+<label class="search"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input aria-label="搜索并高亮问题" class="search-input" placeholder="搜索问题关键词" type="search"/></label></div>
+<div aria-labelledby="faq-categorized-dark-pressed-tab-onboarding" class="faq-list" data-panel="onboarding" id="faq-categorized-dark-pressed-panel-onboarding" role="tabpanel"><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-pressed-onboarding-a0" aria-expanded="true" class="question" id="faq-categorized-dark-pressed-onboarding-q0" type="button"><span class="question-text">如何接入现有的产品系统？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-pressed-onboarding-q0" class="answer" id="faq-categorized-dark-pressed-onboarding-a0" role="region"><p>注册后创建项目，使用 REST API 或官方 SDK 即可完成接入。平台提供分步指南和示例项目，通常几分钟内即可完成首次部署。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-pressed-onboarding-a1" aria-expanded="false" class="question" id="faq-categorized-dark-pressed-onboarding-q1" type="button"><span class="question-text">是否支持多端使用和团队协作？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-pressed-onboarding-q1" class="answer" hidden="" id="faq-categorized-dark-pressed-onboarding-a1" role="region"><p>支持 Web、桌面端和移动端。你可以邀请团队成员，按角色分配查看、编辑和管理权限。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-pressed-onboarding-a2" aria-expanded="false" class="question" id="faq-categorized-dark-pressed-onboarding-q2" type="button"><span class="question-text">能否先试用再决定购买方案？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-pressed-onboarding-q2" class="answer" hidden="" id="faq-categorized-dark-pressed-onboarding-a2" role="region"><p>免费体验专业版功能 14 天，试用期无需绑定付款方式，结束后可继续使用基础版。</p></div>
+</div><p class="empty sub" hidden="">当前分类下没有匹配的问题，请尝试其他关键词。</p></div><div aria-labelledby="faq-categorized-dark-pressed-tab-billing" class="faq-list" data-panel="billing" hidden="" id="faq-categorized-dark-pressed-panel-billing" role="tabpanel"><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-pressed-billing-a0" aria-expanded="true" class="question" id="faq-categorized-dark-pressed-billing-q0" type="button"><span class="question-text">月付与年付有什么区别？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-pressed-billing-q0" class="answer" id="faq-categorized-dark-pressed-billing-a0" role="region"><p>月付按月结算，年付一次支付全年费用，价格比连续支付十二个月更优惠。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-pressed-billing-a1" aria-expanded="false" class="question" id="faq-categorized-dark-pressed-billing-q1" type="button"><span class="question-text">可以随时升级或取消订阅吗？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-pressed-billing-q1" class="answer" hidden="" id="faq-categorized-dark-pressed-billing-a1" role="region"><p>可以在账户设置中升级、降级或取消订阅。取消后，当前计费周期结束前仍可使用已购买的功能。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-pressed-billing-a2" aria-expanded="false" class="question" id="faq-categorized-dark-pressed-billing-q2" type="button"><span class="question-text">一个授权可以供多少成员使用？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-pressed-billing-q2" class="answer" hidden="" id="faq-categorized-dark-pressed-billing-a2" role="region"><p>基础版适合个人使用，专业版包含 10 个团队成员，企业版可按组织规模定制授权数量。</p></div>
+</div><p class="empty sub" hidden="">当前分类下没有匹配的问题，请尝试其他关键词。</p></div><div aria-labelledby="faq-categorized-dark-pressed-tab-security" class="faq-list" data-panel="security" hidden="" id="faq-categorized-dark-pressed-panel-security" role="tabpanel"><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-pressed-security-a0" aria-expanded="true" class="question" id="faq-categorized-dark-pressed-security-q0" type="button"><span class="question-text">我的业务数据如何得到保护？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-pressed-security-q0" class="answer" id="faq-categorized-dark-pressed-security-a0" role="region"><p>数据在传输和静态存储时均会加密，系统定期备份，并记录关键操作审计日志。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-pressed-security-a1" aria-expanded="false" class="question" id="faq-categorized-dark-pressed-security-q1" type="button"><span class="question-text">是否支持单点登录和权限管理？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-pressed-security-q1" class="answer" hidden="" id="faq-categorized-dark-pressed-security-a1" role="region"><p>企业版支持 SAML 单点登录、细粒度角色权限和自定义审计策略。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-pressed-security-a2" aria-expanded="false" class="question" id="faq-categorized-dark-pressed-security-q2" type="button"><span class="question-text">取消服务后可以导出数据吗？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-pressed-security-q2" class="answer" hidden="" id="faq-categorized-dark-pressed-security-a2" role="region"><p>可以。管理员可随时导出账户中的项目数据和业务记录，并申请删除不再需要的数据。</p></div>
+</div><p class="empty sub" hidden="">当前分类下没有匹配的问题，请尝试其他关键词。</p></div>
+</section></div>
+<div class="block"><div class="cap">Disabled</div>
+<section class="ui-item accordion is-disabled" data-state="disabled" data-component="accordion_faq-categorized_modern_web_auto" aria-label="分类常见问题" aria-disabled="true">
+<div class="center-head"><span class="badge info">常见问题</span><h2>关于产品，你可能想了解</h2><p class="sub">从接入、计费到安全合规，快速找到你关心的答案。</p></div>
+<div class="faq-toolbar"><div aria-label="问题分类" class="tabs" role="tablist"><button aria-controls="faq-categorized-dark-disabled-panel-onboarding" aria-selected="true" class="tab is-selected" data-category="onboarding" disabled="" id="faq-categorized-dark-disabled-tab-onboarding" role="tab" type="button">产品接入</button><button aria-controls="faq-categorized-dark-disabled-panel-billing" aria-selected="false" class="tab" data-category="billing" disabled="" id="faq-categorized-dark-disabled-tab-billing" role="tab" type="button">计费与授权</button><button aria-controls="faq-categorized-dark-disabled-panel-security" aria-selected="false" class="tab" data-category="security" disabled="" id="faq-categorized-dark-disabled-tab-security" role="tab" type="button">安全合规</button></div>
+<label class="search"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input aria-label="搜索并高亮问题" class="search-input" disabled="" placeholder="搜索问题关键词" type="search"/></label></div>
+<div aria-labelledby="faq-categorized-dark-disabled-tab-onboarding" class="faq-list" data-panel="onboarding" id="faq-categorized-dark-disabled-panel-onboarding" role="tabpanel"><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-disabled-onboarding-a0" aria-expanded="true" class="question" disabled="" id="faq-categorized-dark-disabled-onboarding-q0" type="button"><span class="question-text">如何接入现有的产品系统？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-disabled-onboarding-q0" class="answer" id="faq-categorized-dark-disabled-onboarding-a0" role="region"><p>注册后创建项目，使用 REST API 或官方 SDK 即可完成接入。平台提供分步指南和示例项目，通常几分钟内即可完成首次部署。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-disabled-onboarding-a1" aria-expanded="false" class="question" disabled="" id="faq-categorized-dark-disabled-onboarding-q1" type="button"><span class="question-text">是否支持多端使用和团队协作？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-disabled-onboarding-q1" class="answer" hidden="" id="faq-categorized-dark-disabled-onboarding-a1" role="region"><p>支持 Web、桌面端和移动端。你可以邀请团队成员，按角色分配查看、编辑和管理权限。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-disabled-onboarding-a2" aria-expanded="false" class="question" disabled="" id="faq-categorized-dark-disabled-onboarding-q2" type="button"><span class="question-text">能否先试用再决定购买方案？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-disabled-onboarding-q2" class="answer" hidden="" id="faq-categorized-dark-disabled-onboarding-a2" role="region"><p>免费体验专业版功能 14 天，试用期无需绑定付款方式，结束后可继续使用基础版。</p></div>
+</div><p class="empty sub" hidden="">当前分类下没有匹配的问题，请尝试其他关键词。</p></div><div aria-labelledby="faq-categorized-dark-disabled-tab-billing" class="faq-list" data-panel="billing" hidden="" id="faq-categorized-dark-disabled-panel-billing" role="tabpanel"><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-disabled-billing-a0" aria-expanded="true" class="question" disabled="" id="faq-categorized-dark-disabled-billing-q0" type="button"><span class="question-text">月付与年付有什么区别？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-disabled-billing-q0" class="answer" id="faq-categorized-dark-disabled-billing-a0" role="region"><p>月付按月结算，年付一次支付全年费用，价格比连续支付十二个月更优惠。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-disabled-billing-a1" aria-expanded="false" class="question" disabled="" id="faq-categorized-dark-disabled-billing-q1" type="button"><span class="question-text">可以随时升级或取消订阅吗？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-disabled-billing-q1" class="answer" hidden="" id="faq-categorized-dark-disabled-billing-a1" role="region"><p>可以在账户设置中升级、降级或取消订阅。取消后，当前计费周期结束前仍可使用已购买的功能。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-disabled-billing-a2" aria-expanded="false" class="question" disabled="" id="faq-categorized-dark-disabled-billing-q2" type="button"><span class="question-text">一个授权可以供多少成员使用？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-disabled-billing-q2" class="answer" hidden="" id="faq-categorized-dark-disabled-billing-a2" role="region"><p>基础版适合个人使用，专业版包含 10 个团队成员，企业版可按组织规模定制授权数量。</p></div>
+</div><p class="empty sub" hidden="">当前分类下没有匹配的问题，请尝试其他关键词。</p></div><div aria-labelledby="faq-categorized-dark-disabled-tab-security" class="faq-list" data-panel="security" hidden="" id="faq-categorized-dark-disabled-panel-security" role="tabpanel"><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-disabled-security-a0" aria-expanded="true" class="question" disabled="" id="faq-categorized-dark-disabled-security-q0" type="button"><span class="question-text">我的业务数据如何得到保护？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-disabled-security-q0" class="answer" id="faq-categorized-dark-disabled-security-a0" role="region"><p>数据在传输和静态存储时均会加密，系统定期备份，并记录关键操作审计日志。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-disabled-security-a1" aria-expanded="false" class="question" disabled="" id="faq-categorized-dark-disabled-security-q1" type="button"><span class="question-text">是否支持单点登录和权限管理？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-disabled-security-q1" class="answer" hidden="" id="faq-categorized-dark-disabled-security-a1" role="region"><p>企业版支持 SAML 单点登录、细粒度角色权限和自定义审计策略。</p></div>
+</div><div class="faq-item">
+<h4><button aria-controls="faq-categorized-dark-disabled-security-a2" aria-expanded="false" class="question" disabled="" id="faq-categorized-dark-disabled-security-q2" type="button"><span class="question-text">取消服务后可以导出数据吗？</span><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></h4>
+<div aria-labelledby="faq-categorized-dark-disabled-security-q2" class="answer" hidden="" id="faq-categorized-dark-disabled-security-a2" role="region"><p>可以。管理员可随时导出账户中的项目数据和业务记录，并申请删除不再需要的数据。</p></div>
+</div><p class="empty sub" hidden="">当前分类下没有匹配的问题，请尝试其他关键词。</p></div>
+</section></div>
+</div></div>
+</div>
+<script>
+document.querySelectorAll('.ui-item').forEach(function(root){
+ function disabled(){return root.dataset.state==='disabled'||root.getAttribute('aria-disabled')==='true';}
+ var input=root.querySelector('.search-input');
+ function highlight(){
+  var q=input?input.value.trim():'';
+  root.querySelectorAll('.faq-list').forEach(function(panel){
+   var count=0;
+   panel.querySelectorAll('.faq-item').forEach(function(item){
+    var el=item.querySelector('.question-text');
+    if(!el.dataset.original)el.dataset.original=el.textContent;
+    var text=el.dataset.original;
+    el.textContent='';
+    var pos=0,lower=text.toLowerCase(),needle=q.toLowerCase();
+    if(needle){
+     var idx=lower.indexOf(needle);
+     while(idx!==-1){
+      el.appendChild(document.createTextNode(text.slice(pos,idx)));
+      var mark=document.createElement('mark');mark.textContent=text.slice(idx,idx+q.length);
+      el.appendChild(mark);pos=idx+q.length;idx=lower.indexOf(needle,pos);
+     }
+    }
+    el.appendChild(document.createTextNode(text.slice(pos)));
+    var match=!needle||lower.includes(needle);
+    item.hidden=!match;
+    if(match)count++;
+   });
+   panel.querySelector('.empty').hidden=count!==0;
+  });
+ }
+ function selectCategory(btn,focus){
+  root.querySelectorAll('[data-category]').forEach(function(b){
+   var on=b===btn;b.classList.toggle('is-selected',on);b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;
+  });
+  root.querySelectorAll('[data-panel]').forEach(function(p){p.hidden=p.dataset.panel!==btn.dataset.category;});
+  if(focus)btn.focus();
+ }
+ root.querySelectorAll('[data-category]').forEach(function(b){b.tabIndex=b.getAttribute('aria-selected')==='true'?0:-1;});
+ if(input)input.addEventListener('input',function(){if(!disabled())highlight();});
+ root.addEventListener('keydown',function(e){
+  var b=e.target.closest('[data-category]');
+  if(!b||disabled())return;
+  var tabs=[...root.querySelectorAll('[data-category]')],i=tabs.indexOf(b),next=null;
+  if(e.key==='ArrowRight')next=(i+1)%tabs.length;
+  if(e.key==='ArrowLeft')next=(i-1+tabs.length)%tabs.length;
+  if(e.key==='Home')next=0;
+  if(e.key==='End')next=tabs.length-1;
+  if(next!==null){e.preventDefault();selectCategory(tabs[next],true);}
+ });
+ root.addEventListener('click',function(e){
+  var control=e.target.closest('button,a,input');
+  if(!control||!root.contains(control))return;
+  if(disabled()){e.preventDefault();e.stopPropagation();return;}
+  if(control.matches('[data-category]'))selectCategory(control,false);
+  if(control.matches('.question')){
+   var open=control.getAttribute('aria-expanded')!=='true';
+   control.setAttribute('aria-expanded',String(open));
+   document.getElementById(control.getAttribute('aria-controls')).hidden=!open;
+  }
+  if(control.matches('[data-period]')){
+   var period=control.dataset.period;
+   root.querySelectorAll('[data-period]').forEach(function(b){
+    var on=b===control;b.classList.toggle('is-selected',on);b.setAttribute('aria-pressed',String(on));
+   });
+   root.querySelectorAll('[data-monthly]').forEach(function(el){el.textContent=el.dataset[period];});
+  }
+  if(control.matches('[data-dismiss]')){
+   root.querySelector('[data-announcement]').hidden=true;
+   root.querySelector('.announcement-detail').hidden=true;
+   root.querySelector('.restore-row').hidden=false;
+   root.querySelector('[data-restore]').focus();
+  }
+  if(control.matches('[data-restore]')){
+   root.querySelector('.restore-row').hidden=true;
+   root.querySelector('[data-announcement]').hidden=false;
+   root.querySelector('[data-dismiss]').focus();
+  }
+  if(control.matches('[data-action]')){
+   e.preventDefault();
+   var action=control.dataset.action;
+   if(action==='release'){var detail=root.querySelector('.announcement-detail');detail.hidden=!detail.hidden;}
+   if(action==='case'){var cs=root.querySelector('.case-detail');cs.hidden=!cs.hidden;}
+   if(action==='plan'){
+    var feedback=root.querySelector('.feedback');
+    var billing=root.querySelector('[data-period][aria-pressed="true"]').textContent;
+    feedback.textContent='已选择'+control.dataset.plan+'（'+billing+'）';
+    feedback.hidden=false;
+   }
+  }
+ });
+});
+</script>
+</body></html>

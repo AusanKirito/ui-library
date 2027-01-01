@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>avatar story-ring (app 360x88)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<!-- Adapted from https://github.com/themesberg/flowbite/blob/fd5481423e04955eeb8cf7ba34ba87f720650c3f/content/components/avatar.md (MIT) -->
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,360px));gap:24px;align-items:start}
+.block{display:flex;flex-direction:column;gap:8px;width:360px;max-width:100%}
+.ui-item{width:360px;max-width:100%;display:flex;flex-direction:column;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);color:var(--ui-text);font:400 14px/20px var(--ui-font)}
+.ui-item h3,.ui-item h4,.ui-item p,.ui-item ul{margin:0;padding:0}
+.ui-item ul{list-style:none}
+.ui-item svg{display:block;flex:none}
+.ui-item button{margin:0;font-family:var(--ui-font);cursor:pointer}
+.ui-item :focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.is-disabled button{cursor:not-allowed}
+
+.ui-item{padding:12px 14px}
+.story-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:center}
+.story-btn{display:flex;flex-direction:column;align-items:center;gap:6px;background:transparent;border:0;padding:2px 0;color:var(--ui-text)}
+.ring{position:relative;width:48px;height:48px;border-radius:var(--ui-radius-full);padding:2px;border:2px solid var(--ui-border);display:flex;align-items:center;justify-content:center;background:var(--ui-bg)}
+.ring.active{border-color:var(--ui-primary)}
+.ring.add{border-style:dashed;border-color:var(--ui-primary);background:var(--ui-primary-soft)}
+.av{width:100%;height:100%;border-radius:var(--ui-radius-full);display:flex;align-items:center;justify-content:center;font:700 13px/1 var(--ui-font);background:var(--ui-surface);color:var(--ui-text)}
+.av.pri{background:var(--ui-primary-soft);color:var(--kit-secondary-fg)}
+.av.add-ic{background:transparent;color:var(--ui-primary)}
+.dot{position:absolute;right:0;bottom:0;width:12px;height:12px;border-radius:var(--ui-radius-full);background:var(--ui-success);border:2px solid var(--ui-bg)}
+.dot.warn{background:var(--ui-warning)}
+.name{font:500 11px/14px var(--ui-font);color:var(--ui-text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58px}
+.is-hover .ring.active{border-color:var(--ui-primary-hover);background:var(--ui-hover-bg)}
+.is-hover .av.pri{background:var(--ui-primary);color:var(--ui-on-primary)}
+.is-hover .name.hi{color:var(--ui-primary)}
+.is-pressed .ring.active{border-color:var(--ui-primary-press);background:var(--ui-press-bg)}
+.is-pressed .av.pri{background:var(--ui-primary-press);color:var(--ui-on-primary)}
+.is-pressed .name.hi{color:var(--ui-text)}
+.is-disabled .ring,.is-disabled .ring.active,.is-disabled .ring.add{border-color:var(--ui-disabled-border);background:var(--ui-disabled-bg)}
+.is-disabled .av,.is-disabled .av.pri,.is-disabled .av.add-ic{background:var(--ui-disabled-bg);color:var(--ui-disabled-fg)}
+.is-disabled .dot,.is-disabled .dot.warn{background:var(--ui-disabled-border);border-color:var(--ui-disabled-bg)}
+.is-disabled .name{color:var(--ui-disabled-fg)}
+
+</style></head>
+<body>
+<main class="board">
+  <section class="theme">
+    <div class="ttl">Light</div>
+    <div class="grid">
+    <div class="block"><div class="cap">Default</div><div class="ui-item " data-state="default">
+      <div class="story-row">
+        <button type="button" class="story-btn"><span class="ring add"><span class="av add-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span><span class="name">发布</span></button>
+        <button type="button" class="story-btn"><span class="ring active"><span class="av pri">林</span><span class="dot"></span></span><span class="name hi">林栖</span></button>
+        <button type="button" class="story-btn"><span class="ring active"><span class="av">周</span><span class="dot"></span></span><span class="name">周明</span></button>
+        <button type="button" class="story-btn"><span class="ring active"><span class="av">陈</span><span class="dot warn"></span></span><span class="name">陈可</span></button>
+        <button type="button" class="story-btn"><span class="ring"><span class="av">许</span></span><span class="name">许宁</span></button>
+      </div>
+    </div></div>
+    <div class="block"><div class="cap">Hover</div><div class="ui-item is-hover" data-state="is-hover">
+      <div class="story-row">
+        <button type="button" class="story-btn"><span class="ring add"><span class="av add-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span><span class="name">发布</span></button>
+        <button type="button" class="story-btn"><span class="ring active"><span class="av pri">林</span><span class="dot"></span></span><span class="name hi">林栖</span></button>
+        <button type="button" class="story-btn"><span class="ring active"><span class="av">周</span><span class="dot"></span></span><span class="name">周明</span></button>
+        <button type="button" class="story-btn"><span class="ring active"><span class="av">陈</span><span class="dot warn"></span></span><span class="name">陈可</span></button>
+        <button type="button" class="story-btn"><span class="ring"><span class="av">许</span></span><span class="name">许宁</span></button>
+      </div>
+    </div></div>
+    <div class="block"><div class="cap">Pressed</div><div class="ui-item is-pressed" data-state="is-pressed">
+      <div class="story-row">
+        <button type="button" class="story-btn"><span class="ring add"><span class="av add-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span><span class="name">发布</span></button>
+        <button type="button" class="story-btn"><span class="ring active"><span class="av pri">林</span><span class="dot"></span></span><span class="name hi">林栖</span></button>
+        <button type="button" class="story-btn"><span class="ring active"><span class="av">周</span><span class="dot"></span></span><span class="name">周明</span></button>
+        <button type="button" class="story-btn"><span class="ring active"><span class="av">陈</span><span class="dot warn"></span></span><span class="name">陈可</span></button>
+        <button type="button" class="story-btn"><span class="ring"><span class="av">许</span></span><span class="name">许宁</span></button>
+      </div>
+    </div></div>
+    <div class="block"><div class="cap">Disabled</div><div class="ui-item is-disabled" data-state="is-disabled">
+      <div class="story-row">
+        <button type="button" class="story-btn" disabled><span class="ring add"><span class="av add-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span><span class="name">发布</span></button>
+        <button type="button" class="story-btn" disabled><span class="ring active"><span class="av pri">林</span><span class="dot"></span></span><span class="name hi">林栖</span></button>
+        <button type="button" class="story-btn" disabled><span class="ring active"><span class="av">周</span><span class="dot"></span></span><span class="name">周明</span></button>
+        <button type="button" class="story-btn" disabled><span class="ring active"><span class="av">陈</span><span class="dot warn"></span></span><span class="name">陈可</span></button>
+        <button type="button" class="story-btn" disabled><span class="ring"><span class="av">许</span></span><span class="name">许宁</span></button>
+      </div>
+    </div></div>
+    </div>
+  </section>
+  <section class="theme dark">
+    <div class="ttl">Dark</div>
+    <div class="grid">
+    <div class="block"><div class="cap">Default</div><div class="ui-item " data-state="default">
+      <div class="story-row">
+        <button type="button" class="story-btn"><span class="ring add"><span class="av add-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span><span class="name">发布</span></button>
+        <button type="button" class="story-btn"><span class="ring active"><span class="av pri">林</span><span class="dot"></span></span><span class="name hi">林栖</span></button>
+        <button type="button" class="story-btn"><span class="ring active"><span class="av">周</span><span class="dot"></span></span><span class="name">周明</span></button>
+        <button type="button" class="story-btn"><span class="ring active"><span class="av">陈</span><span class="dot warn"></span></span><span class="name">陈可</span></button>
+        <button type="button" class="story-btn"><span class="ring"><span class="av">许</span></span><span class="name">许宁</span></button>
+      </div>
+    </div></div>
+    <div class="block"><div class="cap">Hover</div><div class="ui-item is-hover" data-state="is-hover">
+      <div class="story-row">
+        <button type="button" class="story-btn"><span class="ring add"><span class="av add-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span><span class="name">发布</span></button>
+        <button type="button" class="story-btn"><span class="ring active"><span class="av pri">林</span><span class="dot"></span></span><span class="name hi">林栖</span></button>
+        <button type="button" class="story-btn"><span class="ring active"><span class="av">周</span><span class="dot"></span></span><span class="name">周明</span></button>
+        <button type="button" class="story-btn"><span class="ring active"><span class="av">陈</span><span class="dot warn"></span></span><span class="name">陈可</span></button>
+        <button type="button" class="story-btn"><span class="ring"><span class="av">许</span></span><span class="name">许宁</span></button>
+      </div>
+    </div></div>
+    <div class="block"><div class="cap">Pressed</div><div class="ui-item is-pressed" data-state="is-pressed">
+      <div class="story-row">
+        <button type="button" class="story-btn"><span class="ring add"><span class="av add-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span><span class="name">发布</span></button>
+        <button type="button" class="story-btn"><span class="ring active"><span class="av pri">林</span><span class="dot"></span></span><span class="name hi">林栖</span></button>
+        <button type="button" class="story-btn"><span class="ring active"><span class="av">周</span><span class="dot"></span></span><span class="name">周明</span></button>
+        <button type="button" class="story-btn"><span class="ring active"><span class="av">陈</span><span class="dot warn"></span></span><span class="name">陈可</span></button>
+        <button type="button" class="story-btn"><span class="ring"><span class="av">许</span></span><span class="name">许宁</span></button>
+      </div>
+    </div></div>
+    <div class="block"><div class="cap">Disabled</div><div class="ui-item is-disabled" data-state="is-disabled">
+      <div class="story-row">
+        <button type="button" class="story-btn" disabled><span class="ring add"><span class="av add-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></span><span class="name">发布</span></button>
+        <button type="button" class="story-btn" disabled><span class="ring active"><span class="av pri">林</span><span class="dot"></span></span><span class="name hi">林栖</span></button>
+        <button type="button" class="story-btn" disabled><span class="ring active"><span class="av">周</span><span class="dot"></span></span><span class="name">周明</span></button>
+        <button type="button" class="story-btn" disabled><span class="ring active"><span class="av">陈</span><span class="dot warn"></span></span><span class="name">陈可</span></button>
+        <button type="button" class="story-btn" disabled><span class="ring"><span class="av">许</span></span><span class="name">许宁</span></button>
+      </div>
+    </div></div>
+    </div>
+  </section>
+</main>
+</body></html>

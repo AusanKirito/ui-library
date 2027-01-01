@@ -1,0 +1,49 @@
+{
+  "name": "icon_messages-square_line_both_24",
+  "type": "icon",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "落地页",
+    "社区",
+    "社交",
+    "开发者工具"
+  ],
+  "color": "currentColor",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "开源社区",
+    "社区讨论",
+    "团队协作",
+    "用户反馈",
+    "落地页",
+    "messages-square",
+    "community",
+    "discussion",
+    "collaboration",
+    "open source",
+    "line"
+  ],
+  "file": "01-icons/line/icon_messages-square_line_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "collected_at": "2027-01-01",
+  "grid": "24x24",
+  "padding": "2px",
+  "stroke_width": "1.5px",
+  "stroke_cap": "round",
+  "stroke_join": "round",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparent": true,
+    "tokens_only": true
+  },
+  "notes": "自创（2027-01-01 icons r2）；24 网格、内边距 2px；线性描边 1.5px（icon-default 令牌），round 端点与拐角，纯透明底；补充 Web 落地页开源社区图标；与 messages-square fill 配对。",
+  "preview": "_previews/icon_messages-square_line_both_24.png"
+}

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Web admin workspace and role permissions onboarding</title>
+  <desc>An administrator setup wizard with a three-step progress indicator, a workspace name field, role selection cards, and a continue button, flanked by a workspace initialization card and a team invitation and permissions card.</desc>
+  <!-- Ground horizon -->
+  <path d="M46 314H434M94 326h48M338 326h48"/>
+
+  <!-- Central administrator setup wizard -->
+  <rect x="130" y="40" width="220" height="256" rx="16"/>
+  <path d="M130 68h220"/>
+  <circle cx="146" cy="54" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="157" cy="54" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="168" cy="54" r="2.5"/>
+  <path d="M211 54h58"/>
+  <path d="M327 51l6 6M333 51l-6 6"/>
+
+  <!-- Three-step initialization progress -->
+  <circle cx="166" cy="94" r="12"/>
+  <path d="M160 94l4 4 8-8"/>
+  <path d="M184 94h38"/>
+  <circle cx="240" cy="94" r="13"/>
+  <circle cx="240" cy="94" r="5" fill="currentColor" stroke="none"/>
+  <path d="M260 94h42" stroke-dasharray="4 4"/>
+  <circle cx="314" cy="94" r="12"/>
+  <path d="M309 94h10"/>
+  <path d="M152 115h28M226 115h28M300 115h28"/>
+  <path d="M146 129h188" stroke-dasharray="3 5"/>
+
+  <!-- Workspace name input -->
+  <path d="M146 143h52"/>
+  <rect x="146" y="152" width="188" height="30" rx="8"/>
+  <path d="M163 158l9 5v8l-9 5-9-5v-8Z M154 163l9 5 9-5M163 168v8"/>
+  <path d="M180 167h66M252 161v12"/>
+  <path d="M313 167l4 4 8-8"/>
+
+  <!-- Role selection cards -->
+  <rect x="146" y="194" width="88" height="54" rx="12"/>
+  <rect x="246" y="194" width="88" height="54" rx="12"/>
+  <circle cx="164" cy="211" r="6"/>
+  <path d="M155 231a9 9 0 0 1 18 0"/>
+  <path d="M181 211h22M181 223h38M157 239h62"/>
+  <circle cx="220" cy="207" r="4" fill="currentColor" stroke="none"/>
+  <circle cx="264" cy="211" r="6"/>
+  <path d="M255 231a9 9 0 0 1 18 0"/>
+  <path d="M281 211h22M281 223h38M257 239h50"/>
+  <circle cx="320" cy="207" r="4"/>
+
+  <!-- Wizard navigation -->
+  <path d="M164 273h-16M154 267l-6 6 6 6"/>
+  <rect x="244" y="258" width="90" height="26" rx="8"/>
+  <path d="M260 271h36M310 271h12M316 265l6 6-6 6"/>
+
+  <!-- Left workspace initialization -->
+  <rect x="30" y="84" width="84" height="142" rx="12"/>
+  <path d="M72 101l22 12v25l-22 12-22-12v-25Z"/>
+  <path d="M50 113l22 12 22-12M72 125v25"/>
+  <path d="M46 166h52M52 178h40"/>
+  <rect x="42" y="193" width="60" height="20" rx="8"/>
+  <path d="M72 198v10M67 203h10"/>
+
+  <!-- Right team invitations and access -->
+  <rect x="366" y="104" width="84" height="154" rx="12"/>
+  <circle cx="401" cy="130" r="10"/>
+  <path d="M383 158a18 18 0 0 1 36 0"/>
+  <path d="M421 123a8 8 0 0 1 0 16M427 146a15 15 0 0 1 10 12"/>
+  <path d="M380 172h56"/>
+
+  <path d="M400 184l13 6v9c0 9-6 14-13 18-7-4-13-9-13-18v-9Z"/>
+  <path d="M395 200l4 4 7-8"/>
+  <path d="M421 197h14M421 207h10"/>
+  <rect x="380" y="227" width="56" height="18" rx="8"/>
+  <path d="M399 236h18M408 232v8"/>
+
+  <!-- Connections to wizard -->
+  <path d="M114 154h16" stroke-dasharray="3 3"/>
+  <path d="M350 182h16" stroke-dasharray="3 3"/>
+
+  <!-- Decorative accents -->
+  <path d="M110 36l2.4000000000000004 5.6000000000000005 5.6000000000000005 2.4000000000000004-5.6000000000000005 2.4000000000000004-2.4000000000000004 5.6000000000000005-2.4000000000000004-5.6000000000000005-5.6000000000000005-2.4000000000000004 5.6000000000000005-2.4000000000000004 2.4000000000000004-5.6000000000000005Z"/>
+  <path d="M378 46l2.4000000000000004 5.6000000000000005 5.6000000000000005 2.4000000000000004-5.6000000000000005 2.4000000000000004-2.4000000000000004 5.6000000000000005-2.4000000000000004-5.6000000000000005-5.6000000000000005-2.4000000000000004 5.6000000000000005-2.4000000000000004 2.4000000000000004-5.6000000000000005Z"/>
+  <path d="M72 249v10M67 254h10"/>
+  <circle cx="90" cy="278" r="3"/>
+  <circle cx="408" cy="282" r="3"/>
+  <circle cx="430" cy="78" r="2.5"/>
+</svg>

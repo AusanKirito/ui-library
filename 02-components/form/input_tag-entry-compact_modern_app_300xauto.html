@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>input tag-entry-compact (app 300xauto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.stack{display:grid;gap:16px}
+.block{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+svg{flex:none;display:block;background:transparent}
+button,input{margin:0;font-family:var(--ui-font)}
+h3,h4,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+
+.tc-card{width:300px;max-width:100%;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);color:var(--ui-text);overflow:hidden}
+.tc-card *{overflow-wrap:break-word}
+.tc-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 12px;background:var(--ui-surface);border-bottom:1px solid var(--ui-border)}
+.tc-heading{display:flex;align-items:center;gap:6px;min-width:0}
+.tc-icon{width:26px;height:26px;flex:none;border-radius:var(--ui-radius-sm);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);display:inline-flex;align-items:center;justify-content:center}
+.tc-title{font:700 13px/16px var(--ui-font);color:var(--ui-text)}
+.tc-count{flex:none;padding:2px 7px;border-radius:var(--ui-radius-full);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text-2);font:600 11px/14px var(--ui-font-mono)}
+.tc-body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px}
+.tc-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tc-chip{display:inline-flex;align-items:center;gap:4px;min-height:26px;padding:0 8px;border-radius:var(--ui-radius-full);border:1px solid var(--ui-primary);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);font:500 11px/14px var(--ui-font);cursor:pointer}
+.tc-input-row{display:flex;align-items:center;gap:6px}
+.tc-input{flex:1;min-width:0;height:34px;padding:0 10px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text);font:400 12px/16px var(--ui-font)}
+.tc-input::placeholder{color:var(--ui-text-3)}
+.tc-add{flex:none;height:34px;padding:0 10px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-primary);background:var(--ui-primary);color:var(--ui-on-primary);display:inline-flex;align-items:center;gap:3px;font:600 12px/16px var(--ui-font);cursor:pointer}
+.tc-rec-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.tc-rec-label{font:500 11px/14px var(--ui-font);color:var(--ui-text-3)}
+.tc-rec{min-height:24px;padding:0 7px;border-radius:var(--ui-radius-full);border:1px solid var(--ui-border);background:var(--ui-surface);color:var(--ui-text-2);display:inline-flex;align-items:center;gap:2px;font:500 11px/14px var(--ui-font);cursor:pointer}
+.tc-card.is-hover{border-color:var(--ui-primary)}
+.tc-card.is-hover .tc-input{background:var(--ui-hover-bg);border-color:var(--ui-primary)}
+.tc-card.is-hover .tc-chip,.tc-card:not(.is-disabled) .tc-chip:hover:not(:disabled){background:var(--ui-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.tc-card.is-hover .tc-rec,.tc-card:not(.is-disabled) .tc-rec:hover:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.tc-card.is-hover .tc-add,.tc-card:not(.is-disabled) .tc-add:hover:not(:disabled){background:var(--ui-primary-hover);border-color:var(--ui-primary-hover)}
+.tc-card.is-pressed{border-color:var(--ui-primary-press)}
+.tc-card.is-pressed .tc-chip{background:var(--ui-primary-press);border-color:var(--ui-primary-press);color:var(--ui-on-primary)}
+.tc-card.is-pressed .tc-input{background:var(--ui-press-bg);border-color:var(--ui-primary-press)}
+.tc-card.is-pressed .tc-rec,.tc-card:not(.is-disabled) .tc-rec:active:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--kit-secondary-fg)}
+.tc-card.is-pressed .tc-add,.tc-card:not(.is-disabled) .tc-add:active:not(:disabled){background:var(--ui-primary-press);border-color:var(--ui-primary-press)}
+.tc-card.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.tc-card.is-disabled .tc-head,.tc-card.is-disabled .tc-count,.tc-card.is-disabled .tc-chip,.tc-card.is-disabled .tc-input,.tc-card.is-disabled .tc-add,.tc-card.is-disabled .tc-rec{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.tc-card.is-disabled .tc-icon{background:var(--ui-disabled-bg);border:1px solid var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.tc-card.is-disabled .tc-title,.tc-card.is-disabled .tc-rec-label{color:var(--ui-disabled-fg)}
+</style>
+</head>
+<body>
+<main class="board">
+  <section class="theme">
+    <div class="ttl">亮色 Light</div>
+    <div class="stack">
+      <div class="block"><div class="cap">默认 Default</div><div class="tc-card">
+  <div class="tc-head">
+    <div class="tc-heading">
+      <span class="tc-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 3.3A2 2 0 0 0 10.2 2.7H5a2 2 0 0 0-2 2v5.2a2 2 0 0 0 .6 1.4l8.3 8.3a2 2 0 0 0 2.8 0l5.2-5.2a2 2 0 0 0 0-2.8l-8.3-8.3Z"/>
+  <circle cx="7.5" cy="7.5" r="1.2"/></svg></span>
+      <h3 class="tc-title">兴趣标签（紧凑）</h3>
+    </div>
+    <span class="tc-count">4/6</span>
+  </div>
+  <div class="tc-body">
+    <div class="tc-tags">
+      <button type="button" class="tc-chip"><span>阅读</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+      <button type="button" class="tc-chip"><span>摄影</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+      <button type="button" class="tc-chip"><span>徒步</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+      <button type="button" class="tc-chip"><span>手作</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="tc-input-row">
+      <input type="text" class="tc-input" placeholder="输入标签，如：插花" aria-label="输入新标签">
+      <button type="button" class="tc-add"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>添加</span></button>
+    </div>
+    <div class="tc-rec-row">
+      <span class="tc-rec-label">推荐</span>
+      <button type="button" class="tc-rec"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>音乐</span></button>
+      <button type="button" class="tc-rec"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>烹饪</span></button>
+      <button type="button" class="tc-rec"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>旅行</span></button>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">悬停 Hover</div><div class="tc-card is-hover">
+  <div class="tc-head">
+    <div class="tc-heading">
+      <span class="tc-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 3.3A2 2 0 0 0 10.2 2.7H5a2 2 0 0 0-2 2v5.2a2 2 0 0 0 .6 1.4l8.3 8.3a2 2 0 0 0 2.8 0l5.2-5.2a2 2 0 0 0 0-2.8l-8.3-8.3Z"/>
+  <circle cx="7.5" cy="7.5" r="1.2"/></svg></span>
+      <h3 class="tc-title">兴趣标签（紧凑）</h3>
+    </div>
+    <span class="tc-count">4/6</span>
+  </div>
+  <div class="tc-body">
+    <div class="tc-tags">
+      <button type="button" class="tc-chip"><span>阅读</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+      <button type="button" class="tc-chip"><span>摄影</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+      <button type="button" class="tc-chip"><span>徒步</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+      <button type="button" class="tc-chip"><span>手作</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="tc-input-row">
+      <input type="text" class="tc-input" placeholder="输入标签，如：插花" aria-label="输入新标签">
+      <button type="button" class="tc-add"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>添加</span></button>
+    </div>
+    <div class="tc-rec-row">
+      <span class="tc-rec-label">推荐</span>
+      <button type="button" class="tc-rec"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>音乐</span></button>
+      <button type="button" class="tc-rec"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>烹饪</span></button>
+      <button type="button" class="tc-rec"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>旅行</span></button>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">按下 Pressed</div><div class="tc-card is-pressed">
+  <div class="tc-head">
+    <div class="tc-heading">
+      <span class="tc-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 3.3A2 2 0 0 0 10.2 2.7H5a2 2 0 0 0-2 2v5.2a2 2 0 0 0 .6 1.4l8.3 8.3a2 2 0 0 0 2.8 0l5.2-5.2a2 2 0 0 0 0-2.8l-8.3-8.3Z"/>
+  <circle cx="7.5" cy="7.5" r="1.2"/></svg></span>
+      <h3 class="tc-title">兴趣标签（紧凑）</h3>
+    </div>
+    <span class="tc-count">4/6</span>
+  </div>
+  <div class="tc-body">
+    <div class="tc-tags">
+      <button type="button" class="tc-chip"><span>阅读</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+      <button type="button" class="tc-chip"><span>摄影</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+      <button type="button" class="tc-chip"><span>徒步</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+      <button type="button" class="tc-chip"><span>手作</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="tc-input-row">
+      <input type="text" class="tc-input" placeholder="输入标签，如：插花" aria-label="输入新标签">
+      <button type="button" class="tc-add"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>添加</span></button>
+    </div>
+    <div class="tc-rec-row">
+      <span class="tc-rec-label">推荐</span>
+      <button type="button" class="tc-rec"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>音乐</span></button>
+      <button type="button" class="tc-rec"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>烹饪</span></button>
+      <button type="button" class="tc-rec"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>旅行</span></button>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">禁用 Disabled</div><div class="tc-card is-disabled">
+  <div class="tc-head">
+    <div class="tc-heading">
+      <span class="tc-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 3.3A2 2 0 0 0 10.2 2.7H5a2 2 0 0 0-2 2v5.2a2 2 0 0 0 .6 1.4l8.3 8.3a2 2 0 0 0 2.8 0l5.2-5.2a2 2 0 0 0 0-2.8l-8.3-8.3Z"/>
+  <circle cx="7.5" cy="7.5" r="1.2"/></svg></span>
+      <h3 class="tc-title">兴趣标签（紧凑）</h3>
+    </div>
+    <span class="tc-count">4/6</span>
+  </div>
+  <div class="tc-body">
+    <div class="tc-tags">
+      <button type="button" class="tc-chip" disabled><span>阅读</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+      <button type="button" class="tc-chip" disabled><span>摄影</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+      <button type="button" class="tc-chip" disabled><span>徒步</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+      <button type="button" class="tc-chip" disabled><span>手作</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="tc-input-row">
+      <input type="text" class="tc-input" placeholder="输入标签，如：插花" aria-label="输入新标签" disabled>
+      <button type="button" class="tc-add" disabled><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>添加</span></button>
+    </div>
+    <div class="tc-rec-row">
+      <span class="tc-rec-label">推荐</span>
+      <button type="button" class="tc-rec" disabled><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>音乐</span></button>
+      <button type="button" class="tc-rec" disabled><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>烹饪</span></button>
+      <button type="button" class="tc-rec" disabled><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>旅行</span></button>
+    </div>
+  </div>
+</div></div>
+    </div>
+  </section>
+  <section class="theme dark">
+    <div class="ttl">暗色 Dark</div>
+    <div class="stack">
+      <div class="block"><div class="cap">默认 Default</div><div class="tc-card">
+  <div class="tc-head">
+    <div class="tc-heading">
+      <span class="tc-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 3.3A2 2 0 0 0 10.2 2.7H5a2 2 0 0 0-2 2v5.2a2 2 0 0 0 .6 1.4l8.3 8.3a2 2 0 0 0 2.8 0l5.2-5.2a2 2 0 0 0 0-2.8l-8.3-8.3Z"/>
+  <circle cx="7.5" cy="7.5" r="1.2"/></svg></span>
+      <h3 class="tc-title">兴趣标签（紧凑）</h3>
+    </div>
+    <span class="tc-count">4/6</span>
+  </div>
+  <div class="tc-body">
+    <div class="tc-tags">
+      <button type="button" class="tc-chip"><span>阅读</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+      <button type="button" class="tc-chip"><span>摄影</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+      <button type="button" class="tc-chip"><span>徒步</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+      <button type="button" class="tc-chip"><span>手作</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="tc-input-row">
+      <input type="text" class="tc-input" placeholder="输入标签，如：插花" aria-label="输入新标签">
+      <button type="button" class="tc-add"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>添加</span></button>
+    </div>
+    <div class="tc-rec-row">
+      <span class="tc-rec-label">推荐</span>
+      <button type="button" class="tc-rec"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>音乐</span></button>
+      <button type="button" class="tc-rec"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>烹饪</span></button>
+      <button type="button" class="tc-rec"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>旅行</span></button>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">悬停 Hover</div><div class="tc-card is-hover">
+  <div class="tc-head">
+    <div class="tc-heading">
+      <span class="tc-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 3.3A2 2 0 0 0 10.2 2.7H5a2 2 0 0 0-2 2v5.2a2 2 0 0 0 .6 1.4l8.3 8.3a2 2 0 0 0 2.8 0l5.2-5.2a2 2 0 0 0 0-2.8l-8.3-8.3Z"/>
+  <circle cx="7.5" cy="7.5" r="1.2"/></svg></span>
+      <h3 class="tc-title">兴趣标签（紧凑）</h3>
+    </div>
+    <span class="tc-count">4/6</span>
+  </div>
+  <div class="tc-body">
+    <div class="tc-tags">
+      <button type="button" class="tc-chip"><span>阅读</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+      <button type="button" class="tc-chip"><span>摄影</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+      <button type="button" class="tc-chip"><span>徒步</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+      <button type="button" class="tc-chip"><span>手作</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="tc-input-row">
+      <input type="text" class="tc-input" placeholder="输入标签，如：插花" aria-label="输入新标签">
+      <button type="button" class="tc-add"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>添加</span></button>
+    </div>
+    <div class="tc-rec-row">
+      <span class="tc-rec-label">推荐</span>
+      <button type="button" class="tc-rec"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>音乐</span></button>
+      <button type="button" class="tc-rec"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>烹饪</span></button>
+      <button type="button" class="tc-rec"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>旅行</span></button>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">按下 Pressed</div><div class="tc-card is-pressed">
+  <div class="tc-head">
+    <div class="tc-heading">
+      <span class="tc-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 3.3A2 2 0 0 0 10.2 2.7H5a2 2 0 0 0-2 2v5.2a2 2 0 0 0 .6 1.4l8.3 8.3a2 2 0 0 0 2.8 0l5.2-5.2a2 2 0 0 0 0-2.8l-8.3-8.3Z"/>
+  <circle cx="7.5" cy="7.5" r="1.2"/></svg></span>
+      <h3 class="tc-title">兴趣标签（紧凑）</h3>
+    </div>
+    <span class="tc-count">4/6</span>
+  </div>
+  <div class="tc-body">
+    <div class="tc-tags">
+      <button type="button" class="tc-chip"><span>阅读</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+      <button type="button" class="tc-chip"><span>摄影</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+      <button type="button" class="tc-chip"><span>徒步</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+      <button type="button" class="tc-chip"><span>手作</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="tc-input-row">
+      <input type="text" class="tc-input" placeholder="输入标签，如：插花" aria-label="输入新标签">
+      <button type="button" class="tc-add"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>添加</span></button>
+    </div>
+    <div class="tc-rec-row">
+      <span class="tc-rec-label">推荐</span>
+      <button type="button" class="tc-rec"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>音乐</span></button>
+      <button type="button" class="tc-rec"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>烹饪</span></button>
+      <button type="button" class="tc-rec"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>旅行</span></button>
+    </div>
+  </div>
+</div></div>
+      <div class="block"><div class="cap">禁用 Disabled</div><div class="tc-card is-disabled">
+  <div class="tc-head">
+    <div class="tc-heading">
+      <span class="tc-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 3.3A2 2 0 0 0 10.2 2.7H5a2 2 0 0 0-2 2v5.2a2 2 0 0 0 .6 1.4l8.3 8.3a2 2 0 0 0 2.8 0l5.2-5.2a2 2 0 0 0 0-2.8l-8.3-8.3Z"/>
+  <circle cx="7.5" cy="7.5" r="1.2"/></svg></span>
+      <h3 class="tc-title">兴趣标签（紧凑）</h3>
+    </div>
+    <span class="tc-count">4/6</span>
+  </div>
+  <div class="tc-body">
+    <div class="tc-tags">
+      <button type="button" class="tc-chip" disabled><span>阅读</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+      <button type="button" class="tc-chip" disabled><span>摄影</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+      <button type="button" class="tc-chip" disabled><span>徒步</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+      <button type="button" class="tc-chip" disabled><span>手作</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/>
+  <path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="tc-input-row">
+      <input type="text" class="tc-input" placeholder="输入标签，如：插花" aria-label="输入新标签" disabled>
+      <button type="button" class="tc-add" disabled><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>添加</span></button>
+    </div>
+    <div class="tc-rec-row">
+      <span class="tc-rec-label">推荐</span>
+      <button type="button" class="tc-rec" disabled><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>音乐</span></button>
+      <button type="button" class="tc-rec" disabled><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>烹饪</span></button>
+      <button type="button" class="tc-rec" disabled><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>旅行</span></button>
+    </div>
+  </div>
+</div></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

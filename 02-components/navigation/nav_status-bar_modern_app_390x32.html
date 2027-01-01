@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>nav status-bar (app 390x32)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.stack{display:grid;gap:16px}
+.block{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+svg{flex:none;display:block;background:transparent}
+button,input{margin:0;font-family:var(--ui-font)}
+h3,h4,p{margin:0}
+:focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+
+.sb-bar{width:390px;max-width:100%;height:32px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);color:var(--ui-text)}
+.sb-left{display:inline-flex;align-items:center;gap:6px;min-width:68px}
+.sb-time{font:700 13px/16px var(--ui-font-mono);color:var(--ui-text);letter-spacing:0.2px}
+.sb-pill{height:20px;padding:0 9px;border-radius:var(--ui-radius-full);border:1px solid var(--ui-border);background:var(--ui-surface);color:var(--ui-text-2);display:inline-flex;align-items:center;gap:5px;font:500 11px/14px var(--ui-font);cursor:pointer}
+.sb-dot{width:6px;height:6px;border-radius:var(--ui-radius-full);background:var(--ui-success);flex:none}
+.sb-right{display:inline-flex;align-items:center;gap:6px;color:var(--ui-text)}
+.sb-pct{font:600 11px/14px var(--ui-font-mono);color:var(--ui-text-2)}
+.sb-bar.is-hover{border-color:var(--ui-primary)}
+.sb-bar.is-hover .sb-pill,.sb-bar:not(.is-disabled) .sb-pill:hover:not(:disabled){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-primary)}
+.sb-bar.is-pressed{border-color:var(--ui-primary-press)}
+.sb-bar.is-pressed .sb-pill,.sb-bar:not(.is-disabled) .sb-pill:active:not(:disabled){background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--kit-secondary-fg)}
+.sb-bar.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.sb-bar.is-disabled .sb-time,.sb-bar.is-disabled .sb-right,.sb-bar.is-disabled .sb-pct{color:var(--ui-disabled-fg)}
+.sb-bar.is-disabled .sb-pill{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+.sb-bar.is-disabled .sb-dot{background:var(--ui-disabled-fg)}
+</style>
+</head>
+<body>
+<main class="board">
+  <section class="theme">
+    <div class="ttl">亮色 Light</div>
+    <div class="stack">
+      <div class="block"><div class="cap">默认 Default</div><header class="sb-bar" role="banner" aria-label="手机状态栏">
+  <div class="sb-left">
+    <span class="sb-time">09:41</span>
+  </div>
+  <button type="button" class="sb-pill">
+    <span class="sb-dot" aria-hidden="true"></span>
+    <span>草稿已同步</span>
+  </button>
+  <div class="sb-right" aria-label="信号 满格，Wi-Fi 已连接，电量 92%">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.75V16"/>
+  <path d="M9.5 19.75V12.5"/>
+  <path d="M14.5 19.75V8.75"/>
+  <path d="M19.5 19.75V4.25"/></svg>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.48 9.36A12.5 12.5 0 0 1 20.52 9.36 M6.27 12.36A8.4 8.4 0 0 1 17.73 12.36 M9.14 15.43A4.2 4.2 0 0 1 14.86 15.43 M12 18.5h.01"/></svg>
+    <span class="sb-pct">92%</span>
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6H16.5A2.25 2.25 0 0 1 18.75 8.25V15.75A2.25 2.25 0 0 1 16.5 18H5A2.25 2.25 0 0 1 2.75 15.75V8.25A2.25 2.25 0 0 1 5 6Z"/>
+  <path d="M21.25 10.25V13.75 M6.25 12H15.25"/></svg>
+  </div>
+</header></div>
+      <div class="block"><div class="cap">悬停 Hover</div><header class="sb-bar is-hover" role="banner" aria-label="手机状态栏">
+  <div class="sb-left">
+    <span class="sb-time">09:41</span>
+  </div>
+  <button type="button" class="sb-pill">
+    <span class="sb-dot" aria-hidden="true"></span>
+    <span>草稿已同步</span>
+  </button>
+  <div class="sb-right" aria-label="信号 满格，Wi-Fi 已连接，电量 92%">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.75V16"/>
+  <path d="M9.5 19.75V12.5"/>
+  <path d="M14.5 19.75V8.75"/>
+  <path d="M19.5 19.75V4.25"/></svg>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.48 9.36A12.5 12.5 0 0 1 20.52 9.36 M6.27 12.36A8.4 8.4 0 0 1 17.73 12.36 M9.14 15.43A4.2 4.2 0 0 1 14.86 15.43 M12 18.5h.01"/></svg>
+    <span class="sb-pct">92%</span>
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6H16.5A2.25 2.25 0 0 1 18.75 8.25V15.75A2.25 2.25 0 0 1 16.5 18H5A2.25 2.25 0 0 1 2.75 15.75V8.25A2.25 2.25 0 0 1 5 6Z"/>
+  <path d="M21.25 10.25V13.75 M6.25 12H15.25"/></svg>
+  </div>
+</header></div>
+      <div class="block"><div class="cap">按下 Pressed</div><header class="sb-bar is-pressed" role="banner" aria-label="手机状态栏">
+  <div class="sb-left">
+    <span class="sb-time">09:41</span>
+  </div>
+  <button type="button" class="sb-pill">
+    <span class="sb-dot" aria-hidden="true"></span>
+    <span>草稿已同步</span>
+  </button>
+  <div class="sb-right" aria-label="信号 满格，Wi-Fi 已连接，电量 92%">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.75V16"/>
+  <path d="M9.5 19.75V12.5"/>
+  <path d="M14.5 19.75V8.75"/>
+  <path d="M19.5 19.75V4.25"/></svg>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.48 9.36A12.5 12.5 0 0 1 20.52 9.36 M6.27 12.36A8.4 8.4 0 0 1 17.73 12.36 M9.14 15.43A4.2 4.2 0 0 1 14.86 15.43 M12 18.5h.01"/></svg>
+    <span class="sb-pct">92%</span>
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6H16.5A2.25 2.25 0 0 1 18.75 8.25V15.75A2.25 2.25 0 0 1 16.5 18H5A2.25 2.25 0 0 1 2.75 15.75V8.25A2.25 2.25 0 0 1 5 6Z"/>
+  <path d="M21.25 10.25V13.75 M6.25 12H15.25"/></svg>
+  </div>
+</header></div>
+      <div class="block"><div class="cap">禁用 Disabled</div><header class="sb-bar is-disabled" role="banner" aria-label="手机状态栏">
+  <div class="sb-left">
+    <span class="sb-time">09:41</span>
+  </div>
+  <button type="button" class="sb-pill" disabled>
+    <span class="sb-dot" aria-hidden="true"></span>
+    <span>草稿已同步</span>
+  </button>
+  <div class="sb-right" aria-label="信号 满格，Wi-Fi 已连接，电量 92%">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.75V16"/>
+  <path d="M9.5 19.75V12.5"/>
+  <path d="M14.5 19.75V8.75"/>
+  <path d="M19.5 19.75V4.25"/></svg>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.48 9.36A12.5 12.5 0 0 1 20.52 9.36 M6.27 12.36A8.4 8.4 0 0 1 17.73 12.36 M9.14 15.43A4.2 4.2 0 0 1 14.86 15.43 M12 18.5h.01"/></svg>
+    <span class="sb-pct">92%</span>
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6H16.5A2.25 2.25 0 0 1 18.75 8.25V15.75A2.25 2.25 0 0 1 16.5 18H5A2.25 2.25 0 0 1 2.75 15.75V8.25A2.25 2.25 0 0 1 5 6Z"/>
+  <path d="M21.25 10.25V13.75 M6.25 12H15.25"/></svg>
+  </div>
+</header></div>
+    </div>
+  </section>
+  <section class="theme dark">
+    <div class="ttl">暗色 Dark</div>
+    <div class="stack">
+      <div class="block"><div class="cap">默认 Default</div><header class="sb-bar" role="banner" aria-label="手机状态栏">
+  <div class="sb-left">
+    <span class="sb-time">09:41</span>
+  </div>
+  <button type="button" class="sb-pill">
+    <span class="sb-dot" aria-hidden="true"></span>
+    <span>草稿已同步</span>
+  </button>
+  <div class="sb-right" aria-label="信号 满格，Wi-Fi 已连接，电量 92%">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.75V16"/>
+  <path d="M9.5 19.75V12.5"/>
+  <path d="M14.5 19.75V8.75"/>
+  <path d="M19.5 19.75V4.25"/></svg>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.48 9.36A12.5 12.5 0 0 1 20.52 9.36 M6.27 12.36A8.4 8.4 0 0 1 17.73 12.36 M9.14 15.43A4.2 4.2 0 0 1 14.86 15.43 M12 18.5h.01"/></svg>
+    <span class="sb-pct">92%</span>
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6H16.5A2.25 2.25 0 0 1 18.75 8.25V15.75A2.25 2.25 0 0 1 16.5 18H5A2.25 2.25 0 0 1 2.75 15.75V8.25A2.25 2.25 0 0 1 5 6Z"/>
+  <path d="M21.25 10.25V13.75 M6.25 12H15.25"/></svg>
+  </div>
+</header></div>
+      <div class="block"><div class="cap">悬停 Hover</div><header class="sb-bar is-hover" role="banner" aria-label="手机状态栏">
+  <div class="sb-left">
+    <span class="sb-time">09:41</span>
+  </div>
+  <button type="button" class="sb-pill">
+    <span class="sb-dot" aria-hidden="true"></span>
+    <span>草稿已同步</span>
+  </button>
+  <div class="sb-right" aria-label="信号 满格，Wi-Fi 已连接，电量 92%">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.75V16"/>
+  <path d="M9.5 19.75V12.5"/>
+  <path d="M14.5 19.75V8.75"/>
+  <path d="M19.5 19.75V4.25"/></svg>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.48 9.36A12.5 12.5 0 0 1 20.52 9.36 M6.27 12.36A8.4 8.4 0 0 1 17.73 12.36 M9.14 15.43A4.2 4.2 0 0 1 14.86 15.43 M12 18.5h.01"/></svg>
+    <span class="sb-pct">92%</span>
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6H16.5A2.25 2.25 0 0 1 18.75 8.25V15.75A2.25 2.25 0 0 1 16.5 18H5A2.25 2.25 0 0 1 2.75 15.75V8.25A2.25 2.25 0 0 1 5 6Z"/>
+  <path d="M21.25 10.25V13.75 M6.25 12H15.25"/></svg>
+  </div>
+</header></div>
+      <div class="block"><div class="cap">按下 Pressed</div><header class="sb-bar is-pressed" role="banner" aria-label="手机状态栏">
+  <div class="sb-left">
+    <span class="sb-time">09:41</span>
+  </div>
+  <button type="button" class="sb-pill">
+    <span class="sb-dot" aria-hidden="true"></span>
+    <span>草稿已同步</span>
+  </button>
+  <div class="sb-right" aria-label="信号 满格，Wi-Fi 已连接，电量 92%">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.75V16"/>
+  <path d="M9.5 19.75V12.5"/>
+  <path d="M14.5 19.75V8.75"/>
+  <path d="M19.5 19.75V4.25"/></svg>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.48 9.36A12.5 12.5 0 0 1 20.52 9.36 M6.27 12.36A8.4 8.4 0 0 1 17.73 12.36 M9.14 15.43A4.2 4.2 0 0 1 14.86 15.43 M12 18.5h.01"/></svg>
+    <span class="sb-pct">92%</span>
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6H16.5A2.25 2.25 0 0 1 18.75 8.25V15.75A2.25 2.25 0 0 1 16.5 18H5A2.25 2.25 0 0 1 2.75 15.75V8.25A2.25 2.25 0 0 1 5 6Z"/>
+  <path d="M21.25 10.25V13.75 M6.25 12H15.25"/></svg>
+  </div>
+</header></div>
+      <div class="block"><div class="cap">禁用 Disabled</div><header class="sb-bar is-disabled" role="banner" aria-label="手机状态栏">
+  <div class="sb-left">
+    <span class="sb-time">09:41</span>
+  </div>
+  <button type="button" class="sb-pill" disabled>
+    <span class="sb-dot" aria-hidden="true"></span>
+    <span>草稿已同步</span>
+  </button>
+  <div class="sb-right" aria-label="信号 满格，Wi-Fi 已连接，电量 92%">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.75V16"/>
+  <path d="M9.5 19.75V12.5"/>
+  <path d="M14.5 19.75V8.75"/>
+  <path d="M19.5 19.75V4.25"/></svg>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.48 9.36A12.5 12.5 0 0 1 20.52 9.36 M6.27 12.36A8.4 8.4 0 0 1 17.73 12.36 M9.14 15.43A4.2 4.2 0 0 1 14.86 15.43 M12 18.5h.01"/></svg>
+    <span class="sb-pct">92%</span>
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6H16.5A2.25 2.25 0 0 1 18.75 8.25V15.75A2.25 2.25 0 0 1 16.5 18H5A2.25 2.25 0 0 1 2.75 15.75V8.25A2.25 2.25 0 0 1 5 6Z"/>
+  <path d="M21.25 10.25V13.75 M6.25 12H15.25"/></svg>
+  </div>
+</header></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

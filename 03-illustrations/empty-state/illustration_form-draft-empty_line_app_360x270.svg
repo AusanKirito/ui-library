@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="360" height="270" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>No saved form drafts</title>
+  <desc>A large open empty archive folder and a dashed absent multi-step form with an empty bookmark and blank fields, accompanied by a dashed save badge and a plus badge for creating a new form.</desc>
+  <path d="M162 27L226 27L252 53L252 134M108 120L108 39A12 12 0 0 1 120 27L126 27" stroke-dasharray="6 6"/>
+  <path d="M226 27V41A12 12 0 0 0 238 53H252"/>
+  <path d="M130 18H158V57L144 49L130 57Z"/>
+  <path d="M178 39h27"/>
+  <circle cx="129" cy="72" r="7"/>
+  <path d="M143 72h22" stroke-dasharray="3 5"/>
+  <circle cx="180" cy="72" r="7"/>
+  <path d="M194 72h23" stroke-dasharray="3 5"/>
+  <circle cx="231" cy="72" r="7"/>
+  <rect x="124" y="89" width="112" height="24" rx="8" stroke-dasharray="5 4"/>
+  <path d="M76 155L76 137A12 12 0 0 1 88 125L132 125L146 139L274 139A12 12 0 0 1 286 151L286 155"/>
+  <path d="M66 160L298 160Q306 160 304.48 167.85L295.52 214.15Q294 222 286 222L76 222Q68 222 66.73 214.1L59.27 167.9Q58 160 66 160Z"/>
+  <rect x="143" y="180" width="76" height="23" rx="8" stroke-dasharray="5 4"/>
+  <path d="M169 191.5h24"/>
+  <circle cx="55" cy="76" r="27" stroke-dasharray="5 4"/>
+  <rect x="41" y="62" width="28" height="28" rx="8"/>
+  <path d="M48 62v10h12V62"/>
+  <path d="M47 90V81h16v9"/>
+  <circle cx="306" cy="76" r="26"/>
+  <path d="M306 64v24M294 76h24"/>
+  <path d="M310 126v8M306 130h8"/>
+  <path d="M28 169h20M36 181h12"/>
+  <circle cx="35" cy="207" r="2.5"/>
+  <path d="M285 21l2.5 5.5 5.5 2.5-5.5 2.5-2.5 5.5-2.5-5.5-5.5-2.5 5.5-2.5 2.5-5.5Z"/>
+  <circle cx="75" cy="119" r="2.5"/>
+  <circle cx="326" cy="181" r="2.5"/>
+  <path d="M65 28v8M61 32h8"/>
+  <circle cx="320" cy="216" r="2" fill="currentColor" stroke="none"/>
+  <path d="M30 236H330M72 246h48M238 246h48"/>
+</svg>

@@ -1,0 +1,53 @@
+{
+  "name": "illustration_form-draft-empty_line_app_360x270",
+  "type": "illustration",
+  "style": "line",
+  "platform": "app",
+  "scene": [
+    "App 表单流程",
+    "效率工具",
+    "通用"
+  ],
+  "color": "currentColor",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "暂无草稿",
+    "草稿为空",
+    "未保存草稿",
+    "新建表单",
+    "多步骤表单",
+    "空文件夹",
+    "书签",
+    "no saved drafts",
+    "empty drafts",
+    "form draft",
+    "create new form",
+    "empty folder",
+    "bookmark",
+    "empty state"
+  ],
+  "file": "03-illustrations/empty-state/illustration_form-draft-empty_line_app_360x270.svg",
+  "size": "360x270",
+  "format": "svg",
+  "collected_at": "2027-01-01",
+  "stroke_width": 2,
+  "png": [
+    "03-illustrations/empty-state/png/illustration_form-draft-empty_line_app_360x270.png",
+    "03-illustrations/empty-state/png/illustration_form-draft-empty_line_app_360x270@2x.png",
+    "03-illustrations/empty-state/png/illustration_form-draft-empty_line_app_360x270@3x.png"
+  ],
+  "preview": "_previews/illustration_form-draft-empty_line_app_360x270.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "png_alpha_binary": true
+  },
+  "notes": "自创（2027-01-01 轮转 illustrations）手写 SVG；P2；与 form-draft-saved 的折角表单、书签、步骤条、文件夹和保存图标呼应；本图以虚线空白表单、敞开的空文件夹和新建加号表现暂无已保存草稿、可创建新表单。描边 2px（icon-strong 令牌）currentColor，round 端点/拐角，圆角 8 取自 radius 令牌；无底板、无半透明、无颜色字面量，亮暗主题靠父元素 color 切换。PNG 1x/2x/3x 透明底，currentColor 烘焙为 #314158（neutral-700），抗锯齿边缘按 50% 阈值二值化，Alpha 只有 0 或 255。"
+}

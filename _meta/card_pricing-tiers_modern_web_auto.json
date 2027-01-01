@@ -1,0 +1,51 @@
+{
+  "name": "card_pricing-tiers_modern_web_auto",
+  "type": "card",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "落地页",
+    "营销",
+    "支付",
+    "SaaS"
+  ],
+  "color": "design-tokens (CSS variables)",
+  "source": "HyperUI",
+  "source_url": "https://github.com/markmead/hyperui/blob/bd3c26a53b55d9704669987dc20e10fadc1a9361/public/examples/marketing/pricing/3.html",
+  "license": "MIT",
+  "license_url": "https://github.com/markmead/hyperui/blob/bd3c26a53b55d9704669987dc20e10fadc1a9361/LICENSE",
+  "source_site": "https://www.hyperui.dev",
+  "tags": [
+    "定价方案",
+    "月付",
+    "年付",
+    "基础版",
+    "专业版",
+    "企业版",
+    "落地页",
+    "pricing"
+  ],
+  "file": "02-components/card/card_pricing-tiers_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2027-01-01",
+  "preview": "_previews/card_pricing-tiers_modern_web_auto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "2027-01-01 collect r2：补缺口 P0 Web 落地页多档定价方案组件；基于 HyperUI Pricing（MIT 协议，固定提交 bd3c26a）适配，提供月付与年付切换、基础版、推荐专业版和企业版三档对比、权益清单及行动按钮；全部使用 00-tokens/tokens.css 变量，纯透明底无半透明阴影，含 Default/Hover/Pressed/Disabled 四态与 Light/Dark 双版。"
+}

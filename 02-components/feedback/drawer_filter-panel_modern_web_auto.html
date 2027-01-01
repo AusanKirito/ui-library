@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>drawer filter-panel (web auto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<!-- Adapted from https://github.com/themesberg/flowbite/blob/fd5481423e04955eeb8cf7ba34ba87f720650c3f/content/components/drawer.md (MIT) -->
+<style>*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.block{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ui-item{width:100%;display:flex;flex-direction:column;gap:var(--kit-space-4);padding:20px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);color:var(--ui-text);font:400 14px/20px var(--ui-font)}
+.ui-item h3,.ui-item h4,.ui-item p,.ui-item ul{margin:0;padding:0}
+.ui-item ul{list-style:none}
+.ui-item svg{display:block;flex:none}
+.ui-item button,.ui-item input{margin:0;font-family:var(--ui-font)}
+.ui-item :focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:var(--kit-space-3)}
+.row-start{display:flex;align-items:center;gap:var(--kit-space-2);flex-wrap:wrap}
+.title{font:700 16px/24px var(--ui-font);color:var(--ui-text)}
+.sub{font:400 12px/18px var(--ui-font);color:var(--ui-text-3)}
+.mono{font-family:var(--ui-font-mono)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:6px 14px;border-radius:var(--ui-radius-sm);font:500 13px/18px var(--ui-font);cursor:pointer;border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text)}
+.btn.primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.btn.ghost{background:var(--ui-surface);border-color:var(--ui-border);color:var(--ui-text-2)}
+.is-hover .btn.primary{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover)}
+.is-hover .btn.ghost,.is-hover .btn.sec{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.is-pressed .btn.primary{background:var(--ui-primary-press);border-color:var(--ui-primary-press)}
+.is-pressed .btn.ghost,.is-pressed .btn.sec{background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.is-disabled .title,.is-disabled .sub,.is-disabled .lbl,.is-disabled .val,.is-disabled .mono{color:var(--ui-disabled-fg)}
+.is-disabled .btn,.is-disabled .btn.primary,.is-disabled .btn.ghost,.is-disabled .btn.sec{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+
+.drawer-hdr{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--ui-border)}
+.icon-btn{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-surface);color:var(--ui-text-2)}
+.field{display:flex;flex-direction:column;gap:8px}
+.lbl{font:600 13px/18px var(--ui-font);color:var(--ui-text-2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-full);background:var(--ui-surface);color:var(--ui-text-2);font:500 12px/16px var(--ui-font)}
+.chip.active{background:var(--ui-primary-soft);border-color:var(--ui-primary);color:var(--kit-secondary-fg)}
+.range-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.input-box{padding:8px 10px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-surface);color:var(--ui-text);font:400 13px/18px var(--ui-font)}
+.drawer-ftr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:12px;border-top:1px solid var(--ui-border)}
+.count-pill{display:inline-flex;align-items:center;padding:2px 8px;border:1px solid var(--ui-primary);border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);font:600 12px/16px var(--ui-font)}
+.is-hover .chip.hover-target{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.is-hover .input-box.hover-target{border-color:var(--ui-primary);background:var(--ui-hover-bg)}
+.is-hover .icon-btn{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.is-pressed .chip.press-target{background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.is-pressed .input-box.press-target{border-color:var(--ui-primary);background:var(--ui-press-bg)}
+.is-disabled .drawer-hdr,.is-disabled .drawer-ftr{border-color:var(--ui-disabled-border)}
+.is-disabled .icon-btn,.is-disabled .chip,.is-disabled .chip.active,.is-disabled .input-box,.is-disabled .count-pill{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+</style></head><body>
+<div class="board">
+
+  <section class="theme ">
+    <div class="ttl">Light · 亮色模式</div>
+    <div class="grid" style="grid-template-columns:repeat(2,420px)">
+      <div class="block"><div class="cap">Default · 默认</div><div class="ui-item ">
+  <div class="drawer-hdr">
+    <div>
+      <div class="row-start"><h3 class="title">高级筛选抽屉</h3><span class="count-pill">已选 3 项</span></div>
+      <p class="sub">按运行状态、所属环境与时间范围筛选实例列表</p>
+    </div>
+    <button type="button" class="icon-btn" aria-label="关闭抽屉">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <div class="field">
+    <span class="lbl">运行状态</span>
+    <div class="chips">
+      <span class="chip active">运行中</span>
+      <span class="chip ">性能降级</span>
+      <span class="chip">维护中</span>
+      <span class="chip">已停机</span>
+    </div>
+  </div>
+  <div class="field">
+    <span class="lbl">部署环境</span>
+    <div class="chips">
+      <span class="chip active">生产环境</span>
+      <span class="chip active">预发布</span>
+      <span class="chip">测试环境</span>
+    </div>
+  </div>
+  <div class="field">
+    <span class="lbl">更新时间范围</span>
+    <div class="range-row">
+      <div class="input-box ">2027-01-01</div>
+      <div class="input-box">2027-01-07</div>
+    </div>
+  </div>
+  <div class="drawer-ftr">
+    <button type="button" class="btn ghost">重置条件</button>
+    <button type="button" class="btn primary">应用筛选 (24 条)</button>
+  </div></div></div>
+      <div class="block"><div class="cap">Hover · 悬停</div><div class="ui-item is-hover">
+  <div class="drawer-hdr">
+    <div>
+      <div class="row-start"><h3 class="title">高级筛选抽屉</h3><span class="count-pill">已选 3 项</span></div>
+      <p class="sub">按运行状态、所属环境与时间范围筛选实例列表</p>
+    </div>
+    <button type="button" class="icon-btn" aria-label="关闭抽屉">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <div class="field">
+    <span class="lbl">运行状态</span>
+    <div class="chips">
+      <span class="chip active">运行中</span>
+      <span class="chip hover-target">性能降级</span>
+      <span class="chip">维护中</span>
+      <span class="chip">已停机</span>
+    </div>
+  </div>
+  <div class="field">
+    <span class="lbl">部署环境</span>
+    <div class="chips">
+      <span class="chip active">生产环境</span>
+      <span class="chip active">预发布</span>
+      <span class="chip">测试环境</span>
+    </div>
+  </div>
+  <div class="field">
+    <span class="lbl">更新时间范围</span>
+    <div class="range-row">
+      <div class="input-box hover-target">2027-01-01</div>
+      <div class="input-box">2027-01-07</div>
+    </div>
+  </div>
+  <div class="drawer-ftr">
+    <button type="button" class="btn ghost">重置条件</button>
+    <button type="button" class="btn primary">应用筛选 (24 条)</button>
+  </div></div></div>
+      <div class="block"><div class="cap">Pressed · 按下</div><div class="ui-item is-pressed">
+  <div class="drawer-hdr">
+    <div>
+      <div class="row-start"><h3 class="title">高级筛选抽屉</h3><span class="count-pill">已选 3 项</span></div>
+      <p class="sub">按运行状态、所属环境与时间范围筛选实例列表</p>
+    </div>
+    <button type="button" class="icon-btn" aria-label="关闭抽屉">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <div class="field">
+    <span class="lbl">运行状态</span>
+    <div class="chips">
+      <span class="chip active">运行中</span>
+      <span class="chip press-target">性能降级</span>
+      <span class="chip">维护中</span>
+      <span class="chip">已停机</span>
+    </div>
+  </div>
+  <div class="field">
+    <span class="lbl">部署环境</span>
+    <div class="chips">
+      <span class="chip active">生产环境</span>
+      <span class="chip active">预发布</span>
+      <span class="chip">测试环境</span>
+    </div>
+  </div>
+  <div class="field">
+    <span class="lbl">更新时间范围</span>
+    <div class="range-row">
+      <div class="input-box press-target">2027-01-01</div>
+      <div class="input-box">2027-01-07</div>
+    </div>
+  </div>
+  <div class="drawer-ftr">
+    <button type="button" class="btn ghost">重置条件</button>
+    <button type="button" class="btn primary">应用筛选 (24 条)</button>
+  </div></div></div>
+      <div class="block"><div class="cap">Disabled · 禁用</div><div class="ui-item is-disabled">
+  <div class="drawer-hdr">
+    <div>
+      <div class="row-start"><h3 class="title">高级筛选抽屉</h3><span class="count-pill">已选 3 项</span></div>
+      <p class="sub">按运行状态、所属环境与时间范围筛选实例列表</p>
+    </div>
+    <button type="button" class="icon-btn" aria-label="关闭抽屉" disabled>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <div class="field">
+    <span class="lbl">运行状态</span>
+    <div class="chips">
+      <span class="chip active">运行中</span>
+      <span class="chip ">性能降级</span>
+      <span class="chip">维护中</span>
+      <span class="chip">已停机</span>
+    </div>
+  </div>
+  <div class="field">
+    <span class="lbl">部署环境</span>
+    <div class="chips">
+      <span class="chip active">生产环境</span>
+      <span class="chip active">预发布</span>
+      <span class="chip">测试环境</span>
+    </div>
+  </div>
+  <div class="field">
+    <span class="lbl">更新时间范围</span>
+    <div class="range-row">
+      <div class="input-box ">2027-01-01</div>
+      <div class="input-box">2027-01-07</div>
+    </div>
+  </div>
+  <div class="drawer-ftr">
+    <button type="button" class="btn ghost" disabled>重置条件</button>
+    <button type="button" class="btn primary" disabled>应用筛选 (24 条)</button>
+  </div></div></div>
+    </div>
+  </section>
+
+  <section class="theme dark">
+    <div class="ttl">Dark · 暗色模式</div>
+    <div class="grid" style="grid-template-columns:repeat(2,420px)">
+      <div class="block"><div class="cap">Default · 默认</div><div class="ui-item ">
+  <div class="drawer-hdr">
+    <div>
+      <div class="row-start"><h3 class="title">高级筛选抽屉</h3><span class="count-pill">已选 3 项</span></div>
+      <p class="sub">按运行状态、所属环境与时间范围筛选实例列表</p>
+    </div>
+    <button type="button" class="icon-btn" aria-label="关闭抽屉">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <div class="field">
+    <span class="lbl">运行状态</span>
+    <div class="chips">
+      <span class="chip active">运行中</span>
+      <span class="chip ">性能降级</span>
+      <span class="chip">维护中</span>
+      <span class="chip">已停机</span>
+    </div>
+  </div>
+  <div class="field">
+    <span class="lbl">部署环境</span>
+    <div class="chips">
+      <span class="chip active">生产环境</span>
+      <span class="chip active">预发布</span>
+      <span class="chip">测试环境</span>
+    </div>
+  </div>
+  <div class="field">
+    <span class="lbl">更新时间范围</span>
+    <div class="range-row">
+      <div class="input-box ">2027-01-01</div>
+      <div class="input-box">2027-01-07</div>
+    </div>
+  </div>
+  <div class="drawer-ftr">
+    <button type="button" class="btn ghost">重置条件</button>
+    <button type="button" class="btn primary">应用筛选 (24 条)</button>
+  </div></div></div>
+      <div class="block"><div class="cap">Hover · 悬停</div><div class="ui-item is-hover">
+  <div class="drawer-hdr">
+    <div>
+      <div class="row-start"><h3 class="title">高级筛选抽屉</h3><span class="count-pill">已选 3 项</span></div>
+      <p class="sub">按运行状态、所属环境与时间范围筛选实例列表</p>
+    </div>
+    <button type="button" class="icon-btn" aria-label="关闭抽屉">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <div class="field">
+    <span class="lbl">运行状态</span>
+    <div class="chips">
+      <span class="chip active">运行中</span>
+      <span class="chip hover-target">性能降级</span>
+      <span class="chip">维护中</span>
+      <span class="chip">已停机</span>
+    </div>
+  </div>
+  <div class="field">
+    <span class="lbl">部署环境</span>
+    <div class="chips">
+      <span class="chip active">生产环境</span>
+      <span class="chip active">预发布</span>
+      <span class="chip">测试环境</span>
+    </div>
+  </div>
+  <div class="field">
+    <span class="lbl">更新时间范围</span>
+    <div class="range-row">
+      <div class="input-box hover-target">2027-01-01</div>
+      <div class="input-box">2027-01-07</div>
+    </div>
+  </div>
+  <div class="drawer-ftr">
+    <button type="button" class="btn ghost">重置条件</button>
+    <button type="button" class="btn primary">应用筛选 (24 条)</button>
+  </div></div></div>
+      <div class="block"><div class="cap">Pressed · 按下</div><div class="ui-item is-pressed">
+  <div class="drawer-hdr">
+    <div>
+      <div class="row-start"><h3 class="title">高级筛选抽屉</h3><span class="count-pill">已选 3 项</span></div>
+      <p class="sub">按运行状态、所属环境与时间范围筛选实例列表</p>
+    </div>
+    <button type="button" class="icon-btn" aria-label="关闭抽屉">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <div class="field">
+    <span class="lbl">运行状态</span>
+    <div class="chips">
+      <span class="chip active">运行中</span>
+      <span class="chip press-target">性能降级</span>
+      <span class="chip">维护中</span>
+      <span class="chip">已停机</span>
+    </div>
+  </div>
+  <div class="field">
+    <span class="lbl">部署环境</span>
+    <div class="chips">
+      <span class="chip active">生产环境</span>
+      <span class="chip active">预发布</span>
+      <span class="chip">测试环境</span>
+    </div>
+  </div>
+  <div class="field">
+    <span class="lbl">更新时间范围</span>
+    <div class="range-row">
+      <div class="input-box press-target">2027-01-01</div>
+      <div class="input-box">2027-01-07</div>
+    </div>
+  </div>
+  <div class="drawer-ftr">
+    <button type="button" class="btn ghost">重置条件</button>
+    <button type="button" class="btn primary">应用筛选 (24 条)</button>
+  </div></div></div>
+      <div class="block"><div class="cap">Disabled · 禁用</div><div class="ui-item is-disabled">
+  <div class="drawer-hdr">
+    <div>
+      <div class="row-start"><h3 class="title">高级筛选抽屉</h3><span class="count-pill">已选 3 项</span></div>
+      <p class="sub">按运行状态、所属环境与时间范围筛选实例列表</p>
+    </div>
+    <button type="button" class="icon-btn" aria-label="关闭抽屉" disabled>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <div class="field">
+    <span class="lbl">运行状态</span>
+    <div class="chips">
+      <span class="chip active">运行中</span>
+      <span class="chip ">性能降级</span>
+      <span class="chip">维护中</span>
+      <span class="chip">已停机</span>
+    </div>
+  </div>
+  <div class="field">
+    <span class="lbl">部署环境</span>
+    <div class="chips">
+      <span class="chip active">生产环境</span>
+      <span class="chip active">预发布</span>
+      <span class="chip">测试环境</span>
+    </div>
+  </div>
+  <div class="field">
+    <span class="lbl">更新时间范围</span>
+    <div class="range-row">
+      <div class="input-box ">2027-01-01</div>
+      <div class="input-box">2027-01-07</div>
+    </div>
+  </div>
+  <div class="drawer-ftr">
+    <button type="button" class="btn ghost" disabled>重置条件</button>
+    <button type="button" class="btn primary" disabled>应用筛选 (24 条)</button>
+  </div></div></div>
+    </div>
+  </section>
+</div>
+</body></html>

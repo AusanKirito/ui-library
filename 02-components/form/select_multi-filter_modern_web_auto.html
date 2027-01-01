@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>select multi-filter (web auto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<!-- Adapted from https://github.com/themesberg/flowbite/blob/fd5481423e04955eeb8cf7ba34ba87f720650c3f/content/components/dropdowns.md (MIT) -->
+<style>*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.block{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ui-item{width:100%;display:flex;flex-direction:column;gap:var(--kit-space-4);padding:20px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);color:var(--ui-text);font:400 14px/20px var(--ui-font)}
+.ui-item h3,.ui-item h4,.ui-item p,.ui-item ul{margin:0;padding:0}
+.ui-item ul{list-style:none}
+.ui-item svg{display:block;flex:none}
+.ui-item button,.ui-item input{margin:0;font-family:var(--ui-font)}
+.ui-item :focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:var(--kit-space-3)}
+.row-start{display:flex;align-items:center;gap:var(--kit-space-2);flex-wrap:wrap}
+.title{font:700 16px/24px var(--ui-font);color:var(--ui-text)}
+.sub{font:400 12px/18px var(--ui-font);color:var(--ui-text-3)}
+.mono{font-family:var(--ui-font-mono)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:6px 14px;border-radius:var(--ui-radius-sm);font:500 13px/18px var(--ui-font);cursor:pointer;border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text)}
+.btn.primary{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.btn.ghost{background:var(--ui-surface);border-color:var(--ui-border);color:var(--ui-text-2)}
+.is-hover .btn.primary{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover)}
+.is-hover .btn.ghost,.is-hover .btn.sec{background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.is-pressed .btn.primary{background:var(--ui-primary-press);border-color:var(--ui-primary-press)}
+.is-pressed .btn.ghost,.is-pressed .btn.sec{background:var(--ui-press-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.is-disabled .title,.is-disabled .sub,.is-disabled .lbl,.is-disabled .val,.is-disabled .mono{color:var(--ui-disabled-fg)}
+.is-disabled .btn,.is-disabled .btn.primary,.is-disabled .btn.ghost,.is-disabled .btn.sec{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg);cursor:not-allowed}
+
+.trigger{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text);font:500 13px/18px var(--ui-font)}
+.trigger-left{display:flex;align-items:center;gap:8px}
+.pill{display:inline-flex;align-items:center;padding:1px 7px;border:1px solid var(--ui-primary);border-radius:var(--ui-radius-full);background:var(--ui-primary-soft);color:var(--kit-secondary-fg);font:600 11px/16px var(--ui-font)}
+.menu{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:var(--ui-surface)}
+.search-row{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text-3);font:400 13px/18px var(--ui-font)}
+.opt-list{display:flex;flex-direction:column;gap:4px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;border:1px solid transparent;border-radius:var(--ui-radius-sm);color:var(--ui-text);font:400 13px/18px var(--ui-font)}
+.opt-left{display:flex;align-items:center;gap:8px}
+.chk{width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--ui-border);border-radius:4px;background:var(--ui-bg);color:var(--ui-on-primary)}
+.chk.checked{background:var(--ui-primary);border-color:var(--ui-primary);color:var(--ui-on-primary)}
+.opt-cnt{font:500 12px/16px var(--ui-font-mono);color:var(--ui-text-3)}
+.menu-ftr{display:flex;align-items:center;justify-content:space-between;padding-top:8px;border-top:1px solid var(--ui-border)}
+.is-hover .trigger{border-color:var(--ui-primary);background:var(--ui-hover-bg)}
+.is-hover .opt.hover-target{background:var(--ui-bg);border-color:var(--ui-primary)}
+.is-pressed .trigger{border-color:var(--ui-primary);background:var(--ui-press-bg)}
+.is-pressed .opt.press-target{background:var(--ui-press-bg);border-color:var(--ui-primary)}
+.is-disabled .trigger,.is-disabled .menu,.is-disabled .search-row,.is-disabled .pill,.is-disabled .chk,.is-disabled .chk.checked{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.is-disabled .opt,.is-disabled .opt-cnt{color:var(--ui-disabled-fg)}
+.is-disabled .menu-ftr{border-color:var(--ui-disabled-border)}
+</style></head><body>
+<div class="board">
+
+  <section class="theme ">
+    <div class="ttl">Light · 亮色模式</div>
+    <div class="grid" style="grid-template-columns:repeat(2,360px)">
+      <div class="block"><div class="cap">Default · 默认</div><div class="ui-item ">
+  <div class="trigger">
+    <div class="trigger-left"><span>责任团队</span><span class="pill">2</span></div>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+  </div>
+  <div class="menu">
+    <div class="search-row">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span>搜索团队名称...</span>
+    </div>
+    <ul class="opt-list">
+      <li class="opt"><span class="opt-left"><span class="chk checked"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>平台基础设施</span></span><span class="opt-cnt">18</span></li>
+      <li class="opt "><span class="opt-left"><span class="chk checked"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>支付风控组</span></span><span class="opt-cnt">12</span></li>
+      <li class="opt"><span class="opt-left"><span class="chk"></span><span>数据平台组</span></span><span class="opt-cnt">9</span></li>
+      <li class="opt"><span class="opt-left"><span class="chk"></span><span>增长运营组</span></span><span class="opt-cnt">6</span></li>
+    </ul>
+    <div class="menu-ftr">
+      <button type="button" class="btn ghost">清空</button>
+      <button type="button" class="btn primary">确定</button>
+    </div>
+  </div></div></div>
+      <div class="block"><div class="cap">Hover · 悬停</div><div class="ui-item is-hover">
+  <div class="trigger">
+    <div class="trigger-left"><span>责任团队</span><span class="pill">2</span></div>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+  </div>
+  <div class="menu">
+    <div class="search-row">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span>搜索团队名称...</span>
+    </div>
+    <ul class="opt-list">
+      <li class="opt"><span class="opt-left"><span class="chk checked"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>平台基础设施</span></span><span class="opt-cnt">18</span></li>
+      <li class="opt hover-target"><span class="opt-left"><span class="chk checked"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>支付风控组</span></span><span class="opt-cnt">12</span></li>
+      <li class="opt"><span class="opt-left"><span class="chk"></span><span>数据平台组</span></span><span class="opt-cnt">9</span></li>
+      <li class="opt"><span class="opt-left"><span class="chk"></span><span>增长运营组</span></span><span class="opt-cnt">6</span></li>
+    </ul>
+    <div class="menu-ftr">
+      <button type="button" class="btn ghost">清空</button>
+      <button type="button" class="btn primary">确定</button>
+    </div>
+  </div></div></div>
+      <div class="block"><div class="cap">Pressed · 按下</div><div class="ui-item is-pressed">
+  <div class="trigger">
+    <div class="trigger-left"><span>责任团队</span><span class="pill">2</span></div>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+  </div>
+  <div class="menu">
+    <div class="search-row">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span>搜索团队名称...</span>
+    </div>
+    <ul class="opt-list">
+      <li class="opt"><span class="opt-left"><span class="chk checked"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>平台基础设施</span></span><span class="opt-cnt">18</span></li>
+      <li class="opt press-target"><span class="opt-left"><span class="chk checked"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>支付风控组</span></span><span class="opt-cnt">12</span></li>
+      <li class="opt"><span class="opt-left"><span class="chk"></span><span>数据平台组</span></span><span class="opt-cnt">9</span></li>
+      <li class="opt"><span class="opt-left"><span class="chk"></span><span>增长运营组</span></span><span class="opt-cnt">6</span></li>
+    </ul>
+    <div class="menu-ftr">
+      <button type="button" class="btn ghost">清空</button>
+      <button type="button" class="btn primary">确定</button>
+    </div>
+  </div></div></div>
+      <div class="block"><div class="cap">Disabled · 禁用</div><div class="ui-item is-disabled">
+  <div class="trigger">
+    <div class="trigger-left"><span>责任团队</span><span class="pill">2</span></div>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+  </div>
+  <div class="menu">
+    <div class="search-row">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span>搜索团队名称...</span>
+    </div>
+    <ul class="opt-list">
+      <li class="opt"><span class="opt-left"><span class="chk checked"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>平台基础设施</span></span><span class="opt-cnt">18</span></li>
+      <li class="opt "><span class="opt-left"><span class="chk checked"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>支付风控组</span></span><span class="opt-cnt">12</span></li>
+      <li class="opt"><span class="opt-left"><span class="chk"></span><span>数据平台组</span></span><span class="opt-cnt">9</span></li>
+      <li class="opt"><span class="opt-left"><span class="chk"></span><span>增长运营组</span></span><span class="opt-cnt">6</span></li>
+    </ul>
+    <div class="menu-ftr">
+      <button type="button" class="btn ghost" disabled>清空</button>
+      <button type="button" class="btn primary" disabled>确定</button>
+    </div>
+  </div></div></div>
+    </div>
+  </section>
+
+  <section class="theme dark">
+    <div class="ttl">Dark · 暗色模式</div>
+    <div class="grid" style="grid-template-columns:repeat(2,360px)">
+      <div class="block"><div class="cap">Default · 默认</div><div class="ui-item ">
+  <div class="trigger">
+    <div class="trigger-left"><span>责任团队</span><span class="pill">2</span></div>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+  </div>
+  <div class="menu">
+    <div class="search-row">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span>搜索团队名称...</span>
+    </div>
+    <ul class="opt-list">
+      <li class="opt"><span class="opt-left"><span class="chk checked"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>平台基础设施</span></span><span class="opt-cnt">18</span></li>
+      <li class="opt "><span class="opt-left"><span class="chk checked"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>支付风控组</span></span><span class="opt-cnt">12</span></li>
+      <li class="opt"><span class="opt-left"><span class="chk"></span><span>数据平台组</span></span><span class="opt-cnt">9</span></li>
+      <li class="opt"><span class="opt-left"><span class="chk"></span><span>增长运营组</span></span><span class="opt-cnt">6</span></li>
+    </ul>
+    <div class="menu-ftr">
+      <button type="button" class="btn ghost">清空</button>
+      <button type="button" class="btn primary">确定</button>
+    </div>
+  </div></div></div>
+      <div class="block"><div class="cap">Hover · 悬停</div><div class="ui-item is-hover">
+  <div class="trigger">
+    <div class="trigger-left"><span>责任团队</span><span class="pill">2</span></div>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+  </div>
+  <div class="menu">
+    <div class="search-row">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span>搜索团队名称...</span>
+    </div>
+    <ul class="opt-list">
+      <li class="opt"><span class="opt-left"><span class="chk checked"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>平台基础设施</span></span><span class="opt-cnt">18</span></li>
+      <li class="opt hover-target"><span class="opt-left"><span class="chk checked"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>支付风控组</span></span><span class="opt-cnt">12</span></li>
+      <li class="opt"><span class="opt-left"><span class="chk"></span><span>数据平台组</span></span><span class="opt-cnt">9</span></li>
+      <li class="opt"><span class="opt-left"><span class="chk"></span><span>增长运营组</span></span><span class="opt-cnt">6</span></li>
+    </ul>
+    <div class="menu-ftr">
+      <button type="button" class="btn ghost">清空</button>
+      <button type="button" class="btn primary">确定</button>
+    </div>
+  </div></div></div>
+      <div class="block"><div class="cap">Pressed · 按下</div><div class="ui-item is-pressed">
+  <div class="trigger">
+    <div class="trigger-left"><span>责任团队</span><span class="pill">2</span></div>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+  </div>
+  <div class="menu">
+    <div class="search-row">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span>搜索团队名称...</span>
+    </div>
+    <ul class="opt-list">
+      <li class="opt"><span class="opt-left"><span class="chk checked"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>平台基础设施</span></span><span class="opt-cnt">18</span></li>
+      <li class="opt press-target"><span class="opt-left"><span class="chk checked"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>支付风控组</span></span><span class="opt-cnt">12</span></li>
+      <li class="opt"><span class="opt-left"><span class="chk"></span><span>数据平台组</span></span><span class="opt-cnt">9</span></li>
+      <li class="opt"><span class="opt-left"><span class="chk"></span><span>增长运营组</span></span><span class="opt-cnt">6</span></li>
+    </ul>
+    <div class="menu-ftr">
+      <button type="button" class="btn ghost">清空</button>
+      <button type="button" class="btn primary">确定</button>
+    </div>
+  </div></div></div>
+      <div class="block"><div class="cap">Disabled · 禁用</div><div class="ui-item is-disabled">
+  <div class="trigger">
+    <div class="trigger-left"><span>责任团队</span><span class="pill">2</span></div>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+  </div>
+  <div class="menu">
+    <div class="search-row">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span>搜索团队名称...</span>
+    </div>
+    <ul class="opt-list">
+      <li class="opt"><span class="opt-left"><span class="chk checked"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>平台基础设施</span></span><span class="opt-cnt">18</span></li>
+      <li class="opt "><span class="opt-left"><span class="chk checked"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>支付风控组</span></span><span class="opt-cnt">12</span></li>
+      <li class="opt"><span class="opt-left"><span class="chk"></span><span>数据平台组</span></span><span class="opt-cnt">9</span></li>
+      <li class="opt"><span class="opt-left"><span class="chk"></span><span>增长运营组</span></span><span class="opt-cnt">6</span></li>
+    </ul>
+    <div class="menu-ftr">
+      <button type="button" class="btn ghost" disabled>清空</button>
+      <button type="button" class="btn primary" disabled>确定</button>
+    </div>
+  </div></div></div>
+    </div>
+  </section>
+</div>
+</body></html>

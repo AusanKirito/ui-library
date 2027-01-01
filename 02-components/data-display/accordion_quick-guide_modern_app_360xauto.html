@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>accordion quick-guide (app 360xauto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<!-- Adapted from https://github.com/themesberg/flowbite/blob/fd5481423e04955eeb8cf7ba34ba87f720650c3f/content/components/accordion.md (MIT) -->
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,360px));gap:24px;align-items:start}
+.block{display:flex;flex-direction:column;gap:8px;width:360px;max-width:100%}
+.ui-item{width:360px;max-width:100%;display:flex;flex-direction:column;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);color:var(--ui-text);font:400 14px/20px var(--ui-font)}
+.ui-item h3,.ui-item h4,.ui-item p,.ui-item ul{margin:0;padding:0}
+.ui-item ul{list-style:none}
+.ui-item svg{display:block;flex:none}
+.ui-item button{margin:0;font-family:var(--ui-font);cursor:pointer}
+.ui-item :focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.is-disabled{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.is-disabled button{cursor:not-allowed}
+
+.ui-item{overflow:hidden}
+.acc-item{border-bottom:1px solid var(--ui-border)}
+.acc-item:last-child{border-bottom:0}
+.acc-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:var(--ui-bg);border:0;color:var(--ui-text);text-align:left;font:500 14px/20px var(--ui-font)}
+.acc-item.open .acc-btn{background:var(--ui-surface);color:var(--ui-primary);font-weight:700}
+.acc-ic{width:18px;height:18px;color:var(--ui-text-3);flex:none}
+.acc-item.open .acc-ic{color:var(--ui-primary)}
+.acc-body{padding:0 16px 14px;background:var(--ui-surface);font:400 13px/20px var(--ui-font);color:var(--ui-text-2)}
+.is-hover .acc-item.open .acc-btn{background:var(--ui-hover-bg);color:var(--ui-primary-hover)}
+.is-hover .acc-item:not(.open) .acc-btn{background:var(--ui-hover-bg)}
+.is-pressed .acc-item.open .acc-btn{background:var(--ui-press-bg);color:var(--ui-primary-press)}
+.is-disabled .acc-item{border-color:var(--ui-disabled-border)}
+.is-disabled .acc-btn,.is-disabled .acc-item.open .acc-btn,.is-disabled .acc-body{background:var(--ui-disabled-bg);color:var(--ui-disabled-fg)}
+.is-disabled .acc-ic,.is-disabled .acc-item.open .acc-ic{color:var(--ui-disabled-fg)}
+
+</style></head>
+<body>
+<main class="board">
+  <section class="theme">
+    <div class="ttl">Light</div>
+    <div class="grid">
+    <div class="block"><div class="cap">Default</div><div class="ui-item " data-state="default">
+      <div class="acc-item open">
+        <button type="button" class="acc-btn" aria-expanded="true"><span>如何开启今日待办提醒？</span><svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
+        <div class="acc-body">在首页点击右上角铃铛图标，即可按日程开始前 15 分钟自动推送通知。</div>
+      </div>
+      <div class="acc-item">
+        <button type="button" class="acc-btn" aria-expanded="false"><span>支持多端数据实时同步吗？</span><svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+      <div class="acc-item">
+        <button type="button" class="acc-btn" aria-expanded="false"><span>如何自定义快捷入口顺序？</span><svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+    </div></div>
+    <div class="block"><div class="cap">Hover</div><div class="ui-item is-hover" data-state="is-hover">
+      <div class="acc-item open">
+        <button type="button" class="acc-btn" aria-expanded="true"><span>如何开启今日待办提醒？</span><svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
+        <div class="acc-body">在首页点击右上角铃铛图标，即可按日程开始前 15 分钟自动推送通知。</div>
+      </div>
+      <div class="acc-item">
+        <button type="button" class="acc-btn" aria-expanded="false"><span>支持多端数据实时同步吗？</span><svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+      <div class="acc-item">
+        <button type="button" class="acc-btn" aria-expanded="false"><span>如何自定义快捷入口顺序？</span><svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+    </div></div>
+    <div class="block"><div class="cap">Pressed</div><div class="ui-item is-pressed" data-state="is-pressed">
+      <div class="acc-item open">
+        <button type="button" class="acc-btn" aria-expanded="true"><span>如何开启今日待办提醒？</span><svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
+        <div class="acc-body">在首页点击右上角铃铛图标，即可按日程开始前 15 分钟自动推送通知。</div>
+      </div>
+      <div class="acc-item">
+        <button type="button" class="acc-btn" aria-expanded="false"><span>支持多端数据实时同步吗？</span><svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+      <div class="acc-item">
+        <button type="button" class="acc-btn" aria-expanded="false"><span>如何自定义快捷入口顺序？</span><svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+    </div></div>
+    <div class="block"><div class="cap">Disabled</div><div class="ui-item is-disabled" data-state="is-disabled">
+      <div class="acc-item open">
+        <button type="button" class="acc-btn" aria-expanded="true" disabled><span>如何开启今日待办提醒？</span><svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
+        <div class="acc-body">在首页点击右上角铃铛图标，即可按日程开始前 15 分钟自动推送通知。</div>
+      </div>
+      <div class="acc-item">
+        <button type="button" class="acc-btn" aria-expanded="false" disabled><span>支持多端数据实时同步吗？</span><svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+      <div class="acc-item">
+        <button type="button" class="acc-btn" aria-expanded="false" disabled><span>如何自定义快捷入口顺序？</span><svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+    </div></div>
+    </div>
+  </section>
+  <section class="theme dark">
+    <div class="ttl">Dark</div>
+    <div class="grid">
+    <div class="block"><div class="cap">Default</div><div class="ui-item " data-state="default">
+      <div class="acc-item open">
+        <button type="button" class="acc-btn" aria-expanded="true"><span>如何开启今日待办提醒？</span><svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
+        <div class="acc-body">在首页点击右上角铃铛图标，即可按日程开始前 15 分钟自动推送通知。</div>
+      </div>
+      <div class="acc-item">
+        <button type="button" class="acc-btn" aria-expanded="false"><span>支持多端数据实时同步吗？</span><svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+      <div class="acc-item">
+        <button type="button" class="acc-btn" aria-expanded="false"><span>如何自定义快捷入口顺序？</span><svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+    </div></div>
+    <div class="block"><div class="cap">Hover</div><div class="ui-item is-hover" data-state="is-hover">
+      <div class="acc-item open">
+        <button type="button" class="acc-btn" aria-expanded="true"><span>如何开启今日待办提醒？</span><svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
+        <div class="acc-body">在首页点击右上角铃铛图标，即可按日程开始前 15 分钟自动推送通知。</div>
+      </div>
+      <div class="acc-item">
+        <button type="button" class="acc-btn" aria-expanded="false"><span>支持多端数据实时同步吗？</span><svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+      <div class="acc-item">
+        <button type="button" class="acc-btn" aria-expanded="false"><span>如何自定义快捷入口顺序？</span><svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+    </div></div>
+    <div class="block"><div class="cap">Pressed</div><div class="ui-item is-pressed" data-state="is-pressed">
+      <div class="acc-item open">
+        <button type="button" class="acc-btn" aria-expanded="true"><span>如何开启今日待办提醒？</span><svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
+        <div class="acc-body">在首页点击右上角铃铛图标，即可按日程开始前 15 分钟自动推送通知。</div>
+      </div>
+      <div class="acc-item">
+        <button type="button" class="acc-btn" aria-expanded="false"><span>支持多端数据实时同步吗？</span><svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+      <div class="acc-item">
+        <button type="button" class="acc-btn" aria-expanded="false"><span>如何自定义快捷入口顺序？</span><svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+    </div></div>
+    <div class="block"><div class="cap">Disabled</div><div class="ui-item is-disabled" data-state="is-disabled">
+      <div class="acc-item open">
+        <button type="button" class="acc-btn" aria-expanded="true" disabled><span>如何开启今日待办提醒？</span><svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
+        <div class="acc-body">在首页点击右上角铃铛图标，即可按日程开始前 15 分钟自动推送通知。</div>
+      </div>
+      <div class="acc-item">
+        <button type="button" class="acc-btn" aria-expanded="false" disabled><span>支持多端数据实时同步吗？</span><svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+      <div class="acc-item">
+        <button type="button" class="acc-btn" aria-expanded="false" disabled><span>如何自定义快捷入口顺序？</span><svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+    </div></div>
+    </div>
+  </section>
+</main>
+</body></html>

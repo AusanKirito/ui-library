@@ -1,0 +1,53 @@
+{
+  "name": "illustration_identity-verification-rejected_line_app_360x270",
+  "type": "illustration",
+  "style": "line",
+  "platform": "app",
+  "scene": [
+    "App 表单流程",
+    "实名认证",
+    "账户安全",
+    "异常状态",
+    "通用"
+  ],
+  "color": "currentColor",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "实名认证",
+    "认证未通过",
+    "审核驳回",
+    "补交材料",
+    "重新提交",
+    "身份证件",
+    "identity verification",
+    "verification rejected",
+    "supplementary documents",
+    "resubmit",
+    "ID card",
+    "error state"
+  ],
+  "file": "03-illustrations/error-state/illustration_identity-verification-rejected_line_app_360x270.svg",
+  "size": "360x270",
+  "format": "svg",
+  "collected_at": "2027-01-01",
+  "stroke_width": 2,
+  "png": [
+    "03-illustrations/error-state/png/illustration_identity-verification-rejected_line_app_360x270.png",
+    "03-illustrations/error-state/png/illustration_identity-verification-rejected_line_app_360x270@2x.png",
+    "03-illustrations/error-state/png/illustration_identity-verification-rejected_line_app_360x270@3x.png"
+  ],
+  "preview": "_previews/illustration_identity-verification-rejected_line_app_360x270.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "png_alpha_binary": true
+  },
+  "notes": "自创（2027-01-01 轮转 illustrations）手写 SVG；P1；与 identity-verification-pending 共用横向身份证件、人像扫描框及右侧状态徽章，以叉号徽章、异常信息栏和补交材料上传卡片表现实名认证未通过、需要补交材料；与 pending、approved 形成完整对照三态。描边 2px（icon-strong 令牌）currentColor，round 端点/拐角，圆角 8/12 取自 radius 令牌；无底板、无半透明、无颜色字面量，亮暗主题靠父元素 color 切换。PNG 1x/2x/3x 透明底，currentColor 烘焙为 #314158（neutral-700），抗锯齿边缘按 50% 阈值二值化，Alpha 只有 0 或 255。"
+}

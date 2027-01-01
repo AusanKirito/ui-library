@@ -1,0 +1,50 @@
+{
+  "name": "modal_form-draft-conflict_modern_app_360xauto",
+  "type": "modal",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "App 表单流程",
+    "表单",
+    "反馈弹窗"
+  ],
+  "color": "design-tokens (CSS variables)",
+  "source": "Flowbite",
+  "source_url": "https://github.com/themesberg/flowbite/blob/fd5481423e04955eeb8cf7ba34ba87f720650c3f/content/forms/radio.md",
+  "license": "MIT",
+  "license_url": "https://github.com/themesberg/flowbite/blob/fd5481423e04955eeb8cf7ba34ba87f720650c3f/LICENSE.md",
+  "source_site": "https://flowbite.com",
+  "tags": [
+    "会话恢复",
+    "重新登录",
+    "草稿冲突",
+    "本地草稿",
+    "云端草稿",
+    "App 表单流程",
+    "session restore",
+    "draft conflict"
+  ],
+  "file": "02-components/feedback/modal_form-draft-conflict_modern_app_360xauto.html",
+  "size": "360xauto",
+  "format": "html",
+  "collected_at": "2027-01-01",
+  "preview": "_previews/modal_form-draft-conflict_modern_app_360xauto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "2027-01-01 collect：补缺口 P1 会话恢复与草稿冲突组件；基于 Flowbite Radio List Group（MIT 协议，固定提交 fd54814）适配，提供会话过期后的重新登录表单，以及本地与云端草稿的单选恢复界面；全部使用 00-tokens/tokens.css 变量，纯透明底无半透明阴影，含 Default/Hover/Pressed/Disabled 四态与 Light/Dark 双版。"
+}

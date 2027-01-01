@@ -1,0 +1,54 @@
+{
+  "name": "illustration_security-compliance_line_both_480x360",
+  "type": "illustration",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "落地页",
+    "Web 落地页",
+    "安全",
+    "SaaS",
+    "企业服务"
+  ],
+  "color": "currentColor",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "安全合规",
+    "企业安全",
+    "权限控制",
+    "团队协作",
+    "审计认证",
+    "盾牌",
+    "Web落地页",
+    "security compliance",
+    "enterprise trust",
+    "access control",
+    "audit certificate",
+    "shield",
+    "landing page"
+  ],
+  "file": "03-illustrations/hero/illustration_security-compliance_line_both_480x360.svg",
+  "size": "480x360",
+  "format": "svg",
+  "collected_at": "2027-01-01",
+  "stroke_width": 2,
+  "png": [
+    "03-illustrations/hero/png/illustration_security-compliance_line_both_480x360.png",
+    "03-illustrations/hero/png/illustration_security-compliance_line_both_480x360@2x.png",
+    "03-illustrations/hero/png/illustration_security-compliance_line_both_480x360@3x.png"
+  ],
+  "preview": "_previews/illustration_security-compliance_line_both_480x360.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "png_alpha_binary": true
+  },
+  "notes": "自创（2027-01-01 轮转 illustrations r2）手写 SVG；补缺口 P1 Web/双端落地页企业安全合规与团队协作守护横向插画（中心盾牌锁徽、合规认证证书、团队角色权限开关、云端保险库节点）；描边 2px（icon-strong 令牌）currentColor，round 端点/拐角，圆角 8/12/16 取自 radius 令牌；无底板、无半透明、无颜色字面量，亮暗主题靠父元素 color 切换。PNG 1x/2x/3x 透明底，currentColor 烘焙为 #314158（neutral-700），抗锯齿边缘按 50% 阈值二值化，Alpha 只有 0 或 255。"
+}

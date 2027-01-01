@@ -1,0 +1,46 @@
+{
+  "name": "icon_badge-check_fill_both_24",
+  "type": "icon",
+  "style": "fill",
+  "platform": "both",
+  "scene": [
+    "落地页",
+    "安全",
+    "企业服务",
+    "SaaS"
+  ],
+  "color": "currentColor",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "安全合规",
+    "合规认证",
+    "企业认证",
+    "可信验证",
+    "落地页",
+    "badge-check",
+    "verified",
+    "compliance",
+    "certification",
+    "trust",
+    "solid"
+  ],
+  "file": "01-icons/fill/icon_badge-check_fill_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "collected_at": "2027-01-01",
+  "grid": "24x24",
+  "padding": "2px",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparent": true,
+    "tokens_only": true
+  },
+  "notes": "自创（2027-01-01 icons r2）；24 网格、内边距 2px；实心造型 fill=currentColor，纯透明底；补充 Web 落地页安全合规图标；与 badge-check line 配对。",
+  "preview": "_previews/icon_badge-check_fill_both_24.png"
+}

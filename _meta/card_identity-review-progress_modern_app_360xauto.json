@@ -1,0 +1,50 @@
+{
+  "name": "card_identity-review-progress_modern_app_360xauto",
+  "type": "card",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "App 表单流程",
+    "表单",
+    "实名认证"
+  ],
+  "color": "design-tokens (CSS variables)",
+  "source": "HyperUI",
+  "source_url": "https://github.com/markmead/hyperui/blob/bd3c26a53b55d9704669987dc20e10fadc1a9361/public/examples/application/timelines/1.html",
+  "license": "MIT",
+  "license_url": "https://github.com/markmead/hyperui/blob/bd3c26a53b55d9704669987dc20e10fadc1a9361/LICENSE",
+  "source_site": "https://www.hyperui.dev",
+  "tags": [
+    "实名审核",
+    "审核进度",
+    "驳回原因",
+    "重新补件",
+    "App 表单流程",
+    "identity review",
+    "verification progress",
+    "rejected"
+  ],
+  "file": "02-components/card/card_identity-review-progress_modern_app_360xauto.html",
+  "size": "360xauto",
+  "format": "html",
+  "collected_at": "2027-01-01",
+  "preview": "_previews/card_identity-review-progress_modern_app_360xauto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "2027-01-01 collect：补缺口 P1 实名审核进度与驳回补件组件；基于 HyperUI Timeline（MIT 协议，固定提交 bd3c26a）适配，提供提交编号、审核时间线，以及待审核、驳回补件和审核通过三种审核结果；全部使用 00-tokens/tokens.css 变量，纯透明底无半透明阴影，含 Default/Hover/Pressed/Disabled 四态与 Light/Dark 双版。"
+}

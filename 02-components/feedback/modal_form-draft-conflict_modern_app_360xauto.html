@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>modal form-draft-conflict (app 360xauto)</title>
+<link rel="stylesheet" href="../../00-tokens/tokens.css">
+<!-- Adapted from https://github.com/themesberg/flowbite/blob/fd5481423e04955eeb8cf7ba34ba87f720650c3f/content/forms/radio.md (MIT) -->
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;padding:24px;font-family:var(--ui-font);color:var(--ui-text)}
+.board{display:grid;gap:32px}
+.theme{display:grid;gap:16px}
+.ttl{font:700 14px/20px var(--ui-font);color:var(--ui-text-3)}
+.cap{font:500 12px/16px var(--ui-font);color:var(--ui-text-3)}
+.grid{display:grid;grid-template-columns:repeat(2,360px);gap:24px;align-items:start}
+.block{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ui-item{width:360px;max-width:100%;display:flex;flex-direction:column;gap:var(--kit-space-3);padding:var(--kit-space-4);background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:var(--ui-radius-lg);color:var(--ui-text);font:400 14px/20px var(--ui-font);overflow-wrap:anywhere}
+.ui-item [hidden]{display:none!important}
+.ui-item *{box-sizing:border-box}
+.ui-item h3,.ui-item h4,.ui-item p,.ui-item dl,.ui-item dd,.ui-item ol,.ui-item ul{margin:0}
+.ui-item ol,.ui-item ul{padding:0;list-style:none}
+.ui-item svg{display:block;flex:none;background:transparent}
+.ui-item button,.ui-item input{margin:0;font-family:var(--ui-font)}
+.ui-item :focus-visible{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.head{display:flex;align-items:center;gap:var(--kit-space-2)}
+.head-icon{width:36px;height:36px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--ui-radius-sm);background:var(--ui-primary-soft);color:var(--kit-secondary-fg)}
+.titles{flex:1;min-width:0}
+.titles h3{font:700 16px/22px var(--ui-font);color:var(--ui-text)}
+.ui-item .sub{font-size:12px;line-height:18px;color:var(--ui-text-3)}
+.ui-item .mono{font-family:var(--ui-font-mono)}
+.strong{font-weight:500;color:var(--ui-text)}
+.grow{flex:1;min-width:0}
+.between{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.block-text{display:block}
+.badge{flex:none;padding:2px 8px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-full);font:500 12px/18px var(--ui-font);color:var(--ui-text-2);background:var(--ui-surface)}
+.ui-item .badge.ok{color:var(--ui-text);border-color:var(--ui-success)}
+.ui-item .badge.info{color:var(--kit-secondary-fg);background:var(--ui-primary-soft);border-color:var(--ui-primary-soft)}
+.ui-item .badge.warn{color:var(--ui-text);border-color:var(--ui-warning)}
+.tabs{display:flex;gap:4px;padding:4px;background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm)}
+.tab{flex:1;min-height:32px;padding:4px 6px;border:1px solid transparent;border-radius:var(--ui-radius-sm);background:transparent;color:var(--ui-text-2);font:500 12px/18px var(--ui-font);cursor:pointer}
+.tab.is-selected{background:var(--ui-primary);color:var(--ui-on-primary);border-color:var(--ui-primary)}
+.panel,.files,.draft-list{display:flex;flex-direction:column;gap:var(--kit-space-3)}
+.files{gap:var(--kit-space-2)}
+.file,.draft{background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);padding:var(--kit-space-2) var(--kit-space-3)}
+.file{display:flex;align-items:center;gap:var(--kit-space-2)}
+.file-icon{width:32px;height:32px;display:flex;align-items:center;justify-content:center;flex:none}
+.ok-text{color:var(--ui-success)}
+.accent{color:var(--ui-primary)}
+.danger-text{color:var(--ui-danger)}
+.btn,.mini{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid transparent;border-radius:var(--ui-radius-sm);font:500 14px/20px var(--ui-font);cursor:pointer;text-align:center;background:var(--ui-bg);color:var(--ui-text)}
+.btn{min-height:40px;padding:8px 12px}
+.mini{flex:none;min-height:28px;padding:3px 8px;font-size:12px;line-height:18px;border-color:var(--ui-border)}
+.primary{background:var(--ui-primary);color:var(--ui-on-primary);border-color:var(--ui-primary)}
+.secondary{border-color:var(--ui-border)}
+.danger{color:var(--ui-danger);border-color:var(--ui-danger)}
+.accent-btn{color:var(--ui-text);background:var(--ui-primary-soft);border-color:var(--ui-primary-soft)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:var(--kit-space-2)}
+.full{width:100%}
+.details{display:grid;gap:8px;padding:var(--kit-space-3) 0;border-top:1px solid var(--ui-border);border-bottom:1px solid var(--ui-border)}
+.details>div{display:flex;justify-content:space-between;gap:8px}
+.details dt{color:var(--ui-text-3);flex:none}
+.details dd{color:var(--ui-text);text-align:right}
+.note{display:flex;align-items:flex-start;gap:6px;color:var(--ui-text-3);font-size:12px;line-height:18px}
+.note svg{margin-top:1px}
+.ui-item .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.file:has(.sr-only:focus-visible) .mini{outline:var(--ui-stroke-strong) solid var(--ui-focus);outline-offset:2px}
+.draft{display:flex;flex-direction:column;gap:8px;padding:var(--kit-space-3)}
+.draft-list{gap:var(--kit-space-2)}
+.draft-top{display:flex;align-items:center;gap:4px}
+.draft h4{font:500 14px/20px var(--ui-font);color:var(--ui-text)}
+.progress-row{display:flex;align-items:center;gap:8px}
+.bar{height:4px;flex:1;background:var(--ui-border);border-radius:var(--ui-radius-full);overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--ui-primary)}
+.draft-actions{display:flex;justify-content:flex-end;gap:8px}
+.login{display:flex;flex-direction:column;gap:8px}
+.section-label{padding:0;font:700 14px/20px var(--ui-font);color:var(--ui-text)}
+.account{display:flex;justify-content:space-between;color:var(--ui-text-2)}
+.code-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.field{width:100%;min-width:0;min-height:40px;padding:8px 10px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-bg);color:var(--ui-text);font:400 14px/20px var(--ui-font)}
+.field::placeholder{color:var(--ui-text-3)}
+.choices{display:flex;flex-direction:column;gap:8px;border:0;margin:0;padding:0;min-width:0}
+.choices legend{margin-bottom:8px}
+.choice{position:relative;display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:var(--ui-bg);cursor:pointer}
+.choice input{position:absolute;width:16px;height:16px;margin:2px 0 0;inset-inline-start:12px;accent-color:var(--ui-primary)}
+.radio{width:16px;height:16px;flex:none;margin-top:2px}
+.choice:has(input:checked){background:var(--ui-primary-soft);border-color:var(--ui-primary)}
+.ui-item .choice:has(input:checked) .sub{color:var(--ui-text-2)}
+.timeline{display:flex;flex-direction:column}
+.timeline li{position:relative;display:flex;gap:12px;padding-bottom:14px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li:not(:last-child)::before{content:"";position:absolute;left:5px;top:16px;bottom:0;width:1px;background:var(--ui-border)}
+.dot{position:relative;flex:none;width:11px;height:11px;margin-top:5px;border:2px solid var(--ui-border);border-radius:var(--ui-radius-full);background:var(--ui-bg)}
+.done .dot{background:var(--ui-primary);border-color:var(--ui-primary)}
+.current .dot{border-color:var(--ui-primary)}
+.fail .dot{background:var(--ui-danger);border-color:var(--ui-danger)}
+.notice{display:flex;flex-direction:column;gap:4px;padding:var(--kit-space-3);background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:var(--ui-radius-md)}
+.notice .strong{display:flex;align-items:center;gap:6px}
+.notice.reject{border-color:var(--ui-danger)}
+.notice p{color:var(--ui-text-2)}
+.notice .sub{font-size:12px}
+.ui-item:not([data-state="disabled"]) .primary:hover,.ui-item[data-state="hover"] .primary{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover)}
+.ui-item:not([data-state="disabled"]) .primary:active,.ui-item[data-state="pressed"] .primary{background:var(--ui-primary-press);border-color:var(--ui-primary-press)}
+.ui-item:not([data-state="disabled"]) .tab.is-selected:hover,.ui-item[data-state="hover"] .tab.is-selected{background:var(--ui-primary-hover);border-color:var(--ui-primary-hover)}
+.ui-item:not([data-state="disabled"]) .tab.is-selected:active,.ui-item[data-state="pressed"] .tab.is-selected{background:var(--ui-primary-press);border-color:var(--ui-primary-press)}
+.ui-item:not([data-state="disabled"]) .secondary:hover,.ui-item[data-state="hover"] .secondary,.ui-item:not([data-state="disabled"]) .mini:hover,.ui-item[data-state="hover"] .mini,.ui-item:not([data-state="disabled"]) .tab:not(.is-selected):hover,.ui-item[data-state="hover"] .tab:not(.is-selected){background:var(--ui-hover-bg);border-color:var(--ui-primary);color:var(--ui-text)}
+.ui-item:not([data-state="disabled"]) .secondary:active,.ui-item[data-state="pressed"] .secondary,.ui-item:not([data-state="disabled"]) .mini:active,.ui-item[data-state="pressed"] .mini,.ui-item:not([data-state="disabled"]) .tab:not(.is-selected):active,.ui-item[data-state="pressed"] .tab:not(.is-selected){background:var(--ui-press-bg);border-color:var(--ui-primary-press);color:var(--ui-text)}
+.ui-item:not([data-state="disabled"]) .danger:hover,.ui-item[data-state="hover"] .danger{background:var(--ui-hover-bg);border-color:var(--ui-danger);color:var(--ui-danger)}
+.ui-item:not([data-state="disabled"]) .danger:active,.ui-item[data-state="pressed"] .danger{background:var(--ui-press-bg);border-color:var(--ui-danger);color:var(--ui-danger)}
+.ui-item:not([data-state="disabled"]) .field:hover,.ui-item[data-state="hover"] .field,.ui-item:not([data-state="disabled"]) .choice:hover,.ui-item[data-state="hover"] .choice{border-color:var(--ui-primary);background:var(--ui-hover-bg)}
+.ui-item:not([data-state="disabled"]) .field:active,.ui-item[data-state="pressed"] .field,.ui-item:not([data-state="disabled"]) .choice:active,.ui-item[data-state="pressed"] .choice{border-color:var(--ui-primary-press);background:var(--ui-press-bg)}
+.ui-item[data-state="hover"]{border-color:var(--ui-primary)}
+.ui-item[data-state="pressed"]{border-color:var(--ui-primary-press)}
+.dark .ui-item:not([data-state="disabled"]) .danger,.dark .ui-item:not([data-state="disabled"]) .danger-text{color:var(--ui-text)}
+.ui-item:has(:disabled){background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.ui-item[data-state="disabled"] *{color:var(--ui-disabled-fg);cursor:not-allowed}
+.ui-item[data-state="disabled"] .btn,.ui-item[data-state="disabled"] .mini,.ui-item[data-state="disabled"] .tab,.ui-item[data-state="disabled"] .tab.is-selected,.ui-item[data-state="disabled"] .field,.ui-item[data-state="disabled"] .choice,.ui-item[data-state="disabled"] .choice:has(input:checked),.ui-item[data-state="disabled"] .file,.ui-item[data-state="disabled"] .draft,.ui-item[data-state="disabled"] .notice,.ui-item[data-state="disabled"] .head-icon,.ui-item[data-state="disabled"] .badge{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-border);color:var(--ui-disabled-fg)}
+.ui-item[data-state="disabled"] .bar>span{background:var(--ui-disabled-fg)}
+.ui-item[data-state="disabled"] .dot{background:var(--ui-disabled-bg);border-color:var(--ui-disabled-fg)}
+.ui-item[data-state="disabled"] .field::placeholder{color:var(--ui-disabled-fg)}
+</style></head><body>
+<div class="board">
+<div class="theme"><div class="ttl">Light · 会话恢复与草稿冲突</div><div class="grid">
+<div class="block"><div class="cap">Default</div>
+<section class="ui-item modal" data-state="default" data-component="modal_form-draft-conflict_modern_app_360xauto" aria-label="会话恢复与草稿冲突" role="dialog">
+<div class="head"><div class="head-icon"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M12 21v-8"></path><path d="M5 16.748A7 7 0 1 1 15.71 9h1.79a4.5 4.5 0 0 1 1.5 8.742"></path><path d="m9 18 3 3 3-3"></path></g></svg></div><div class="titles"><h3>会话已过期</h3><p class="sub">重新登录后选择要恢复的草稿</p></div><span class="badge warn">需处理</span></div>
+<div class="login">
+<div class="section-label">1. 重新登录</div>
+<div class="account"><span>当前账号</span><span class="mono">138****2816</span></div>
+<div class="code-row"><input aria-label="登录验证码" autocomplete="one-time-code" class="field" id="form-draft-conflict-light-default-code" inputmode="numeric" maxlength="6" placeholder="输入 6 位验证码" type="text"/><button class="btn secondary" type="button">获取验证码</button></div>
+</div>
+<fieldset class="choices"><legend class="section-label">2. 选择要保留的草稿</legend>
+<label class="choice"><input checked="" name="form-draft-conflict-light-default-version" type="radio" value="local"/><span aria-hidden="true" class="radio"></span><span class="grow"><span class="between"><span class="strong">本地草稿</span><span class="mono sub">23:36</span></span><span class="sub block-text">本机编辑 · 已完成 75% · 含新填写的联系人</span></span></label>
+<label class="choice"><input name="form-draft-conflict-light-default-version" type="radio" value="cloud"/><span aria-hidden="true" class="radio"></span><span class="grow"><span class="between"><span class="strong">云端草稿</span><span class="mono sub">23:28</span></span><span class="sub block-text">其他设备同步 · 已完成 60% · 含预约日期</span></span></label>
+</fieldset>
+<div class="row"><button class="btn secondary" type="button">暂不恢复</button><button class="btn primary wide" type="button">登录并恢复所选草稿</button></div>
+</section></div>
+<div class="block"><div class="cap">Hover</div>
+<section class="ui-item modal is-hover" data-state="hover" data-component="modal_form-draft-conflict_modern_app_360xauto" aria-label="会话恢复与草稿冲突" role="dialog">
+<div class="head"><div class="head-icon"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M12 21v-8"></path><path d="M5 16.748A7 7 0 1 1 15.71 9h1.79a4.5 4.5 0 0 1 1.5 8.742"></path><path d="m9 18 3 3 3-3"></path></g></svg></div><div class="titles"><h3>会话已过期</h3><p class="sub">重新登录后选择要恢复的草稿</p></div><span class="badge warn">需处理</span></div>
+<div class="login">
+<div class="section-label">1. 重新登录</div>
+<div class="account"><span>当前账号</span><span class="mono">138****2816</span></div>
+<div class="code-row"><input aria-label="登录验证码" autocomplete="one-time-code" class="field" id="form-draft-conflict-light-hover-code" inputmode="numeric" maxlength="6" placeholder="输入 6 位验证码" type="text"/><button class="btn secondary" type="button">获取验证码</button></div>
+</div>
+<fieldset class="choices"><legend class="section-label">2. 选择要保留的草稿</legend>
+<label class="choice"><input checked="" name="form-draft-conflict-light-hover-version" type="radio" value="local"/><span aria-hidden="true" class="radio"></span><span class="grow"><span class="between"><span class="strong">本地草稿</span><span class="mono sub">23:36</span></span><span class="sub block-text">本机编辑 · 已完成 75% · 含新填写的联系人</span></span></label>
+<label class="choice"><input name="form-draft-conflict-light-hover-version" type="radio" value="cloud"/><span aria-hidden="true" class="radio"></span><span class="grow"><span class="between"><span class="strong">云端草稿</span><span class="mono sub">23:28</span></span><span class="sub block-text">其他设备同步 · 已完成 60% · 含预约日期</span></span></label>
+</fieldset>
+<div class="row"><button class="btn secondary" type="button">暂不恢复</button><button class="btn primary wide" type="button">登录并恢复所选草稿</button></div>
+</section></div>
+<div class="block"><div class="cap">Pressed</div>
+<section class="ui-item modal is-press" data-state="pressed" data-component="modal_form-draft-conflict_modern_app_360xauto" aria-label="会话恢复与草稿冲突" role="dialog">
+<div class="head"><div class="head-icon"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M12 21v-8"></path><path d="M5 16.748A7 7 0 1 1 15.71 9h1.79a4.5 4.5 0 0 1 1.5 8.742"></path><path d="m9 18 3 3 3-3"></path></g></svg></div><div class="titles"><h3>会话已过期</h3><p class="sub">重新登录后选择要恢复的草稿</p></div><span class="badge warn">需处理</span></div>
+<div class="login">
+<div class="section-label">1. 重新登录</div>
+<div class="account"><span>当前账号</span><span class="mono">138****2816</span></div>
+<div class="code-row"><input aria-label="登录验证码" autocomplete="one-time-code" class="field" id="form-draft-conflict-light-pressed-code" inputmode="numeric" maxlength="6" placeholder="输入 6 位验证码" type="text"/><button class="btn secondary" type="button">获取验证码</button></div>
+</div>
+<fieldset class="choices"><legend class="section-label">2. 选择要保留的草稿</legend>
+<label class="choice"><input checked="" name="form-draft-conflict-light-pressed-version" type="radio" value="local"/><span aria-hidden="true" class="radio"></span><span class="grow"><span class="between"><span class="strong">本地草稿</span><span class="mono sub">23:36</span></span><span class="sub block-text">本机编辑 · 已完成 75% · 含新填写的联系人</span></span></label>
+<label class="choice"><input name="form-draft-conflict-light-pressed-version" type="radio" value="cloud"/><span aria-hidden="true" class="radio"></span><span class="grow"><span class="between"><span class="strong">云端草稿</span><span class="mono sub">23:28</span></span><span class="sub block-text">其他设备同步 · 已完成 60% · 含预约日期</span></span></label>
+</fieldset>
+<div class="row"><button class="btn secondary" type="button">暂不恢复</button><button class="btn primary wide" type="button">登录并恢复所选草稿</button></div>
+</section></div>
+<div class="block"><div class="cap">Disabled</div>
+<section class="ui-item modal is-disabled" data-state="disabled" data-component="modal_form-draft-conflict_modern_app_360xauto" aria-label="会话恢复与草稿冲突" role="dialog" aria-disabled="true">
+<div class="head"><div class="head-icon"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M12 21v-8"></path><path d="M5 16.748A7 7 0 1 1 15.71 9h1.79a4.5 4.5 0 0 1 1.5 8.742"></path><path d="m9 18 3 3 3-3"></path></g></svg></div><div class="titles"><h3>会话已过期</h3><p class="sub">重新登录后选择要恢复的草稿</p></div><span class="badge warn">需处理</span></div>
+<div class="login">
+<div class="section-label">1. 重新登录</div>
+<div class="account"><span>当前账号</span><span class="mono">138****2816</span></div>
+<div class="code-row"><input aria-label="登录验证码" autocomplete="one-time-code" class="field" disabled="" id="form-draft-conflict-light-disabled-code" inputmode="numeric" maxlength="6" placeholder="输入 6 位验证码" type="text"/><button class="btn secondary" disabled="" type="button">获取验证码</button></div>
+</div>
+<fieldset class="choices" disabled=""><legend class="section-label">2. 选择要保留的草稿</legend>
+<label class="choice"><input checked="" disabled="" name="form-draft-conflict-light-disabled-version" type="radio" value="local"/><span aria-hidden="true" class="radio"></span><span class="grow"><span class="between"><span class="strong">本地草稿</span><span class="mono sub">23:36</span></span><span class="sub block-text">本机编辑 · 已完成 75% · 含新填写的联系人</span></span></label>
+<label class="choice"><input disabled="" name="form-draft-conflict-light-disabled-version" type="radio" value="cloud"/><span aria-hidden="true" class="radio"></span><span class="grow"><span class="between"><span class="strong">云端草稿</span><span class="mono sub">23:28</span></span><span class="sub block-text">其他设备同步 · 已完成 60% · 含预约日期</span></span></label>
+</fieldset>
+<div class="row"><button class="btn secondary" disabled="" type="button">暂不恢复</button><button class="btn primary wide" disabled="" type="button">登录并恢复所选草稿</button></div>
+</section></div>
+</div></div>
+<div class="theme dark"><div class="ttl">Dark · 会话恢复与草稿冲突</div><div class="grid">
+<div class="block"><div class="cap">Default</div>
+<section class="ui-item modal" data-state="default" data-component="modal_form-draft-conflict_modern_app_360xauto" aria-label="会话恢复与草稿冲突" role="dialog">
+<div class="head"><div class="head-icon"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M12 21v-8"></path><path d="M5 16.748A7 7 0 1 1 15.71 9h1.79a4.5 4.5 0 0 1 1.5 8.742"></path><path d="m9 18 3 3 3-3"></path></g></svg></div><div class="titles"><h3>会话已过期</h3><p class="sub">重新登录后选择要恢复的草稿</p></div><span class="badge warn">需处理</span></div>
+<div class="login">
+<div class="section-label">1. 重新登录</div>
+<div class="account"><span>当前账号</span><span class="mono">138****2816</span></div>
+<div class="code-row"><input aria-label="登录验证码" autocomplete="one-time-code" class="field" id="form-draft-conflict-dark-default-code" inputmode="numeric" maxlength="6" placeholder="输入 6 位验证码" type="text"/><button class="btn secondary" type="button">获取验证码</button></div>
+</div>
+<fieldset class="choices"><legend class="section-label">2. 选择要保留的草稿</legend>
+<label class="choice"><input checked="" name="form-draft-conflict-dark-default-version" type="radio" value="local"/><span aria-hidden="true" class="radio"></span><span class="grow"><span class="between"><span class="strong">本地草稿</span><span class="mono sub">23:36</span></span><span class="sub block-text">本机编辑 · 已完成 75% · 含新填写的联系人</span></span></label>
+<label class="choice"><input name="form-draft-conflict-dark-default-version" type="radio" value="cloud"/><span aria-hidden="true" class="radio"></span><span class="grow"><span class="between"><span class="strong">云端草稿</span><span class="mono sub">23:28</span></span><span class="sub block-text">其他设备同步 · 已完成 60% · 含预约日期</span></span></label>
+</fieldset>
+<div class="row"><button class="btn secondary" type="button">暂不恢复</button><button class="btn primary wide" type="button">登录并恢复所选草稿</button></div>
+</section></div>
+<div class="block"><div class="cap">Hover</div>
+<section class="ui-item modal is-hover" data-state="hover" data-component="modal_form-draft-conflict_modern_app_360xauto" aria-label="会话恢复与草稿冲突" role="dialog">
+<div class="head"><div class="head-icon"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M12 21v-8"></path><path d="M5 16.748A7 7 0 1 1 15.71 9h1.79a4.5 4.5 0 0 1 1.5 8.742"></path><path d="m9 18 3 3 3-3"></path></g></svg></div><div class="titles"><h3>会话已过期</h3><p class="sub">重新登录后选择要恢复的草稿</p></div><span class="badge warn">需处理</span></div>
+<div class="login">
+<div class="section-label">1. 重新登录</div>
+<div class="account"><span>当前账号</span><span class="mono">138****2816</span></div>
+<div class="code-row"><input aria-label="登录验证码" autocomplete="one-time-code" class="field" id="form-draft-conflict-dark-hover-code" inputmode="numeric" maxlength="6" placeholder="输入 6 位验证码" type="text"/><button class="btn secondary" type="button">获取验证码</button></div>
+</div>
+<fieldset class="choices"><legend class="section-label">2. 选择要保留的草稿</legend>
+<label class="choice"><input checked="" name="form-draft-conflict-dark-hover-version" type="radio" value="local"/><span aria-hidden="true" class="radio"></span><span class="grow"><span class="between"><span class="strong">本地草稿</span><span class="mono sub">23:36</span></span><span class="sub block-text">本机编辑 · 已完成 75% · 含新填写的联系人</span></span></label>
+<label class="choice"><input name="form-draft-conflict-dark-hover-version" type="radio" value="cloud"/><span aria-hidden="true" class="radio"></span><span class="grow"><span class="between"><span class="strong">云端草稿</span><span class="mono sub">23:28</span></span><span class="sub block-text">其他设备同步 · 已完成 60% · 含预约日期</span></span></label>
+</fieldset>
+<div class="row"><button class="btn secondary" type="button">暂不恢复</button><button class="btn primary wide" type="button">登录并恢复所选草稿</button></div>
+</section></div>
+<div class="block"><div class="cap">Pressed</div>
+<section class="ui-item modal is-press" data-state="pressed" data-component="modal_form-draft-conflict_modern_app_360xauto" aria-label="会话恢复与草稿冲突" role="dialog">
+<div class="head"><div class="head-icon"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M12 21v-8"></path><path d="M5 16.748A7 7 0 1 1 15.71 9h1.79a4.5 4.5 0 0 1 1.5 8.742"></path><path d="m9 18 3 3 3-3"></path></g></svg></div><div class="titles"><h3>会话已过期</h3><p class="sub">重新登录后选择要恢复的草稿</p></div><span class="badge warn">需处理</span></div>
+<div class="login">
+<div class="section-label">1. 重新登录</div>
+<div class="account"><span>当前账号</span><span class="mono">138****2816</span></div>
+<div class="code-row"><input aria-label="登录验证码" autocomplete="one-time-code" class="field" id="form-draft-conflict-dark-pressed-code" inputmode="numeric" maxlength="6" placeholder="输入 6 位验证码" type="text"/><button class="btn secondary" type="button">获取验证码</button></div>
+</div>
+<fieldset class="choices"><legend class="section-label">2. 选择要保留的草稿</legend>
+<label class="choice"><input checked="" name="form-draft-conflict-dark-pressed-version" type="radio" value="local"/><span aria-hidden="true" class="radio"></span><span class="grow"><span class="between"><span class="strong">本地草稿</span><span class="mono sub">23:36</span></span><span class="sub block-text">本机编辑 · 已完成 75% · 含新填写的联系人</span></span></label>
+<label class="choice"><input name="form-draft-conflict-dark-pressed-version" type="radio" value="cloud"/><span aria-hidden="true" class="radio"></span><span class="grow"><span class="between"><span class="strong">云端草稿</span><span class="mono sub">23:28</span></span><span class="sub block-text">其他设备同步 · 已完成 60% · 含预约日期</span></span></label>
+</fieldset>
+<div class="row"><button class="btn secondary" type="button">暂不恢复</button><button class="btn primary wide" type="button">登录并恢复所选草稿</button></div>
+</section></div>
+<div class="block"><div class="cap">Disabled</div>
+<section class="ui-item modal is-disabled" data-state="disabled" data-component="modal_form-draft-conflict_modern_app_360xauto" aria-label="会话恢复与草稿冲突" role="dialog" aria-disabled="true">
+<div class="head"><div class="head-icon"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><g stroke-width="1.6667" transform="translate(1.2 1.2) scale(0.9)"><path d="M12 21v-8"></path><path d="M5 16.748A7 7 0 1 1 15.71 9h1.79a4.5 4.5 0 0 1 1.5 8.742"></path><path d="m9 18 3 3 3-3"></path></g></svg></div><div class="titles"><h3>会话已过期</h3><p class="sub">重新登录后选择要恢复的草稿</p></div><span class="badge warn">需处理</span></div>
+<div class="login">
+<div class="section-label">1. 重新登录</div>
+<div class="account"><span>当前账号</span><span class="mono">138****2816</span></div>
+<div class="code-row"><input aria-label="登录验证码" autocomplete="one-time-code" class="field" disabled="" id="form-draft-conflict-dark-disabled-code" inputmode="numeric" maxlength="6" placeholder="输入 6 位验证码" type="text"/><button class="btn secondary" disabled="" type="button">获取验证码</button></div>
+</div>
+<fieldset class="choices" disabled=""><legend class="section-label">2. 选择要保留的草稿</legend>
+<label class="choice"><input checked="" disabled="" name="form-draft-conflict-dark-disabled-version" type="radio" value="local"/><span aria-hidden="true" class="radio"></span><span class="grow"><span class="between"><span class="strong">本地草稿</span><span class="mono sub">23:36</span></span><span class="sub block-text">本机编辑 · 已完成 75% · 含新填写的联系人</span></span></label>
+<label class="choice"><input disabled="" name="form-draft-conflict-dark-disabled-version" type="radio" value="cloud"/><span aria-hidden="true" class="radio"></span><span class="grow"><span class="between"><span class="strong">云端草稿</span><span class="mono sub">23:28</span></span><span class="sub block-text">其他设备同步 · 已完成 60% · 含预约日期</span></span></label>
+</fieldset>
+<div class="row"><button class="btn secondary" disabled="" type="button">暂不恢复</button><button class="btn primary wide" disabled="" type="button">登录并恢复所选草稿</button></div>
+</section></div>
+</div></div>
+</div>
+<script>
+document.querySelectorAll('.ui-item').forEach(function(root){
+ root.querySelectorAll('[data-switch]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+   var group=btn.dataset.switch;
+   root.querySelectorAll('[data-switch]').forEach(function(b){
+    if(b.dataset.switch===group){var on=b===btn;b.classList.toggle('is-selected',on);b.setAttribute('aria-selected',String(on));}
+   });
+   root.querySelectorAll('[data-group]').forEach(function(p){
+    if(p.dataset.group===group)p.hidden=p.dataset.view!==btn.dataset.target;
+   });
+  });
+ });
+ root.querySelectorAll('[data-delete]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+   btn.closest('.draft').remove();
+   var n=root.querySelectorAll('.draft').length;
+   root.querySelector('.badge').textContent=n+' 份草稿';
+   if(n===0){var p=document.createElement('p');p.className='sub';p.textContent='暂无已保存草稿';root.querySelector('.draft-list').appendChild(p);}
+  });
+ });
+ root.querySelectorAll('input[type="file"]').forEach(function(input){
+  input.addEventListener('change',function(){
+   if(!input.files.length)return;
+   var f=input.files[0],row=input.closest('.file');
+   row.querySelector('.mono').textContent=f.name+' · '+(f.size/1048576).toFixed(1)+' MB';
+  });
+ });
+});
+</script>
+</body></html>

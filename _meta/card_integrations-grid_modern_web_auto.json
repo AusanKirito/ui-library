@@ -1,0 +1,51 @@
+{
+  "name": "card_integrations-grid_modern_web_auto",
+  "type": "card",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "后台管理",
+    "集成中心",
+    "落地页",
+    "SaaS"
+  ],
+  "color": "design-tokens (var(--ui-*))",
+  "source": "self-made",
+  "source_url": "",
+  "license": "MIT",
+  "license_url": "https://github.com/AusanKirito/ui-library/blob/main/LICENSE",
+  "source_site": "",
+  "tags": [
+    "第三方集成",
+    "集成生态",
+    "连接状态",
+    "企业微信",
+    "Webhooks",
+    "integrations",
+    "card"
+  ],
+  "file": "02-components/card/card_integrations-grid_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2027-01-01",
+  "tokens": "00-tokens/tokens.css v0.1.1（含交互状态别名）",
+  "preview": "_previews/card_integrations-grid_modern_web_auto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "自创（2027-01-01 轮转 components r3）；填补 showcase r2 P1 第三方集成生态缺口，并服务下一期 Web 后台集成中心；六个集成卡片展示分类、连接状态、同步说明及配置、连接或排查操作。 四态及亮暗双版完整，禁用态所有子元素统一使用禁用令牌；纯透明底无阴影，仅用 00-tokens 变量。"
+}

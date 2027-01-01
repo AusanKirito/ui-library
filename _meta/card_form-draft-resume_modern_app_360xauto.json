@@ -1,0 +1,48 @@
+{
+  "name": "card_form-draft-resume_modern_app_360xauto",
+  "type": "card",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "App 表单流程",
+    "表单"
+  ],
+  "color": "design-tokens (CSS variables)",
+  "source": "Flowbite",
+  "source_url": "https://github.com/themesberg/flowbite/blob/fd5481423e04955eeb8cf7ba34ba87f720650c3f/content/components/list-group.md",
+  "license": "MIT",
+  "license_url": "https://github.com/themesberg/flowbite/blob/fd5481423e04955eeb8cf7ba34ba87f720650c3f/LICENSE.md",
+  "source_site": "https://flowbite.com",
+  "tags": [
+    "草稿列表",
+    "恢复草稿",
+    "继续填写",
+    "删除草稿",
+    "App 表单流程",
+    "draft list",
+    "resume draft"
+  ],
+  "file": "02-components/card/card_form-draft-resume_modern_app_360xauto.html",
+  "size": "360xauto",
+  "format": "html",
+  "collected_at": "2027-01-01",
+  "preview": "_previews/card_form-draft-resume_modern_app_360xauto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "2027-01-01 collect：补缺口 P1 草稿列表与恢复组件；基于 Flowbite List Group（MIT 协议，固定提交 fd54814）适配，提供多份草稿、完成进度、最后保存时间以及继续填写和删除入口；全部使用 00-tokens/tokens.css 变量，纯透明底无半透明阴影，含 Default/Hover/Pressed/Disabled 四态与 Light/Dark 双版。"
+}

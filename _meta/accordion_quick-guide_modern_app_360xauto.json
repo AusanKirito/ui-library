@@ -1,0 +1,49 @@
+{
+  "name": "accordion_quick-guide_modern_app_360xauto",
+  "type": "accordion",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "App 首页",
+    "内容",
+    "通用",
+    "帮助"
+  ],
+  "color": "design-tokens (CSS variables)",
+  "source": "Flowbite",
+  "source_url": "https://github.com/themesberg/flowbite/blob/fd5481423e04955eeb8cf7ba34ba87f720650c3f/content/components/accordion.md",
+  "license": "MIT",
+  "license_url": "https://github.com/themesberg/flowbite/blob/fd5481423e04955eeb8cf7ba34ba87f720650c3f/LICENSE.md",
+  "source_site": "https://flowbite.com",
+  "tags": [
+    "折叠面板",
+    "新手引导",
+    "帮助说明",
+    "App 首页",
+    "accordion",
+    "quick-guide"
+  ],
+  "file": "02-components/data-display/accordion_quick-guide_modern_app_360xauto.html",
+  "size": "360xauto",
+  "format": "html",
+  "collected_at": "2027-01-01",
+  "preview": "_previews/accordion_quick-guide_modern_app_360xauto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "2027-01-01 collect r4：补齐稀疏类型 accordion(2→3) 首个 App 移动端版本，服务下期 App 首页展示页；基于 Flowbite Accordion（MIT 协议，固定提交 fd54814）适配，支持展开/折叠切换与高亮标题；全部使用 00-tokens/tokens.css 变量，纯透明底无半透明阴影，含四态与亮暗双版。"
+}

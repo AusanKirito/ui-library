@@ -1,0 +1,49 @@
+{
+  "name": "avatar_story-ring_modern_app_360x88",
+  "type": "avatar",
+  "style": "modern",
+  "platform": "app",
+  "scene": [
+    "App 首页",
+    "社交",
+    "内容",
+    "通用"
+  ],
+  "color": "design-tokens (CSS variables)",
+  "source": "Flowbite",
+  "source_url": "https://github.com/themesberg/flowbite/blob/fd5481423e04955eeb8cf7ba34ba87f720650c3f/content/components/avatar.md",
+  "license": "MIT",
+  "license_url": "https://github.com/themesberg/flowbite/blob/fd5481423e04955eeb8cf7ba34ba87f720650c3f/LICENSE.md",
+  "source_site": "https://flowbite.com",
+  "tags": [
+    "头像状态圈",
+    "动态栏",
+    "在线状态",
+    "App 首页",
+    "avatar",
+    "story-ring"
+  ],
+  "file": "02-components/data-display/avatar_story-ring_modern_app_360x88.html",
+  "size": "360x88",
+  "format": "html",
+  "collected_at": "2027-01-01",
+  "preview": "_previews/avatar_story-ring_modern_app_360x88.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "2027-01-01 collect r4：补齐稀疏类型 avatar(2→3) 与 App 首页顶部动态状态圈；基于 Flowbite Avatar（MIT 协议，固定提交 fd54814）适配，含发布入口、未读高亮环与在线状态点；全部使用 00-tokens/tokens.css 变量，纯透明底无半透明阴影，含 Default/Hover/Pressed/Disabled 四态与 Light/Dark 双版。"
+}

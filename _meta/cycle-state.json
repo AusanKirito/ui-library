@@ -1,7 +1,7 @@
 {
-  "current_stage": "collect",
-  "last_completed_stage": "showcase",
-  "last_run_at": "2026-12-31T23:38:30+0800",
+  "current_stage": "icons",
+  "last_completed_stage": "collect",
+  "last_run_at": "2027-01-01T23:36:04+0800",
   "cycle_order": [
     "collect",
     "icons",
@@ -9,7 +9,7 @@
     "illustrations",
     "showcase"
   ],
-  "last_github_push_date": "2026-12-30",
+  "last_github_push_date": "2026-12-31",
   "history": [
     {
       "stage": "icons",
@@ -960,6 +960,339 @@
       "previews": [
         "05-showcase/2026-12-31_r4/form_app_390.png",
         "05-showcase/2026-12-31_r4/form_web_1440.png"
+      ]
+    },
+    {
+      "stage": "collect",
+      "completed_at": "2027-01-01T01:07:01+0800",
+      "added_count": 9,
+      "total_assets": 580,
+      "previews": [
+        "_previews/sheet_collect_2027-01-01.png",
+        "_previews/sheet_collect_2027-01-01_dark.png"
+      ],
+      "items": [
+        "icon_user-x_line_both_24",
+        "icon_file-clock_line_both_24",
+        "icon_cloud-upload_line_both_24",
+        "icon_file-pen_line_both_24",
+        "icon_cloud-download_line_both_24",
+        "input_identity-document-complete_modern_app_360xauto",
+        "card_form-draft-resume_modern_app_360xauto",
+        "modal_form-draft-conflict_modern_app_360xauto",
+        "card_identity-review-progress_modern_app_360xauto"
+      ]
+    },
+    {
+      "stage": "icons",
+      "completed_at": "2027-01-01T02:27:00+0800",
+      "added_count": 21,
+      "total_assets": 601,
+      "preview": "_previews/sheet_selfmade-icons_2027-01-01.png",
+      "items": [
+        "icon_user-x_fill_both_24",
+        "icon_file-clock_fill_both_24",
+        "icon_cloud-upload_fill_both_24",
+        "icon_file-pen_fill_both_24",
+        "icon_cloud-download_fill_both_24",
+        "icon_user-check_line_both_24",
+        "icon_user-check_fill_both_24",
+        "icon_passport_line_both_24",
+        "icon_passport_fill_both_24",
+        "icon_battery-low_line_both_24",
+        "icon_battery-low_fill_both_24",
+        "icon_battery-charging_line_both_24",
+        "icon_battery-charging_fill_both_24",
+        "icon_cloud-off_line_both_24",
+        "icon_cloud-off_fill_both_24",
+        "icon_file-x_line_both_24",
+        "icon_file-x_fill_both_24",
+        "icon_shield-x_line_both_24",
+        "icon_shield-x_fill_both_24",
+        "icon_signal_line_both_24",
+        "icon_signal_fill_both_24"
+      ]
+    },
+    {
+      "stage": "components",
+      "completed_at": "2027-01-01T04:00:40+0800",
+      "added_count": 5,
+      "total_assets": 606,
+      "previews": [
+        "_previews/sheet_selfmade-components_2027-01-01_light.png",
+        "_previews/sheet_selfmade-components_2027-01-01_dark.png"
+      ],
+      "items": [
+        "input_signature-locked_modern_app_360xauto",
+        "card_form-review-complete_modern_app_360xauto",
+        "input_date-range-compact_modern_app_360xauto",
+        "input_tag-entry-compact_modern_app_300xauto",
+        "nav_status-bar_modern_app_390x32"
+      ]
+    },
+    {
+      "stage": "illustrations",
+      "completed_at": "2027-01-01T05:27:16+0800",
+      "added_count": 3,
+      "total_assets": 609,
+      "preview": "_previews/sheet_selfmade-illustrations_2027-01-01.png",
+      "items": [
+        "illustration_identity-verification-rejected_line_app_360x270",
+        "illustration_identity-verification-approved_line_app_360x270",
+        "illustration_form-draft-empty_line_app_360x270"
+      ]
+    },
+    {
+      "stage": "showcase",
+      "completed_at": "2027-01-01T06:57:19+0800",
+      "showcase_type": "组件对照板",
+      "dir": "05-showcase/2027-01-01/",
+      "qa_checked": 38,
+      "qa_issues_fixed": 0,
+      "qa_issues_details": [],
+      "total_assets": 609,
+      "previews": [
+        "05-showcase/2027-01-01/board_web_1440.png",
+        "05-showcase/2027-01-01/board_app_390.png"
+      ]
+    },
+    {
+      "stage": "collect",
+      "completed_at": "2027-01-01T08:28:34+0800",
+      "added_count": 9,
+      "total_assets": 618,
+      "previews": [
+        "_previews/sheet_collect_2027-01-01_r2.png",
+        "_previews/sheet_collect_2027-01-01_r2_dark.png"
+      ],
+      "items": [
+        "icon_gauge_line_both_24",
+        "icon_blocks_line_both_24",
+        "icon_monitor-smartphone_line_both_24",
+        "icon_git-pull-request_line_both_24",
+        "icon_milestone_line_both_24",
+        "accordion_faq-categorized_modern_web_auto",
+        "alert_announcement-bar_modern_web_auto",
+        "card_pricing-tiers_modern_web_auto",
+        "card_testimonial-metrics_modern_web_auto"
+      ]
+    },
+    {
+      "stage": "icons",
+      "completed_at": "2027-01-01T10:01:40+0800",
+      "added_count": 21,
+      "total_assets": 639,
+      "preview": "_previews/sheet_selfmade-icons_2027-01-01_r2.png",
+      "items": [
+        "icon_gauge_fill_both_24",
+        "icon_blocks_fill_both_24",
+        "icon_monitor-smartphone_fill_both_24",
+        "icon_git-pull-request_fill_both_24",
+        "icon_milestone_fill_both_24",
+        "icon_funnel_line_both_24",
+        "icon_funnel_fill_both_24",
+        "icon_feather_line_both_24",
+        "icon_feather_fill_both_24",
+        "icon_puzzle_line_both_24",
+        "icon_puzzle_fill_both_24",
+        "icon_cast_line_both_24",
+        "icon_cast_fill_both_24",
+        "icon_git-commit_line_both_24",
+        "icon_git-commit_fill_both_24",
+        "icon_messages-square_line_both_24",
+        "icon_messages-square_fill_both_24",
+        "icon_badge-check_line_both_24",
+        "icon_badge-check_fill_both_24",
+        "icon_message-square-quote_line_both_24",
+        "icon_message-square-quote_fill_both_24"
+      ]
+    },
+    {
+      "stage": "components",
+      "completed_at": "2027-01-01T11:30:05+0800",
+      "added_count": 5,
+      "total_assets": 644,
+      "previews": [
+        "_previews/sheet_selfmade-components_2027-01-01_r2_light.png",
+        "_previews/sheet_selfmade-components_2027-01-01_r2_dark.png"
+      ],
+      "items": [
+        "input_lead-capture-bar_modern_web_auto",
+        "nav_landing-header_modern_web_auto",
+        "timeline_product-roadmap_modern_web_auto",
+        "slider_pricing-estimator_modern_web_auto",
+        "card_feature-highlights_modern_web_auto"
+      ]
+    },
+    {
+      "stage": "illustrations",
+      "completed_at": "2027-01-01T13:00:40+0800",
+      "added_count": 3,
+      "total_assets": 647,
+      "preview": "_previews/sheet_selfmade-illustrations_2027-01-01_r2.png",
+      "items": [
+        "illustration_hero-saas-platform_line_web_640x400",
+        "illustration_feature-comparison_line_web_480x360",
+        "illustration_security-compliance_line_both_480x360"
+      ]
+    },
+    {
+      "stage": "showcase",
+      "completed_at": "2027-01-01T14:35:22+0800",
+      "showcase_type": "Web 落地页",
+      "dir": "05-showcase/2027-01-01_r2/",
+      "qa_checked": 38,
+      "qa_issues_fixed": 5,
+      "qa_issues_details": [
+        {
+          "asset": "accordion_faq-categorized_modern_web_auto",
+          "issue": "亮暗两版禁用态中的信息徽标与选中分类标签未应用禁用文字色；选中标签在浅色禁用背景上为白色文字，难以辨认。",
+          "cause": ".badge.info / .tab.is-selected 的选择器优先级高于通用禁用态规则。",
+          "fix": "增加针对禁用态的 .tab.is-selected 和 .badge.info 规则，统一使用 --ui-disabled-fg、--ui-disabled-bg、--ui-disabled-border；已按原尺寸重新生成单图预览，保留原采集来源与协议。"
+        },
+        {
+          "asset": "alert_announcement-bar_modern_web_auto",
+          "issue": "亮暗两版禁用态中的版本信息徽标仍保留信息色，未应用禁用文字色。",
+          "cause": ".badge.info / .tab.is-selected 的选择器优先级高于通用禁用态规则。",
+          "fix": "增加针对禁用态的 .tab.is-selected 和 .badge.info 规则，统一使用 --ui-disabled-fg、--ui-disabled-bg、--ui-disabled-border；已按原尺寸重新生成单图预览，保留原采集来源与协议。"
+        },
+        {
+          "asset": "card_pricing-tiers_modern_web_auto",
+          "issue": "亮暗两版禁用态中的信息徽标与选中的月付标签未应用禁用文字色；选中标签在浅色禁用背景上为白色文字，难以辨认。",
+          "cause": ".badge.info / .tab.is-selected 的选择器优先级高于通用禁用态规则。",
+          "fix": "增加针对禁用态的 .tab.is-selected 和 .badge.info 规则，统一使用 --ui-disabled-fg、--ui-disabled-bg、--ui-disabled-border；已按原尺寸重新生成单图预览，保留原采集来源与协议。"
+        },
+        {
+          "asset": "card_testimonial-metrics_modern_web_auto",
+          "issue": "亮暗两版禁用态中的“客户案例”徽标仍保留信息色，未应用禁用文字色。",
+          "cause": ".badge.info / .tab.is-selected 的选择器优先级高于通用禁用态规则。",
+          "fix": "增加针对禁用态的 .tab.is-selected 和 .badge.info 规则，统一使用 --ui-disabled-fg、--ui-disabled-bg、--ui-disabled-border；已按原尺寸重新生成单图预览，保留原采集来源与协议。"
+        },
+        {
+          "asset": "slider_pricing-estimator_modern_web_auto",
+          "issue": "亮暗两版禁用态的滑块按钮 .pe-thumb 未指定文字颜色，浏览器默认计算色为半透明 rgba(16, 16, 16, 0.3)；该按钮本身无可见文字。",
+          "fix": "为 .pe-thumb 指定 color: var(--ui-text)，禁用态指定 color: var(--ui-disabled-fg)，并更新单图预览时间戳（滑块无文字，预览画面不变）。"
+        }
+      ],
+      "total_assets": 647,
+      "previews": [
+        "05-showcase/2027-01-01_r2/landing_web_1440.png",
+        "05-showcase/2027-01-01_r2/landing_app_390.png"
+      ]
+    },
+    {
+      "stage": "collect",
+      "completed_at": "2027-01-01T16:05:29+0800",
+      "added_count": 9,
+      "total_assets": 656,
+      "previews": [
+        "_previews/sheet_collect_2027-01-01_r3.png",
+        "_previews/sheet_collect_2027-01-01_r3_dark.png"
+      ],
+      "items": [
+        "icon_arrow-right_line_both_24",
+        "icon_menu_line_both_24",
+        "icon_workflow_line_both_24",
+        "icon_sliders-horizontal_line_both_24",
+        "icon_scroll-text_line_both_24",
+        "drawer_filter-panel_modern_web_auto",
+        "select_multi-filter_modern_web_auto",
+        "progress_quota-usage_modern_web_auto",
+        "badge_status-dots_modern_web_auto"
+      ]
+    },
+    {
+      "stage": "icons",
+      "completed_at": "2027-01-01T17:27:04+0800",
+      "added_count": 21,
+      "total_assets": 677,
+      "preview": "_previews/sheet_selfmade-icons_2027-01-01_r3.png",
+      "items": [
+        "icon_arrow-right_fill_both_24",
+        "icon_menu_fill_both_24",
+        "icon_workflow_fill_both_24",
+        "icon_sliders-horizontal_fill_both_24",
+        "icon_scroll-text_fill_both_24",
+        "icon_handshake_line_both_24",
+        "icon_handshake_fill_both_24",
+        "icon_columns-3_line_both_24",
+        "icon_columns-3_fill_both_24",
+        "icon_list-filter_line_both_24",
+        "icon_list-filter_fill_both_24",
+        "icon_table-2_line_both_24",
+        "icon_table-2_fill_both_24",
+        "icon_user-plus_line_both_24",
+        "icon_user-plus_fill_both_24",
+        "icon_link_line_both_24",
+        "icon_link_fill_both_24",
+        "icon_braces_line_both_24",
+        "icon_braces_fill_both_24",
+        "icon_archive_line_both_24",
+        "icon_archive_fill_both_24"
+      ]
+    },
+    {
+      "stage": "components",
+      "completed_at": "2027-01-01T19:08:54+0800",
+      "added_count": 5,
+      "total_assets": 682,
+      "previews": [
+        "_previews/sheet_selfmade-components_2027-01-01_r3_light.png",
+        "_previews/sheet_selfmade-components_2027-01-01_r3_dark.png"
+      ],
+      "items": [
+        "table_audit-log_modern_web_auto",
+        "table_role-permissions_modern_web_auto",
+        "skeleton_admin-table_modern_web_auto",
+        "card_integrations-grid_modern_web_auto",
+        "footer_saas-compact_modern_app_390xauto"
+      ]
+    },
+    {
+      "stage": "illustrations",
+      "completed_at": "2027-01-01T20:37:13+0800",
+      "added_count": 3,
+      "total_assets": 685,
+      "preview": "_previews/sheet_selfmade-illustrations_2027-01-01_r3.png",
+      "items": [
+        "illustration_integrations-ecosystem_line_web_480x360",
+        "illustration_system-monitoring_line_web_480x360",
+        "illustration_admin-onboarding_line_web_480x360"
+      ]
+    },
+    {
+      "stage": "showcase",
+      "completed_at": "2027-01-01T22:05:44+0800",
+      "showcase_type": "Web 后台",
+      "dir": "05-showcase/2027-01-01_r3/",
+      "qa_checked": 38,
+      "qa_issues_fixed": 0,
+      "qa_issues_details": [],
+      "total_assets": 685,
+      "previews": [
+        "05-showcase/2027-01-01_r3/admin_web_1440.png",
+        "05-showcase/2027-01-01_r3/admin_app_390.png"
+      ]
+    },
+    {
+      "stage": "collect",
+      "completed_at": "2027-01-01T23:36:04+0800",
+      "added_count": 9,
+      "total_assets": 694,
+      "previews": [
+        "_previews/sheet_collect_2027-01-01_r4.png",
+        "_previews/sheet_collect_2027-01-01_r4_dark.png"
+      ],
+      "items": [
+        "icon_qr-code_line_both_24",
+        "icon_trending-up_line_both_24",
+        "icon_newspaper_line_both_24",
+        "icon_shopping-cart_line_both_24",
+        "icon_target_line_both_24",
+        "avatar_story-ring_modern_app_360x88",
+        "timeline_today-agenda_modern_app_360xauto",
+        "accordion_quick-guide_modern_app_360xauto",
+        "drawer_bottom-sheet_modern_app_360xauto"
       ]
     }
   ]

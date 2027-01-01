@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Third-party integrations ecosystem and automated workflows</title>
+  <desc>A central automated workflow hub inside a dashed frame, connected by directional data flows to API, database, cloud service, messaging, and webhook nodes, with an automation status bar below.</desc>
+  <!-- Ground horizon -->
+  <path d="M46 314H434M94 326h48M338 326h48"/>
+
+  <!-- Central workflow hub -->
+  <rect x="166" y="96" width="148" height="154" rx="16" stroke-dasharray="5 6"/>
+  <rect x="178" y="108" width="124" height="130" rx="16"/>
+  <path d="M178 130h124"/>
+  <circle cx="191" cy="119" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="202" cy="119" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="213" cy="119" r="2.5"/>
+  <path d="M267 119h22"/>
+
+  <!-- Trigger, branching execution, and completed actions -->
+  <rect x="190" y="169" width="30" height="30" rx="8"/>
+  <path d="M201 177l10 7-10 7Z"/>
+  <path d="M220 184h12c10 0 6-27 18-27h8"/>
+  <path d="M220 184h12c10 0 6 27 18 27h8"/>
+  <rect x="258" y="142" width="32" height="30" rx="8"/>
+  <path d="M267 157l5 5 10-10"/>
+  <rect x="258" y="196" width="32" height="30" rx="8"/>
+  <path d="M276 202l-7 10h10l-6 9"/>
+  <circle cx="228" cy="184" r="3" fill="currentColor" stroke="none"/>
+  <path d="M194 218h28M202 226h14"/>
+
+  <!-- Top webhook event trigger -->
+  <rect x="188" y="32" width="104" height="46" rx="12"/>
+  <circle cx="216" cy="44" r="4.5"/>
+  <circle cx="205" cy="64" r="4.5"/>
+  <circle cx="227" cy="64" r="4.5"/>
+  <path d="M212 50l-4 7M220 50l4 7M212 64h8"/>
+  <path d="M243 50h35M243 61h23"/>
+  <path d="M240 78v18" stroke-dasharray="3 4"/>
+  <path d="M235 89l5 5 5-5"/>
+
+  <!-- Left API service -->
+  <rect x="32" y="66" width="94" height="88" rx="12"/>
+  <path d="M65 88l-14 13 14 13M93 88l14 13-14 13M84 84l-10 34"/>
+  <path d="M51 126h56M62 138h34"/>
+
+  <!-- Left database -->
+  <rect x="32" y="192" width="94" height="88" rx="12"/>
+  <ellipse cx="79" cy="213" rx="22" ry="8"/>
+  <path d="M57 213v33c0 4.4 9.9 8 22 8s22-3.6 22-8v-33"/>
+  <path d="M57 229c0 4.4 9.9 8 22 8s22-3.6 22-8"/>
+  <path d="M61 267h36"/>
+
+  <!-- Right cloud service -->
+  <rect x="354" y="66" width="94" height="88" rx="12"/>
+  <path d="M382 114h39a11 11 0 0 0 1.5-21.9A15 15 0 0 0 394 85a13 13 0 0 0-17 12 8.5 8.5 0 0 0 5 17Z"/>
+  <path d="M400 94v13M395 99l5-5 5 5"/>
+  <path d="M373 126h56M384 138h34"/>
+
+  <!-- Right messaging service -->
+  <rect x="354" y="192" width="94" height="88" rx="12"/>
+  <path d="M377 216a8 8 0 0 1 8-8h29a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8h-17l-11 9v-9h-1a8 8 0 0 1-8-8Z"/>
+  <circle cx="389" cy="226" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="399.5" cy="226" r="2.5" fill="currentColor" stroke="none"/>
+  <circle cx="410" cy="226" r="2.5" fill="currentColor" stroke="none"/>
+  <path d="M428 220h2a8 8 0 0 1 0 16v10l-9-5h-9"/>
+  <path d="M383 267h36"/>
+
+  <!-- Directional data flows -->
+  <path d="M126 110h12a12 12 0 0 1 12 12v10a12 12 0 0 0 12 12h4"/>
+  <path d="M157 139l6 5-6 5"/>
+  <path d="M126 236h12a12 12 0 0 0 12-12v-10a12 12 0 0 1 12-12h4"/>
+  <path d="M157 197l6 5-6 5"/>
+  <path d="M314 144h4a12 12 0 0 0 12-12v-10a12 12 0 0 1 12-12h12"/>
+  <path d="M344 105l6 5-6 5"/>
+  <path d="M314 202h4a12 12 0 0 1 12 12v10a12 12 0 0 0 12 12h12"/>
+  <path d="M344 231l6 5-6 5"/>
+  <circle cx="146" cy="173" r="3"/>
+  <circle cx="334" cy="173" r="3"/>
+
+  <!-- Automation execution status -->
+  <path d="M240 250v12" stroke-dasharray="3 3"/>
+  <rect x="180" y="264" width="120" height="36" rx="12"/>
+  <circle cx="197" cy="282" r="8"/>
+  <path d="M193 282l3 3 5-6"/>
+  <rect x="214" y="274" width="72" height="16" rx="8"/>
+  <path d="M222 282h40"/>
+
+  <!-- Decorative accents -->
+  <path d="M124 30l2.4000000000000004 5.6000000000000005 5.6000000000000005 2.4000000000000004-5.6000000000000005 2.4000000000000004-2.4000000000000004 5.6000000000000005-2.4000000000000004-5.6000000000000005-5.6000000000000005-2.4000000000000004 5.6000000000000005-2.4000000000000004 2.4000000000000004-5.6000000000000005Z"/>
+  <path d="M356 30l2.4000000000000004 5.6000000000000005 5.6000000000000005 2.4000000000000004-5.6000000000000005 2.4000000000000004-2.4000000000000004 5.6000000000000005-2.4000000000000004-5.6000000000000005-5.6000000000000005-2.4000000000000004 5.6000000000000005-2.4000000000000004 2.4000000000000004-5.6000000000000005Z"/>
+  <path d="M70 168v10M65 173h10"/>
+  <path d="M396 173h12M404 169l4 4-4 4"/>
+  <circle cx="158" cy="62" r="2.5"/>
+  <circle cx="322" cy="62" r="2.5"/>
+  <path d="M340 281v10M335 286h10"/>
+  <circle cx="140" cy="286" r="3"/>
+</svg>

@@ -1,0 +1,49 @@
+{
+  "name": "alert_announcement-bar_modern_web_auto",
+  "type": "alert",
+  "style": "modern",
+  "platform": "web",
+  "scene": [
+    "落地页",
+    "营销",
+    "SaaS"
+  ],
+  "color": "design-tokens (CSS variables)",
+  "source": "HyperUI",
+  "source_url": "https://github.com/markmead/hyperui/blob/bd3c26a53b55d9704669987dc20e10fadc1a9361/public/examples/marketing/announcements/2.html",
+  "license": "MIT",
+  "license_url": "https://github.com/markmead/hyperui/blob/bd3c26a53b55d9704669987dc20e10fadc1a9361/LICENSE",
+  "source_site": "https://www.hyperui.dev",
+  "tags": [
+    "公告横幅",
+    "版本发布",
+    "行动按钮",
+    "关闭公告",
+    "落地页",
+    "announcement",
+    "banner"
+  ],
+  "file": "02-components/feedback/alert_announcement-bar_modern_web_auto.html",
+  "size": "auto",
+  "format": "html",
+  "collected_at": "2027-01-01",
+  "preview": "_previews/alert_announcement-bar_modern_web_auto.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "tokens_only": true,
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "disabled"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "notes": "2027-01-01 collect r2：补缺口 P0 Web 落地页顶部公告横幅组件；基于 HyperUI Announcement Banner（MIT 协议，固定提交 bd3c26a）适配，提供版本发布标签、公告文案、更新日志入口以及关闭和恢复公告功能；全部使用 00-tokens/tokens.css 变量，纯透明底无半透明阴影，含 Default/Hover/Pressed/Disabled 四态与 Light/Dark 双版。"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "icon_milestone_line_both_24",
+  "type": "icon",
+  "style": "line",
+  "platform": "both",
+  "scene": [
+    "落地页",
+    "营销",
+    "SaaS"
+  ],
+  "color": "currentColor",
+  "source": "Lucide",
+  "source_url": "https://github.com/lucide-icons/lucide/blob/3a60c05e8923a2a8467d197a3d1d8ab0adc75ae1/icons/milestone.svg",
+  "license": "ISC",
+  "license_url": "https://github.com/lucide-icons/lucide/blob/3a60c05e8923a2a8467d197a3d1d8ab0adc75ae1/LICENSE",
+  "source_site": "https://lucide.dev",
+  "tags": [
+    "版本发布",
+    "路线图",
+    "里程碑",
+    "milestone",
+    "roadmap",
+    "落地页",
+    "milestone"
+  ],
+  "file": "01-icons/line/icon_milestone_line_both_24.svg",
+  "size": "24",
+  "format": "svg",
+  "collected_at": "2027-01-01",
+  "stroke_width": 1.5,
+  "preview": "_previews/icon_milestone_line_both_24.png",
+  "checks": {
+    "transparent_background": true,
+    "no_opaque_bg_rect": true,
+    "currentColor": true,
+    "no_semi_transparency": true,
+    "grid_24x24": true,
+    "margin_2px": true,
+    "stroke_1_5px": true,
+    "round_cap_join": true
+  },
+  "notes": "2027-01-01 collect r2：补缺口 P1 Web 落地页 版本发布 / 路线图 图标；描边由上游 2px 统一为 1.5px，保留上游路径；上游文件：icons/milestone.svg（Lucide ISC 协议，固定提交 3a60c05）。为满足 24 网格四周 2px 留白，使用居中 0.9 缩放并补偿描边为 1.5px。"
+}
